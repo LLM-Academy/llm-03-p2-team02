@@ -34,7 +34,7 @@
 
 - 조장이 매일 daily progress 문서를 작성합니다.
 - 이 문서로 팀원별 한 일을 검토하고, 각자 할 일을 나눕니다.
-- 작성 방법은 [progress-report 스킬](.claude/skills/progress-report/SKILL.md)을 따릅니다.
+- 작성 방법은 [team2-progress 스킬](.claude/skills/team2-progress/SKILL.md)을 따릅니다.
 
 ## 6. 아직 정하지 않은 것
 
