@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+<rect width="640" height="400" rx="12" fill="#f3f1ea"/>
+<path d="M0 330 Q90 300 170 318 T320 262 Q380 214 430 218 Q480 226 520 168 Q570 138 640 150 V388 Q640 400 628 400 H12 Q0 400 0 388Z" fill="#cfe3f1"/>
+<path d="M0 150 L150 92 L320 185 L450 165 L640 90 M150 92 L120 0 M150 92 L110 300" stroke="#fff" stroke-width="7" fill="none"/>
+<rect x="14" y="12" width="612" height="34" rx="17" fill="#fff" stroke="#c5cad4"/>
+<text x="32" y="34" font-size="14" fill="#1c2130">오늘 밤 · 장르 전체 · 피하고 싶은 소리</text>
+<circle cx="150" cy="92" r="15" fill="#5b5bd6" stroke="#fff" stroke-width="3"/>
+<text x="150" y="71" font-size="14" font-weight="700" text-anchor="middle" fill="#1c2130">서면</text>
+<circle cx="182" cy="118" r="9" fill="#5b5bd6" stroke="#fff" stroke-width="3"/>
+<circle cx="108" cy="136" r="9" fill="#c98a1b" stroke="#fff" stroke-width="3"/>
+<text x="84" y="141" font-size="14" font-weight="700" text-anchor="middle" fill="#1c2130">전포</text>
+<circle cx="330" cy="196" r="15" fill="#d1495b" stroke="#fff" stroke-width="3"/>
+<text x="330" y="175" font-size="14" font-weight="700" text-anchor="middle" fill="#1c2130">경성대·대연동</text>
+<circle cx="376" cy="204" r="9" fill="#d1495b" stroke="#fff" stroke-width="3"/>
+<circle cx="286" cy="214" r="9" fill="#2a9d8f" stroke="#fff" stroke-width="3"/>
+<circle cx="446" cy="176" r="9" fill="#2a9d8f" stroke="#fff" stroke-width="3"/>
+<text x="446" y="161" font-size="14" font-weight="700" text-anchor="middle" fill="#1c2130">광안리</text>
+<circle cx="560" cy="112" r="9" fill="#5b5bd6" stroke="#fff" stroke-width="3"/>
+<text x="560" y="97" font-size="14" font-weight="700" text-anchor="middle" fill="#1c2130">해운대</text>
+<rect x="330" y="236" width="296" height="118" rx="10" fill="#fff" stroke="#c5cad4"/>
+<path d="M330 214 L345 238 H362Z" fill="#fff"/>
+<text x="346" y="262" font-size="15" font-weight="700" fill="#1c2130">공연장 ○○ (가상)</text>
+<text x="346" y="284" font-size="13" fill="#444">평소: 잔잔한 인디 밴드</text>
+<text x="346" y="304" font-size="13" fill="#444">오늘: 평소보다 빠르고 거침</text>
+<rect x="346" y="315" width="112" height="27" rx="13" fill="#2f4468"/><text x="402" y="333" font-size="13" text-anchor="middle" fill="#fff">▶ 오늘의 소리</text>
+<text x="474" y="333" font-size="13" fill="#2456a6">20,000원 · 예매하기</text>
+<circle cx="22" cy="378" r="6" fill="#5b5bd6"/><text x="33" y="383" font-size="13" fill="#1c2130">전자음악</text>
+<circle cx="100" cy="378" r="6" fill="#d1495b"/><text x="111" y="383" font-size="13" fill="#1c2130">밴드</text>
+<circle cx="178" cy="378" r="6" fill="#2a9d8f"/><text x="189" y="383" font-size="13" fill="#1c2130">여러 장르</text>
+<circle cx="274" cy="378" r="6" fill="#c98a1b"/><text x="285" y="383" font-size="13" fill="#1c2130">LP바</text>
+<text x="614" y="384" font-size="12" text-anchor="end" fill="#555">가상 화면 · 핀 위치는 예시</text>
+</svg>
