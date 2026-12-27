@@ -8,6 +8,7 @@ import { Intro, calm } from './components/Motion'
 import { feature } from './data/lineup'
 import { themeOf } from './data/seed'
 import { KINDS, sellable, won } from './logic/recommend'
+import { About } from './screens/About'
 import { Admin } from './screens/Admin'
 import { Buy } from './screens/Buy'
 import { Home } from './screens/Home'
@@ -19,7 +20,7 @@ import { useEncore } from './useEncore'
 import './fonts.css'
 import './styles.css'
 
-const VIEWS = ['home', 'pick', 'looks', 'buy', 'likes', 'admin'] as const
+const VIEWS = ['home', 'pick', 'looks', 'buy', 'likes', 'admin', 'about'] as const
 type View = (typeof VIEWS)[number]
 const read = (): View => VIEWS.find(v => v === location.hash.slice(1)) ?? 'home'
 
@@ -47,8 +48,8 @@ function App() {
       <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" /><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 -.62" /><feComposite in2="SourceAlpha" operator="in" result="grain" />
       <feGaussianBlur in="SourceAlpha" stdDeviation="5" /><feOffset dx="3" dy="8" /><feComponentTransfer result="sh"><feFuncA type="linear" slope=".26" /></feComponentTransfer>
       <feMerge><feMergeNode in="sh" /><feMergeNode in="body" /><feMergeNode in="grain" /></feMerge></filter></svg>
-    <header className="site"><a href="#home" aria-label="encore market">enc<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="20" cy="20" r="17" strokeWidth="6" /><circle cx="20" cy="20" r="9.5" strokeWidth="2.6" /></g><circle cx="20" cy="20" r="4" fill="currentColor" /></svg>re</a><nav aria-label="메뉴"><a href="#likes" aria-current={view === 'likes' ? 'page' : undefined}>찜 {e.products.filter(p => p.source === src && e.session.likes.includes(p.id)).length}</a><a href="#admin" aria-current={view === 'admin' ? 'page' : undefined}>매장 관리</a></nav></header>
-    <p className={'ribbon ' + src}>{e.mode === 'demo' ? '시연 데이터: 상품, 가격, 매장은 모두 가상입니다' : e.mode === 'trial' ? '화면 비교 시험 중: 이름 없이 누른 기록만 이 브라우저에 저장합니다' : '실제 상품 미리보기: 기록은 시험 결과에 들어가지 않습니다'}</p>
+    <header className="site"><a href="#home" aria-label="encore market">enc<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="20" cy="20" r="17" strokeWidth="6" /><circle cx="20" cy="20" r="9.5" strokeWidth="2.6" /></g><circle cx="20" cy="20" r="4" fill="currentColor" /></svg>re</a><nav aria-label="메뉴"><a href="#likes" aria-current={view === 'likes' ? 'page' : undefined}>찜 {e.products.filter(p => p.source === src && e.session.likes.includes(p.id)).length}</a><a href="#admin" aria-current={view === 'admin' ? 'page' : undefined}>{e.mode === 'trial' ? '매장 관리' : '점주용 운영'}</a></nav></header>
+    <p className={'ribbon ' + src}>{e.mode === 'demo' ? `${view === 'admin' ? '점주용 화면, ' : ['pick', 'looks', 'buy', 'likes'].includes(view) ? '고객용 화면, ' : ''}시연 데이터: 상품, 가격, 매장은 모두 가상입니다` : e.mode === 'trial' ? '화면 비교 시험 중: 이름 없이 누른 기록만 이 브라우저에 저장합니다' : '실제 상품 미리보기: 기록은 시험 결과에 들어가지 않습니다'}</p>
     {e.warn && <div className="alert toast" role="alert"><p>{e.warn}</p><button type="button" className="btn line" onClick={e.closeWarn}>닫기</button></div>}
     {opening && <Intro done={endIntro} />}
     <main ref={main} tabIndex={-1} style={{ '--wait': opening ? '2.2s' : '.25s' } as CSSProperties}>{e.ready && e.group && <>
@@ -58,12 +59,14 @@ function App() {
       {where === 'looks' && <Looks e={e} detail={p => detail(p.id)} edit={() => go('pick')} buy={i => { e.patch({ picked: i, single: null }); go('buy') }} />}
       {view === 'buy' && <Buy e={e} back={() => go(listing ? 'home' : 'looks')} />}
       {view === 'likes' && <Likes e={e} detail={p => detail(p.id)} />}
-      {view === 'admin' && <Admin e={e} />}</>}</main>
+      {view === 'about' && <About />}
+      {view === 'admin' && <Admin e={e} show={setOpen} guest={listing ? undefined : () => { if (e.mode === 'demo') e.setCond({ theme: feature.theme, color: feature.color, style: feature.style, budget: feature.budget }); go(e.mode === 'demo' ? 'pick' : 'home') }} />}</>}</main>
     <footer className="wrap">앙코르 마켓 프로토타입. 상품과 기록은 이 브라우저에만 저장됩니다. 주문과 결제는 매장에서 이루어집니다.{src === 'demo' && <><br />상품 사진은 샘플이고 가격, 소재, 크기는 시연용으로 정한 값입니다. <button type="button" className="credits" onClick={() => setCredits(true)}>사진 출처</button></>}</footer>
     {credits && <Sheet title="사진 출처" close={() => setCredits(false)}><p>시연용 샘플 사진이며 매장이 파는 물건이 아닙니다. 사진을 찍은 사람이나 사이트가 앙코르 마켓을 추천하거나 보증하지 않습니다.</p>
       <ul className="credit">{Object.entries(shots).map(([id, s]) => <li key={id}><img src={s.src} alt="" /><span><b>{e.raw.find(p => p.id === id)?.name ?? id}</b><Credit s={s} /></span></li>)}<li><img src={styleRef.shot.src} alt="" /><span><b>스타일 참고 이미지</b><Credit s={styleRef.shot} /></span></li></ul></Sheet>}
     {item && <Sheet title={item.name} close={() => setOpen(null)}><div className={'bigpic t-' + theme}><Art p={item} alt /><Mark s={item.source} /></div>
       <div className="sum"><strong>{won(item.price)}</strong><span>{item.source === 'demo' && '시연용으로 정한 가격, '}{sellable(item) ? '판매 중' : '지금은 살 수 없습니다'}</span></div>
+      {item.story && <p className="story">{item.story}</p>}
       <dl className="spec">{[['종류', KINDS[item.kind].label], ['색', item.color], [mock('소재'), item.material], [mock('크기'), item.size], ['용도', item.use], ['스타일', item.styles.join(', ')], ...(listing ? [] : [['기획전', item.themes.map(t => themeOf(t).name).join(', ')]]), ['매장', e.store.name || '참여 매장']].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       {!item.photo && item.source === 'demo' && <p className="hint">{shot ? <>비슷한 물건을 찍은 샘플 사진이며 매장 상품이 아닙니다. 사진으로는 소재와 크기를 확인할 수 없습니다. 사진: <Credit s={shot} /></> : '사진 대신 넣은 그림입니다.'}</p>}<Like p={item} on={e.session.likes.includes(item.id)} act={p => e.toggleLike(p, where)} /></Sheet>}
   </>

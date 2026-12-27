@@ -1,0 +1,5 @@
+{
+  "P003": { "photo": "ok", "name": "검정 볼캡", "kind": "cap", "color": "검정", "material": null, "use": "머리 장식", "styles": ["스트리트", "캐주얼"], "themes": ["rock"], "story": "무늬 없는 검정 볼캡입니다. 티셔츠와 청바지에 눌러쓰면 앰프 앞자리와 잘 어울립니다.", "why": "어두운 색 한 가지라서 록 기획전의 기준에 맞습니다.", "unsure": ["material"] },
+  "P005": { "photo": "ok", "name": "빨간 반다나", "kind": "scarf", "color": "빨강", "material": null, "use": "목이나 손목에 묶기", "styles": ["빈티지", "캐주얼", "스트리트"], "themes": ["rock", "city"], "story": "페이즐리 무늬가 있는 빨간 반다나입니다. 검정 옷에 목이나 손목에 묶으면 색이 또렷하게 보입니다.", "why": "빨강과 흰 무늬의 대비가 강해 록에, 선명한 무늬라서 시티팝에도 맞습니다.", "unsure": ["material", "themes"] },
+  "P010": { "photo": "ok", "name": "캔버스 토트백", "kind": "tote", "color": "베이지", "material": "캔버스", "use": "겉옷까지 넣기", "styles": ["캐주얼", "단정"], "themes": ["indie"], "story": "장식이 없는 베이지 토트백입니다. 작은 공연장까지 걸어가는 주말에 가볍게 들기 좋습니다.", "why": "자연스러운 색의 천 가방이라 인디 기획전의 기준에 맞습니다.", "unsure": [] }
+}

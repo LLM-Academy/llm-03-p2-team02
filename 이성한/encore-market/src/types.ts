@@ -37,6 +37,8 @@ export interface Product {
   startQty: number | null
   nowQty: number | null
   receivedAt: string
+  /** 손님에게 보이는 소개글. 사장님이 승인한 글만 넣는다. 없으면 빈 값 */
+  story: string
 }
 export interface Store { id: string; name: string; address: string; intro: string; buyUrl: string; contact: string }
 export interface Theme { id: ThemeId; name: string; word: string; intro: string; basis: string }
@@ -77,7 +79,7 @@ export type Reason = 'price' | 'design' | 'own' | 'hard' | 'prefer' | 'other'
 export interface SwapReason { eventId: string; reason: Reason; at: string }
 /** 운영자가 직접 쓰는 「다음 기획전에서 시험할 변경」. 상품과 시험 조건에 넣지 않는다 */
 export interface Plan { productId: string; productName: string; source: Source; text: string; updatedAt: string }
-export interface TrialProduct { id: string; name: string; price: number; kind: Kind; color: Color; material: string; size: string; use: string; styles: Style[]; themes: ThemeId[]; promo: boolean; promoReason: string; status: Status; nowQty: number | null; sellable: boolean }
+export interface TrialProduct { id: string; name: string; price: number; kind: Kind; color: Color; material: string; size: string; use: string; styles: Style[]; themes: ThemeId[]; promo: boolean; promoReason: string; status: Status; nowQty: number | null; sellable: boolean; /** 소개글이 생기기 전의 시험에는 없다 */ story?: string }
 export interface TrialConditions { ruleVersion: string; startBudget: number; products: TrialProduct[]; /** 교체 이유 질문의 버전. 이 기능이 생기기 전의 시험에는 없다 */ askVersion?: string }
 /** conditions는 시작할 때 한 번만 쓴다. 이 구조가 생기기 전의 시험에는 없다 */
 export interface Trial { readonly id: string; readonly startedAt: string; readonly endedAt: string | null; readonly conditions?: TrialConditions }
@@ -85,6 +87,16 @@ export interface Trial { readonly id: string; readonly startedAt: string; readon
 export interface StockChange { id: string; trialId: string; productId: string; productName: string; field: 'status' | 'nowQty' | 'checkedAt'; from: string | number | null; to: string | number | null; at: string }
 /** 매장이 확인한 판매. 클릭 기록과 연결하지 않는다 */
 export interface Sale { id: string; code: string; productId: string; productName: string; qty: number; soldAt: string; amount: number; state: 'ok' | 'cancel' | 'refund'; recordedAt: string }
+
+/** 사장님이 고치는 값. AI가 모르는 것은 빈 값이나 null */
+export interface DraftValues { name: string; kind: Kind | null; color: Color | null; material: string; size: string; use: string; styles: Style[]; themes: ThemeId[]; story: string }
+type SuggestField = 'name' | 'kind' | 'color' | 'material' | 'use' | 'styles' | 'themes' | 'story'
+/** AI가 사진을 보고 한 제안. 가격과 크기는 제안하지 않는다 */
+export interface Suggestion { photo: 'ok' | 'blurry' | 'many' | 'other'; name: string; kind: Kind | null; color: Color | null; material: string | null; use: string; styles: Style[]; themes: ThemeId[]; story: string; why: string; unsure: SuggestField[] }
+/** 승인 전의 상품. 손님 화면과 상품 목록에는 나오지 않는다. productId가 있으면 이미 등록한 상품을 다시 소개하는 것 */
+export interface Draft { id: string; source: Source; photo: string; productId: string | null; price: number; promo: boolean; v: DraftValues; state: 'new' | 'ready'; /** ai: 실제 AI의 답, sample: 팀이 써 둔 예시, null: 직접 입력 */ by: 'ai' | 'sample' | null; suggestion: Suggestion | null; checked: SuggestField[]; error: string; addedAt: string }
+/** 사장님이 승인하거나 쓰지 않은 기록. seconds는 사진을 올린 뒤 흐른 시간이라 쉬는 시간도 들어간다 */
+export interface AiLog { id: string; at: string; source: Source; productId: string | null; productName: string; by: Draft['by']; result: 'approved' | 'held'; changed: SuggestField[]; seconds: number; version: string }
 
 export interface Visitor { id: string; group: Group | null }
 export interface Session { source: Source; preview: Group; cond: Conditions; /** looks를 만든 조건. 예전에 저장한 화면에는 없다 */ made?: string; looks: Look[]; picked: number | null; single: string | null; likes: string[] }

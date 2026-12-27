@@ -1,6 +1,6 @@
 import { breaksLock, freeze, LockedError, newProductId, stockDiff, takeConditions, type StockPatch } from '../logic/trial'
 import { askable } from '../logic/reasons'
-import type { LogEvent, Plan, Product, Reason, Sale, Session, StockChange, Store, SwapReason, Trial, Visitor } from '../types'
+import type { AiLog, Draft, LogEvent, Plan, Product, Reason, Sale, Session, StockChange, Store, SwapReason, Trial, Visitor } from '../types'
 import { complete, emptyStore, seedProducts } from './seed'
 
 /**
@@ -8,13 +8,13 @@ import { complete, emptyStore, seedProducts } from './seed'
  * 운영 단계에서는 SharedRepository를 구현한 클래스를 만들고 맨 아래 `shared` 한 줄만 바꾼다.
  * 그때는 관리자 로그인, 쓰기 권한, 서버의 재고 확인이 함께 필요하다.
  */
-export interface SharedData { products: Product[]; store: Store; trials: Trial[]; sales: Sale[]; stockLog: StockChange[]; reasons: SwapReason[]; plans: Plan[] }
+export interface SharedData { products: Product[]; store: Store; trials: Trial[]; sales: Sale[]; stockLog: StockChange[]; reasons: SwapReason[]; plans: Plan[]; drafts: Draft[]; aiLog: AiLog[] }
 export interface SharedRepository {
   load<K extends keyof SharedData>(key: K): Promise<SharedData[K]>
-  /** 통째로 저장하는 것은 매장과 판매 기록뿐이다. 상품과 시험은 아래의 정해진 동작으로만 바꾼다 */
-  save<K extends 'store' | 'sales'>(key: K, value: SharedData[K]): Promise<void>
-  /** 새 상품은 id를 비워서 넘긴다. 시험 중에는 LockedError가 난다 */
-  saveProduct(p: Product): Promise<void>
+  /** 통째로 저장하는 것은 매장, 판매 기록, 승인 전 상품과 승인 기록뿐이다. 상품과 시험은 아래의 정해진 동작으로만 바꾼다 */
+  save<K extends 'store' | 'sales' | 'drafts' | 'aiLog'>(key: K, value: SharedData[K]): Promise<void>
+  /** 새 상품은 id를 비워서 넘긴다. 저장한 id를 돌려준다. 시험 중에는 LockedError가 난다 */
+  saveProduct(p: Product): Promise<string>
   removeProduct(id: string): Promise<void>
   resetDemo(): Promise<void>
   /** 시험 중에도 할 수 있다. 시험 중이면 바꾸기 전후 값을 이력에 남긴다 */
@@ -65,7 +65,7 @@ class LocalShared implements SharedRepository {
     if (key === 'trials') return read<Trial[]>(PRE + 'trials', []).map(freeze) as SharedData[K]
     return read(PRE + key, [] as unknown as SharedData[K])
   }
-  async save<K extends 'store' | 'sales'>(key: K, value: SharedData[K]) { write(key, value) }
+  async save<K extends 'store' | 'sales' | 'drafts' | 'aiLog'>(key: K, value: SharedData[K]) { write(key, value) }
   private async running() { return (await this.load('trials')).find(t => !t.endedAt) }
   /** 화면이 아니라 저장된 값을 기준으로 잠금을 확인하므로, 오래된 탭에서도 뚫리지 않는다 */
   private async writeProducts(change: (l: Product[]) => Product[]) {
@@ -74,9 +74,9 @@ class LocalShared implements SharedRepository {
     write('products', next)
   }
   async saveProduct(p: Product) {
-    if (p.id) return this.writeProducts(l => l.map(x => (x.id === p.id ? p : x)))
-    const used = new Set([...(await this.load('products')).map(x => x.id), ...(await this.load('sales')).map(s => s.productId), ...(await this.loadEvents()).flatMap(e => e.productIds), ...(await this.load('trials')).flatMap(t => t.conditions?.products.map(x => x.id) ?? []), ...(await this.load('plans')).map(x => x.productId)])
-    return this.writeProducts(l => [...l, { ...p, id: newProductId(p.source, used) }])
+    if (p.id) { await this.writeProducts(l => l.map(x => (x.id === p.id ? p : x))); return p.id }
+    const used = new Set([...(await this.load('products')).map(x => x.id), ...(await this.load('sales')).map(s => s.productId), ...(await this.loadEvents()).flatMap(e => e.productIds), ...(await this.load('trials')).flatMap(t => t.conditions?.products.map(x => x.id) ?? []), ...(await this.load('plans')).map(x => x.productId), ...(await this.load('aiLog')).flatMap(x => x.productId ?? [])]), id = newProductId(p.source, used)
+    await this.writeProducts(l => [...l, { ...p, id }]); return id
   }
   async removeProduct(id: string) { return this.writeProducts(l => l.filter(x => x.id !== id)) }
   async resetDemo() { return this.writeProducts(l => [...seedProducts(), ...l.filter(p => p.source === 'real')]) }

@@ -11,7 +11,7 @@ const rename = (p: Product): Product => (p.source === 'demo' && p.id === 'P003' 
 
 /** 새 항목이 없는 예전 상품을 읽을 때도 모르는 값은 미입력으로 둔다 */
 export const complete = (p: Partial<Product>): Product =>
-  rename({ promo: false, promoReason: '', trialStart: '', startQty: null, nowQty: null, receivedAt: '', checkedAt: '', buyUrl: '', ...p } as Product)
+  rename({ promo: false, promoReason: '', trialStart: '', startQty: null, nowQty: null, receivedAt: '', checkedAt: '', buyUrl: '', story: '', ...p } as Product)
 
 /** JSON의 한 줄을 상품으로 바꾼다. JSON에 있는 상품은 모두 시연용이다 */
 export const seedProducts = (): Product[] =>

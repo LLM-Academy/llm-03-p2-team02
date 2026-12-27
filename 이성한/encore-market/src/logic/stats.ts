@@ -41,8 +41,8 @@ export function toCsv(head: string[], rows: (string | number | boolean | null | 
   return '\ufeff' + [head, ...rows].map(r => r.map(cell).join(',')).join('\r\n') + '\r\n'
 }
 const yn = (b: boolean) => (b ? '예' : '아니요')
-export const productsCsv = (l: Product[]) => toCsv(['상품ID', '데이터구분', '상품명', '종류', '가격', '색', '소재', '크기', '용도', '스타일', '기획전', '판매상태', '재고확인일', '구매주소', '사진있음', '판매촉진대상', '선정이유', '시험시작일', '시작수량', '현재수량', '입고일'],
-  l.map(p => [p.id, p.source === 'demo' ? '시연' : '실제', p.name, p.kind, p.price, p.color, p.material, p.size, p.use, p.styles.join('/'), p.themes.join('/'), p.status, p.checkedAt, p.buyUrl, yn(!!p.photo), yn(p.promo), p.promoReason, p.trialStart, p.startQty, p.nowQty, p.receivedAt]))
+export const productsCsv = (l: Product[]) => toCsv(['상품ID', '데이터구분', '상품명', '종류', '가격', '색', '소재', '크기', '용도', '스타일', '기획전', '판매상태', '재고확인일', '구매주소', '사진있음', '판매촉진대상', '선정이유', '시험시작일', '시작수량', '현재수량', '입고일', '소개글'],
+  l.map(p => [p.id, p.source === 'demo' ? '시연' : '실제', p.name, p.kind, p.price, p.color, p.material, p.size, p.use, p.styles.join('/'), p.themes.join('/'), p.status, p.checkedAt, p.buyUrl, yn(!!p.photo), yn(p.promo), p.promoReason, p.trialStart, p.startQty, p.nowQty, p.receivedAt, p.story]))
 export const eventsCsv = (l: LogEvent[]) => toCsv(['이벤트ID', '익명방문구분값', '세션ID', '시각', '기록구분', '시험ID', '실험그룹', '행동', '화면', '상품ID', '당시상품명', '조합ID', '테마', '옷색상', '스타일', '예산'],
   l.map(e => [e.id, e.visitorId, e.sessionId, e.at, MODE_NAME[e.mode], e.trialId, e.group, EVENT_NAME[e.type], e.screen, e.productIds.join('>'), e.productNames?.join('>'), e.lookId, e.theme, e.color, e.style, e.budget]))
 export const SALE_STATE: Record<Sale['state'], string> = { ok: '판매 확인', cancel: '취소', refund: '환불' }

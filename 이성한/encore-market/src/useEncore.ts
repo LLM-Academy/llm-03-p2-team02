@@ -3,11 +3,13 @@ import { device, newId, shared, type SharedData } from './data/repository'
 import { onStage } from './data/lineup'
 import { demoStore, emptyStore } from './data/seed'
 import { buildLooks, condKey, START_BUDGET, sellableNow, withShop } from './logic/recommend'
+import { askServer } from './data/ai'
+import { applySuggestion, logOf } from './logic/suggest'
 import { LockedError, type StockPatch } from './logic/trial'
-import type { Conditions, EventType, Group, LogEvent, Mode, Plan, Product, Reason, Session } from './types'
+import type { Conditions, Draft, EventType, Group, LogEvent, Mode, Plan, Product, Reason, Session } from './types'
 
 const START: Session = { source: 'demo', preview: 'B', cond: { theme: 'rock', color: '검정', style: '캐주얼', budget: START_BUDGET }, looks: [], picked: null, single: null, likes: [] }
-const NONE: SharedData = { products: [], store: emptyStore, trials: [], sales: [], stockLog: [], reasons: [], plans: [] }
+const NONE: SharedData = { products: [], store: emptyStore, trials: [], sales: [], stockLog: [], reasons: [], plans: [], drafts: [], aiLog: [] }
 
 export function useEncore() {
   const [data, setData] = useState<SharedData>(NONE)
@@ -17,14 +19,15 @@ export function useEncore() {
   const [sid, setSid] = useState(() => device.sessionId())
   const [ready, setReady] = useState(false)
   const [warn, setWarn] = useState('')
+  const [asking, setAsking] = useState<string[]>([])
   const queue = useRef(Promise.resolve()), once = useRef(new Set<string>())
   /** 저장은 순서대로 하고, 실패하면 화면에 알린다 */
   const save = useCallback((job: () => Promise<void> | void) => {
     queue.current = queue.current.then(job).catch(err => setWarn(err instanceof LockedError ? err.message : '저장 공간이 부족하거나 막혀서 방금 내용을 저장하지 못했습니다. 상품 관리에서 CSV로 내보낸 뒤 기록이나 사진을 줄여 주세요.'))
   }, [])
   const refresh = useCallback(async () => {
-    const [products, store, trials, sales, stockLog, reasons, plans] = await Promise.all([shared.load('products'), shared.load('store'), shared.load('trials'), shared.load('sales'), shared.load('stockLog'), shared.load('reasons'), shared.load('plans')])
-    setData({ products, store, trials, sales, stockLog, reasons, plans })
+    const [products, store, trials, sales, stockLog, reasons, plans, drafts, aiLog] = await Promise.all([shared.load('products'), shared.load('store'), shared.load('trials'), shared.load('sales'), shared.load('stockLog'), shared.load('reasons'), shared.load('plans'), shared.load('drafts'), shared.load('aiLog')])
+    setData({ products, store, trials, sales, stockLog, reasons, plans, drafts, aiLog })
   }, [])
   const pull = useCallback(async () => { const ev = await shared.loadEvents(); await refresh(); setEvents(ev) }, [refresh])
   /** 저장 계층에서 바꾼 뒤 저장된 값을 다시 읽는다 */
@@ -64,10 +67,31 @@ export function useEncore() {
     if (events.some(e => e.sessionId === sid && e.mode === mode && e.trialId === (trial?.id ?? null) && e.group === group && e.type === type && e.screen === screen && (e.productIds[0] ?? '') === id)) return
     log(type, screen, id ? [id] : [], look)
   }
+  /** 저장된 최신 목록을 읽어 고친다. AI의 답을 기다리는 동안 사장님이 고친 다른 값을 덮어쓰지 않는다 */
+  const editDrafts = (fn: (l: Draft[]) => Draft[]) => { setData(d => ({ ...d, drafts: fn(d.drafts) })); save(async () => shared.save('drafts', fn(await shared.load('drafts')))) }
+  const editDraft = (id: string, fn: (d: Draft) => Draft) => editDrafts(l => l.map(d => (d.id === id ? fn(d) : d)))
+  /** 한 장씩 차례로 묻는다. 한 장이 실패해도 나머지는 계속한다. 로그인 문제면 멈춘다 */
+  const askAi = async (list: Draft[]) => {
+    setAsking(list.map(d => d.id))
+    for (const d of list) {
+      const r = await askServer(d)
+      editDraft(d.id, x => ('error' in r ? { ...x, error: r.error } : applySuggestion(x, r.suggestion, 'ai')))
+      setAsking(l => l.filter(i => i !== d.id))
+      if ('error' in r && r.stop) break
+    }
+    setAsking([])
+  }
+  /** 상품을 먼저 저장하고, 성공했을 때만 초안을 지우고 기록을 남긴다 */
+  const settle = (d: Draft, p: Product | null) => act(async () => {
+    const id = p ? await shared.saveProduct(p) : d.productId
+    await shared.save('drafts', (await shared.load('drafts')).filter(x => x.id !== d.id))
+    await shared.save('aiLog', [...(await shared.load('aiLog')), logOf(d, newId(), id, p ? 'approved' : 'held', new Date().toISOString())])
+  })
   const clean = (): Session => ({ ...START, source: 'real', preview: session.preview })
   return {
     ...data, raw: data.products, realStore: data.store, products, store, source, mode, group, trial, visitor, session, events, ready, warn, put, closeWarn: () => setWarn(''),
-    saveProduct: (p: Product) => act(() => shared.saveProduct(p)),
+    asking, askAi, editDrafts, editDraft, settle,
+    saveProduct: (p: Product) => act(async () => { await shared.saveProduct(p) }),
     removeProduct: (id: string) => act(() => shared.removeProduct(id)),
     changeStock: (id: string, p: StockPatch) => act(() => shared.changeStock(id, p)), log, logOnce,
     /** 교체하는 순간 이 상품을 살 수 있는지. 손님 화면과 같은 기준으로 본다 */

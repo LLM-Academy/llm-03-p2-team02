@@ -1,5 +1,5 @@
 {
-  "store": { "id": "S1", "name": "예시 구제상점", "address": "부산 국제시장 (가상)", "intro": "시연용 가상 매장입니다.", "buyUrl": "", "contact": "" },
+  "store": { "id": "S1", "name": "예시 잡화점", "address": "부산 국제시장 (가상)", "intro": "시연용 가상 매장입니다.", "buyUrl": "", "contact": "" },
   "themes": [
     { "id": "rock", "name": "90년대 록 공연 가는 날", "word": "noise", "intro": "앰프 앞자리에 설 사람에게", "basis": "어두운 색, 금속 장식, 강한 대비" },
     { "id": "indie", "name": "인디 공연 보러 가는 주말", "word": "haze", "intro": "작은 공연장까지 걸어갈 사람에게", "basis": "캔버스와 니트, 자연스러운 색" },

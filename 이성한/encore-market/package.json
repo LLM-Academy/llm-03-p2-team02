@@ -9,11 +9,14 @@
     "check": "tsc --noEmit",
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
-    "app": "tsc --noEmit && vite build -c vite.app.config.ts"
+    "app": "tsc --noEmit && vite build -c vite.app.config.ts",
+    "ai": "node server/index.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

@@ -30,7 +30,7 @@ export function takeConditions(products: Product[], storeUrl: string): TrialCond
     ruleVersion: RULE_VERSION, startBudget: START_BUDGET, askVersion: ASK_VERSION,
     products: products.filter(p => p.source === 'real').map((p): TrialProduct => ({
       id: p.id, name: p.name, price: p.price, kind: p.kind, color: p.color, material: p.material, size: p.size, use: p.use, styles: [...p.styles], themes: [...p.themes],
-      promo: p.promo, promoReason: p.promoReason, status: p.status, nowQty: p.nowQty, sellable: sellable(withShop(p, storeUrl)) })),
+      promo: p.promo, promoReason: p.promoReason, status: p.status, nowQty: p.nowQty, sellable: sellable(withShop(p, storeUrl)), story: p.story })),
   }
 }
 export function stockDiff(p: Product, patch: StockPatch, trialId: string, at: string, id: () => string): StockChange[] {

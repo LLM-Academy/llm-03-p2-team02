@@ -11,10 +11,10 @@ export function Home({ e, open }: { e: Encore; open: (t: ThemeId) => void }) {
   const list = e.products.filter(p => p.source === e.source && sellable(p)), demo = e.mode === 'demo', star = (t: Theme) => demo && t.id === feature.theme, name = (t: Theme) => (star(t) ? feature.title : t.name)
   return <>
     <section className="hero"><div className="wrap"><div>
-      <h1>공연에 입고<br />갈 <i>옷은</i><br />이미 <i>있으니까</i></h1>
-      {demo ? <><p className="plate">부산 소규모 매장의 상품을 공연용 소품 기획전으로 소개합니다. 입을 옷과 예산을 고르면 그 안에서 더할 소품 한두 개를 보여 드립니다.</p>
-        <div className="feature"><p>대표 기획전</p><h2>{feature.title}</h2><p>{outfit(feature)}에 더할 소품</p><button type="button" className="btn pill" disabled={!list.some(p => p.themes.includes(feature.theme))} onClick={() => open(feature.theme)}>대표 기획전 보기</button></div></>
-        : <p className="plate">가진 옷에 더할 소품 한두 개만 고르세요. {e.store.name || '참여 매장'}의 물건으로, 정한 예산 안에서 조합을 만들어 드립니다.</p>}</div>
+      {demo ? <><h1 className="job">고객이 <i>바꾼 이유</i>로<br />다음 기획전을 <i>고칩니다</i></h1>
+        <dl className="brief">{[['누구를 위해', '부산 국제시장 일대에서 판매와 온라인 홍보를 직접 맡는 소규모 패션잡화점 점주'], ['언제', '기존 모자, 가방, 액세서리를 다시 소개할 상품을 고를 때'], ['모으는 데이터', '고객이 조합에서 바꾼 상품과 바꾼 이유(답은 선택). 이 브라우저에만 저장'], ['돕는 판단', '다음 기획전에서 무엇을 남기고 바꿀지']].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <div className="doors"><a className="btn" href="#admin">점주용 기획전 운영</a><button type="button" className="btn line" disabled={!list.some(p => p.themes.includes(feature.theme))} onClick={() => open(feature.theme)}>고객용 기획전 미리보기</button><p>미리보기: {feature.title}</p><a className="owner" href="#about">선정 배경과 검증 범위</a></div></>
+        : <><h1>공연에 입고<br />갈 <i>옷은</i><br />이미 <i>있으니까</i></h1><p className="plate">가진 옷에 더할 소품 한두 개만 고르세요. {e.store.name || '참여 매장'}의 물건으로, 정한 예산 안에서 조합을 만들어 드립니다.</p></>}</div>
       <Slides ready={t => list.some(p => p.themes.includes(t))} open={open} name={name} /></div></section>
     <div className="wrap posters">{themes.map(t => {
       const items = list.filter(p => p.themes.includes(t.id)), title = name(t), cut = title.lastIndexOf(' '), tiles = items.slice(0, demo ? 4 : 3)
