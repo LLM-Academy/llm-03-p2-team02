@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { seedProducts, themes } from '../data/seed'
 import type { Conditions, Product } from '../types'
-import { advise, buildLooks, condKey, inspect, stale, KINDS, OUTFIT_COLORS, reasons, sellable, STYLES, swapOptions } from './recommend'
+import { advise, buildLooks, condKey, inspect, stale, KINDS, OUTFIT_COLORS, reasons, sellable, sellableNow, STYLES, swapOptions, withShop } from './recommend'
 
 const all = seedProducts()
 const cases: Conditions[] = []
@@ -59,5 +59,21 @@ describe('조합 규칙', () => {
   it('추천 이유에 퍼센트나 정확도가 없고 등록 정보가 들어 있다', () => {
     for (const c of cases) for (const l of buildLooks(all, c, 'demo')) { const it = l.ids.map(i => get(all, i)), t = reasons(it, c).join(' ')
       expect(t).not.toMatch(/%|퍼센트|정확|점수|null|undefined/); for (const p of it) { expect(t).toContain(p.material); expect(t).toContain(p.size) } }
+  })
+})
+
+describe('매장 공통 구매 주소', () => {
+  const shop = 'https://example.com/shop', real: Product = { ...seedProducts()[0]!, id: 'R1', source: 'real', status: 'on', buyUrl: '', nowQty: 3, checkedAt: '2026-12-27' }
+  const now = (o: Partial<Product>, url = shop) => sellableNow([{ ...real, ...o }], 'R1', url)
+  it('상품 주소가 비어 있으면 매장 주소로 판정하고, 상품 주소가 있으면 그것을 쓴다', () => {
+    expect([now({}), now({ nowQty: null }), now({}, ''), now({}, 'javascript:alert(1)'), now({ buyUrl: 'https://example.com/1' }, '')]).toEqual([true, true, false, false, true])
+    expect(withShop({ ...real, buyUrl: 'https://example.com/1' }, shop).buyUrl).toBe('https://example.com/1')
+  })
+  it('품절, 수량 0, 확인 전, 지워진 상품은 매장 주소가 있어도 판매 불가', () => {
+    expect([now({ status: 'out' }), now({ nowQty: 0 }), now({ checkedAt: '' }), sellableNow([], 'R1', shop)]).toEqual([false, false, false, false])
+  })
+  it('원본 상품은 바꾸지 않고, 시연 상품에는 매장 주소를 넣지 않는다', () => {
+    withShop(real, shop); expect(real.buyUrl).toBe('')
+    const demo = seedProducts()[0]!; expect(withShop(demo, shop)).toBe(demo)
   })
 })

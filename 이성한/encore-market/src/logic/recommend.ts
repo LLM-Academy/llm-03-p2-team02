@@ -23,6 +23,10 @@ export const safeUrl = (u: string) => { try { return /^https?:$/.test(new URL(u)
 /** 판매 가능: 판매 중이고 가격이 있어야 한다. 현재 수량은 0으로 적었을 때만 막고, 미입력이면 판매 상태를 따른다. 실제 상품은 구매 주소와 재고 확인일도 필요하다 */
 export const sellable = (p: Product) =>
   p.status === 'on' && Number.isFinite(p.price) && p.price > 0 && p.nowQty !== 0 && (p.source === 'demo' || (safeUrl(p.buyUrl) && !!p.checkedAt))
+/** 실제 상품에 구매 주소가 없으면 매장 공통 구매 주소를 쓴다. 손님 화면, 교체 기록, 시험 조건이 모두 이 함수를 쓴다 */
+export const withShop = (p: Product, storeUrl: string): Product => (p.source === 'real' && !p.buyUrl ? { ...p, buyUrl: storeUrl } : p)
+/** 저장된 상품을 손님 화면과 같은 기준으로 판정한다. 지워진 상품은 살 수 없다 */
+export const sellableNow = (all: Product[], id: string, storeUrl: string): boolean => { const p = all.find(x => x.id === id); return !!p && sellable(withShop(p, storeUrl)) }
 
 /** 받침에 맞는 조사 */
 export const josa = (w: string, a: string, b: string) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c < 11172 && c % 28 ? a : b) }

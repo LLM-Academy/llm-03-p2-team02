@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { device, newId, shared, type SharedData } from './data/repository'
 import { onStage } from './data/lineup'
 import { demoStore, emptyStore } from './data/seed'
-import { buildLooks, condKey, START_BUDGET } from './logic/recommend'
+import { buildLooks, condKey, START_BUDGET, sellableNow, withShop } from './logic/recommend'
 import { LockedError, type StockPatch } from './logic/trial'
 import type { Conditions, EventType, Group, LogEvent, Mode, Plan, Product, Reason, Session } from './types'
 
@@ -46,7 +46,7 @@ export function useEncore() {
   const group: Group | null = trial ? visitor.group : session.preview
   const store = source === 'demo' ? demoStore : data.store
   /** 손님 화면용 상품. 시연 상품은 선정 목록만 내고, 상품 구매 주소가 비어 있으면 매장 채널을 쓴다. 관리자 화면은 raw를 쓴다 */
-  const products = useMemo(() => data.products.filter(onStage).map(p => (p.source === 'real' && !p.buyUrl ? { ...p, buyUrl: data.store.buyUrl } : p)), [data.products, data.store.buyUrl])
+  const products = useMemo(() => data.products.filter(onStage).map(p => withShop(p, data.store.buyUrl)), [data.products, data.store.buyUrl])
 
   const put = <K extends 'store' | 'sales'>(key: K, value: SharedData[K]) => { setData(d => ({ ...d, [key]: value })); save(() => shared.save(key, value)) }
   const log = (type: EventType, screen: string, productIds: string[] = [], look: string | null = null, more: Pick<LogEvent, 'askVersion' | 'fromSellable'> = {}): string | null => {
@@ -70,6 +70,8 @@ export function useEncore() {
     saveProduct: (p: Product) => act(() => shared.saveProduct(p)),
     removeProduct: (id: string) => act(() => shared.removeProduct(id)),
     changeStock: (id: string, p: StockPatch) => act(() => shared.changeStock(id, p)), log, logOnce,
+    /** 교체하는 순간 이 상품을 살 수 있는지. 손님 화면과 같은 기준으로 본다 */
+    canBuy: (id: string) => sellableNow(data.products, id, data.store.buyUrl),
     patch: (p: Partial<Session>) => setSession(s => ({ ...s, ...p })),
     setCond: (p: Partial<Conditions>) => setSession(s => ({ ...s, cond: { ...s.cond, ...p } })),
     /** 조건을 확정하고 조합을 새로 만든다 */

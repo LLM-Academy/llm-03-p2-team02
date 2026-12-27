@@ -1,6 +1,6 @@
 import type { Product, StockChange, Trial, TrialConditions, TrialProduct } from '../types'
 import { ASK_VERSION } from './reasons'
-import { RULE_VERSION, sellable, START_BUDGET } from './recommend'
+import { RULE_VERSION, sellable, START_BUDGET, withShop } from './recommend'
 
 /** 삭제한 뒤에도 다시 쓰이지 않는 상품 ID. 날짜와 무작위 값으로 만들고, 기록에 남은 ID와도 겹치지 않는지 본다 */
 export function newProductId(source: Product['source'], used: Set<string>): string {
@@ -30,7 +30,7 @@ export function takeConditions(products: Product[], storeUrl: string): TrialCond
     ruleVersion: RULE_VERSION, startBudget: START_BUDGET, askVersion: ASK_VERSION,
     products: products.filter(p => p.source === 'real').map((p): TrialProduct => ({
       id: p.id, name: p.name, price: p.price, kind: p.kind, color: p.color, material: p.material, size: p.size, use: p.use, styles: [...p.styles], themes: [...p.themes],
-      promo: p.promo, promoReason: p.promoReason, status: p.status, nowQty: p.nowQty, sellable: sellable({ ...p, buyUrl: p.buyUrl || storeUrl }) })),
+      promo: p.promo, promoReason: p.promoReason, status: p.status, nowQty: p.nowQty, sellable: sellable(withShop(p, storeUrl)) })),
   }
 }
 export function stockDiff(p: Product, patch: StockPatch, trialId: string, at: string, id: () => string): StockChange[] {

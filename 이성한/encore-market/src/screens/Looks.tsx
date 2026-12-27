@@ -34,7 +34,7 @@ export function Looks({ e, detail, edit, buy }: { e: Encore; detail: (p: Product
     const ids = [...target.ids]; ids[swap.at] = p.id
     set(swap.look, { ...target, ids })
     const old = target.ids[swap.at]; if (old) {
-      const ask = canAsk(e.trial), id = e.log('combo_swap', 'looks', [old, p.id], lookId({ ...target, ids }), { fromSellable: !!now && sellable(now), ...(ask && { askVersion: ASK_VERSION }) })
+      const ask = canAsk(e.trial), id = e.log('combo_swap', 'looks', [old, p.id], lookId({ ...target, ids }), { fromSellable: e.canBuy(old), ...(ask && { askVersion: ASK_VERSION }) })
       setAsks(a => ({ ...a, [swap.look]: ask && id ? { id, from: now?.name ?? '삭제된 상품', to: p.name, toId: p.id } : undefined }))
     }
     say(`${josa(p.name, '을', '를')} 넣었습니다. 총액 ${won(keepSum + p.price)}`); setSwap(null)

@@ -111,7 +111,7 @@ function Player({ e, on, toggle, detail, buy }: { e: Encore; on: boolean; toggle
   const choose = (p: Product) => {
     if (swap === null) return
     const ids = [...l.ids], was = ids[swap]; ids[swap] = p.id; set({ ...l, ids })
-    if (was) { const ask = canAsk(e.trial), id = e.log('combo_swap', 'looks', [was, p.id], lookId({ ...l, ids }), { fromSellable: !!old && sellable(old), ...(ask && { askVersion: ASK_VERSION }) }); setAsks(a => ({ ...a, [i]: ask && id ? { id, from: old?.name ?? '삭제된 상품', to: p.name, toId: p.id } : undefined })) }
+    if (was) { const ask = canAsk(e.trial), id = e.log('combo_swap', 'looks', [was, p.id], lookId({ ...l, ids }), { fromSellable: e.canBuy(was), ...(ask && { askVersion: ASK_VERSION }) }); setAsks(a => ({ ...a, [i]: ask && id ? { id, from: old?.name ?? '삭제된 상품', to: p.name, toId: p.id } : undefined })) }
     sound.fx('scratch'); say(`${josa(p.name, '을', '를')} 넣었습니다. 총액 ${won(rest + p.price)}`); setSwap(null)
   }
   const why = src === 'demo' ? s.items.map(p => `${p.name}: ${brief(p, c)}`) : reasons(s.items, c), refer = s.items.some(p => p.id === styleRef.id && shotOf(p))
