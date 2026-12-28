@@ -3,7 +3,7 @@ import samples from '../data/samples.json'
 import { seedProducts, themes } from '../data/seed'
 import { COLORS as SC, KINDS as SK, STYLES as SS, suggest, SYSTEM } from '../../server/suggest.mjs'
 import { COLORS, KINDS, STYLES } from './recommend'
-import { aiStats, applySuggestion, blocked, changed, claimIn, draftOf, logOf, newDraft, readSuggestion, toCheck } from './suggest'
+import { aiCsv, aiStats, applySuggestion, blocked, changed, claimIn, draftOf, logOf, newDraft, readSuggestion, toCheck } from './suggest'
 
 const ids = themes.map(t => t.id), at = '2026-12-27T00:00:00.000Z'
 const good = { photo: 'ok', name: '초록 크로스백', kind: 'cross', color: '초록', material: null, use: '두 손 비우기', styles: ['캐주얼'], themes: ['indie'], story: '초록색 크로스백입니다.', why: '자연스러운 색입니다.', unsure: ['material'] }
@@ -38,6 +38,17 @@ describe('AI 제안', () => {
     const d = full(applySuggestion(draft(), read(), 'ai')), l = [logOf({ ...d, v: { ...d.v, color: '파랑' } }, '1', 'P', 'approved', '2026-12-27T00:01:30.000Z'), logOf({ ...d, by: 'sample' }, '2', 'P', 'approved', at), logOf({ ...draft(), by: null }, '3', 'P', 'approved', at), logOf(d, '4', null, 'held', at)]
     expect(l[0]).toMatchObject({ changed: ['color', 'material'], seconds: 90 }); expect(changed({ ...d, suggestion: null })).toEqual([])
     expect(aiStats(l)).toMatchObject({ approved: 1, held: 1, asIs: 0, manual: 1, sample: 1 })
+  })
+  it('소재는 AI가 확신해도 채우지 않고 점주에게 확인을 맡긴다. 점주가 먼저 적은 소재는 그대로 둔다', () => {
+    const d = applySuggestion(draft(), read({ material: '가죽', unsure: [] }), 'ai'); expect(d.v.material).toBe(''); expect(toCheck(d)).toContain('material')
+    const mine = applySuggestion({ ...draft(), v: { ...draft().v, material: '면' } }, read({ material: '가죽', unsure: [] }), 'ai'); expect([mine.v.material, toCheck(mine)]).toEqual(['면', []])
+  })
+  it('실제 AI 제안과 승인 내용을 함께 남기고, 가짜 응답은 AI 성적에 넣지 않는다', () => {
+    const call = { id: 'c1', at, model: 'm', mock: false }, d = full(applySuggestion(draft(), read(), 'ai', call)), x = logOf({ ...d, v: { ...d.v, story: '고친 글' } }, '1', 'P', 'approved', at)
+    expect(x).toMatchObject({ call, proposed: { story: good.story }, final: { story: '고친 글' } }); expect(logOf(d, '2', null, 'held', at).final).toBeUndefined()
+    const csv = aiCsv([x]); for (const t of ['c1', `소개글: ${good.story}`, '소개글: 고친 글']) expect(csv).toContain(t)
+    expect(aiStats([logOf({ ...d, by: 'mock', call: { ...call, mock: true } }, '3', 'P', 'approved', at)])).toMatchObject({ approved: 0, sample: 0, manual: 0 })
+    expect(aiCsv([{ id: '0', at, source: 'demo', productId: 'P', productName: '예전', by: 'ai', result: 'approved', changed: [], seconds: 1, version: 'suggest-1' }]).trim().split('\r\n')[1]!.endsWith('suggest-1,,,,,')).toBe(true)
   })
   it('예시 제안은 모두 읽히고 등록한 정보와 맞으며 과장이 없다', () => {
     for (const [id, x] of Object.entries(samples)) { const s = readSuggestion(x, ids)!, p = seedProducts().find(q => q.id === id)!; expect(s).toMatchObject({ kind: p.kind, color: p.color, name: p.name }); expect([...s.themes].sort()).toEqual([...p.themes].sort()); expect(claimIn(s.story)).toBeNull() }

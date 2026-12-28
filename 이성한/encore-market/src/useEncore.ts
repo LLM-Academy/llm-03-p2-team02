@@ -52,7 +52,7 @@ export function useEncore() {
   const products = useMemo(() => data.products.filter(onStage).map(p => withShop(p, data.store.buyUrl)), [data.products, data.store.buyUrl])
 
   const put = <K extends 'store' | 'sales'>(key: K, value: SharedData[K]) => { setData(d => ({ ...d, [key]: value })); save(() => shared.save(key, value)) }
-  const log = (type: EventType, screen: string, productIds: string[] = [], look: string | null = null, more: Pick<LogEvent, 'askVersion' | 'fromSellable'> = {}): string | null => {
+  const log = (type: EventType, screen: string, productIds: string[] = [], look: string | null = null, more: Pick<LogEvent, 'askVersion' | 'fromSellable' | 'beforeIds' | 'afterIds' | 'beforeTotal' | 'afterTotal'> = {}): string | null => {
     if (!group) return null
     const c = session.cond, b = group === 'B', picked = b && screen !== 'home'
     const e: LogEvent = { id: newId(), visitorId: visitor.id, sessionId: sid, at: new Date().toISOString(), mode, trialId: trial?.id ?? null, group, type, screen, productIds, productNames: productIds.map(i => data.products.find(p => p.id === i)?.name ?? ''), lookId: look,
@@ -75,7 +75,7 @@ export function useEncore() {
     setAsking(list.map(d => d.id))
     for (const d of list) {
       const r = await askServer(d)
-      editDraft(d.id, x => ('error' in r ? { ...x, error: r.error } : applySuggestion(x, r.suggestion, 'ai')))
+      editDraft(d.id, x => ('error' in r ? { ...x, error: r.error } : applySuggestion(x, r.suggestion, r.call.mock ? 'mock' : 'ai', r.call)))
       setAsking(l => l.filter(i => i !== d.id))
       if ('error' in r && r.stop) break
     }

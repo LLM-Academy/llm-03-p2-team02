@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Twice } from '../../components/Bits'
 import { conditionsCsv, EVENT_NAME, eventsCsv, GROUP_NAME, groupStat, MODE_NAME, productLabel, productStats, stockCsv, trialEvents } from '../../logic/stats'
+import { canRemove } from '../../logic/remove'
 import type { EventType, LogEvent } from '../../types'
 import type { Encore } from '../../useEncore'
 import { Conditions } from './Conditions'
@@ -28,13 +29,13 @@ export function Analysis({ e, fix }: { e: Encore; fix: (id: string) => void }) {
         <div><dt>상세를 본 방문 구분값</dt><dd>{s.detail}<small>{pct(s.detailRate)}</small></dd></div>
         <div><dt>구매 연결을 누른 방문 구분값</dt><dd>{s.buy}<small>{pct(s.buyRate)}</small></dd></div></dl>}</section> })}</div>
       <p className="hint">비율은 화면을 본 방문 구분값으로 나눴고, 같은 구분값의 반복 행동은 한 번만 셉니다. 전체 제시 방식을 비교한 값이며, 인원이 적으면 차이가 우연일 수 있습니다.</p>
-      <h3>행동 횟수</h3><div className="scroll"><table><thead><tr><th>행동</th><th>A</th><th>B</th></tr></thead><tbody>{(Object.keys(EVENT_NAME) as EventType[]).map(t => <tr key={t}><th scope="row">{EVENT_NAME[t]}</th><td>{stat.A.actions[t]}</td><td>{stat.B.actions[t]}</td></tr>)}</tbody></table></div>
-      <p className="hint">노출은 한 세션의 같은 화면에서 상품마다 한 번만 셉니다. 나머지는 누를 때마다 셉니다. 교체는 B 화면에만 있는 기능입니다.</p>
+      <h3>행동 횟수</h3><div className="scroll"><table><thead><tr><th>행동</th><th>A</th><th>B</th></tr></thead><tbody>{(Object.keys(EVENT_NAME) as EventType[]).map(t => <tr key={t}><th scope="row">{EVENT_NAME[t]}</th>{t === 'combo_remove' && !canRemove(trial) ? <td colSpan={2}>이 시험에는 없던 기능</td> : <><td>{stat.A.actions[t]}</td><td>{stat.B.actions[t]}</td></>}</tr>)}</tbody></table></div>
+      <p className="hint">노출은 한 세션의 같은 화면에서 상품마다 한 번만 셉니다. 나머지는 누를 때마다 셉니다. 교체와 빼기는 B 화면에만 있는 기능이며 따로 셉니다.</p>
       <h3>상품별 횟수</h3><label className="chk"><input id="only-promo" type="checkbox" checked={promo && !blind} disabled={blind} onChange={x => setPromo(x.target.checked)} />판매 촉진 대상만 보기{isTrial ? blind ? ' (당시 기록이 없어 쓸 수 없음)' : ' (시험 시작 당시 기준)' : ' (지금 상품 정보 기준)'}</label>
       {!rows.length ? <p>아직 기록이 없습니다</p> : <div className="scroll"><table><thead><tr><th rowSpan={2}>상품</th><th colSpan={2}>노출</th><th colSpan={2}>상세</th><th colSpan={2}>구매 연결</th></tr><tr>{[0, 1, 2].flatMap(i => ['A', 'B'].map(g => <th key={i + g}>{g}</th>))}</tr></thead><tbody>{rows.map(r => <tr key={r.id}><th scope="row">{name(r.id)}</th>{(['impression', 'detail_view', 'buy_click'] as const).flatMap(k => (['A', 'B'] as const).map(g => <td key={k + g}>{r[g][k]}</td>))}</tr>)}</tbody></table></div>}
       </>}
     {ev.length > 0 && <><div className="row"><Twice label="이 기록 지우기" sure="한 번 더 누르면 지웁니다" act={() => e.removeEvents(mine)} /></div><p className="hint">지금 고른 기록과 그 교체 이유 응답만 지웁니다. 메모는 남습니다.</p></>}
     <ReasonCsv e={e} />
-    <h3>모든 이용 기록 내보내기</h3><Csv name="이용기록" n={e.events.length} make={() => eventsCsv(e.events)} /><p className="hint">시연, 미리보기, 시험 기록이 함께 들어가며 「기록구분」 칸으로 나눌 수 있습니다.</p>
+    <h3>모든 이용 기록 내보내기</h3><Csv name="이용기록" n={e.events.length} make={() => eventsCsv(e.events)} /><p className="hint">시연, 미리보기, 시험 기록이 함께 들어가며 「기록구분」 칸으로 나눌 수 있습니다. 상품을 뺀 행동은 「행동코드」가 combo_remove입니다.</p>
     <h3>시험 조건과 재고 이력 내보내기</h3><Csv name="시험조건" n={e.trials.reduce((n, t) => n + (t.conditions?.products.length ?? 1), 0)} make={() => conditionsCsv(e.trials)} /><Csv name="재고변경이력" n={e.stockLog.length} make={() => stockCsv(e.stockLog)} /></>
 }

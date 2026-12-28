@@ -75,7 +75,7 @@ class LocalShared implements SharedRepository {
   }
   async saveProduct(p: Product) {
     if (p.id) { await this.writeProducts(l => l.map(x => (x.id === p.id ? p : x))); return p.id }
-    const used = new Set([...(await this.load('products')).map(x => x.id), ...(await this.load('sales')).map(s => s.productId), ...(await this.loadEvents()).flatMap(e => e.productIds), ...(await this.load('trials')).flatMap(t => t.conditions?.products.map(x => x.id) ?? []), ...(await this.load('plans')).map(x => x.productId), ...(await this.load('aiLog')).flatMap(x => x.productId ?? [])]), id = newProductId(p.source, used)
+    const used = new Set([...(await this.load('products')).map(x => x.id), ...(await this.load('sales')).map(s => s.productId), ...(await this.loadEvents()).flatMap(e => [...e.productIds, ...(e.beforeIds ?? [])]), ...(await this.load('trials')).flatMap(t => t.conditions?.products.map(x => x.id) ?? []), ...(await this.load('plans')).map(x => x.productId), ...(await this.load('aiLog')).flatMap(x => x.productId ?? [])]), id = newProductId(p.source, used)
     await this.writeProducts(l => [...l, { ...p, id }]); return id
   }
   async removeProduct(id: string) { return this.writeProducts(l => l.filter(x => x.id !== id)) }

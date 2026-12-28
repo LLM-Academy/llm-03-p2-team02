@@ -1,9 +1,10 @@
-import type { AiLog, Draft, DraftValues, Kind, Product, Source, Style, Suggestion, ThemeId } from '../types'
+import type { AiCall, AiLog, Draft, DraftValues, Kind, Product, Source, Style, Suggestion, ThemeId } from '../types'
 import { COLORS, KINDS, STYLES } from './recommend'
+import { themeOf } from '../data/seed'
 import { toCsv } from './stats'
 
 /** AI에게 부탁하는 내용이나 답의 모양을 바꾸면 이 값도 올린다. 승인 기록에 함께 남는다 */
-export const SUGGEST_VERSION = 'suggest-1'
+export const SUGGEST_VERSION = 'suggest-2'
 export const STORY_MAX = 120
 export const MAX_DRAFTS = 10
 export const FIELDS = { name: '상품명', kind: '종류', color: '색', material: '소재', use: '용도', styles: '스타일', themes: '기획전', story: '소개글' } as const
@@ -24,7 +25,7 @@ export const claimIn = (s: string) => CLAIMS.exec(s)?.[0] ?? null
 const rec = (x: unknown): Record<string, unknown> => (x && typeof x === 'object' ? (x as Record<string, unknown>) : {})
 const text = (x: unknown, n: number) => (typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, n) : '')
 const pick = <T,>(x: unknown, ok: readonly T[]): T[] => (Array.isArray(x) ? ok.filter(o => x.includes(o)) : [])
-/** 서버의 답을 믿지 않고 다시 거른다. 목록에 없는 값은 빈칸으로 두고 '확인 필요'에 넣는다. 모양이 다르면 null */
+/** 서버의 답을 믿지 않고 다시 거른다. 목록에 없는 값은 빈칸으로 두고 '확인 필요'에 넣는다. 소재는 사진으로 확정할 수 없으므로 언제나 '확인 필요'다. 모양이 다르면 null */
 export function readSuggestion(x: unknown, themeIds: ThemeId[]): Suggestion | null {
   const r = rec(x), photo = (['ok', 'blurry', 'many', 'other'] as const).find(p => p === r.photo)
   if (!photo) return null
@@ -33,7 +34,7 @@ export function readSuggestion(x: unknown, themeIds: ThemeId[]): Suggestion | nu
     material: text(r.material, 20) || null, use: text(r.use, 30), styles: pick<Style>(r.styles, STYLES.map(o => o.id)), themes: pick(r.themes, themeIds), story: text(r.story, STORY_MAX), why: text(r.why, 160), unsure: pick<Field>(r.unsure, NEW_FIELDS),
   }
   const empty = NEW_FIELDS.filter(f => f !== 'themes' && (Array.isArray(s[f]) ? !s[f].length : !s[f]))
-  return { ...s, unsure: NEW_FIELDS.filter(f => s.unsure.includes(f) || empty.includes(f)) }
+  return { ...s, unsure: NEW_FIELDS.filter(f => f === 'material' || s.unsure.includes(f) || empty.includes(f)) }
 }
 
 const blankValues: DraftValues = { name: '', kind: null, color: null, material: '', size: '', use: '', styles: [], themes: [], story: '' }
@@ -42,11 +43,13 @@ export const draftOf = (id: string, p: Product, photo: string, at: string): Draf
   ({ ...newDraft(id, p.source, photo, at), productId: p.id, price: p.price, promo: p.promo, v: { name: p.name, kind: p.kind, color: p.color, material: p.material, size: p.size, use: p.use, styles: p.styles, themes: p.themes, story: p.story } })
 
 /** 제안을 빈칸과 소개 방식에 채운다. 가격, 크기는 AI가 채우지 않는다. 사장님이 먼저 적은 이름과 소재는 덮어쓰지 않는다 */
-export function applySuggestion(d: Draft, s: Suggestion, by: Draft['by']): Draft {
-  if (s.photo !== 'ok') return { ...d, state: 'new', by: null, suggestion: null, checked: [], error: PHOTO_TEXT[s.photo] }
+export function applySuggestion(d: Draft, s: Suggestion, by: Draft['by'], call?: AiCall): Draft {
+  if (s.photo !== 'ok') return { ...d, call: undefined, state: 'new', by: null, suggestion: null, checked: [], error: PHOTO_TEXT[s.photo] }
   const v = d.v, v2: DraftValues = d.productId ? { ...v, styles: s.styles, themes: s.themes, story: s.story }
-    : { ...v, name: v.name || s.name, kind: s.kind, color: s.color, material: v.material || (s.unsure.includes('material') ? '' : s.material ?? ''), use: v.use || s.use, styles: s.styles, themes: s.themes, story: s.story }
-  return { ...d, v: v2, state: 'ready', by, suggestion: s, checked: [], error: '' }
+    : { ...v, name: v.name || s.name, kind: s.kind, color: s.color,  use: v.use || s.use, styles: s.styles, themes: s.themes, story: s.story }
+  // 점주가 제안을 받기 전에 적은 항목은 이미 확인한 것으로 본다
+  const given = d.productId ? [] : (['name', 'material'] as const).filter(f => v[f].trim())
+  return { ...d, v: v2, state: 'ready', by, call, suggestion: s, checked: [...given], error: '' }
 }
 /** AI가 확실하지 않다고 한 항목 중 사장님이 아직 고치거나 확인하지 않은 것 */
 export const toCheck = (d: Draft): Field[] => (d.suggestion ? fieldsOf(d).filter(f => d.suggestion!.unsure.includes(f) && !d.checked.includes(f)) : [])
@@ -71,9 +74,16 @@ export function changed(d: Draft): Field[] {
   return fieldsOf(d).filter(f => !same(d.v[f], s[f]))
 }
 export const logOf = (d: Draft, id: string, productId: string | null, result: AiLog['result'], at: string): AiLog =>
-  ({ id, at, source: d.source, productId, productName: d.v.name.trim(), by: d.by, result, changed: result === 'approved' ? changed(d) : [], seconds: Math.max(0, Math.round((Date.parse(at) - Date.parse(d.addedAt)) / 1000)), version: SUGGEST_VERSION })
-export const RESULT = { approved: '승인', held: '쓰지 않음' } as const, BY = { ai: 'AI 제안', sample: '예시 제안' } as const
-export const aiCsv = (l: AiLog[]) => toCsv(['시각', '데이터구분', '상품ID', '상품명', '제안', '결과', '고친항목', '사진올린뒤걸린초', '제안버전'], l.map(x => [x.at, x.source === 'demo' ? '시연' : '실제', x.productId, x.productName, x.by ? BY[x.by] : '직접 입력', RESULT[x.result], x.changed.map(f => FIELDS[f]).join('/'), x.seconds, x.version]))
+  ({ id, at, source: d.source, productId, productName: d.v.name.trim(), by: d.by, result, changed: result === 'approved' ? changed(d) : [], seconds: Math.max(0, Math.round((Date.parse(at) - Date.parse(d.addedAt)) / 1000)), version: SUGGEST_VERSION, ...(d.productId && { again: true as const }), ...(d.call && { call: d.call }), ...(d.suggestion && { proposed: d.suggestion }), ...(result === 'approved' && { final: d.v }) })
+export const RESULT = { approved: '승인', held: '쓰지 않음' } as const, BY = { ai: 'AI 제안', mock: '점검용 가짜 응답', sample: '예시 제안' } as const
+/** 기록에서 읽을 한 항목. 고르지 않은 값은 '없음' */
+export const shown = (v: DraftValues | Suggestion, f: Field): string => {
+  if (f === 'kind') return v.kind ? KINDS[v.kind].label : '없음'
+  if (f === 'themes') return v.themes.map(t => themeOf(t).name).join(', ') || '없음'
+  return (f === 'styles' ? v.styles.join(', ') : String(v[f] ?? '').trim()) || '없음'
+}
+const lines = (v: DraftValues | Suggestion) => NEW_FIELDS.map(f => `${FIELDS[f]}: ${shown(v, f)}`).join(' / ')
+export const aiCsv = (l: AiLog[]) => toCsv(['시각', '데이터구분', '상품ID', '상품명', '제안', '결과', '고친항목', '사진올린뒤걸린초', '제안버전', 'AI모델', '제안받은시각', '호출ID', '제안내용', '승인내용'], l.map(x => [x.at, x.source === 'demo' ? '시연' : '실제', x.productId, x.productName, x.by ? BY[x.by] : '직접 입력', RESULT[x.result], x.changed.map(f => FIELDS[f]).join('/'), x.seconds, x.version, x.call?.model, x.call?.at, x.call?.id, x.proposed && lines(x.proposed), x.final && lines(x.final)]))
 /** 실제 AI 제안만 센다. 팀이 써 둔 예시와 직접 입력은 AI 성적에 넣지 않는다 */
 export function aiStats(l: AiLog[]) {
   const ai = l.filter(x => x.by === 'ai'), ok = ai.filter(x => x.result === 'approved')

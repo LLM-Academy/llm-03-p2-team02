@@ -8,6 +8,7 @@ import { titleOf } from '../data/lineup'
 import { themeOf, themes } from '../data/seed'
 import { advise, brief, inspect, josa, lookId, outfit, reasons, sellable, stale, swapOptions, won } from '../logic/recommend'
 import { ASK_VERSION, canAsk } from '../logic/reasons'
+import { canRemove, removeItem, whyKeep } from '../logic/remove'
 import type { Look, Product } from '../types'
 import type { Encore } from '../useEncore'
 
@@ -17,10 +18,14 @@ export function Looks({ e, detail, edit, buy }: { e: Encore; detail: (p: Product
   const [said, say] = useState('')
   // 조합마다 가장 최근 교체 하나만 묻는다. 답은 화면 위치가 아니라 교체 기록의 ID에 붙는다
   const [asks, setAsks] = useState<Record<number, Asked | undefined>>({})
+  // 뺄 수 없을 때의 안내. 조합이 바뀌면 지운다
+  const [note, setNote] = useState<{ look: number; text: string }>()
   // 조건만 바꾸고 뒤로 왔거나 아직 만든 조합이 없으면, 지금 조건으로 만들어 제목과 상품이 어긋나지 않게 한다
   useLayoutEffect(() => { if (!looks.length || stale(e.session)) e.run() }, [])
-  const again = (p?: Partial<typeof c>) => { setAsks({}); e.run(p) }
-  const set = (i: number, l: Look) => e.patch({ looks: looks.map((x, j) => (j === i ? l : x)) })
+  const again = (p?: Partial<typeof c>) => { setAsks({}); setNote(undefined); e.run(p) }
+  const set = (i: number, l: Look) => { setNote(undefined); e.patch({ looks: looks.map((x, j) => (j === i ? l : x)) }) }
+  /** 누른 버튼이 사라지는 동작 뒤에, 같은 조합에 남은 버튼으로 키보드 위치를 옮긴다 */
+  const focusOn = (i: number, label: string) => setTimeout(() => document.querySelectorAll('.look')[i]?.querySelector<HTMLElement>(`[aria-label="${CSS.escape(label)}"]`)?.focus({ preventScroll: true }))
   const tips = looks.length ? [] : advise(e.products, c, source, themes)
   // 스타일 참고 사진은 같은 종류의 상품이 든 첫 조합에만 붙인다
   const refAt = looks.findIndex(l => l.ids.includes(styleRef.id) && e.products.some(p => p.id === styleRef.id && shotOf(p)))
@@ -39,7 +44,18 @@ export function Looks({ e, detail, edit, buy }: { e: Encore; detail: (p: Product
     }
     say(`${josa(p.name, '을', '를')} 넣었습니다. 총액 ${won(keepSum + p.price)}`); setSwap(null)
     // 누른 버튼은 바뀐 상품과 함께 사라지므로, 새 상품의 바꾸기 버튼으로 키보드 위치를 옮긴다
-    const at = swap.look; setTimeout(() => document.querySelectorAll('.look')[at]?.querySelector<HTMLElement>(`[aria-label="${CSS.escape(p.name + ' 바꾸기')}"]`)?.focus({ preventScroll: true }))
+    focusOn(swap.look, p.name + ' 바꾸기')
+  }
+  const nameOf = (id: string) => e.products.find(p => p.id === id)?.name ?? '상품'
+  /** 이 조합의 상품 번호만 뺀다. 교체와 다른 기록이며 이유는 묻지 않는다 */
+  const remove = (i: number, l: Look, id: string) => {
+    const no = whyKeep(l, id); if (no) { setNote({ look: i, text: no }); say(no); return }
+    const r = removeItem(e.products, l, id, c.budget); if (!r) return
+    set(i, r.look); e.log('combo_remove', 'looks', [id], r.id, r.record)
+    // 뺀 상품에 달린 교체 이유 질문은 거둔다. 이미 남긴 답은 그대로 있다
+    setAsks(a => (a[i]?.toId === id ? { ...a, [i]: undefined } : a))
+    say(`${josa(nameOf(id), '을', '를')} 뺐습니다. 상품 ${r.look.ids.length}개 총액 ${won(inspect(e.products, r.look, c.budget).total)}`)
+    focusOn(i, `${nameOf(r.look.ids[0]!)} 빼기`)
   }
   return <><section className={'top v-' + t.id}><div className="wrap"><div><p className="say">{titleOf(t, c, e.mode === 'demo')}</p><h1>{looks.length ? <>이렇게 <i>{looks.length}가지</i></> : '맞는 조합이 없습니다'}</h1>
     <div className="row"><span className="plate slim">{c.color} 옷, {c.style}, {won(c.budget)}까지</span><button type="button" className="btn line" onClick={edit}>조건 바꾸기</button></div></div><div className="shot" aria-hidden="true" /></div></section>
@@ -56,8 +72,10 @@ export function Looks({ e, detail, edit, buy }: { e: Encore; detail: (p: Product
             {!s.ok && <p className="alert" role="alert">{l.ids.some(away) ? '이번 시연에서 사진으로 보여 주지 않는 상품이 있습니다.' : s.blocked.length || s.missing ? '지금 살 수 없는 상품이 있습니다.' : '가격이 바뀌어 예산을 넘었습니다.'} 상품을 바꾸거나 조합을 다시 만들어 주세요. <button type="button" className="btn line" onClick={() => again()}>조합 다시 만들기</button></p>}
             <ul>{l.ids.map((id, k) => { const p = e.products.find(x => x.id === id), lock = l.locked === id, off = away(id)
               return <li key={id}><div><button type="button" className="name" disabled={!p} onClick={() => p && detail(p)}>{p?.name ?? off?.name ?? '삭제된 상품'}</button><span>{p ? won(p.price) : off ? '이번 시연 목록에 없음' : ''}{p && !sellable(p) ? ', 판매 불가' : ''}</span></div>
-                <div className="row">{l.ids.length > 1 && <button type="button" className="btn line" aria-pressed={lock} aria-label={`${p?.name ?? '상품'} 고정`} onClick={() => set(i, { ...l, locked: lock ? null : id })}>{lock ? '고정됨' : '고정'}</button>}
-                  <button type="button" className="btn ice" disabled={lock} aria-label={`${p?.name ?? '상품'} 바꾸기`} onClick={() => setSwap({ look: i, at: k })}>바꾸기</button></div></li> })}</ul>
+                <div className="row">{(l.ids.length > 1 || lock) && <button type="button" className="btn line" aria-pressed={lock} aria-label={`${p?.name ?? '상품'} 고정`} onClick={() => { set(i, { ...l, locked: lock ? null : id }); if (l.ids.length < 2) focusOn(i, `${p?.name ?? '상품'} 바꾸기`) }}>{lock ? '고정됨' : '고정'}</button>}
+                  <button type="button" className="btn ice" disabled={lock} aria-label={`${p?.name ?? '상품'} 바꾸기`} onClick={() => setSwap({ look: i, at: k })}>바꾸기</button>
+                  {canRemove(e.trial) && <button type="button" className="btn ice" aria-disabled={!!whyKeep(l, id)} aria-label={`${p?.name ?? '상품'} 빼기`} onClick={() => remove(i, l, id)}>빼기</button>}</div></li> })}</ul>
+            {note?.look === i && <p className="keep">{note.text}</p>}
             {q && l.ids.includes(q.toId) && <Ask key={q.id} q={q} done={e.reasons.some(r => r.eventId === q.id)} answer={e.answer} close={() => setAsks(a => ({ ...a, [i]: undefined }))} />}
             {more && <button type="button" className="btn line" onClick={() => setSwap({ look: i, at: 1 })}>남은 예산으로 하나 더하기</button>}
             <div className="why"><h3>이렇게 묶은 이유</h3>{source === 'demo' ? <>{s.items.map(p => <p key={p.id}><b>{p.name}</b> {brief(p, c)}</p>)}<p className="add">{s.items.map(p => `${p.name} ${won(p.price)}`).join(' + ')}{s.items.length > 1 && ` = ${won(s.total)}`}</p><p>가격과 용도는 시연용으로 정한 값입니다.</p></> : reasons(s.items, c).map(r => <p key={r}>{r}</p>)}</div>

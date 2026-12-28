@@ -1,6 +1,6 @@
 import type { EventType, Group, LogEvent, Mode, Product, Sale, StockChange, Trial } from '../types'
 
-export const EVENT_NAME: Record<EventType, string> = { screen_view: '실험 화면 노출', impression: '상품 노출', detail_view: '상품 상세 보기', like: '찜', unlike: '찜 취소', combo_swap: '상품 교체', buy_click: '매장 구매 연결' }
+export const EVENT_NAME: Record<EventType, string> = { screen_view: '실험 화면 노출', impression: '상품 노출', detail_view: '상품 상세 보기', like: '찜', unlike: '찜 취소', combo_swap: '상품 교체', combo_remove: '상품 빼기', buy_click: '매장 구매 연결' }
 export const MODE_NAME: Record<Mode, string> = { demo: '시연', preview: '실제 상품 미리보기', trial: '시험' }
 export const GROUP_NAME: Record<Group, string> = { A: '일반 상품 목록', B: '음악 테마별 소품 조합' }
 
@@ -43,8 +43,8 @@ export function toCsv(head: string[], rows: (string | number | boolean | null | 
 const yn = (b: boolean) => (b ? '예' : '아니요')
 export const productsCsv = (l: Product[]) => toCsv(['상품ID', '데이터구분', '상품명', '종류', '가격', '색', '소재', '크기', '용도', '스타일', '기획전', '판매상태', '재고확인일', '구매주소', '사진있음', '판매촉진대상', '선정이유', '시험시작일', '시작수량', '현재수량', '입고일', '소개글'],
   l.map(p => [p.id, p.source === 'demo' ? '시연' : '실제', p.name, p.kind, p.price, p.color, p.material, p.size, p.use, p.styles.join('/'), p.themes.join('/'), p.status, p.checkedAt, p.buyUrl, yn(!!p.photo), yn(p.promo), p.promoReason, p.trialStart, p.startQty, p.nowQty, p.receivedAt, p.story]))
-export const eventsCsv = (l: LogEvent[]) => toCsv(['이벤트ID', '익명방문구분값', '세션ID', '시각', '기록구분', '시험ID', '실험그룹', '행동', '화면', '상품ID', '당시상품명', '조합ID', '테마', '옷색상', '스타일', '예산'],
-  l.map(e => [e.id, e.visitorId, e.sessionId, e.at, MODE_NAME[e.mode], e.trialId, e.group, EVENT_NAME[e.type], e.screen, e.productIds.join('>'), e.productNames?.join('>'), e.lookId, e.theme, e.color, e.style, e.budget]))
+export const eventsCsv = (l: LogEvent[]) => toCsv(['이벤트ID', '익명방문구분값', '세션ID', '시각', '기록구분', '시험ID', '실험그룹', '행동', '화면', '상품ID', '당시상품명', '조합ID', '테마', '옷색상', '스타일', '예산', '행동코드', '빼기전조합', '뺀뒤조합', '빼기전총액', '뺀뒤총액'],
+  l.map(e => [e.id, e.visitorId, e.sessionId, e.at, MODE_NAME[e.mode], e.trialId, e.group, EVENT_NAME[e.type], e.screen, e.productIds.join('>'), e.productNames?.join('>'), e.lookId, e.theme, e.color, e.style, e.budget, e.type, e.beforeIds?.join('+'), e.afterIds?.join('+'), e.beforeTotal, e.afterTotal]))
 export const SALE_STATE: Record<Sale['state'], string> = { ok: '판매 확인', cancel: '취소', refund: '환불' }
 export const salesCsv = (l: Sale[]) => toCsv(['주문확인코드', '상품ID', '상품명', '수량', '판매일', '판매금액', '상태', '입력시각'], l.map(s => [s.code, s.productId, s.productName, s.qty, s.soldAt, s.amount, SALE_STATE[s.state], s.recordedAt]))
 
@@ -52,9 +52,9 @@ const STATUS_NAME: Record<string, string> = { on: '판매 중', out: '품절', c
 export const FIELD_NAME: Record<StockChange['field'], string> = { status: '판매 상태', nowQty: '현재 수량', checkedAt: '재고 확인일' }
 export const stockValue = (c: Pick<StockChange, 'field'>, v: string | number | null) => (v === null || v === '' ? '미입력' : c.field === 'status' ? STATUS_NAME[v] ?? String(v) : String(v))
 /** 상품마다 한 줄. 조건을 보관하기 전의 시험은 지어내지 않고 기록이 없다고 적는다 */
-export const conditionsCsv = (l: Trial[]) => toCsv(['시험ID', '시작시각', '종료시각', '추천규칙버전', '초기예산', '상품ID', '상품명', '가격', '종류', '색', '소재', '크기', '용도', '스타일', '기획전', '판매촉진대상', '선정이유', '시작때판매상태', '시작때현재수량', '시작때판매가능', '비고', '교체이유질문버전'],
-  l.flatMap(t => t.conditions ? t.conditions.products.map(p => [t.id, t.startedAt, t.endedAt, t.conditions!.ruleVersion, t.conditions!.startBudget, p.id, p.name, p.price, p.kind, p.color, p.material, p.size, p.use, p.styles.join('/'), p.themes.join('/'), yn(p.promo), p.promoReason, STATUS_NAME[p.status], p.nowQty, yn(p.sellable), '', t.conditions!.askVersion])
-    : [[t.id, t.startedAt, t.endedAt, ...Array<null>(17).fill(null), '시작 당시 조건 기록 없음', null]]))
+export const conditionsCsv = (l: Trial[]) => toCsv(['시험ID', '시작시각', '종료시각', '추천규칙버전', '초기예산', '상품ID', '상품명', '가격', '종류', '색', '소재', '크기', '용도', '스타일', '기획전', '판매촉진대상', '선정이유', '시작때판매상태', '시작때현재수량', '시작때판매가능', '비고', '교체이유질문버전', '상품빼기버전'],
+  l.flatMap(t => t.conditions ? t.conditions.products.map(p => [t.id, t.startedAt, t.endedAt, t.conditions!.ruleVersion, t.conditions!.startBudget, p.id, p.name, p.price, p.kind, p.color, p.material, p.size, p.use, p.styles.join('/'), p.themes.join('/'), yn(p.promo), p.promoReason, STATUS_NAME[p.status], p.nowQty, yn(p.sellable), '', t.conditions!.askVersion, t.conditions!.removeVersion])
+    : [[t.id, t.startedAt, t.endedAt, ...Array<null>(17).fill(null), '시작 당시 조건 기록 없음', null, null]]))
 export const stockCsv = (l: StockChange[]) => toCsv(['변경ID', '시험ID', '시각', '상품ID', '당시상품명', '항목', '변경전', '변경후'], l.map(c => [c.id, c.trialId, c.at, c.productId, c.productName, FIELD_NAME[c.field], stockValue(c, c.from), stockValue(c, c.to)]))
 
 /** 분석에 쓰는 상품명과 촉진 여부. 시험은 시작 당시 조건을, 그 밖의 기록은 기록할 때의 이름을 쓴다 */
