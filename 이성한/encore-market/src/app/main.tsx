@@ -191,9 +191,9 @@ function App() {
   return <><svg className="sr" aria-hidden="true"><path id="ring" d="M100 126.5a26.5 26.5 0 1 1 .01 0" /><filter id="cloth" x="-12%" y="-12%" width="124%" height="130%" colorInterpolationFilters="sRGB">
       <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b" /><feDiffuseLighting in="b" surfaceScale="7" diffuseConstant="1.15" lightingColor="#fff" result="l"><feDistantLight azimuth="235" elevation="50" /></feDiffuseLighting>
       <feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="1.12" k2=".06" k3="0" k4="0" result="lit" /><feComposite in="lit" in2="SourceAlpha" operator="in" result="body" />
-      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" /><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 -.62" /><feComposite in2="SourceAlpha" operator="in" result="grain" />
+      {/* 천 알갱이(feTurbulence)는 넣지 않는다. 안드로이드 WebView에서 그림 둘레에 네모난 잡티가 생긴다 */}
       <feGaussianBlur in="SourceAlpha" stdDeviation="5" /><feOffset dx="3" dy="8" /><feComponentTransfer result="sh"><feFuncA type="linear" slope=".26" /></feComponentTransfer>
-      <feMerge><feMergeNode in="sh" /><feMergeNode in="body" /><feMergeNode in="grain" /></feMerge></filter></svg>
+      <feMerge><feMergeNode in="sh" /><feMergeNode in="body" /></feMerge></filter></svg>
     <header className={'a-head ' + (view === 'home' ? '' : view === 'likes' || view === 'admin' ? 'w-all' : 'w-' + c.theme)}>{b ? <button type="button" onClick={() => go(b[0])}>‹ {b[1]}</button> : <b role="img" aria-label="encore">enc<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="20" cy="20" r="17" strokeWidth="6" /><circle cx="20" cy="20" r="9.5" strokeWidth="2.6" /></g><circle cx="20" cy="20" r="4" fill="currentColor" /></svg>re</b>}
       <nav aria-label="메뉴">{view !== 'admin' && <button type="button" aria-pressed={!quiet} aria-label="소리" onClick={() => setQuiet(!quiet)}>{quiet ? '소리 끔' : '소리 켬'}</button>}<button type="button" onClick={() => go('likes')}>찜 {likes}</button><button type="button" aria-label="더 보기" onClick={() => setMenu(true)}>⋯</button></nav></header>
     {e.warn && <div className="alert toast" role="alert"><p>{e.warn}</p><button type="button" className="btn line" onClick={e.closeWarn}>닫기</button></div>}
