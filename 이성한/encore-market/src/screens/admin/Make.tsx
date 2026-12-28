@@ -7,7 +7,7 @@ import samples from '../../data/samples.json'
 import { themeOf, themes } from '../../data/seed'
 import { shotOf } from '../../data/shots'
 import { COLORS, KINDS, safeUrl, sellable, STYLES } from '../../logic/recommend'
-import { aiCsv, aiStats, applySuggestion, blocked, draftOf, FIELDS, MAX_DRAFTS, newDraft, readSuggestion, STORY_MAX, toCheck, type Field } from '../../logic/suggest'
+import { aiCsv, aiStats, BY, RESULT, shown, applySuggestion, blocked, draftOf, FIELDS, fieldsOf, MAX_DRAFTS, newDraft, readSuggestion, STORY_MAX, toCheck, type Field } from '../../logic/suggest'
 import { LOCK_TEXT } from '../../logic/trial'
 import type { Color, Draft, DraftValues, Kind, Product } from '../../types'
 import type { Encore } from '../../useEncore'
@@ -20,10 +20,10 @@ const flip = <T,>(l: T[], x: T) => (l.includes(x) ? l.filter(y => y !== x) : [..
 
 /** 기획전 준비 화면. 사진을 올리면 AI가 제안하고, 점주가 승인한 것만 고객 화면에 나온다 */
 export function Make({ e, show, toStore }: { e: Encore; show?: (id: string) => void; toStore: () => void }) {
-  const src = e.source, list = e.drafts.filter(d => d.source === src), fresh = list.filter(d => d.state === 'new'), lock = !!e.trial && src === 'real', busy = e.asking.length > 0
+  const src = e.source, list = e.drafts.filter(d => d.source === src), fresh = list.filter(d => d.state === 'new'), lock = !!e.trial && src === 'real', busy = e.asking.length > 0, records = e.aiLog.filter(x => x.source === src && x.proposed && x.by !== 'sample')
   const [link, setLink] = useState<Link>('checking'), [choose, setChoose] = useState(false), [say, setSay] = useState(''), look = () => { setLink('checking'); checkLink().then(setLink) }
   useEffect(() => { let live = true; checkLink().then(l => { if (live) setLink(l) }); return () => { live = false } }, [])
-  const room = MAX_DRAFTS - list.length, ex = link === 'on' || link === 'checking' ? [] : fresh.filter(sampleOf), stats = aiStats(e.aiLog.filter(x => x.source === src))
+  const room = MAX_DRAFTS - list.length, ready = link === 'on' || link === 'mock', ex = ready || link === 'checking' ? [] : fresh.filter(sampleOf), stats = aiStats(e.aiLog.filter(x => x.source === src))
   const add = async (files: File[]) => {
     const ok: Draft[] = []; let bad = 0
     for (const f of files.slice(0, room)) try { ok.push(newDraft(newId(), src, await shrink(f), new Date().toISOString())) } catch { bad++ }
@@ -39,19 +39,20 @@ export function Make({ e, show, toStore }: { e: Encore; show?: (id: string) => v
     <ul className="live-list">{themes.map(t => { const l = live.filter(p => p.themes.includes(t.id)); return <li key={t.id}><b>{t.name} ({l.length}개)</b>{l.length ? <div className="row">{l.map(p => show ? <button key={p.id} type="button" className="btn line" aria-label={`${p.name} 고객 화면 보기`} onClick={() => show(p.id)}>{p.name}{p.story && ', 소개글 있음'}</button> : <span key={p.id}>{p.name}</span>)}</div> : <span className="hint">아직 상품이 없습니다</span>}</li> })}</ul>
     <h3>사진으로 상품 소개 준비하기 (선택)</h3>
     <p>기존 소품의 사진을 올려 넣을 기획전과 소개글을 적습니다. AI에 연결한 때에만 초안을 제안받을 수 있고, 점주가 <b>승인한 것만</b> 고객 화면에 나옵니다.</p>
-    <div className="row" role="status"><b>{LINK_TEXT[link]}</b>{link !== 'on' && link !== 'checking' && link !== 'file' && <button type="button" className="btn line" onClick={look}>다시 확인</button>}</div>
+    <div className="row" role="status"><b>{LINK_TEXT[link]}</b>{!ready && link !== 'checking' && link !== 'file' && <button type="button" className="btn line" onClick={look}>다시 확인</button>}</div>
     {link === 'on' && <p className="hint">제안을 받으면 사진과 적은 상품 정보가 AI 회사(Anthropic)로 전송됩니다. 사람 얼굴이나 연락처가 나온 사진은 올리지 마세요. 가격은 보내지 않습니다.</p>}
     {lock ? <p className="alert">{LOCK_TEXT}</p> : <>
       <div className="row"><label className="btn filebtn">사진 올리기<input id="m-photo" type="file" accept="image/*" multiple disabled={room < 1} onChange={x => { const f = [...(x.target.files ?? [])]; x.target.value = ''; void add(f) }} /></label>
         <button type="button" className="btn line" disabled={room < 1 || !mine.length} onClick={() => setChoose(true)}>등록한 상품에서 고르기</button><span className="hint">한 장에 한 점씩, {MAX_DRAFTS}점까지</span></div>
       {say && <p className="alert" role="alert">{say}</p>}
-      {fresh.length > 0 && <div className="row">{link === 'on' && <button type="button" className="btn" disabled={busy} onClick={() => void e.askAi(fresh)}>{busy ? `제안을 받는 중, ${e.asking.length}점 남음` : `AI 제안 받기 (${fresh.length}점)`}</button>}
+      {fresh.length > 0 && <div className="row">{ready && <button type="button" className="btn" disabled={busy} onClick={() => void e.askAi(fresh)}>{busy ? `제안을 받는 중, ${e.asking.length}점 남음` : `${link === 'mock' ? '가짜 응답 받기' : 'AI 제안 받기'} (${fresh.length}점)`}</button>}
         {ex.length > 0 && <button type="button" className="btn" onClick={() => ex.forEach(d => e.editDraft(d.id, x => applySuggestion(x, sampleOf(x)!, 'sample')))}>예시 제안으로 흐름 보기 ({ex.length}점)</button>}
         {ex.length > 0 && <span className="hint">예시는 팀이 미리 쓴 글이며 AI의 답이 아닙니다.</span>}</div>}
       <ul className="drafts">{list.map(d => <Card key={d.id} e={e} d={d} waiting={e.asking.includes(d.id)} toStore={toStore} />)}</ul></>}
     <h3>제안을 얼마나 그대로 썼나</h3>
     {stats.approved + stats.held ? <><dl className="nums">{[['AI 제안을 승인', stats.approved], ['그중 고치지 않음', stats.asIs], ['AI 제안을 쓰지 않음', stats.held]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>{stats.fields.length > 0 && <p>자주 고친 항목: {stats.fields.map(x => `${FIELDS[x.f]} ${x.n}번`).join(', ')}</p>}</> : <p>아직 AI 제안을 승인하거나 쓰지 않은 기록이 없습니다.</p>}
-    <p className="hint">직접 적어 승인한 {stats.manual}점과 예시 제안 {stats.sample}점은 AI 제안에 넣지 않습니다. 고치지 않았다고 해서 제안이 정확했다는 뜻은 아닙니다.</p>
+    <p className="hint">직접 적어 승인한 {stats.manual}점과 예시 제안 {stats.sample}점, 점검용 가짜 응답은 AI 제안에 넣지 않습니다. 고치지 않았다고 해서 제안이 정확했다는 뜻은 아닙니다.</p>
+    {records.length > 0 && <details className="cond"><summary>제안과 승인 내용 비교 {records.length}건</summary><ul className="log">{[...records].reverse().map(x => { const all = fieldsOf({ productId: x.again ? x.productId : null }), edits = all.filter(f => x.changed.includes(f)); return <li key={x.id}><time dateTime={x.at}>{new Date(x.call?.at ?? x.at).toLocaleString('ko-KR')}</time><b>{x.productName || '이름 없음'}, {RESULT[x.result]}</b><span>{BY[x.by!]}{x.call && `, ${x.call.model}`}. {all.map(f => `${FIELDS[f]}: ${shown(x.proposed!, f)}`).join(' / ')}{x.final && <><br /><b>{edits.length ? `사람이 고친 것: ${edits.map(f => `${FIELDS[f]} 「${shown(x.proposed!, f)}」 → 「${shown(x.final!, f)}」`).join(', ')}` : '고치지 않고 승인'}</b></>}</span></li> })}</ul></details>}
     <Csv name="제안기록" n={e.aiLog.length} make={() => aiCsv(e.aiLog)} />
     {choose && <Sheet title="다시 소개할 상품 고르기" close={() => setChoose(false)}><p className="hint">이름, 종류, 색, 소재, 가격은 등록한 그대로 두고 스타일, 기획전, 소개글만 새로 제안받습니다.</p><div className="opts">{mine.map(p => <button key={p.id} type="button" onClick={() => void again(p)}><Art p={p} /><b>{p.name}</b></button>)}</div></Sheet>}
   </section>
@@ -74,9 +75,9 @@ function Card({ e, d, waiting, toStore }: { e: Encore; d: Draft; waiting: boolea
   const promo = <label className="chk full"><input type="checkbox" checked={d.promo} onChange={x => { const on = x.target.checked; e.editDraft(d.id, o => ({ ...o, promo: on })) }} />안 팔리고 오래 남은 상품입니다</label>
   const hold = <button type="button" className="btn line" aria-label={`${who} ${d.state === 'ready' ? '쓰지 않기' : '빼기'}`} disabled={waiting} onClick={() => (d.state === 'ready' ? e.settle(d, null) : e.editDrafts(l => l.filter(x => x.id !== d.id)))}>{d.state === 'ready' ? '쓰지 않기' : '빼기'}</button>
   return <li aria-label={who}><img className="shotpic" src={d.photo} alt={`${who} 사진`} />
-    {d.state === 'new' ? <div className="edit">{d.productId ? <h3 className="full">{who}</h3> : price}{promo}{waiting && <p className="full" role="status">AI가 사진을 보고 있습니다</p>}{d.error && <p className="alert full" role="alert">{d.error}</p>}
+    {d.state === 'new' ? <div className="edit">{d.productId ? <h3 className="full">{who}</h3> : <>{price}{text('name', '아는 것만 (선택)')}{text('material', '확인한 소재만 (선택)')}</>}{promo}{waiting && <p className="full" role="status">AI가 사진을 보고 있습니다</p>}{d.error && <p className="alert full" role="alert">{d.error}</p>}
       <div className="row full"><button type="button" className="btn line" disabled={waiting} onClick={() => e.editDraft(d.id, o => ({ ...o, state: 'ready', error: '' }))}>직접 적기</button>{hold}</div></div>
-      : <div className="edit"><div className="full"><span className={'mark' + (d.by === 'ai' ? ' real' : '')}>{d.by === 'ai' ? 'AI 제안' : d.by === 'sample' ? '팀이 쓴 예시, AI의 답 아님' : '직접 입력'}</span>{d.productId && <h3>{who}</h3>}</div>
+      : <div className="edit"><div className="full"><span className={'mark' + (d.by === 'ai' ? ' real' : '')}>{d.by === 'ai' ? 'AI 제안' : d.by === 'mock' ? '점검용 가짜 응답, AI의 답 아님' : d.by === 'sample' ? '팀이 쓴 예시, AI의 답 아님' : '직접 입력'}</span>{d.productId && <h3>{who}</h3>}</div>
         {d.suggestion && <p className="why full">{d.suggestion.why || '이유를 받지 못했습니다.'}{!d.suggestion.themes.length && <b> 어울리는 기획전이 없다고 했습니다.</b>}</p>}
         {!d.productId && <>{text('name', '예: 검정 볼캡')}{price}
           <div><label htmlFor={'d-kind-' + d.id}>종류</label>{flag('kind')}<select id={'d-kind-' + d.id} value={v.kind ?? ''} onChange={x => up({ kind: (x.target.value || null) as Kind | null })}><option value="">고르기</option>{Object.entries(KINDS).map(([k, o]) => <option key={k} value={k}>{o.label}</option>)}</select></div>

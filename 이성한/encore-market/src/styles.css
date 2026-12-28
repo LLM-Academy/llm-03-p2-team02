@@ -21,6 +21,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}ma
 .btn.pill{border-radius:99px;background:var(--pill,var(--hot));border-color:var(--pill,var(--hot));color:var(--ink)}.btn.pill:hover{background:#fff;border-color:#fff}
 .btn.pill:not(:disabled)::after{content:"";width:13px;height:13px;margin-left:10px;background:currentColor;clip-path:polygon(0 12%,12% 0,82% 70%,82% 18%,100% 18%,100% 100%,18% 100%,18% 82%,70% 82%)}
 .btn:disabled,.btn:disabled:hover{background:#e9e7e1;color:#6a6963;border-color:#e9e7e1;cursor:not-allowed}
+.btn[aria-disabled=true],.btn[aria-disabled=true]:hover{background:#e9e7e1;color:#6a6963;border-color:#e9e7e1}.keep{font-weight:800;color:var(--warn);margin-top:-10px}
 .btn.wide{width:100%;min-height:60px;font-size:18px}
 
 /* 메뉴는 떠 있는 검은 조각 두 개다 */

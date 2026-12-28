@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": { "node": ">=22.12" },
   "scripts": {
     "dev": "vite",
     "fonts": "node scripts/fonts.mjs",
@@ -10,7 +11,8 @@
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
     "app": "tsc --noEmit && vite build -c vite.app.config.ts",
-    "ai": "node server/index.mjs"
+    "ai": "node --env-file-if-exists=.env server/index.mjs",
+    "ai:mock": "node server/mock.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",

@@ -1,0 +1,2 @@
+{"id":"4366c763-44e7-48b2-b872-a885f6e88506","at":"2026-12-28T00:24:13.326Z","kind":"real","asked":"claude-opus-5-6","known":null,"ok":false,"reached":false,"ms":6,"error":"auth","status":null,"requestId":null}
+{"id":"6cda93b6-b256-4697-a706-82ad236f2763","at":"2026-12-28T00:25:17.150Z","kind":"real","asked":"claude-opus-5-6","known":null,"ok":false,"reached":true,"ms":254,"error":"auth","status":401,"requestId":"req_011CiTAzYwtvhGz9iqFjP4vk"}

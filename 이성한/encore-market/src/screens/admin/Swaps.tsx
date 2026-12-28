@@ -29,7 +29,7 @@ export function Swaps({ e, ev, trial, source, name, fix }: { e: Encore; ev: LogE
   const ids = planTargets(base, stats, e.plans, source), quiet = ids.filter(id => !by.has(id))
   const title = (id: string) => base.find(p => p.id === id)?.name ?? (by.has(id) ? name(id) : e.plans.find(p => p.productId === id)?.productName ?? name(id))
   return <><h3>상품별 교체와 이유</h3>
-    <p className="hint">고객이 상품을 바꾼 뒤 고른 답을 그대로 모은 것입니다. 판매가 더딘 원인이 밝혀진 것은 아닙니다. 응답 기록이 없는 교체는 저장된 답이 없다는 뜻일 뿐이며, 고객이 질문을 실제로 봤는지는 확인하지 않습니다. 질문 기능이 없던 때의 교체는 따로 셉니다.</p>
+    <p className="hint">고객이 상품을 바꾼 뒤 고른 답을 그대로 모은 것입니다. 판매가 더딘 원인이 밝혀진 것은 아닙니다. 응답 기록이 없는 교체는 저장된 답이 없다는 뜻일 뿐이며, 고객이 질문을 실제로 봤는지는 확인하지 않습니다. 질문 기능이 없던 때의 교체는 따로 셉니다. 상품을 빼기만 한 행동은 여기에 넣지 않습니다.</p>
     {!stats.length ? <p>아직 기록이 없습니다</p> : <div className="swaps">{stats.map(s => <details key={s.id}><summary>{title(s.id)}<small>교체 {s.swaps}번, 응답 {s.answered}건, 응답 기록 없음 {s.silent}건{s.notAsked > 0 && `, 질문 기능 없던 때 ${s.notAsked}건`}</small></summary><Row s={s} name={name} /><PlanMemo e={e} id={s.id} name={title(s.id)} source={source} fix={fix} /></details>)}</div>}
     {quiet.length > 0 && <details className="quiet"><summary>교체 기록이 없는 상품 {quiet.length}개에 메모하기</summary><div className="swaps">{quiet.map(id => <details key={id}><summary>{title(id)}{e.plans.some(p => p.productId === id) && <small>메모 있음</small>}</summary><p>아직 기록이 없습니다</p><PlanMemo e={e} id={id} name={title(id)} source={source} fix={fix} /></details>)}</div></details>}
     <p className="hint">메모는 상품마다 하나이며 어떤 기록을 보든 같은 메모가 나옵니다. 메모만으로는 상품과 추천이 바뀌지 않습니다. 구성을 바꾸려면 「다음 구성 수정」에서 상품을 고치세요.</p></>

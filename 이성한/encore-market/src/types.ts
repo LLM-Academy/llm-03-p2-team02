@@ -47,7 +47,7 @@ export interface Conditions { theme: ThemeId; color: Color; style: Style; budget
 /** 조합은 상품 번호만 갖는다. 가격과 판매 상태는 항상 최신 상품에서 읽는다 */
 export interface Look { ids: string[]; locked: string | null }
 
-export type EventType = 'screen_view' | 'impression' | 'detail_view' | 'like' | 'unlike' | 'combo_swap' | 'buy_click'
+export type EventType = 'screen_view' | 'impression' | 'detail_view' | 'like' | 'unlike' | 'combo_swap' | 'combo_remove' | 'buy_click'
 export interface LogEvent {
   id: string
   /** 브라우저 단위의 익명 값. 실제 사람 수와 다를 수 있다 */
@@ -59,7 +59,7 @@ export interface LogEvent {
   group: Group
   type: EventType
   screen: string
-  /** 교체는 [원래 상품, 새 상품] 순서 */
+  /** 교체는 [원래 상품, 새 상품] 순서. 빼기는 뺀 상품 하나 */
   productIds: string[]
   /** 기록할 때의 상품명. 이 항목이 생기기 전 기록에는 없다 */
   productNames?: string[]
@@ -73,6 +73,11 @@ export interface LogEvent {
   askVersion?: string
   /** 교체할 때 이전 상품을 살 수 있었는지. 예전 기록에는 없다 */
   fromSellable?: boolean
+  /** 아래 넷은 상품을 뺀 기록(combo_remove)에만 있다. 가격을 모르는 상품이 섞이면 총액은 null */
+  beforeIds?: string[]
+  afterIds?: string[]
+  beforeTotal?: number | null
+  afterTotal?: number | null
 }
 export type Reason = 'price' | 'design' | 'own' | 'hard' | 'prefer' | 'other'
 /** 교체 이유. 나머지 정보는 eventId로 교체 기록에서 찾는다 */
@@ -80,7 +85,7 @@ export interface SwapReason { eventId: string; reason: Reason; at: string }
 /** 운영자가 직접 쓰는 「다음 기획전에서 시험할 변경」. 상품과 시험 조건에 넣지 않는다 */
 export interface Plan { productId: string; productName: string; source: Source; text: string; updatedAt: string }
 export interface TrialProduct { id: string; name: string; price: number; kind: Kind; color: Color; material: string; size: string; use: string; styles: Style[]; themes: ThemeId[]; promo: boolean; promoReason: string; status: Status; nowQty: number | null; sellable: boolean; /** 소개글이 생기기 전의 시험에는 없다 */ story?: string }
-export interface TrialConditions { ruleVersion: string; startBudget: number; products: TrialProduct[]; /** 교체 이유 질문의 버전. 이 기능이 생기기 전의 시험에는 없다 */ askVersion?: string }
+export interface TrialConditions { ruleVersion: string; startBudget: number; products: TrialProduct[]; /** 교체 이유 질문의 버전. 이 기능이 생기기 전의 시험에는 없다 */ askVersion?: string; /** 상품 빼기의 버전. 이 기능이 생기기 전의 시험에는 없다 */ removeVersion?: string }
 /** conditions는 시작할 때 한 번만 쓴다. 이 구조가 생기기 전의 시험에는 없다 */
 export interface Trial { readonly id: string; readonly startedAt: string; readonly endedAt: string | null; readonly conditions?: TrialConditions }
 /** 시험 중 재고 변경 이력. 덧붙이기만 한다 */
@@ -93,10 +98,11 @@ export interface DraftValues { name: string; kind: Kind | null; color: Color | n
 type SuggestField = 'name' | 'kind' | 'color' | 'material' | 'use' | 'styles' | 'themes' | 'story'
 /** AI가 사진을 보고 한 제안. 가격과 크기는 제안하지 않는다 */
 export interface Suggestion { photo: 'ok' | 'blurry' | 'many' | 'other'; name: string; kind: Kind | null; color: Color | null; material: string | null; use: string; styles: Style[]; themes: ThemeId[]; story: string; why: string; unsure: SuggestField[] }
+export interface AiCall { id: string; at: string; model: string; mock: boolean }
 /** 승인 전의 상품. 손님 화면과 상품 목록에는 나오지 않는다. productId가 있으면 이미 등록한 상품을 다시 소개하는 것 */
-export interface Draft { id: string; source: Source; photo: string; productId: string | null; price: number; promo: boolean; v: DraftValues; state: 'new' | 'ready'; /** ai: 실제 AI의 답, sample: 팀이 써 둔 예시, null: 직접 입력 */ by: 'ai' | 'sample' | null; suggestion: Suggestion | null; checked: SuggestField[]; error: string; addedAt: string }
+export interface Draft { id: string; source: Source; photo: string; productId: string | null; price: number; promo: boolean; v: DraftValues; state: 'new' | 'ready'; /** ai: 실제 AI의 답, mock: 점검용 가짜 응답 서버의 답, sample: 팀이 써 둔 예시, null: 직접 입력 */ by: 'ai' | 'mock' | 'sample' | null; /** AI 서버의 호출 기록과 맞춰 볼 값. 예시와 직접 입력에는 없다 */ call?: AiCall; suggestion: Suggestion | null; checked: SuggestField[]; error: string; addedAt: string }
 /** 사장님이 승인하거나 쓰지 않은 기록. seconds는 사진을 올린 뒤 흐른 시간이라 쉬는 시간도 들어간다 */
-export interface AiLog { id: string; at: string; source: Source; productId: string | null; productName: string; by: Draft['by']; result: 'approved' | 'held'; changed: SuggestField[]; seconds: number; version: string }
+export interface AiLog { id: string; at: string; source: Source; productId: string | null; productName: string; by: Draft['by']; result: 'approved' | 'held'; changed: SuggestField[]; seconds: number; version: string; /** 아래 값은 제안과 사람의 결정을 비교하는 값. 이 항목이 생기기 전 기록에는 없다 */ /** 이미 등록한 상품을 다시 소개한 기록 */ again?: true; call?: AiCall; proposed?: Suggestion; final?: DraftValues }
 
 export interface Visitor { id: string; group: Group | null }
 export interface Session { source: Source; preview: Group; cond: Conditions; /** looks를 만든 조건. 예전에 저장한 화면에는 없다 */ made?: string; looks: Look[]; picked: number | null; single: string | null; likes: string[] }

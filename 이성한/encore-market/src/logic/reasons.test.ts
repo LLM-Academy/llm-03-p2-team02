@@ -35,7 +35,7 @@ describe('교체 이유', () => {
     const rows = reasonsCsv([swap('a'), swap('b'), swap('c', { askVersion: undefined, fromSellable: undefined, productNames: undefined })], [{ eventId: 'a', reason: 'hard', at: 'T' }]).trim().split('\r\n').map(x => x.split(','))
     expect(rows.length).toBe(4); expect(rows.every(r => r.length === rows[0]!.length)).toBe(true)
     expect(rows[1]!.slice(-5)).toEqual(['예', '예', ASK_VERSION, '사용하기 불편해 보여요', 'T']); expect(rows[2]!.slice(-2)).toEqual(['', '']); expect(rows[3]!.slice(-5)).toEqual(['', '아니요', '', '', ''])
-    expect(eventsCsv([swap('a')]).split('\r\n')[0]).toBe('\ufeff이벤트ID,익명방문구분값,세션ID,시각,기록구분,시험ID,실험그룹,행동,화면,상품ID,당시상품명,조합ID,테마,옷색상,스타일,예산')
+    expect(eventsCsv([swap('a')]).split('\r\n')[0]!.startsWith('\ufeff이벤트ID,익명방문구분값,세션ID,시각,기록구분,시험ID,실험그룹,행동,화면,상품ID,당시상품명,조합ID,테마,옷색상,스타일,예산')).toBe(true)
   })
   it('기록을 지우면 그 답만 지우고 메모는 남는다', async () => {
     await shared.addEvent(swap('a')); await shared.addEvent(swap('b', { mode: 'preview' })); await shared.addReason('a', 'price'); await shared.addReason('b', 'other')

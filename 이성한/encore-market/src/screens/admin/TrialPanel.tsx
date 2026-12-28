@@ -19,7 +19,7 @@ export function TrialPanel({ e }: { e: Encore }) {
     <h2>{e.trial ? '비교 시험이 진행 중입니다' : '비교 시험 준비'}</h2>
     <div className="ab"><div><b>A</b><p>{GROUP_NAME.A}</p></div><div><b>B</b><p>{GROUP_NAME.B}</p></div></div>
     <p>음악 테마, 옷과 예산 질문, 조합 화면을 모두 포함한 <b>전체 제시 방식의 차이</b>를 보는 시험입니다. 결과가 달라도 음악 자체의 효과라고 말할 수 없습니다.</p>
-    <p className="hint">두 화면은 같은 실제 상품, 사진, 가격과 판매 상태를 씁니다. 예산은 같은 금액에서 시작합니다. A는 상품 하나의 가격을, B는 조합의 합계를 예산과 비교합니다. 상품 교체와 교체 이유 질문은 B에만 있으며, 이 질문은 새로 시작하는 시험부터 나옵니다.</p>
+    <p className="hint">두 화면은 같은 실제 상품, 사진, 가격과 판매 상태를 씁니다. 예산은 같은 금액에서 시작합니다. A는 상품 하나의 가격을, B는 조합의 합계를 예산과 비교합니다. 상품 교체, 빼기, 교체 이유 질문은 B에만 있으며, 빼기와 질문은 이 기능이 생긴 뒤에 시작하는 시험부터 나옵니다.</p>
     {e.trial ? <>
       <p className="ok">시작 {new Date(e.trial.startedAt).toLocaleString('ko-KR')}. 이 브라우저는 지금 <b>{e.group}</b> 그룹입니다.</p>
       <div className="row"><a className="btn" href="#home">참가자 화면 열기</a><button type="button" className="btn ice" onClick={() => { e.nextVisitor(); location.hash = 'home' }}>다음 참가자</button><Twice label="시험 끝내기" sure="한 번 더 누르면 끝납니다" act={e.endTrial} /></div>
