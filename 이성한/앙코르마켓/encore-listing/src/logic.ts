@@ -7,7 +7,7 @@ export const KINDS = ['상의', '하의', '원피스', '아우터', '가방', '�
 export const MUST: F[] = ['name', 'kind', 'price', 'condition', 'defect']
 /** 사진만 보고 제안해도 되는 항목. 가격, 소재, 크기, 상태는 받지 않는다 */
 const FROM_PHOTO: F[] = ['name', 'kind', 'color', 'defect']
-export const CSV_VERSION = 'listing-1', MAX_ITEMS = 10
+export const CSV_VERSION = 'register-1', MAX_ITEMS = 10
 export type By = 'ai' | 'mock' | 'sample' | 'manual'
 export const BY: Record<By, string> = { ai: '실제 AI', mock: '점검용 가짜 응답', sample: '팀이 쓴 예시', manual: '직접 입력' }
 export interface Fact { v: string; src: 'seller' | 'photo' | 'memo' | null; by?: By; ok: boolean }
@@ -23,7 +23,7 @@ export const PHOTO_TEXT: Partial<Record<PhotoState, string>> = {
   many: '파는 물건이 여러 개 보입니다. 한 점만 나오게 다시 찍거나, 어떤 상품인지 직접 적어 주세요.',
   other: '의류나 잡화가 보이지 않습니다. 사진을 확인하거나, 아래에 직접 적어 주세요.',
 }
-const ASK: Record<F, string> = { name: '구매자에게 보일 상품명을 적어 주세요.', kind: '어떤 종류의 상품인가요?', color: '색이나 무늬는 무엇인가요?', price: '얼마에 판매하나요?', material: '라벨에 적힌 소재는 무엇인가요?', size: '라벨의 사이즈나 직접 잰 길이를 적어 주세요.', condition: '새 상품인가요, 사용한 상품인가요?', defect: '얼룩, 흠집, 수선한 곳이 있나요? 살펴보고 없으면 「없음」이라고 적어 주세요.' }
+const ASK: Record<F, string> = { name: '구매자에게 보일 상품명을 적어 주세요.', kind: '어떤 종류의 상품인가요?', color: '색이나 무늬는 무엇인가요?', price: '얼마에 판매하나요?', material: '소재를 확인해 주세요. 라벨이 있으면 적힌 대로 적어 주세요.', size: '크기나 규격을 입력해 주세요.', condition: '새 상품인가요, 사용한 상품인가요?', defect: '알려야 할 사용감이나 하자가 있나요? 살펴보고 없으면 「없음」이라고 적어 주세요.' }
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, '')
 const line = (x: unknown, n: number) => (typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, n) : '')
@@ -40,7 +40,9 @@ export const facts = (i: Item): Partial<Record<F, string>> => Object.fromEntries
 export const key = (i: Item) => JSON.stringify(facts(i))
 export const question = (i: Item, k: F) => i.ask[k] ?? (i.f[k].v ? '' : ASK[k])
 export const show = (k: F, v: string) => (k === 'price' ? Number(v).toLocaleString('ko-KR') + '원' : v)
-export const state = (i: Item) => (i.done ? '승인함' : i.copy ? (i.copy.key === key(i) ? '승인 전' : '다시 확인 필요') : missing(i).length ? '정보 확인 중' : '판매글 쓰기 전')
+/** 판매글을 승인했고 미확인 항목도 없는 상품. 하나라도 미확인이면 검토 중인 자료다 */
+export const finished = (i: Item) => !!i.done && !unknown(i).length
+export const state = (i: Item) => (finished(i) ? '확인 마침' : i.done ? '검토 중' : i.copy ? (i.copy.key === key(i) ? '승인 전' : '다시 확인 필요') : missing(i).length ? '정보 확인 중' : '판매글 쓰기 전')
 
 const note = (i: Item, at: string, who: string, what: string): Item => ({ ...i, edited: at, log: [...i.log, { at, who, what }].slice(-200) })
 export { note as addLog }
@@ -137,7 +139,7 @@ export function blocked(i: Item, read: boolean, okUnknown: boolean): string | nu
 export function approve(i: Item, read: boolean, okUnknown: boolean, at: string): Item {
   if (blocked(i, read, okUnknown)) return i
   const x = { ...i, copy: { ...i.copy!, key: key(i) } }, u = unknown(x)
-  return note({ ...x, done: { at, text: finalText(x), unknown: u } }, at, '판매자', `판매글 승인${u.length ? ` (미확인: ${u.map(k => FIELDS[k]).join(', ')})` : ''}`)
+  return note({ ...x, done: { at, text: finalText(x), unknown: u } }, at, '판매자', u.length ? `검토 중인 자료로 저장 (미확인: ${u.map(k => FIELDS[k]).join(', ')})` : '최종 승인')
 }
 
 /* ---------- 내보내기 ---------- */
@@ -147,4 +149,4 @@ export function toCsv(head: string[], rows: (string | number | null | undefined)
   return '\ufeff' + [head, ...rows].map(r => r.map(cell).join(',')).join('\r\n') + '\r\n'
 }
 export const listCsv = (l: Item[]) => toCsv(['형식버전', '작업번호', '데이터구분', '진행상태', ...KEYS.map(k => (k === 'price' ? '판매가격(원)' : FIELDS[k])), '미확인항목', '판매글상품명', '상품소개', '상태하자안내', '판매글전체', '글작성방법', '사람이고침', '사진있음', '시작시각', '승인시각'],
-  l.map(i => { const f = facts(i), c = i.done ? i.copy : null; return [CSV_VERSION, i.no, i.sample ? '가상 예시' : '판매자 입력', state(i), ...KEYS.map(k => f[k] ?? ''), unknown(i).map(k => FIELDS[k]).join('/'), c?.title.trim(), c?.intro.trim(), c?.notice.trim(), i.done?.text, c && BY[c.by], c && (c.edited ? '예' : '아니요'), i.photo ? '예' : '아니요', i.at, i.done?.at] }))
+  l.map(i => { const f = facts(i), c = i.done ? i.copy : null; return [CSV_VERSION, i.no, i.sample ? '가상 예시' : '판매자 입력', state(i), ...KEYS.map(k => f[k] ?? ''), unknown(i).map(k => FIELDS[k]).join('/'), c?.title.trim(), c?.intro.trim(), c?.notice.trim(), i.done?.text, c && BY[c.by], c && (c.edited ? '예' : '아니요'), i.photo ? '예' : '아니요', i.at, finished(i) ? i.done!.at : null] }))

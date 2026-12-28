@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyAnalysis, approve, blocked, confirm, confirmTyped, facts, finalText, KEYS, listCsv, newItem, pricesIn, problems, setCopy, setFact, setPhoto, state, template, unknown, type F, type Item } from './logic'
+import { applyAnalysis, approve, blocked, confirm, confirmTyped, facts, finalText, finished, KEYS, listCsv, newItem, pricesIn, problems, setCopy, setFact, setPhoto, state, template, unconfirm, unknown, type F, type Item } from './logic'
 const T = '2026-12-28T00:00:00Z', base = (x: Partial<Item> = {}): Item => ({ ...newItem('a', 1, T), photo: 'data:image/jpeg;base64,AA', ...x })
 const fill = (i: Item, v: Partial<Record<F, string>>) => confirmTyped((Object.keys(v) as F[]).reduce((a, k) => setFact(a, k, v[k]!, T), i), T)
 const full = () => fill(base(), { name: '검정 볼캡', kind: '모자', price: '25000', size: '둘레 56~60cm', condition: '새 상품', defect: '안쪽 띠에 작은 얼룩' })
@@ -29,7 +29,7 @@ describe('확인과 승인', () => {
     const i = full(), c = { ...i, copy: template(i) }; expect(blocked(base(), true, true)).toContain('상품명'); expect(blocked(c, false, true)).toContain('읽고'); expect(blocked(c, true, false)).toContain('소재'); expect(blocked(c, true, true)).toBeNull(); expect(approve(c, false, true, T).done).toBeNull()
   })
   it('승인한 뒤 어떤 정보나 사진, 문장을 바꿔도 승인이 풀린다', () => {
-    const d = done(); expect(state(d)).toBe('승인함')
+    const d = done(); expect(state(d)).toBe('검토 중')
     for (const k of KEYS) { const x = setFact(d, k, k === 'kind' ? '가방' : k === 'price' ? '27000' : '바꿈', T); expect([k, x.done]).toEqual([k, null]); expect(state(x)).toBe(k === 'color' || k === 'material' ? '승인 전' : '다시 확인 필요') }
     expect(setPhoto(d, null, T).done).toBeNull(); expect(setCopy(d, { intro: '새 소개' }, T).done).toBeNull(); expect(setFact(d, 'price', '25000', T).done).not.toBeNull()
     expect(state(confirm(setFact(d, 'material', '면', T), 'material', T))).toBe('다시 확인 필요')
@@ -44,6 +44,10 @@ describe('판매글과 내보내기', () => {
   it('승인한 글과 CSV가 확인한 값과 같고, 승인이 풀리면 글이 CSV에서 빠진다', () => {
     const d = done(), [head, row] = listCsv([d]).replace('\ufeff', '').split('\r\n'); expect(head!.split(',')).toHaveLength(22); for (const v of Object.values(facts(d))) expect(row).toContain(v); expect(listCsv([d])).toContain(d.done!.text); expect(d.done!.text).toContain('판매 가격: 25,000원'); expect(d.done!.text).toContain('하자: 안쪽 띠에 작은 얼룩')
     const x = listCsv([confirm(setFact(d, 'price', '27000', T), 'price', T)]); expect(x).toContain('27000'); expect(x).toContain('다시 확인 필요'); expect(x).not.toContain('[상품 정보]')
+  })
+  it('여덟 항목을 모두 확인하고 승인해야 확인 마침이고, 하나라도 미확인이면 검토 중이다', () => {
+    const i = fill(full(), { color: '검정', material: '면 100%' }), d = approve({ ...i, copy: template(i) }, true, false, T); expect([state(d), finished(d)]).toEqual(['확인 마침', true]); expect(listCsv([d])).toContain(T + '\r\n')
+    const r = done(); expect(finished(r)).toBe(false); expect(listCsv([r])).toContain('검토 중'); expect(listCsv([r]).trimEnd().endsWith(',')).toBe(true); expect(finished(unconfirm(d, 'material', T))).toBe(false)
   })
   it('CSV 수식을 막고 빈 작업도 내보낸다', () => { expect(listCsv([fill(base(), { name: '=1+1' })])).toContain("'=1+1"); expect(unknown(base())).toHaveLength(8); expect(listCsv([base()])).toContain('정보 확인 중') })
 })

@@ -7,7 +7,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { JOBS, MODEL, run } from './jobs.mjs'
 
 const PORT = Number(process.env.PORT) || 8791, HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`])
-const PAGES = [new URL('../../앙코르마켓_상품등록.html', import.meta.url)]
+const PAGES = [new URL('../../앙코르마켓_상품등록도우미.html', import.meta.url)]
 const client = new Anthropic({ timeout: 60_000, maxRetries: 1 })
 // 진짜 Claude API 주소로 부를 때만 실제 호출로 적는다. 다른 주소(점검용 가짜 응답)는 기록과 화면에서 따로 구분한다
 const REAL = new URL(client.baseURL).host === 'api.anthropic.com', LOGS = new URL('../logs/', import.meta.url), LOG = new URL(REAL ? 'ai-calls.jsonl' : 'ai-calls-mock.jsonl', LOGS)

@@ -9,7 +9,7 @@
   "scripts": {
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "build": "tsc --noEmit && vite build && node -e \"fs.copyFileSync('dist/index.html','../앙코르마켓_상품등록.html')\"",
+    "build": "tsc --noEmit && vite build && node -e \"fs.copyFileSync('dist/index.html','../앙코르마켓_상품등록도우미.html')\"",
     "ai": "node --env-file-if-exists=.env server/index.mjs",
     "ai:mock": "node server/mock.mjs"
   },
