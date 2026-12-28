@@ -1,0 +1,27 @@
+{
+  "version": "2026-12-28.3",
+  "ttlDays": {
+    "price": 7,
+    "onSale": 3,
+    "storeStock": 1,
+    "onDisplay": 3,
+    "demoReady": 1,
+    "storeInfo": 60,
+    "service": 60,
+    "ship": 3
+  },
+  "core": {
+    "models": [
+      "cort-ad810",
+      "cort-af510",
+      "cort-x100",
+      "yamaha-pac112j"
+    ],
+    "offers": [
+      "fb-31787",
+      "fb-31809",
+      "fb-42380",
+      "fb-1000003471"
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "설명": "빈 양식입니다. 아는 값만 채우고 모르는 값은 null로 둡니다. 채운 뒤 data 폴더의 해당 목록에 넣고 npm run data:check를 실행합니다. 확인 방법(via)은 maker=제조사 원문, online=판매 페이지, store=매장이 직접 답함. review는 비워 둡니다. #team 화면에서 사람이 원문을 짚어야 채워집니다. ship은 now=당일 출고 대상, wait=재고 입고 후 출고. proof에는 항목마다 원문 주소(src), 원문에 적힌 글 그대로(quote), 확인 시점(at), 옮긴 주체(by)를 적습니다. 사람이 대조했는지는 review에만 남습니다. 제조사 모델은 models.json, 실제 판매 상품은 상품 번호(sku)와 함께 offers.json에 따로 넣습니다. 손님에게 전해 들은 답은 이 자료에 넣지 않습니다.",
+  "models.json에 넣을 것": {
+    "id": "",
+    "brand": "",
+    "name": "",
+    "type": "electric 또는 acoustic",
+    "hand": "right 또는 left",
+    "shape": "electric, dreadnought, concert 중 하나",
+    "pickups": null,
+    "year": null,
+    "spec": [
+      {
+        "id": "모델id.항목",
+        "label": "",
+        "value": ""
+      }
+    ],
+    "check": {
+      "at": "",
+      "by": "",
+      "via": "maker",
+      "src": ""
+    },
+    "note": "",
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "제조사 원문",
+        "quote": null,
+        "at": "",
+        "by": ""
+      },
+      "type": {
+        "src": "제조사 원문",
+        "quote": null,
+        "at": "",
+        "by": ""
+      },
+      "모델id.항목": {
+        "src": "제조사 원문",
+        "quote": null,
+        "at": "",
+        "by": ""
+      }
+    }
+  },
+  "offers.json에 넣을 것": {
+    "id": "",
+    "modelId": "",
+    "storeId": "",
+    "title": "",
+    "url": "",
+    "color": "",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": null,
+      "check": {
+        "at": "",
+        "by": "",
+        "via": "online",
+        "src": ""
+      }
+    },
+    "includes": [
+      {
+        "name": "",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": null,
+        "check": null
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": null,
+      "check": null
+    },
+    "review": null,
+    "sku": "판매 페이지의 상품 번호",
+    "pageName": "판매 페이지의 상품 이름 그대로",
+    "proof": {
+      "title": {
+        "src": "판매 페이지",
+        "quote": null,
+        "at": "",
+        "by": ""
+      },
+      "price": {
+        "src": "판매 페이지",
+        "quote": null,
+        "at": "",
+        "by": ""
+      },
+      "color": {
+        "src": "판매 페이지",
+        "quote": null,
+        "at": "",
+        "by": ""
+      },
+      "includes": {
+        "src": "판매 페이지",
+        "quote": null,
+        "at": "",
+        "by": ""
+      },
+      "sale": {
+        "src": "판매 페이지",
+        "quote": null,
+        "at": "",
+        "by": ""
+      },
+      "ship": {
+        "src": "판매 페이지",
+        "quote": null,
+        "at": "",
+        "by": ""
+      }
+    }
+  },
+  "stores.json의 services에 넣을 것": {
+    "id": "setup",
+    "label": "셋업",
+    "headerPrice": null,
+    "fee": {
+      "kind": "unknown, start(얼마부터), fixed(매장이 확정) 중 하나",
+      "amount": null
+    },
+    "text": "",
+    "check": {
+      "at": "",
+      "by": "",
+      "via": "store",
+      "src": null
+    }
+  }
+}

@@ -1,0 +1,263 @@
+[
+  {
+    "id": "g-amp",
+    "kind": "amp",
+    "for": "electric",
+    "name": "Belcat Bounce 15 (15W)",
+    "url": "https://www.freebud.co.kr/products/1000003831",
+    "price": {
+      "amount": 99000,
+      "check": {
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000003831"
+      }
+    },
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.freebud.co.kr/products/1000003831",
+        "quote": "Belcat 블루투스 모델링 앰프 Bounce 15 Beige (15W)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000003831",
+        "quote": "상품 정보 price 99000 KRW",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "g-hpamp",
+    "kind": "headphoneAmp",
+    "for": "electric",
+    "name": "VITOOS Miniplug",
+    "url": "https://www.freebud.co.kr/products/52111",
+    "price": {
+      "amount": 29000,
+      "check": {
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52111"
+      }
+    },
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.freebud.co.kr/products/52111",
+        "quote": "VITOOS 미니헤드폰앰프 Miniplug",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/52111",
+        "quote": "상품 정보 price 29000 KRW",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "g-hp",
+    "kind": "headphones",
+    "for": "any",
+    "name": "Newtone LX-114",
+    "url": "https://www.freebud.co.kr/products/64535",
+    "price": {
+      "amount": 27000,
+      "check": {
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/64535"
+      }
+    },
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.freebud.co.kr/products/64535",
+        "quote": "Newtone 헤드폰 LX-114",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/64535",
+        "quote": "상품 정보 price 27000 KRW",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "g-if",
+    "kind": "interface",
+    "for": "electric",
+    "name": "오디오 인터페이스(모델 미정)",
+    "url": null,
+    "price": {
+      "amount": null,
+      "check": null
+    },
+    "review": null,
+    "proof": {}
+  },
+  {
+    "id": "g-cable",
+    "kind": "cable",
+    "for": "electric",
+    "name": "Hence 악기 케이블 3m",
+    "url": "https://www.freebud.co.kr/products/61427",
+    "price": {
+      "amount": 5000,
+      "check": {
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/61427"
+      }
+    },
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.freebud.co.kr/products/61427",
+        "quote": "Hence 악기케이블 Gold & Black Cable 3m (헨스 초보자용 기타 케이블)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/61427",
+        "quote": "상품 정보 price 5000 KRW",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "g-tuner",
+    "kind": "tuner",
+    "for": "any",
+    "name": "Orangewood OT-30",
+    "url": "https://www.freebud.co.kr/products/46642",
+    "price": {
+      "amount": 4000,
+      "check": {
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/46642"
+      }
+    },
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.freebud.co.kr/products/46642",
+        "quote": "Orangewood 튜너 OT-30",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/46642",
+        "quote": "상품 정보 price 4000 KRW",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "g-pick",
+    "kind": "pick",
+    "for": "any",
+    "name": "Hence 피크 0.5mm",
+    "url": "https://www.freebud.co.kr/products/64047",
+    "price": {
+      "amount": 500,
+      "check": {
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/64047"
+      }
+    },
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.freebud.co.kr/products/64047",
+        "quote": "Hence 스탠다드 어쿠스틱 기타 피크 0.5mm (3 Color)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/64047",
+        "quote": "상품 정보 price 500 KRW",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "g-bag-e",
+    "kind": "bag",
+    "for": "electric",
+    "name": "Fedora FBE100-BK 긱백",
+    "url": "https://www.freebud.co.kr/products/49223",
+    "price": {
+      "amount": 25000,
+      "check": {
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/49223"
+      }
+    },
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.freebud.co.kr/products/49223",
+        "quote": "FEDORA 일렉기타 케이스 긱백 Black FBE100-BK",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/49223",
+        "quote": "상품 정보 price 25000 KRW",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "g-bag-a",
+    "kind": "bag",
+    "for": "acoustic",
+    "name": "Nene 통기타 긱백",
+    "url": "https://www.freebud.co.kr/products/1000002818",
+    "price": {
+      "amount": 52000,
+      "check": {
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000002818"
+      }
+    },
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.freebud.co.kr/products/1000002818",
+        "quote": "Nene 통기타 긱백 Acoustic Guitar Case",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000002818",
+        "quote": "상품 정보 price 52000 KRW",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  }
+]

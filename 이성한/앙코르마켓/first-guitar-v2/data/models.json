@@ -1,0 +1,913 @@
+[
+  {
+    "id": "cort-ad810",
+    "brand": "Cort",
+    "name": "Standard AD810",
+    "type": "acoustic",
+    "hand": "right",
+    "shape": "dreadnought",
+    "pickups": null,
+    "year": null,
+    "spec": [
+      {
+        "id": "cort-ad810.shape",
+        "label": "바디 모양",
+        "value": "Dreadnought"
+      },
+      {
+        "id": "cort-ad810.scale",
+        "label": "스케일 길이",
+        "value": "648mm (25.5인치)"
+      },
+      {
+        "id": "cort-ad810.top",
+        "label": "상판",
+        "value": "Spruce"
+      },
+      {
+        "id": "cort-ad810.back",
+        "label": "옆·뒤판",
+        "value": "Mahogany"
+      },
+      {
+        "id": "cort-ad810.neck",
+        "label": "넥",
+        "value": "Mahogany, C Shape"
+      },
+      {
+        "id": "cort-ad810.board",
+        "label": "지판",
+        "value": "Merbau"
+      },
+      {
+        "id": "cort-ad810.nut",
+        "label": "너트 폭",
+        "value": "43mm"
+      },
+      {
+        "id": "cort-ad810.left",
+        "label": "왼손",
+        "value": "왼손용도 일부 색상으로 있음(제조사 표기)"
+      }
+    ],
+    "check": {
+      "at": "2026-12-28",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://www.cortguitars.com/dp/standard-ad810/"
+    },
+    "note": "지판이 제조사 사양에는 Merbau, 판매 페이지 설명에는 로즈우드로 적혀 있습니다. 연식이 다른 설명일 수 있어 실물 확인이 필요합니다.",
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": "Cort Standard AD810",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "type": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-ad810.shape": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": "Body Shape: Dreadnought",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-ad810.scale": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": "Scale Length: 25.5″ (648mm)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-ad810.top": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": "Top Material: Spruce",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-ad810.back": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": "Back & Sides Material: Mahogany",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-ad810.neck": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": "Neck Material: Mahogany / Neck Shape: C Shape",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-ad810.board": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": "Fingerboard Material: Merbau",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-ad810.nut": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": "Nut Width: 1 11/16″ (43mm)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-ad810.left": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "cort-af510",
+    "brand": "Cort",
+    "name": "Standard AF510",
+    "type": "acoustic",
+    "hand": "right",
+    "shape": "concert",
+    "pickups": null,
+    "year": null,
+    "spec": [
+      {
+        "id": "cort-af510.shape",
+        "label": "바디 모양",
+        "value": "Concert"
+      },
+      {
+        "id": "cort-af510.scale",
+        "label": "스케일 길이",
+        "value": "648mm (25.5인치)"
+      },
+      {
+        "id": "cort-af510.top",
+        "label": "상판",
+        "value": "Spruce"
+      },
+      {
+        "id": "cort-af510.back",
+        "label": "옆·뒤판",
+        "value": "Mahogany"
+      },
+      {
+        "id": "cort-af510.neck",
+        "label": "넥",
+        "value": "Mahogany, C Shape"
+      },
+      {
+        "id": "cort-af510.board",
+        "label": "지판",
+        "value": "Merbau"
+      },
+      {
+        "id": "cort-af510.nut",
+        "label": "너트 폭",
+        "value": "43mm"
+      }
+    ],
+    "check": {
+      "at": "2026-12-28",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://www.cortguitars.com/dp/standard-af510/"
+    },
+    "note": "",
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": "Cort Standard AF510",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "type": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-af510.shape": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": "Body Shape: Concert",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-af510.scale": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": "Scale Length: 25.5″ (648mm)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-af510.top": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": "Top Material: Spruce",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-af510.back": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": "Back & Sides Material: Mahogany",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-af510.neck": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": "Neck Material: Mahogany / Neck Shape: C Shape",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-af510.board": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": "Fingerboard Material: Merbau",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-af510.nut": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": "Nut Width: 1 11/16″ (43mm)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "yamaha-f310",
+    "brand": "Yamaha",
+    "name": "F310",
+    "type": "acoustic",
+    "hand": "right",
+    "shape": "dreadnought",
+    "pickups": null,
+    "year": null,
+    "spec": [
+      {
+        "id": "yamaha-f310.shape",
+        "label": "바디 모양",
+        "value": "Dreadnought Style"
+      },
+      {
+        "id": "yamaha-f310.scale",
+        "label": "스케일 길이",
+        "value": "634mm (25인치)"
+      },
+      {
+        "id": "yamaha-f310.top",
+        "label": "상판",
+        "value": "Spruce"
+      },
+      {
+        "id": "yamaha-f310.board",
+        "label": "지판",
+        "value": "Rosewood"
+      },
+      {
+        "id": "yamaha-f310.nut",
+        "label": "너트 폭",
+        "value": "43mm"
+      },
+      {
+        "id": "yamaha-f310.depth",
+        "label": "바디 두께",
+        "value": "96~116mm"
+      }
+    ],
+    "check": {
+      "at": "2026-12-28",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://kr.yamaha.com/ko/musical-instruments/guitars-basses-amps/products/acoustic-guitars/f-fx/specs.html"
+    },
+    "note": "",
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://kr.yamaha.com/ko/musical-instruments/guitars-basses-amps/products/acoustic-guitars/f-fx/specs.html",
+        "quote": "F310",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "type": {
+        "src": "https://kr.yamaha.com/ko/musical-instruments/guitars-basses-amps/products/acoustic-guitars/f-fx/specs.html",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-f310.shape": {
+        "src": "https://kr.yamaha.com/ko/musical-instruments/guitars-basses-amps/products/acoustic-guitars/f-fx/specs.html",
+        "quote": "Body Shape: Dreadnought Style",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-f310.scale": {
+        "src": "https://kr.yamaha.com/ko/musical-instruments/guitars-basses-amps/products/acoustic-guitars/f-fx/specs.html",
+        "quote": "Scale Length: 634mm (25”)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-f310.top": {
+        "src": "https://kr.yamaha.com/ko/musical-instruments/guitars-basses-amps/products/acoustic-guitars/f-fx/specs.html",
+        "quote": "Top Material: Spruce",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-f310.board": {
+        "src": "https://kr.yamaha.com/ko/musical-instruments/guitars-basses-amps/products/acoustic-guitars/f-fx/specs.html",
+        "quote": "Fingerboard Material: Rosewood",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-f310.nut": {
+        "src": "https://kr.yamaha.com/ko/musical-instruments/guitars-basses-amps/products/acoustic-guitars/f-fx/specs.html",
+        "quote": "Nut Width: 43mm (1 11/16”)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-f310.depth": {
+        "src": "https://kr.yamaha.com/ko/musical-instruments/guitars-basses-amps/products/acoustic-guitars/f-fx/specs.html",
+        "quote": "Body Depth: 96-116mm (3 13/16\" - 4 9/16\")",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "cort-x100",
+    "brand": "Cort",
+    "name": "X100",
+    "type": "electric",
+    "hand": "right",
+    "shape": "electric",
+    "pickups": "HH",
+    "year": null,
+    "spec": [
+      {
+        "id": "cort-x100.pickup",
+        "label": "픽업",
+        "value": "Cort Powersound Pickup Set(험버커라는 설명은 판매 페이지에 있음)"
+      },
+      {
+        "id": "cort-x100.scale",
+        "label": "스케일 길이",
+        "value": "648mm (25.5인치)"
+      },
+      {
+        "id": "cort-x100.body",
+        "label": "바디",
+        "value": "Meranti"
+      },
+      {
+        "id": "cort-x100.board",
+        "label": "지판",
+        "value": "Jatoba"
+      },
+      {
+        "id": "cort-x100.fret",
+        "label": "프렛 수",
+        "value": "24"
+      },
+      {
+        "id": "cort-x100.switch",
+        "label": "픽업 스위치",
+        "value": "3단"
+      },
+      {
+        "id": "cort-x100.bridge",
+        "label": "브리지",
+        "value": "6-Point Tremolo"
+      }
+    ],
+    "check": {
+      "at": "2026-12-28",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://www.cortguitars.com/dp/x100/"
+    },
+    "note": "",
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "Cort X100",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "type": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-x100.pickup": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "Pickups: Cort® Powersound Pickup Set",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-x100.scale": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "Scale Length: 25.5″ (648mm)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-x100.body": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "Body Material: Meranti",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-x100.board": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "Fingerboard Material: Jatoba",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-x100.fret": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "Number of Frets: 24 Frets (Nickel Silver, Medium)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-x100.switch": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "Electronics: 1-Volume, 1-Tone, 3-Way Switch",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-x100.bridge": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "Bridge: 6-Point Tremolo",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "cort-g110",
+    "brand": "Cort",
+    "name": "G110",
+    "type": "electric",
+    "hand": "right",
+    "shape": "electric",
+    "pickups": "HSS",
+    "year": null,
+    "spec": [
+      {
+        "id": "cort-g110.pickup",
+        "label": "픽업",
+        "value": "Cort Powersound HSS Pickup Set"
+      },
+      {
+        "id": "cort-g110.scale",
+        "label": "스케일 길이",
+        "value": "648mm (25.5인치)"
+      },
+      {
+        "id": "cort-g110.body",
+        "label": "바디",
+        "value": "Poplar"
+      },
+      {
+        "id": "cort-g110.board",
+        "label": "지판",
+        "value": "Jatoba"
+      },
+      {
+        "id": "cort-g110.fret",
+        "label": "프렛 수",
+        "value": "22"
+      },
+      {
+        "id": "cort-g110.switch",
+        "label": "픽업 스위치",
+        "value": "5단"
+      },
+      {
+        "id": "cort-g110.bridge",
+        "label": "브리지",
+        "value": "6 Point Vintage Tremolo"
+      }
+    ],
+    "check": {
+      "at": "2026-12-28",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://www.cortguitars.com/dp/g110/"
+    },
+    "note": "",
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.cortguitars.com/dp/g110/",
+        "quote": "Cort G110",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "type": {
+        "src": "https://www.cortguitars.com/dp/g110/",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g110.pickup": {
+        "src": "https://www.cortguitars.com/dp/g110/",
+        "quote": "Pickups: Cort® Powersound HSS Pickup Set",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g110.scale": {
+        "src": "https://www.cortguitars.com/dp/g110/",
+        "quote": "Scale Length: 25.5″ (648mm)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g110.body": {
+        "src": "https://www.cortguitars.com/dp/g110/",
+        "quote": "Body Material: Poplar",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g110.board": {
+        "src": "https://www.cortguitars.com/dp/g110/",
+        "quote": "Fingerboard Material: Jatoba",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g110.fret": {
+        "src": "https://www.cortguitars.com/dp/g110/",
+        "quote": "Number of Frets: 22 Frets",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g110.switch": {
+        "src": "https://www.cortguitars.com/dp/g110/",
+        "quote": "Electronics: 1-Volume, 1-Tone, 5-Way Switch",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g110.bridge": {
+        "src": "https://www.cortguitars.com/dp/g110/",
+        "quote": "Bridge: 6 Point Vintage Tremolo",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "cort-g100",
+    "brand": "Cort",
+    "name": "G100",
+    "type": "electric",
+    "hand": "right",
+    "shape": "electric",
+    "pickups": "SSS",
+    "year": "2021 카탈로그 기준",
+    "spec": [
+      {
+        "id": "cort-g100.pickup",
+        "label": "픽업",
+        "value": "싱글코일 3개(S-S-S)"
+      },
+      {
+        "id": "cort-g100.scale",
+        "label": "스케일 길이",
+        "value": "648mm (25.5인치)"
+      },
+      {
+        "id": "cort-g100.body",
+        "label": "바디",
+        "value": "Paulownia"
+      },
+      {
+        "id": "cort-g100.board",
+        "label": "지판",
+        "value": "Jatoba"
+      },
+      {
+        "id": "cort-g100.fret",
+        "label": "프렛 수",
+        "value": "22"
+      },
+      {
+        "id": "cort-g100.bridge",
+        "label": "브리지",
+        "value": "Hardtail Bridge"
+      }
+    ],
+    "check": {
+      "at": "2026-12-28",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://www.cortguitars.com/wp-content/uploads/2024/07/cort-2021-catalogs.pdf"
+    },
+    "note": "제조사의 현재 G100 제품 페이지를 찾지 못해 2021년 카탈로그를 옮겼습니다. 판매 중인 연식과 다를 수 있습니다.",
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.cortguitars.com/wp-content/uploads/2024/07/cort-2021-catalogs.pdf",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "type": {
+        "src": "https://www.cortguitars.com/wp-content/uploads/2024/07/cort-2021-catalogs.pdf",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g100.pickup": {
+        "src": "https://www.cortguitars.com/wp-content/uploads/2024/07/cort-2021-catalogs.pdf",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g100.scale": {
+        "src": "https://www.cortguitars.com/wp-content/uploads/2024/07/cort-2021-catalogs.pdf",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g100.body": {
+        "src": "https://www.cortguitars.com/wp-content/uploads/2024/07/cort-2021-catalogs.pdf",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g100.board": {
+        "src": "https://www.cortguitars.com/wp-content/uploads/2024/07/cort-2021-catalogs.pdf",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g100.fret": {
+        "src": "https://www.cortguitars.com/wp-content/uploads/2024/07/cort-2021-catalogs.pdf",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "cort-g100.bridge": {
+        "src": "https://www.cortguitars.com/wp-content/uploads/2024/07/cort-2021-catalogs.pdf",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "yamaha-pac112j",
+    "brand": "Yamaha",
+    "name": "Pacifica PAC112J",
+    "type": "electric",
+    "hand": "right",
+    "shape": "electric",
+    "pickups": "HSS",
+    "year": null,
+    "spec": [
+      {
+        "id": "yamaha-pac112j.pickup",
+        "label": "픽업",
+        "value": "험버커(브리지) + 싱글코일 2개, Ceramic"
+      },
+      {
+        "id": "yamaha-pac112j.scale",
+        "label": "스케일 길이",
+        "value": "648mm (25-1/2인치)"
+      },
+      {
+        "id": "yamaha-pac112j.body",
+        "label": "바디",
+        "value": "Alder"
+      },
+      {
+        "id": "yamaha-pac112j.board",
+        "label": "지판",
+        "value": "Rosewood 또는 Walnut"
+      },
+      {
+        "id": "yamaha-pac112j.switch",
+        "label": "픽업 스위치",
+        "value": "5단"
+      },
+      {
+        "id": "yamaha-pac112j.tuner",
+        "label": "헤드머신",
+        "value": "Die-Cast"
+      }
+    ],
+    "check": {
+      "at": "2026-12-28",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html"
+    },
+    "note": "",
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "PAC112J",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "type": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112j.pickup": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Neck Pickup: Single Coil/Ceramic / Bridge Pickup: Humbucker/Ceramic",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112j.scale": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Scale Length: 25-1/2\" (648 mm)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112j.body": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Body Materials: Alder",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112j.board": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Fingerboard Materials: Rosewood or Walnut",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112j.switch": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Pickup Switch: 5-Position Lever Switch",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112j.tuner": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Tuning Machines: Die-Cast",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "yamaha-pac112jl",
+    "brand": "Yamaha",
+    "name": "Pacifica PAC112JL (왼손용)",
+    "type": "electric",
+    "hand": "left",
+    "shape": "electric",
+    "pickups": "HSS",
+    "year": null,
+    "spec": [
+      {
+        "id": "yamaha-pac112jl.pickup",
+        "label": "픽업",
+        "value": "험버커(브리지) + 싱글코일 2개, Ceramic"
+      },
+      {
+        "id": "yamaha-pac112jl.scale",
+        "label": "스케일 길이",
+        "value": "648mm (25-1/2인치)"
+      },
+      {
+        "id": "yamaha-pac112jl.body",
+        "label": "바디",
+        "value": "Alder"
+      },
+      {
+        "id": "yamaha-pac112jl.board",
+        "label": "지판",
+        "value": "Rosewood 또는 Walnut"
+      },
+      {
+        "id": "yamaha-pac112jl.switch",
+        "label": "픽업 스위치",
+        "value": "5단"
+      },
+      {
+        "id": "yamaha-pac112jl.tuner",
+        "label": "헤드머신",
+        "value": "Die-Cast"
+      }
+    ],
+    "check": {
+      "at": "2026-12-28",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html"
+    },
+    "note": "제조사 사양표에는 있지만, 등록된 매장의 판매 페이지는 찾지 못했습니다.",
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "PAC112JL",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "type": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112jl.pickup": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Neck Pickup: Single Coil / Ceramic / Bridge Pickup: Humbucker / Ceramic",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112jl.scale": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Scale Length: 25-1/2\" (648.0mm)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112jl.body": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Body Materials: Alder",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112jl.board": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Fingerboard Materials: Rosewood or Walnut",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112jl.switch": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Pickup Switch: 5-Position Lever Switch",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "yamaha-pac112jl.tuner": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html",
+        "quote": "Tuning Machines: Die-Cast",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "twoman-study100lh",
+    "brand": "TwoMan",
+    "name": "Study-100 LH (왼손용)",
+    "type": "electric",
+    "hand": "left",
+    "shape": "electric",
+    "pickups": "HSS",
+    "year": null,
+    "spec": [],
+    "check": null,
+    "note": "제조사 사양 원문을 찾지 못했습니다. HSS 구성은 판매 페이지의 짧은 설명에서 옮겼습니다.",
+    "review": null,
+    "proof": {
+      "name": {
+        "src": null,
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "type": {
+        "src": null,
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  },
+  {
+    "id": "twoman-tm2l",
+    "brand": "TwoMan",
+    "name": "TM-2L (왼손용)",
+    "type": "acoustic",
+    "hand": "left",
+    "shape": "dreadnought",
+    "pickups": null,
+    "year": null,
+    "spec": [],
+    "check": null,
+    "note": "제조사 사양 원문을 찾지 못했습니다. 바디 모양은 판매 페이지 설명에서 옮겼습니다.",
+    "review": null,
+    "proof": {
+      "name": {
+        "src": null,
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "type": {
+        "src": null,
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  }
+]
