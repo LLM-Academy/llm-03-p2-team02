@@ -1,0 +1,550 @@
+{
+  "설명": "판매 페이지의 구조화된 상품 정보(가격, 온라인 판매 상태)와 출고 안내 문구를 색상 옵션마다 기계로 비교한 결과. 사람의 원문 대조가 아니며 사양, 구성품은 보지 않았음. 시간 할인가는 비교하지 않았음.",
+  "at": "2026-12-28T16:26:06.479Z",
+  "rows": [
+    {
+      "id": "fb-1000001423-01",
+      "barcode": "8801380078632",
+      "color": "Black",
+      "url": "https://www.freebud.co.kr/products/1000001423",
+      "price": 379000,
+      "sale": "no",
+      "ship": null,
+      "page": {
+        "name": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color / Black",
+        "price": 379000,
+        "sale": "no",
+        "ship": null
+      },
+      "same": true
+    },
+    {
+      "id": "fb-1000001423-02",
+      "barcode": "8801380078649",
+      "color": "Lake Placid Blue",
+      "url": "https://www.freebud.co.kr/products/1000001423",
+      "price": 379000,
+      "sale": "yes",
+      "ship": "now",
+      "page": {
+        "name": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color / Lake Placid Blue",
+        "price": 379000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-1000001423-03",
+      "barcode": "8801380078663",
+      "color": "Red Metallic",
+      "url": "https://www.freebud.co.kr/products/1000001423",
+      "price": 379000,
+      "sale": "no",
+      "ship": null,
+      "page": {
+        "name": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color / Red Metallic",
+        "price": 379000,
+        "sale": "no",
+        "ship": null
+      },
+      "same": true
+    },
+    {
+      "id": "fb-1000001423-04",
+      "barcode": "8801380078687",
+      "color": "Old Violin Sunburst",
+      "url": "https://www.freebud.co.kr/products/1000001423",
+      "price": 379000,
+      "sale": "yes",
+      "ship": "now",
+      "page": {
+        "name": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color / Old Violin Sunburst",
+        "price": 379000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-1000001423-05",
+      "barcode": "8801380179490",
+      "color": "Yellow Natural Satin",
+      "url": "https://www.freebud.co.kr/products/1000001423",
+      "price": 379000,
+      "sale": "yes",
+      "ship": "now",
+      "page": {
+        "name": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color / Yellow Natural Satin",
+        "price": 379000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-1000003471-01",
+      "barcode": "8801380179490",
+      "color": "Yellow Natural Satin",
+      "url": "https://www.freebud.co.kr/products/1000003471",
+      "price": 310000,
+      "sale": "yes",
+      "ship": "now",
+      "page": {
+        "name": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color / Yellow Natural Satin",
+        "price": 310000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-1000003471-02",
+      "barcode": "8801380078687",
+      "color": "Old Violin Sunburst",
+      "url": "https://www.freebud.co.kr/products/1000003471",
+      "price": 310000,
+      "sale": "yes",
+      "ship": "now",
+      "page": {
+        "name": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color / Old Violin Sunburst",
+        "price": 310000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-1000003471-03",
+      "barcode": "8801380078663",
+      "color": "Red Metallic",
+      "url": "https://www.freebud.co.kr/products/1000003471",
+      "price": 310000,
+      "sale": "no",
+      "ship": null,
+      "page": {
+        "name": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color / Red Metallic",
+        "price": 310000,
+        "sale": "no",
+        "ship": null
+      },
+      "same": true
+    },
+    {
+      "id": "fb-1000003471-04",
+      "barcode": "8801380078649",
+      "color": "Lake Placid Blue",
+      "url": "https://www.freebud.co.kr/products/1000003471",
+      "price": 310000,
+      "sale": "yes",
+      "ship": "now",
+      "page": {
+        "name": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color / Lake Placid Blue",
+        "price": 310000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-1000003471-05",
+      "barcode": "8801380078632",
+      "color": "Black",
+      "url": "https://www.freebud.co.kr/products/1000003471",
+      "price": 310000,
+      "sale": "no",
+      "ship": null,
+      "page": {
+        "name": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color / Black",
+        "price": 310000,
+        "sale": "no",
+        "ship": null
+      },
+      "same": true
+    },
+    {
+      "id": "fb-11160",
+      "barcode": "8801380117874",
+      "color": "기본",
+      "url": "https://www.freebud.co.kr/products/11160",
+      "price": 108000,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "투맨 Twoman 통기타 TM-2L 왼손기타 / 기본",
+        "price": 108000,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-11719-01",
+      "barcode": "8801380124452",
+      "color": "BKS Black Stain",
+      "url": "https://www.freebud.co.kr/products/11719",
+      "price": 220000,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "콜트기타 Cort 일렉기타 G110 / BKS Black Stain",
+        "price": 220000,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-11719-02",
+      "barcode": "8801380227108",
+      "color": "RDS",
+      "url": "https://www.freebud.co.kr/products/11719",
+      "price": 220000,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "콜트기타 Cort 일렉기타 G110 / RDS",
+        "price": 220000,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-11719-03",
+      "barcode": "8801380465074",
+      "color": "2Tone Burst(2톤버스트)",
+      "url": "https://www.freebud.co.kr/products/11719",
+      "price": 220000,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "콜트기타 Cort 일렉기타 G110 / 2Tone Burst(2톤버스트)",
+        "price": 220000,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-11719-04",
+      "barcode": "8801380563527",
+      "color": "BK Black",
+      "url": "https://www.freebud.co.kr/products/11719",
+      "price": 220000,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "콜트기타 Cort 일렉기타 G110 / BK Black",
+        "price": 220000,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-31787",
+      "barcode": "8801380402222",
+      "color": "AD810 OP",
+      "url": "https://www.freebud.co.kr/products/31787",
+      "price": 179000,
+      "sale": "yes",
+      "ship": "now",
+      "page": {
+        "name": "콜트기타 Cort 통기타 AD810 오픈포 / AD810 OP",
+        "price": 179000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-31809",
+      "barcode": "8801380402550",
+      "color": "AF510 OP",
+      "url": "https://www.freebud.co.kr/products/31809",
+      "price": 179000,
+      "sale": "yes",
+      "ship": "now",
+      "page": {
+        "name": "콜트기타 Cort 통기타 AF510 OP오픈포 / AF510 OP",
+        "price": 179000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-34342",
+      "barcode": "8801380437279",
+      "color": "OPB-BLK",
+      "url": "https://www.freebud.co.kr/products/34342",
+      "price": 179000,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "Cort 일렉기타 G Series G100 OPB / OPB-BLK",
+        "price": 179000,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-42380",
+      "barcode": "8801380535425",
+      "color": "OPBC(오픈포블랙체리)",
+      "url": "https://www.freebud.co.kr/products/42380",
+      "price": 230000,
+      "sale": "yes",
+      "ship": "now",
+      "page": {
+        "name": "Cort 일렉기타 X100 Blackcherry OPBC (Open Pore) / OPBC(오픈포블랙체리)",
+        "price": 230000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-48121",
+      "barcode": "8801380402222",
+      "color": "AD810 OP",
+      "url": "https://www.freebud.co.kr/products/48121",
+      "price": 203000,
+      "sale": "yes",
+      "ship": "now",
+      "page": {
+        "name": "통기타 시작을 위한 가성비 풀패키지!! 콜트기타 Cort 통기타 AD810 오픈포 / AD810 OP",
+        "price": 203000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-52265-01",
+      "barcode": "8801380078960",
+      "color": "NAT",
+      "url": "https://www.freebud.co.kr/products/52265",
+      "price": 195000,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "야마하 Yamaha 통기타 F310 NAT / NAT",
+        "price": 195000,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-52265-02",
+      "barcode": "8801380124476",
+      "color": "CSB",
+      "url": "https://www.freebud.co.kr/products/52265",
+      "price": 195000,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "야마하 Yamaha 통기타 F310 NAT / CSB",
+        "price": 195000,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-52265-03",
+      "barcode": "8801380126555",
+      "color": "TBS",
+      "url": "https://www.freebud.co.kr/products/52265",
+      "price": 195000,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "야마하 Yamaha 통기타 F310 NAT / TBS",
+        "price": 195000,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-52866-01",
+      "barcode": "8801380437293",
+      "color": "OPBC-Cherry",
+      "url": "https://www.freebud.co.kr/products/52866",
+      "price": 238600,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "프리버드 가성비 앰프 풀 패키지! Cort 일렉기타 G Series G100 / OPBC-Cherry",
+        "price": 238600,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-52866-02",
+      "barcode": "8801380437286",
+      "color": "OPW-Walnut",
+      "url": "https://www.freebud.co.kr/products/52866",
+      "price": 238600,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "프리버드 가성비 앰프 풀 패키지! Cort 일렉기타 G Series G100 / OPW-Walnut",
+        "price": 238600,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-52866-03",
+      "barcode": "8801380437279",
+      "color": "OPB-BLK",
+      "url": "https://www.freebud.co.kr/products/52866",
+      "price": 238600,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "프리버드 가성비 앰프 풀 패키지! Cort 일렉기타 G Series G100 / OPB-BLK",
+        "price": 238600,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-53414",
+      "barcode": "8801380653419",
+      "color": "기본",
+      "url": "https://www.freebud.co.kr/products/53414",
+      "price": 214000,
+      "sale": "no",
+      "ship": "wait",
+      "page": {
+        "name": "왼손잡이용 일렉기타 투맨 TwoMan 일렉기타 Study-100 LH (WH) / 기본",
+        "price": 214000,
+        "sale": "no",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "fb-56502",
+      "barcode": "8801380684062",
+      "color": "기본",
+      "url": "https://www.freebud.co.kr/products/56502",
+      "price": 230000,
+      "sale": "yes",
+      "ship": "wait",
+      "page": {
+        "name": "Cort 일렉기타 X100 Black OPBK (Open Pore) 콜트 기타 / 기본",
+        "price": 230000,
+        "sale": "yes",
+        "ship": "wait"
+      },
+      "same": true
+    },
+    {
+      "id": "g-amp",
+      "url": "https://www.freebud.co.kr/products/1000003831",
+      "price": 99000,
+      "page": {
+        "name": "Belcat 블루투스 모델링 앰프 Bounce 15 Beige (15W)",
+        "price": 99000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "g-bag-a",
+      "url": "https://www.freebud.co.kr/products/1000002818",
+      "price": 52000,
+      "page": {
+        "name": "Nene 통기타 긱백 Acoustic Guitar Case",
+        "price": 52000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "g-bag-e",
+      "url": "https://www.freebud.co.kr/products/49223",
+      "price": 25000,
+      "page": {
+        "name": "FEDORA 일렉기타 케이스 긱백 Black FBE100-BK",
+        "price": 25000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "g-cable",
+      "url": "https://www.freebud.co.kr/products/61427",
+      "price": 5000,
+      "page": {
+        "name": "Hence 악기케이블 Gold & Black Cable 3m (헨스 초보자용 기타 케이블)",
+        "price": 5000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "g-hp",
+      "url": "https://www.freebud.co.kr/products/64535",
+      "price": 27000,
+      "page": {
+        "name": "Newtone 헤드폰 LX-114",
+        "price": 27000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "g-hpamp",
+      "url": "https://www.freebud.co.kr/products/52111",
+      "price": 29000,
+      "page": {
+        "name": "VITOOS 미니헤드폰앰프 Miniplug",
+        "price": 29000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "g-pick",
+      "url": "https://www.freebud.co.kr/products/64047",
+      "price": 500,
+      "page": {
+        "name": "Hence 스탠다드 어쿠스틱 기타 피크 0.5mm (3 Color)",
+        "price": 500,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    },
+    {
+      "id": "g-tuner",
+      "url": "https://www.freebud.co.kr/products/46642",
+      "price": 4000,
+      "page": {
+        "name": "Orangewood 튜너 OT-30",
+        "price": 4000,
+        "sale": "yes",
+        "ship": "now"
+      },
+      "same": true
+    }
+  ]
+}

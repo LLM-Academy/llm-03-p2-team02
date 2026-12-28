@@ -1,0 +1,3932 @@
+{
+  "source": {
+    "name": "샤인기타 (부산 동래구) 온라인몰",
+    "url": "https://www.shineguitar.co.kr/",
+    "pages": [
+      "https://www.shineguitar.co.kr/",
+      "https://www.shineguitar.co.kr/product/list.html?cate_no=76",
+      "https://www.shineguitar.co.kr/product/list.html?cate_no=77",
+      "https://www.shineguitar.co.kr/product/list.html?cate_no=78",
+      "https://www.shineguitar.co.kr/product/list.html?cate_no=81",
+      "https://www.shineguitar.co.kr/product/list.html?cate_no=82"
+    ],
+    "at": "2026-12-29",
+    "by": "AI(Claude)가 원문에서 옮김",
+    "note": "쇼핑몰의 분류 이름입니다. 비어 있거나 지난 분류, 생산국, 제품군이 섞여 있을 수 있습니다. 지금 판다거나 매장에 있다는 뜻이 아닙니다."
+  },
+  "rows": [
+    {
+      "raw": "3M",
+      "name": "3M",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "A.S.S.",
+      "name": "A.S.S.",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "AER",
+      "name": "AER",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Aguilar",
+      "name": "Aguilar",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Air Cell",
+      "name": "Air Cell",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Alesis",
+      "name": "Alesis",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Alfred",
+      "name": "Alfred",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "book",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Allparts",
+      "name": "Allparts",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Alps",
+      "name": "Alps",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Alvarez",
+      "name": "Alvarez",
+      "pages": [
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Amsterdam Cream",
+      "name": "Amsterdam Cream",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Andrew White Guitars",
+      "name": "Andrew White Guitars",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Ari Leather",
+      "name": "Ari Leather",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Arion",
+      "name": "Arion",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Artec",
+      "name": "Artec",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Atom",
+      "name": "Atom",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Attitude",
+      "name": "Attitude",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "AXE HEAVEN",
+      "name": "AXE HEAVEN",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "B-Band",
+      "name": "B-Band",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Bacchus",
+      "name": "Bacchus",
+      "pages": [
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "bass",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Backbeat Books",
+      "name": "Backbeat Books",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "book",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Basiner",
+      "name": "Basiner",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Belcat",
+      "name": "Belcat",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Berklee Press",
+      "name": "Berklee Press",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "book",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Bigsby",
+      "name": "Bigsby",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Black Diamond",
+      "name": "Black Diamond",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "BlackSmith",
+      "name": "BlackSmith",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Blackstar",
+      "name": "Blackstar",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Bogner",
+      "name": "Bogner",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Boss",
+      "name": "Boss",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Boulder Creek",
+      "name": "Boulder Creek",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "BR",
+      "name": "BR",
+      "pages": [
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "British",
+      "name": "British",
+      "pages": [
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Bullet",
+      "name": "Bullet",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Burn",
+      "name": "Burn",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "C.B.I.",
+      "name": "C.B.I.",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Camino",
+      "name": "Camino",
+      "pages": [
+        "클래식기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Carparelli",
+      "name": "Carparelli",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Centerstream Publications",
+      "name": "Centerstream Publications",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "book",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Charlies's Pedal Board",
+      "name": "Charlies's Pedal Board",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Charvel",
+      "name": "Charvel",
+      "pages": [
+        "일렉기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Chem-Pak",
+      "name": "Chem-Pak",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Cherry Lane Music",
+      "name": "Cherry Lane Music",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "book",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Clayton",
+      "name": "Clayton",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Cleartone",
+      "name": "Cleartone",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Comfort Strapp",
+      "name": "Comfort Strapp",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Cordoba",
+      "name": "Cordoba",
+      "pages": [
+        "클래식기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Corona",
+      "name": "Corona",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "클래식기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Cort",
+      "name": "Cort",
+      "pages": [
+        "어쿠스틱기타",
+        "클래식기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "콜트",
+      "brandId": "cort"
+    },
+    {
+      "raw": "Crafter",
+      "name": "Crafter",
+      "pages": [
+        "어쿠스틱기타",
+        "클래식기타",
+        "어쿠스틱 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "크래프터",
+      "brandId": null
+    },
+    {
+      "raw": "Creative Tuning",
+      "name": "Creative Tuning",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Cruztools",
+      "name": "Cruztools",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "CTS",
+      "name": "CTS",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Curt Mangan",
+      "name": "Curt Mangan",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "D'Addario",
+      "name": "D'Addario",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Dame",
+      "name": "Dame",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "데임",
+      "brandId": "dame"
+    },
+    {
+      "raw": "Danelectro",
+      "name": "Danelectro",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "댄일렉트로",
+      "brandId": null
+    },
+    {
+      "raw": "Darkglass",
+      "name": "Darkglass",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "DCT",
+      "name": "DCT",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Dean Markley",
+      "name": "Dean Markley",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Dedo",
+      "name": "Dedo",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Diago",
+      "name": "Diago",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Diamond Pedals",
+      "name": "Diamond Pedals",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Diesel",
+      "name": "Diesel",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Digitech",
+      "name": "Digitech",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Dimarzio",
+      "name": "Dimarzio",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Dingwall",
+      "name": "Dingwall",
+      "pages": [
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "bass",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "DR",
+      "name": "DR",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Dr Ducks",
+      "name": "Dr Ducks",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Dunlop",
+      "name": "Dunlop",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "E.W.S.",
+      "name": "E.W.S.",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Eastman",
+      "name": "Eastman",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "EBS",
+      "name": "EBS",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "EDWARDS",
+      "name": "Edwards",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "대소문자만 다름",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Edwards",
+      "name": "Edwards",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "El Dorado",
+      "name": "El Dorado",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Electro Harmonix",
+      "name": "Electro Harmonix",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "ElectroSwitc",
+      "name": "ElectroSwitc",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "EleUke",
+      "name": "EleUke",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Elixir",
+      "name": "Elixir",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Emerson",
+      "name": "Emerson",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "EMG",
+      "name": "EMG",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "ENO",
+      "name": "ENO",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Epiphon",
+      "name": "Epiphone",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타"
+      ],
+      "note": "원문은 Epiphon. 같은 사이트의 베이스 분류에는 Epiphone으로 적힘",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "에피폰",
+      "brandId": null
+    },
+    {
+      "raw": "Epiphone",
+      "name": "Epiphone",
+      "pages": [
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "에피폰",
+      "brandId": null
+    },
+    {
+      "raw": "Ernieball",
+      "name": "Ernieball",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "ESP",
+      "name": "ESP",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "이에스피",
+      "brandId": null
+    },
+    {
+      "raw": "EvansKelley",
+      "name": "EvansKelley",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Everly Music",
+      "name": "Everly Music",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "EVH",
+      "name": "EVH",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Evidence audio",
+      "name": "Evidence audio",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Fender",
+      "name": "Fender",
+      "pages": [
+        "어쿠스틱기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "펜더",
+      "brandId": "fender"
+    },
+    {
+      "raw": "Fender China",
+      "name": "Fender",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "생산국 구분. 별도 브랜드가 아님",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "펜더",
+      "brandId": "fender"
+    },
+    {
+      "raw": "Fender Japan",
+      "name": "Fender",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "생산국 구분. 별도 브랜드가 아님",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "펜더",
+      "brandId": "fender"
+    },
+    {
+      "raw": "Fender Mexico",
+      "name": "Fender",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "생산국 구분. 별도 브랜드가 아님",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "펜더",
+      "brandId": "fender"
+    },
+    {
+      "raw": "Fender USA",
+      "name": "Fender",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "생산국 구분. 별도 브랜드가 아님",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "펜더",
+      "brandId": "fender"
+    },
+    {
+      "raw": "Fishman",
+      "name": "Fishman",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "FloydRose",
+      "name": "FloydRose",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Fulltone",
+      "name": "Fulltone",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "G&L",
+      "name": "G&L",
+      "pages": [
+        "일렉기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "G7th",
+      "name": "G7th",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Gallien Krueger",
+      "name": "Gallien Krueger",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Gator",
+      "name": "Gator",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "GB eye",
+      "name": "GB eye",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "George L's",
+      "name": "George L's",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Get'm Get'm",
+      "name": "Get'm Get'm",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "GHS",
+      "name": "GHS",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Gibson",
+      "name": "Gibson",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "깁슨",
+      "brandId": null
+    },
+    {
+      "raw": "Gopher wood",
+      "name": "Gopher wood",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "일렉트릭 베이스"
+      ],
+      "note": "Gwood와 같은지 확인 안 됨",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Gotoh",
+      "name": "Gotoh",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "GraphTech",
+      "name": "GraphTech",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "GrassRoots",
+      "name": "GrassRoots",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Greco",
+      "name": "Greco",
+      "pages": [
+        "일렉기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Gretsch",
+      "name": "Gretsch",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "그레치",
+      "brandId": null
+    },
+    {
+      "raw": "Groove Tube",
+      "name": "Groove Tube",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Grover Allman",
+      "name": "Grover Allman",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Gruv Gear",
+      "name": "Gruv Gear",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Guild",
+      "name": "Guild",
+      "pages": [
+        "어쿠스틱기타",
+        "어쿠스틱 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Guyatone",
+      "name": "Guyatone",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Gwood",
+      "name": "Gwood",
+      "pages": [
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "Gopher wood와 같은지 확인 안 됨",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Hal Leonard",
+      "name": "Hal Leonard",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "book",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "HannaBach",
+      "name": "HannaBach",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Hartke",
+      "name": "Hartke",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Hearos Earplugs",
+      "name": "Hearos Earplugs",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Hence",
+      "name": "Hence",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Hennessey",
+      "name": "Hennessey",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Henretta Engineering",
+      "name": "Henretta Engineering",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Hercules",
+      "name": "Hercules",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "HEX",
+      "name": "HEX",
+      "pages": [
+        "일렉기타",
+        "클래식기타",
+        "일렉트릭 베이스",
+        "어쿠스틱 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Hipshot",
+      "name": "Hipshot",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Hiscox",
+      "name": "Hiscox",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "HOGJIM",
+      "name": "HOGJIM",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Hohner",
+      "name": "Hohner",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Homespun Video",
+      "name": "Homespun Video",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "book",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Hosco",
+      "name": "Hosco",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Hotone",
+      "name": "Hotone",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Ibanez",
+      "name": "Ibanez",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "클래식기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "아이바네즈",
+      "brandId": null
+    },
+    {
+      "raw": "iGig",
+      "name": "iGig",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Indie",
+      "name": "Indie",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "일렉트릭 베이스"
+      ],
+      "note": "Indie Guitars와 같은지 확인 안 됨",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Indie Guitars",
+      "name": "Indie Guitars",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "Indie와 같은지 확인 안 됨",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Inlaysticker_JOCKOMO",
+      "name": "Inlaysticker_JOCKOMO",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "ISP Technologies",
+      "name": "ISP Technologies",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Jam Board",
+      "name": "Jam Board",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "JB Straps",
+      "name": "JB Straps",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Jet City",
+      "name": "Jet City",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Jimmy",
+      "name": "Jimmy",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "JJ Electronic",
+      "name": "JJ Electronic",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "John Pearse",
+      "name": "John Pearse",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "JOYO",
+      "name": "JOYO",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Keeper Music",
+      "name": "Keeper Music",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Kona",
+      "name": "Kona",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Korg",
+      "name": "Korg",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "L.R. Baggs",
+      "name": "L.R. Baggs",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "La Bella",
+      "name": "La Bella",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "LAG",
+      "name": "LAG",
+      "pages": [
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Laney",
+      "name": "Laney",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Legator",
+      "name": "Legator",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Lehan Lab",
+      "name": "Lehan Lab",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Leho",
+      "name": "Leho",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Levy's",
+      "name": "Levy's",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Line6",
+      "name": "Line6",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "LM Products",
+      "name": "LM Products",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Lock-IT",
+      "name": "Lock-IT",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "LOG",
+      "name": "LOG",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Logmall",
+      "name": "Logmall",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Loxx",
+      "name": "Loxx",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "LTD",
+      "name": "LTD",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "엘티디",
+      "brandId": null
+    },
+    {
+      "raw": "Luau",
+      "name": "Luau",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Luna Guitars",
+      "name": "Luna Guitars",
+      "pages": [
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "LUTE HOLE",
+      "name": "LUTE HOLE",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "LUXE",
+      "name": "LUXE",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Macks Earplugs",
+      "name": "Macks Earplugs",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Mark James",
+      "name": "Mark James",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "MarkBass",
+      "name": "MarkBass",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Marshall",
+      "name": "Marshall",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Martin",
+      "name": "Martin",
+      "pages": [
+        "어쿠스틱기타",
+        "클래식기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "마틴",
+      "brandId": null
+    },
+    {
+      "raw": "Marue",
+      "name": "Marue",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Marvel",
+      "name": "Marvel",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Maton",
+      "name": "Maton",
+      "pages": [
+        "어쿠스틱기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Maxon",
+      "name": "Maxon",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Mesa Boogie",
+      "name": "Mesa Boogie",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "MI Audio",
+      "name": "MI Audio",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Michael Kelly",
+      "name": "Michael Kelly",
+      "pages": [
+        "일렉기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "ModeGear",
+      "name": "ModeGear",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Mogami",
+      "name": "Mogami",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Mono",
+      "name": "Mono",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Monolith",
+      "name": "Monolith",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Monster Cable",
+      "name": "Monster Cable",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Mooer",
+      "name": "Mooer",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Mooer Audio",
+      "name": "Mooer Audio",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Moollon",
+      "name": "Moollon",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "MOORADIAN",
+      "name": "MOORADIAN",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Music Nomad",
+      "name": "Music Nomad",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Music Sales",
+      "name": "Music Sales",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "book",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Musicians Institute Press",
+      "name": "Musicians Institute Press",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "book",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Musicman",
+      "name": "Musicman",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "뮤직맨",
+      "brandId": null
+    },
+    {
+      "raw": "MusicomLab",
+      "name": "MusicomLab",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Muztek",
+      "name": "Muztek",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Nature",
+      "name": "Nature",
+      "pages": [
+        "어쿠스틱기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "NoahsArk",
+      "name": "NoahsArk",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Norman",
+      "name": "Norman",
+      "pages": [
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "NUX",
+      "name": "NUX",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Oasis",
+      "name": "Oasis",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Ogre",
+      "name": "Ogre",
+      "pages": [
+        "일렉기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Olympia",
+      "name": "Olympia",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Option Knob",
+      "name": "Option Knob",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Orange",
+      "name": "Orange",
+      "pages": [
+        "일렉기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Orangewood",
+      "name": "Orangewood",
+      "pages": [
+        "어쿠스틱기타",
+        "클래식기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Paratuss",
+      "name": "Paratuss",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Parker Guitar",
+      "name": "Parker Guitar",
+      "pages": [
+        "일렉기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Parkwood",
+      "name": "Parkwood",
+      "pages": [
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Pedaltrain",
+      "name": "Pedaltrain",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Peerless",
+      "name": "Peerless",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "피어리스",
+      "brandId": null
+    },
+    {
+      "raw": "Perez",
+      "name": "Perez",
+      "pages": [
+        "클래식기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Phil Jones",
+      "name": "Phil Jones",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Pickboy",
+      "name": "Pickboy",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Pickworld",
+      "name": "Pickworld",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Pigtronix",
+      "name": "Pigtronix",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Plug music",
+      "name": "Plug music",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "PMT",
+      "name": "PMT",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Pro Rock Gear",
+      "name": "Pro Rock Gear",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Proco",
+      "name": "Proco",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "PRS",
+      "name": "PRS",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "피알에스",
+      "brandId": "prs"
+    },
+    {
+      "raw": "PRS se",
+      "name": "PRS",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "제품군 구분. 별도 브랜드가 아님",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "피알에스",
+      "brandId": "prs"
+    },
+    {
+      "raw": "Pukanala",
+      "name": "Pukanala",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Pykmax",
+      "name": "Pykmax",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Pyramid",
+      "name": "Pyramid",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Ralph Hollander",
+      "name": "Ralph Hollander",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Random House",
+      "name": "Random House",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "book",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "RAP",
+      "name": "RAP",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Raw Vintage",
+      "name": "Raw Vintage",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "RDM Enterprises",
+      "name": "RDM Enterprises",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Real Case",
+      "name": "Real Case",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "RED",
+      "name": "RED",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Reedoox",
+      "name": "Reedoox",
+      "pages": [
+        "일렉기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Reunion Blues",
+      "name": "Reunion Blues",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Reverend",
+      "name": "Reverend",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Ritter",
+      "name": "Ritter",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Road Rage ProGear",
+      "name": "Road Rage ProGear",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Roland",
+      "name": "Roland",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Roto Sound",
+      "name": "Roto Sound",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Rotus",
+      "name": "Rotus",
+      "pages": [
+        "어쿠스틱기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Roxy",
+      "name": "Roxy",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Rubber Lock",
+      "name": "Rubber Lock",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "S by Solar",
+      "name": "S by Solar",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "S.I.T",
+      "name": "S.I.T",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "strings",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Sadowsky",
+      "name": "Sadowsky",
+      "pages": [
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "bass",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Samick",
+      "name": "Samick",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "삼익",
+      "brandId": null
+    },
+    {
+      "raw": "Schaller",
+      "name": "Schaller",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Schecter",
+      "name": "Schecter",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "쉑터",
+      "brandId": null
+    },
+    {
+      "raw": "Sean",
+      "name": "Sean",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Seek",
+      "name": "Seek",
+      "pages": [
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "bass",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Seymour Duncan",
+      "name": "Seymour Duncan",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "ShineGuitar Custom",
+      "name": "ShineGuitar Custom",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Shubb",
+      "name": "Shubb",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Shur",
+      "name": "Shur",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Sigma Guitar",
+      "name": "Sigma Guitar",
+      "pages": [
+        "클래식기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "SIRE",
+      "name": "Sire",
+      "pages": [
+        "어쿠스틱기타"
+      ],
+      "note": "대소문자만 다름",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "사이어",
+      "brandId": null
+    },
+    {
+      "raw": "Sire",
+      "name": "Sire",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "사이어",
+      "brandId": null
+    },
+    {
+      "raw": "SKB",
+      "name": "SKB",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "SNC",
+      "name": "SNC",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "SONIC RESEARCH",
+      "name": "SONIC RESEARCH",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Spear",
+      "name": "Spear",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "SPECTOR",
+      "name": "SPECTOR",
+      "pages": [
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "bass",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Sperzel",
+      "name": "Sperzel",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Sprague",
+      "name": "Sprague",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Squier",
+      "name": "Squier",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "스콰이어",
+      "brandId": null
+    },
+    {
+      "raw": "SRMUSIC",
+      "name": "SRMUSIC",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "SSAudio",
+      "name": "SSAudio",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Steady",
+      "name": "Steady",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Sterling",
+      "name": "Sterling",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "Musicman과의 관계를 확인하지 않아 합치지 않음",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Strandberg",
+      "name": "Strandberg",
+      "pages": [
+        "일렉기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "스트랜드버그",
+      "brandId": null
+    },
+    {
+      "raw": "Strap Graphics",
+      "name": "Strap Graphics",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "STRATTOOS",
+      "name": "STRATTOOS",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "String Swing",
+      "name": "String Swing",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "accessory",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Strymon",
+      "name": "Strymon",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Sun499",
+      "name": "Sun499",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Swing",
+      "name": "Swing",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "클래식기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "SwitchCraft",
+      "name": "SwitchCraft",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "parts",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "SWR",
+      "name": "SWR",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "T Rex",
+      "name": "T Rex",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Takamine",
+      "name": "Takamine",
+      "pages": [
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "타카미네",
+      "brandId": null
+    },
+    {
+      "raw": "Tatchi",
+      "name": "Tatchi",
+      "pages": [
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "bass",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Taylor",
+      "name": "Taylor",
+      "pages": [
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "테일러",
+      "brandId": null
+    },
+    {
+      "raw": "TC Electronics",
+      "name": "TC Electronics",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Tech21",
+      "name": "Tech21",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Tesla",
+      "name": "Tesla",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Tokai",
+      "name": "Tokai",
+      "pages": [
+        "일렉기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "TOMO",
+      "name": "TOMO",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Tone Box",
+      "name": "Tone Box",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Tonebone",
+      "name": "Tonebone",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "ToneGear",
+      "name": "ToneGear",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Tornado",
+      "name": "Tornado",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Troll",
+      "name": "Troll",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Tronical",
+      "name": "Tronical",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Tune",
+      "name": "Tune",
+      "pages": [
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "bass",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Twoman",
+      "name": "TwoMan",
+      "pages": [
+        "어쿠스틱기타",
+        "클래식기타",
+        "어쿠스틱 베이스",
+        "브랜드 색인"
+      ],
+      "note": "프리버드 판매 페이지의 표기로 맞춤",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "투맨",
+      "brandId": "twoman"
+    },
+    {
+      "raw": "Ultimate",
+      "name": "Ultimate",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "UNO",
+      "name": "UNO",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Veelah",
+      "name": "Veelah",
+      "pages": [
+        "어쿠스틱기타",
+        "클래식기타"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Vertech",
+      "name": "Vertech",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "VHT",
+      "name": "VHT",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Visual Sound",
+      "name": "Visual Sound",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Volcan",
+      "name": "Volcan",
+      "pages": [
+        "일렉기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Voodoo Lab",
+      "name": "Voodoo Lab",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Vovox",
+      "name": "Vovox",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "VOX",
+      "name": "VOX",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "amp",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Warwick",
+      "name": "Warwick",
+      "pages": [
+        "일렉트릭 베이스"
+      ],
+      "note": "",
+      "kind": "bass",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Wedgie",
+      "name": "Wedgie",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Wildwood",
+      "name": "Wildwood",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Xotech",
+      "name": "Xotech",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Xotic",
+      "name": "Xotic",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Yamaha",
+      "name": "Yamaha",
+      "pages": [
+        "일렉기타",
+        "어쿠스틱기타",
+        "클래식기타",
+        "일렉트릭 베이스",
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "guitar",
+      "kindBy": "원문 분류",
+      "ko": "야마하",
+      "brandId": "yamaha"
+    },
+    {
+      "raw": "Zereth",
+      "name": "Zereth",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Zip",
+      "name": "Zip",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "Zoom",
+      "name": "Zoom",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "effect",
+      "kindBy": "AI 분류, 대조 전",
+      "ko": "",
+      "brandId": null
+    },
+    {
+      "raw": "이에셀컴퍼니",
+      "name": "이에셀컴퍼니",
+      "pages": [
+        "브랜드 색인"
+      ],
+      "note": "",
+      "kind": "unknown",
+      "kindBy": "",
+      "ko": "",
+      "brandId": null
+    }
+  ]
+}

@@ -18,4 +18,6 @@ export function stateOf(key: StateKey, f: Fact, s: Settings, now: number): Shown
   if (!fresh(f.check, s.ttlDays[key], now)) return ask(`${day(f.check.at)} 확인 기록의 기한(${s.ttlDays[key]}일)이 지났습니다`)
   return { sure: true, value: f.value, text: (f.value === 'yes' ? YES : NO)[key], why: `${day(f.check.at)} · ${f.check.by}` }
 }
+/** 할인 시간 안이면 할인가, 아니면 옵션 판매가 */
+export const priceNow = (o: Offer, now: number) => (o.price.deal && now <= time(o.price.deal.until) ? { amount: o.price.deal.amount, deal: true } : { amount: o.price.amount, deal: false })
 export const states = (o: Offer, s: Settings, now: number) => (Object.keys(YES) as StateKey[]).map(key => ({ key, ...stateOf(key, o.states[key], s, now) }))

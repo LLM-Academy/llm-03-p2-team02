@@ -14,23 +14,38 @@ export interface Proof { src: string; quote: string | null; at: string; by: stri
 
 /** 누가 언제 무엇을 보고 확인했는지 */
 export interface Check { at: string; by: string; via: Via; src?: string | null }
-/** seen은 사람이 원문에서 짚어 본 항목과 그때의 값. 값이 바뀌면 대조가 풀린다 */
-export interface Review { by: string; at: string; seen: Record<string, string> }
+/** seen은 사람이 원문에서 짚어 본 항목과 그때의 값. 값이 바뀌면 대조가 풀린다. ticks는 항목마다 짚은 시각, wrong은 원문과 다르다고 적은 내용 */
+export interface Review { by: string; at: string; seen: Record<string, string>; ticks?: Record<string, string>; wrong?: Record<string, string> }
 export interface Fact { value: 'yes' | 'no' | null; check: Check | null }
 
-/** 제조사 사양. 판매 조건은 여기에 넣지 않는다 */
+/** 색 계열. 우리가 찾기 쉽게 나눈 것이고 제조사의 이름이 아니다 */
+export type Hue = 'black' | 'white' | 'red' | 'blue' | 'green' | 'yellow' | 'natural' | 'brown' | 'sunburst'
+/** 브랜드. listing은 어디에 이름이 나오는지일 뿐, 판매나 부산 재고를 뜻하지 않는다 */
+export interface Brand { id: string; name: string; ko: string; note: string; listing: string; check: Check | null; proof: Record<string, Proof>; review: Review | null }
+/** 모델의 색상 옵션 하나. maker는 제조사 색상 목록에 있는지(모르면 null). 판매 여부는 Offer에만 있다 */
+export interface Option { id: string; modelId: string; name: string; code: string | null; hues: Hue[]; maker: 'yes' | 'no' | null; note: string; check: Check | null; proof: Record<string, Proof>; review: Review | null }
+/** 사진 기록. file은 data/photos의 파일 이름이나 data: 주소이고, 허락이 확인되기 전에는 null */
+export interface Photo {
+  id: string; optionId: string; hand: Hand; file: string | null; page: string; author: string; permission: 'allowed' | 'asked' | 'unknown' | 'denied'; license: string | null; licenseUrl: string | null
+  match: Record<'model' | 'color' | 'hand', 'yes' | 'no' | null>; note: string; check: Check | null; proof: Record<string, Proof>; review: Review | null
+}
+/** 제조사 사양. 판매 조건과 색상은 여기에 넣지 않는다 */
 export interface Model {
-  id: string; brand: string; name: string; type: GuitarType; hand: Hand
+  id: string; brandId: string; brand: string; name: string; type: GuitarType; hand: Hand
   shape: 'dreadnought' | 'concert' | 'electric'; pickups: 'SSS' | 'HSS' | 'HH' | null; year: string | null
   spec: { id: string; label: string; value: string }[]; check: Check | null; note: string; review: Review | null; proof: Record<string, Proof>
 }
 export interface Include { name: string; kind: Kind | null; maybe: Kind[] }
 export type StateKey = 'onSale' | 'storeStock' | 'onDisplay' | 'demoReady'
-/** 매장의 판매 조건. 색상, 옵션, 연식이 다르면 따로 둔다 */
+/** 정해진 시간에만 받는 할인가. until이 지나면 쓰지 않는다 */
+export interface Deal { amount: number; until: string }
+/** 매장의 판매 조건. 색상 옵션 하나에 하나씩 두고, 다른 색의 가격과 상태를 옮겨 쓰지 않는다 */
 export interface Offer {
   /** sku와 pageName은 판매 페이지의 상품 번호와 이름. 제조사 모델과 따로 둔다 */
-  id: string; modelId: string; storeId: string; sku: string; pageName: string; proof: Record<string, Proof>; title: string; url: string; color: string; year: string | null; options: string[]; pack: boolean
-  price: { amount: number | null; check: Check | null }; includes: Include[]; note: string; states: Record<StateKey, Fact>
+  id: string; modelId: string; optionId: string; storeId: string; sku: string; barcode: string | null; pageName: string; proof: Record<string, Proof>; title: string; url: string;
+  /** 판매 페이지에 적힌 옵션 이름 그대로 */
+  color: string; year: string | null; options: string[]; pack: boolean
+  price: { amount: number | null; check: Check | null; deal?: Deal | null }; includes: Include[]; note: string; states: Record<StateKey, Fact>
   /** 판매 페이지의 출고 안내. wait는 「판매 중」이어도 재고가 들어온 뒤 보낸다는 뜻 */
   ship: { value: 'now' | 'wait' | null; check: Check | null }; review: Review | null
 }
@@ -48,13 +63,15 @@ export interface Store {
   demo: { text: string | null; check: Check | null }; review: Review | null; proof: Record<string, Proof>
 }
 export interface Settings { version: string; ttlDays: Record<'price' | StateKey | 'ship' | 'storeInfo' | 'service', number>; core: { models: string[]; offers: string[] } }
-export interface Data { models: Model[]; offers: Offer[]; gear: Gear[]; stores: Store[]; settings: Settings }
+export interface Data { brands: Brand[]; models: Model[]; options: Option[]; photos: Photo[]; offers: Offer[]; gear: Gear[]; stores: Store[]; settings: Settings }
 
 export type AreaId = 'east' | 'seomyeon' | 'haeundae' | 'dongnae' | 'west' | 'outside'
 export interface Cond {
   music: string[]; artists: string; liked: Liked[]; play: Play[]; type: GuitarType | 'any'; hand: Hand | null; budget: number | null
   /** buy는 함께 사기로 한 선택 장비 */
   owned: Kind[]; buy: Kind[]; env: Env | null; route: Route; areas: AreaId[]; setup: boolean
+  /** 선호 브랜드와 색 계열. colorOnly면 그 색이 아닌 판매 옵션은 후보에서 뺀다 */
+  brands: string[]; colors: Hue[]; colorOnly: boolean
 }
 /** 손님이 매장에서 듣고 옮겨 적은 비용. 공식 확인이 아니다 */
 export interface Quote { kind: 'setup' | 'other'; label: string; amount: number; by: string; at: string }

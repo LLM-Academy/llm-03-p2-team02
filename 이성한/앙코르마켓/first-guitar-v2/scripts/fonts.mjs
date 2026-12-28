@@ -1,6 +1,6 @@
 // 화면에 쓰는 글자만 담은 글꼴을 src/fonts.css에 넣는다. 인터넷 없이 발표할 때 필요하다.
 import { readFile, readdir, writeFile } from 'node:fs/promises'
-const files = (await readdir('src', { recursive: true })).filter(f => /\.tsx?$/.test(f) && !f.includes('test')).map(f => 'src/' + f).concat((await readdir('data')).map(f => 'data/' + f), 'index.html')
+const files = (await readdir('src', { recursive: true })).filter(f => /\.tsx?$/.test(f) && !f.includes('test')).map(f => 'src/' + f).concat((await readdir('data')).filter(f => f.endsWith('.json')).map(f => 'data/' + f), 'index.html')
 const text = (await Promise.all(files.map(f => readFile(f, 'utf8')))).join('')
 const ko = [...new Set(text)].filter(c => c >= '\u00a0').sort(), asc = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('')
 const parts = [asc]; for (let i = 0; i < ko.length; i += 180) parts.push(ko.slice(i, i + 180).join(''))

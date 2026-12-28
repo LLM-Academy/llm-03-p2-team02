@@ -1,0 +1,512 @@
+[
+  {
+    "id": "pac112jl-bl-commons",
+    "optionId": "yamaha-pac112jl.bl",
+    "hand": "left",
+    "file": "pac112jl-bl.webp",
+    "image": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_Pacifica_112JL.jpg",
+    "author": "Gary J. Wood",
+    "permission": "allowed",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "match": {
+      "model": "yes",
+      "color": "yes",
+      "hand": "yes"
+    },
+    "note": "2007년에 찍은 실물입니다. 지금 파는 제품과 세부가 다를 수 있습니다. 크기를 줄이고 기타 둘레로 잘랐습니다.",
+    "check": {
+      "at": "2026-12-29",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "online",
+      "src": "https://commons.wikimedia.org/wiki/File:Yamaha_Pacifica_112JL.jpg"
+    },
+    "proof": {
+      "permission": {
+        "src": "https://commons.wikimedia.org/wiki/File:Yamaha_Pacifica_112JL.jpg",
+        "quote": "CC BY-SA 2.0, Gary J. Wood",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "model": {
+        "src": "https://commons.wikimedia.org/wiki/File:Yamaha_Pacifica_112JL.jpg",
+        "quote": "Yamaha Pacifica 112JL (PAC112JL)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://commons.wikimedia.org/wiki/File:Yamaha_Pacifica_112JL.jpg",
+        "quote": "사진 설명의 제조사 주소에 pac112j_black. 사진의 몸통도 검정",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "hand": {
+        "src": "https://commons.wikimedia.org/wiki/File:Yamaha_Pacifica_112JL.jpg",
+        "quote": "분류: Left-handed guitars",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "cort-ad810-op-maker",
+    "optionId": "cort-ad810.op",
+    "hand": "right",
+    "file": null,
+    "image": null,
+    "page": "https://www.cortguitars.com/dp/standard-ad810/",
+    "author": "Cort",
+    "permission": "unknown",
+    "license": null,
+    "licenseUrl": null,
+    "match": {
+      "model": "yes",
+      "color": "yes",
+      "hand": "yes"
+    },
+    "note": "제조사 페이지의 색상별 사진 위치입니다. 사용 허락을 받지 않아 파일을 넣지 않았습니다.",
+    "check": {
+      "at": "2026-12-29",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://www.cortguitars.com/dp/standard-ad810/"
+    },
+    "proof": {
+      "permission": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "model": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": "제품 페이지의 색상별 사진",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": "Open Pore",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "hand": {
+        "src": "https://www.cortguitars.com/dp/standard-ad810/",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "cort-af510-op-maker",
+    "optionId": "cort-af510.op",
+    "hand": "right",
+    "file": null,
+    "image": null,
+    "page": "https://www.cortguitars.com/dp/standard-af510/",
+    "author": "Cort",
+    "permission": "unknown",
+    "license": null,
+    "licenseUrl": null,
+    "match": {
+      "model": "yes",
+      "color": "yes",
+      "hand": "yes"
+    },
+    "note": "제조사 페이지의 색상별 사진 위치입니다. 사용 허락을 받지 않아 파일을 넣지 않았습니다.",
+    "check": {
+      "at": "2026-12-29",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://www.cortguitars.com/dp/standard-af510/"
+    },
+    "proof": {
+      "permission": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "model": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": "제품 페이지의 색상별 사진",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": "Open Pore",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "hand": {
+        "src": "https://www.cortguitars.com/dp/standard-af510/",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "cort-x100-opbc-maker",
+    "optionId": "cort-x100.opbc",
+    "hand": "right",
+    "file": null,
+    "image": null,
+    "page": "https://www.cortguitars.com/dp/x100/",
+    "author": "Cort",
+    "permission": "unknown",
+    "license": null,
+    "licenseUrl": null,
+    "match": {
+      "model": "yes",
+      "color": "yes",
+      "hand": "yes"
+    },
+    "note": "제조사 페이지의 색상별 사진 위치입니다. 사용 허락을 받지 않아 파일을 넣지 않았습니다.",
+    "check": {
+      "at": "2026-12-29",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://www.cortguitars.com/dp/x100/"
+    },
+    "proof": {
+      "permission": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "model": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "제품 페이지의 색상별 사진",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "Open Pore Black Cherry",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "hand": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "cort-x100-opbk-maker",
+    "optionId": "cort-x100.opbk",
+    "hand": "right",
+    "file": null,
+    "image": null,
+    "page": "https://www.cortguitars.com/dp/x100/",
+    "author": "Cort",
+    "permission": "unknown",
+    "license": null,
+    "licenseUrl": null,
+    "match": {
+      "model": "yes",
+      "color": "yes",
+      "hand": "yes"
+    },
+    "note": "제조사 페이지의 색상별 사진 위치입니다. 사용 허락을 받지 않아 파일을 넣지 않았습니다.",
+    "check": {
+      "at": "2026-12-29",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://www.cortguitars.com/dp/x100/"
+    },
+    "proof": {
+      "permission": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "model": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "제품 페이지의 색상별 사진",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": "Open Pore Black",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "hand": {
+        "src": "https://www.cortguitars.com/dp/x100/",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "yamaha-pac112j-lpb-maker",
+    "optionId": "yamaha-pac112j.lpb",
+    "hand": "right",
+    "file": null,
+    "image": null,
+    "page": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+    "author": "Yamaha",
+    "permission": "unknown",
+    "license": null,
+    "licenseUrl": null,
+    "match": {
+      "model": "yes",
+      "color": "yes",
+      "hand": "yes"
+    },
+    "note": "제조사 페이지의 색상별 사진 위치입니다. 사용 허락을 받지 않아 파일을 넣지 않았습니다.",
+    "check": {
+      "at": "2026-12-29",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html"
+    },
+    "proof": {
+      "permission": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "model": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": "제품 페이지의 색상별 사진",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": "Lake Placid Blue",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "hand": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "yamaha-pac112j-ovs-maker",
+    "optionId": "yamaha-pac112j.ovs",
+    "hand": "right",
+    "file": null,
+    "image": null,
+    "page": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+    "author": "Yamaha",
+    "permission": "unknown",
+    "license": null,
+    "licenseUrl": null,
+    "match": {
+      "model": "yes",
+      "color": "yes",
+      "hand": "yes"
+    },
+    "note": "제조사 페이지의 색상별 사진 위치입니다. 사용 허락을 받지 않아 파일을 넣지 않았습니다.",
+    "check": {
+      "at": "2026-12-29",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html"
+    },
+    "proof": {
+      "permission": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "model": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": "제품 페이지의 색상별 사진",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": "Old Violin Sunburst",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "hand": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "yamaha-pac112j-yns-maker",
+    "optionId": "yamaha-pac112j.yns",
+    "hand": "right",
+    "file": null,
+    "image": null,
+    "page": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+    "author": "Yamaha",
+    "permission": "unknown",
+    "license": null,
+    "licenseUrl": null,
+    "match": {
+      "model": "yes",
+      "color": "yes",
+      "hand": "yes"
+    },
+    "note": "제조사 페이지의 색상별 사진 위치입니다. 사용 허락을 받지 않아 파일을 넣지 않았습니다.",
+    "check": {
+      "at": "2026-12-29",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html"
+    },
+    "proof": {
+      "permission": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "model": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": "제품 페이지의 색상별 사진",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": "Yellow Natural Satin",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "hand": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "yamaha-pac112j-bl-maker",
+    "optionId": "yamaha-pac112j.bl",
+    "hand": "right",
+    "file": null,
+    "image": null,
+    "page": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+    "author": "Yamaha",
+    "permission": "unknown",
+    "license": null,
+    "licenseUrl": null,
+    "match": {
+      "model": "yes",
+      "color": "yes",
+      "hand": "yes"
+    },
+    "note": "제조사 페이지의 색상별 사진 위치입니다. 사용 허락을 받지 않아 파일을 넣지 않았습니다.",
+    "check": {
+      "at": "2026-12-29",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html"
+    },
+    "proof": {
+      "permission": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "model": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": "제품 페이지의 색상별 사진",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": "Black",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "hand": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "yamaha-pac112j-rm-maker",
+    "optionId": "yamaha-pac112j.rm",
+    "hand": "right",
+    "file": null,
+    "image": null,
+    "page": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+    "author": "Yamaha",
+    "permission": "unknown",
+    "license": null,
+    "licenseUrl": null,
+    "match": {
+      "model": "yes",
+      "color": "yes",
+      "hand": "yes"
+    },
+    "note": "제조사 페이지의 색상별 사진 위치입니다. 사용 허락을 받지 않아 파일을 넣지 않았습니다.",
+    "check": {
+      "at": "2026-12-29",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "maker",
+      "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html"
+    },
+    "proof": {
+      "permission": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "model": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": "제품 페이지의 색상별 사진",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": "Red Metallic",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "hand": {
+        "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/lineup.html",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  }
+]

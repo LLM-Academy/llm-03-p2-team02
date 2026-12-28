@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Cond, Data } from '../types.ts'
-import { Fail, WHY, ask, type Server } from '../api.ts'
+import { Fail, WHY, ask, packed, type Server } from '../api.ts'
 import { parseMoney } from '../logic/money.ts'
 import { clashes } from '../logic/clash.ts'
-import { storesIn, wanted } from '../logic/pick.ts'
-import { AREA, ENV, HAND, KIND, LIKED, PLAY, ROUTE, TYPE, won } from '../logic/words.ts'
+import { brandsWith, brandsWithout, storesIn, wanted } from '../logic/pick.ts'
+import { AREA, ENV, HAND, HUE, KIND, LIKED, PLAY, ROUTE, TYPE, won } from '../logic/words.ts'
 import type { Draft, DraftKey, Fix, Session } from '../saved.ts'
 import { Page, Sheet, Wait } from '../bits.tsx'
 import { Budget, PARTS, Part } from './Input.tsx'
 
 type Row = { key: string; field: DraftKey; label: string; to: string; apply: Partial<Cond> }
 /** AI 초안 가운데 손님이 고른 것과 다른 것만 제안으로 보여 준다 */
+const names = (ids: string[]) => ids.map(i => packed.brands.find(b => b.id === i)?.name ?? i).join(', ')
 export function rows(s: Session): Row[] {
   const d = s.asked?.draft, c = s.cond, out: Row[] = []; if (!d) return out
   const m = d.budgetQuote ? parseMoney(d.budgetQuote) : null
@@ -23,9 +24,12 @@ export function rows(s: Session): Row[] {
   const own = d.owned.filter(k => !c.owned.includes(k)); if (own.length) out.push({ key: '보유', field: 'owned', label: '이미 가진 것 추가', to: own.map(k => KIND[k]).join(', '), apply: { owned: [...c.owned, ...own] } })
   const liked = d.liked.filter(k => !c.liked.includes(k)); if (liked.length) out.push({ key: '좋아하는 점', field: 'liked', label: '그 음악에서 좋아하는 점 추가', to: liked.map(k => LIKED[k]).join(', '), apply: { liked: [...c.liked, ...liked] } })
   const areas = (d.areas ?? []).filter(a => !c.areas.includes(a)); if (areas.length) out.push({ key: '권역', field: 'areas', label: '갈 수 있는 곳 추가', to: areas.map(a => AREA[a]).join(' / '), apply: { areas: [...c.areas, ...areas] } })
+  const brands = (d.brands ?? []).filter(b => !c.brands.includes(b)); if (brands.length) out.push({ key: '브랜드', field: 'brands', label: '좋아하는 브랜드 추가', to: names(brands), apply: { brands: [...c.brands, ...brands] } })
+  const colors = (d.colors ?? []).filter(h => !c.colors.includes(h)); if (colors.length) out.push({ key: '색', field: 'colors', label: '좋아하는 색 추가', to: colors.map(h => HUE[h]).join(', '), apply: { colors: [...c.colors, ...colors] } })
+  if (d.colorRule === 'only' && !c.colorOnly && c.colors.length) out.push({ key: '색 조건', field: 'colorRule', label: '색을 꼭 지킬지', to: '이 색만 보기', apply: { colorOnly: true } })
   return out.filter(r => !s.skip?.includes(r.key + ':' + r.to))
 }
-const SAY: { [K in DraftKey]: (d: Draft) => string } = { type: d => (d.type ? TYPE[d.type] : ''), hand: d => (d.hand ? HAND[d.hand] : ''), play: d => d.play.map(p => PLAY[p]).join(', '), env: d => (d.env ? ENV[d.env] : ''), route: d => (d.route ? ROUTE[d.route] : ''), owned: d => d.owned.map(k => KIND[k]).join(', '), areas: d => (d.areas ?? []).map(a => AREA[a]).join(' / '), budgetQuote: d => d.budgetQuote ?? '', liked: d => d.liked.map(k => LIKED[k]).join(', ') }
+const SAY: { [K in DraftKey]: (d: Draft) => string } = { type: d => (d.type ? TYPE[d.type] : ''), hand: d => (d.hand ? HAND[d.hand] : ''), play: d => d.play.map(p => PLAY[p]).join(', '), env: d => (d.env ? ENV[d.env] : ''), route: d => (d.route ? ROUTE[d.route] : ''), owned: d => d.owned.map(k => KIND[k]).join(', '), areas: d => (d.areas ?? []).map(a => AREA[a]).join(' / '), brands: d => names(d.brands ?? []), colors: d => (d.colors ?? []).map(h => HUE[h]).join(', '), colorRule: d => (d.colorRule === 'only' ? '이 색만 보기' : d.colorRule === 'prefer' ? '다른 색도 보기' : ''), budgetQuote: d => d.budgetQuote ?? '', liked: d => d.liked.map(k => LIKED[k]).join(', ') }
 export function Confirm({ s, put, data, server, done }: { s: Session; put: (x: Partial<Session>) => void; data: Data; server: Server | null; done: () => void }) {
   const [busy, setBusy] = useState(false), [err, setErr] = useState<string | null>(null), [reply, setReply] = useState<Record<string, string>>({}), [wrong, setWrong] = useState<string | null>(null), [say, setSay] = useState(''), stop = useRef<AbortController | null>(null), [open, setOpen] = useState<number | null>(null), c = s.cond, set = (x: Partial<Cond>) => put({ cond: { ...c, ...x } })
   const run = async (answers: Session['answers'], fixes: Fix[] = s.fixes ?? []) => {
@@ -47,10 +51,11 @@ export function Confirm({ s, put, data, server, done }: { s: Session; put: (x: P
         {wrong === r.key && <div className="stack full"><label className="field full">어떻게 고칠까요?<small>AI가 이 말을 읽고 다시 정리합니다.</small><input type="text" maxLength={200} value={say} onChange={e => setSay(e.target.value)} /></label><div className="row"><button type="button" className="btn" disabled={!say.trim()} onClick={() => void run(s.answers, [...(s.fixes ?? []), { field: r.field, label: r.label.replace(' 추가', ''), was: r.to, say: say.trim() }])}>고쳐서 다시 정리하기</button><button type="button" className="btn line" onClick={() => { put({ skip: [...(s.skip ?? []), r.key + ':' + r.to] }); setWrong(null) }}>이 항목은 빼기</button></div></div>}</li>)}</ul>}
       {(s.fixes ?? []).some(f => f.now) && <div className="note fixed"><b>고쳐 주신 것</b><ul className="why">{s.fixes!.filter(f => f.now).map((f, i) => <li key={i}>{f.label}: {f.was} → {f.now}<small>「{f.say}」</small></li>)}</ul></div>}
       {qm && !qm.ok && !c.budget && <p className="bad">적어 주신 「{s.asked.draft.budgetQuote}」은 단위나 범위가 분명하지 않습니다. 아래 총예산에 다시 적어 주세요.</p>}
-      {qs.length > 0 && <div className="stack full">{qs.map(q => <label key={q.ask} className="field full">{q.kind !== 'missing' && <em className="tag">{q.kind === 'conflict' ? '서로 안 맞는 조건' : '좋아하는 점 확인'}</em>}{q.ask}<small>{q.why}</small><input type="text" maxLength={300} value={reply[q.ask] ?? ''} onChange={e => setReply({ ...reply, [q.ask]: e.target.value })} /></label>)}
+      {qs.length > 0 && <div className="stack full">{qs.map(q => <label key={q.ask} className="field full">{q.kind !== 'missing' && <em className="tag">{{ conflict: '서로 안 맞는 조건', artist: '좋아하는 점 확인', vague: '표현 확인' }[q.kind]}</em>}{q.ask}<small>{q.why}</small><input type="text" maxLength={300} value={reply[q.ask] ?? ''} onChange={e => setReply({ ...reply, [q.ask]: e.target.value })} /></label>)}
         <button type="button" className="btn line" disabled={!Object.values(reply).some(v => v.trim())} onClick={() => void run([...s.answers, ...qs.filter(q => reply[q.ask]?.trim()).map(q => ({ ask: q.ask, answer: reply[q.ask]! }))])}>답을 넣어 다시 정리하기</button></div>}</section>}
     {clashes(c).map(x => <div key={x.text} className="note warn clash"><b>조건이 서로 안 맞을 수 있습니다</b><p>{x.text}</p><button type="button" className="btn line" onClick={() => setOpen(x.part)}>이 조건 고치기</button></div>)}
     {c.artists.trim() && !c.liked.length && !qs.some(q => q.kind === 'artist') && <div className="note"><b>「{c.artists.trim()}」의 무엇이 좋으세요?</b><p>이름만으로는 기타를 고르지 않습니다. 소리, 연주하는 방식, 생김새 가운데 알려 주시면 매장에 그대로 전합니다.</p><button type="button" className="btn line" onClick={() => setOpen(0)}>고르기</button></div>}
+    {brandsWithout(data, s.text + ' ' + s.answers.map(a => a.answer).join(' ')).map(b => <div key={b.id} className="note"><b>후보로 나오지 않는 브랜드: {b.ko} {b.name}</b><p>이 브랜드의 모델 자료를 아직 등록하지 않았습니다. 지금 비교할 수 있는 브랜드는 {brandsWith(data).map(x => x.name).join(', ')}입니다.</p></div>)}
     <dl className="spec lines">
       <Line n={0} label="음악">{[...c.music, c.artists.trim() && c.artists.trim() + (c.liked.length ? `의 ${c.liked.map(l => LIKED[l]).join(', ')}` : '')].filter(Boolean).join(', ') || '비워 둠'}</Line>
       <Line n={0} label="연주">{wanted(c).map(p => PLAY[p]).join(', ') || '비워 둠'}{guessed && <p className="hint">고른 음악에서 짐작했습니다. 다르면 고쳐 주세요.</p>}</Line>
@@ -58,6 +63,8 @@ export function Confirm({ s, put, data, server, done }: { s: Session; put: (x: P
       <Line n={1} label="가진 것">{c.owned.map(k => KIND[k]).join(', ') || '없음'}</Line>
       <Line n={1} label="함께 살 것">{c.buy.filter(k => !c.owned.includes(k)).map(k => KIND[k]).join(', ') || '고르지 않음'}</Line>
       <Line n={2} label="기타">{TYPE[c.type]}, {c.hand ? HAND[c.hand] : '방향은 상담'}</Line>
+      <Line n={2} label="색">{c.colors.length ? `${c.colors.map(h => HUE[h]).join(', ')}${c.colorOnly ? '만 보기' : ' 좋아함, 다른 색도 보기'}` : '정하지 않음'}</Line>
+      <Line n={2} label="브랜드">{c.brands.length ? `${names(c.brands)} 먼저` : '정하지 않음'}</Line>
       <Line n={3} label="연습">{c.env ? ENV[c.env] : '비워 둠'}{c.type !== 'acoustic' && <>, 일렉이면 {ROUTE[c.route]}</>}</Line>
       <Line n={3} label="갈 수 있는 곳">{c.areas.map(a => AREA[a]).join(' / ') || '정하지 않음'}</Line>
     </dl>

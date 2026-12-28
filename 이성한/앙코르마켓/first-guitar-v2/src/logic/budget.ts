@@ -1,6 +1,6 @@
 import type { Cond, Data, Gear, Kind, Model, Offer, Quote } from '../types.ts'
 import { reviewed } from './review.ts'
-import { fresh } from './state.ts'
+import { fresh, priceNow } from './state.ts'
 import { KIND, won } from './words.ts'
 
 /** option은 사기로 하지 않은 선택 장비. 값은 upTo에만 두고 소계에 넣지 않는다 */
@@ -25,8 +25,8 @@ export function advice(k: Kind, c: Cond): string {
 export function bill(o: Offer, m: Model, c: Cond, d: Data, now: number, quotes: Quote[] = []): Bill {
   const lines: Line[] = [], options: Line[] = [], pending: Pending[] = [], used: Gear[] = [], ttl = d.settings.ttlDays
   const priced = (p: Offer['price']) => (p.amount !== null && p.amount > 0 && fresh(p.check, ttl.price, now) ? p.amount : null)
-  const body = priced(o.price), past = o.price.amount
-  lines.push({ key: 'body', label: o.pack ? '기타 패키지 (온라인가)' : '기타 본체 (온라인가)', detail: `${m.brand} ${o.title}`, state: body === null ? 'ask' : 'add', amount: body ?? 0 })
+  const at = priceNow(o, now), body = priced({ ...o.price, amount: at.amount }), past = o.price.amount, color = d.options.find(x => x.id === o.optionId)
+  lines.push({ key: 'body', label: o.pack ? '기타 패키지 (온라인가)' : '기타 본체 (온라인가)', detail: `${m.brand} ${o.title}, ${color?.name ?? o.color}${at.deal ? `. 할인가이며 ${new Date(o.price.deal!.until).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: 'numeric' })}까지. 그 뒤에는 ${won(o.price.amount!)}` : ''}`, state: body === null ? 'ask' : 'add', amount: body ?? 0 })
   if (body === null) pending.push({ key: 'body', label: '기타 가격', detail: past ? `지난 확인값 ${won(past)}, 기한이 지나 다시 확인` : '확인한 가격이 없음', upTo: null })
   const must = needs(m, c), twice: string[] = []
   for (const k of [...must, ...EXTRAS]) {
@@ -39,6 +39,7 @@ export function bill(o: Offer, m: Model, c: Cond, d: Data, now: number, quotes: 
     else if (p === null) { row('ask', '확인한 가격이 없음'); pending.push({ key: k, label: KIND[k], detail: g?.price.amount ? `지난 확인값 ${won(g.price.amount)}, 기한이 지남` : '확인한 가격이 없음', upTo: null }) }
     else { row('add', g!.name, p); used.push(g!) }
   }
+  if (at.deal && o.price.amount) pending.push({ key: 'deal', label: '할인 시간', detail: `할인이 끝나면 ${won(o.price.amount - at.amount!)} 더 듦`, upTo: null })
   for (const i of o.includes) if (i.kind && c.owned.includes(i.kind)) twice.push(KIND[i.kind])
   if (m.type === 'electric' && c.route === 'store') pending.push({ key: 'route', label: '소리를 듣는 장비', detail: '연습 경로를 정하면 비용이 더해짐', upTo: null })
   if (c.setup) {
@@ -50,7 +51,7 @@ export function bill(o: Offer, m: Model, c: Cond, d: Data, now: number, quotes: 
       lines.push({ key: 'setup', label: '셋업', detail: from, state: 'ask', amount: 0 }); pending.push({ key: 'setup', label: '셋업 비용', detail: from, upTo: null })
     }
   }
-  if (!reviewed('models', m) || !reviewed('offers', o) || used.some(g => !reviewed('gear', g))) pending.push({ key: 'review', label: '자료 대조', detail: '팀이 아직 원문과 대조하지 않은 값이 있음', upTo: null })
+  if (!reviewed('models', m) || !reviewed('offers', o) || !color || !reviewed('options', color) || used.some(g => !reviewed('gear', g))) pending.push({ key: 'review', label: '자료 대조', detail: '팀이 아직 원문과 대조하지 않은 값이 있음', upTo: null })
   if (quotes.length) pending.push({ key: 'told', label: '사용자 전달 비용', detail: '손님이 옮겨 적은 값이라 매장의 공식 확인이 아님', upTo: null })
   const known = lines.reduce((s, l) => s + l.amount, 0), told = quotes.reduce((s, q) => s + q.amount, 0), cap = c.budget ?? 0
   return { lines, options, known, told, optional: options.reduce((s, l) => s + (l.upTo ?? 0), 0), pending, twice, cap, left: cap - known, status: known > cap ? 'over' : pending.length ? 'pending' : 'within', gear: used.map(g => g.id) }

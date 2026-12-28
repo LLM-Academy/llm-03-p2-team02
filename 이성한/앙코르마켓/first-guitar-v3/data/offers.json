@@ -1,0 +1,3250 @@
+[
+  {
+    "id": "fb-31787",
+    "modelId": "cort-ad810",
+    "optionId": "cort-ad810.op",
+    "storeId": "freebud-busan",
+    "sku": "31787",
+    "barcode": "8801380402222",
+    "pageName": "콜트기타 Cort 통기타 AD810 오픈포",
+    "title": "AD810 오픈포",
+    "url": "https://www.freebud.co.kr/products/31787",
+    "color": "AD810 OP",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 179000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/31787"
+      },
+      "deal": {
+        "amount": 148750,
+        "until": "2026-12-29T09:00:00+09:00"
+      }
+    },
+    "includes": [
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag"
+        ]
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "yes",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/31787"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "now",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/31787"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/31787",
+        "quote": "콜트기타 Cort 통기타 AD810 오픈포",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/31787",
+        "quote": "옵션 「AD810 OP」 (바코드 8801380402222) 판매가 179,000원, 타임딜 148,750원 (2026-12-29T09:00:00+09:00까지)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/31787",
+        "quote": "옵션 「AD810 OP」 (바코드 8801380402222)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/31787",
+        "quote": "증정품: Newtone 접이식 기타스탠드 J40E / A형 접이식 기타거치대, Beyond 통기타 악세서리 패키지, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/31787",
+        "quote": "옵션 「AD810 OP」 (바코드 8801380402222) 선택 가능",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/31787",
+        "quote": "평일 15시 이전 당일 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-48121",
+    "modelId": "cort-ad810",
+    "optionId": "cort-ad810.op",
+    "storeId": "freebud-busan",
+    "sku": "48121",
+    "barcode": "8801380402222",
+    "pageName": "통기타 시작을 위한 가성비 풀패키지!! 콜트기타 Cort 통기타 AD810 오픈포",
+    "title": "AD810 오픈포 풀패키지",
+    "url": "https://www.freebud.co.kr/products/48121",
+    "color": "AD810 OP",
+    "year": null,
+    "options": [],
+    "pack": true,
+    "price": {
+      "amount": 203000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/48121"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "입문 교재",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag"
+        ]
+      },
+      {
+        "name": "외 4종(이름 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag"
+        ]
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "yes",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/48121"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "now",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/48121"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/48121",
+        "quote": "통기타 시작을 위한 가성비 풀패키지!! 콜트기타 Cort 통기타 AD810 오픈포",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/48121",
+        "quote": "옵션 「AD810 OP」 (바코드 8801380402222) 판매가 203,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/48121",
+        "quote": "옵션 「AD810 OP」 (바코드 8801380402222)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/48121",
+        "quote": "증정품: 타짜 통기타입문 (DVD포함), Beyond 통기타 악세서리 패키지, 외 4종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/48121",
+        "quote": "옵션 「AD810 OP」 (바코드 8801380402222) 선택 가능",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/48121",
+        "quote": "평일 15시 이전 당일 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-31809",
+    "modelId": "cort-af510",
+    "optionId": "cort-af510.op",
+    "storeId": "freebud-busan",
+    "sku": "31809",
+    "barcode": "8801380402550",
+    "pageName": "콜트기타 Cort 통기타 AF510 OP오픈포",
+    "title": "AF510 오픈포",
+    "url": "https://www.freebud.co.kr/products/31809",
+    "color": "AF510 OP",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 179000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/31809"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag"
+        ]
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "yes",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/31809"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "now",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/31809"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/31809",
+        "quote": "콜트기타 Cort 통기타 AF510 OP오픈포",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/31809",
+        "quote": "옵션 「AF510 OP」 (바코드 8801380402550) 판매가 179,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/31809",
+        "quote": "옵션 「AF510 OP」 (바코드 8801380402550)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/31809",
+        "quote": "증정품: Newtone 접이식 기타스탠드 J40E / A형 접이식 기타거치대, Beyond 통기타 악세서리 패키지, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/31809",
+        "quote": "옵션 「AF510 OP」 (바코드 8801380402550) 선택 가능",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/31809",
+        "quote": "평일 15시 이전 당일 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-52265-01",
+    "modelId": "yamaha-f310",
+    "optionId": "yamaha-f310.nat",
+    "storeId": "freebud-busan",
+    "sku": "52265",
+    "barcode": "8801380078960",
+    "pageName": "야마하 Yamaha 통기타 F310 NAT",
+    "title": "F310",
+    "url": "https://www.freebud.co.kr/products/52265",
+    "color": "NAT",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 195000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52265"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag"
+        ]
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/52265"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52265"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "야마하 Yamaha 통기타 F310 NAT",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "옵션 「NAT」 (바코드 8801380078960) 판매가 195,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "옵션 「NAT」 (바코드 8801380078960)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "증정품: Beyond 통기타 악세서리 패키지, Newtone 접이식 기타스탠드 J40E / A형 접이식 기타거치대",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "옵션 「NAT」 (바코드 8801380078960) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-52265-02",
+    "modelId": "yamaha-f310",
+    "optionId": "yamaha-f310.csb",
+    "storeId": "freebud-busan",
+    "sku": "52265",
+    "barcode": "8801380124476",
+    "pageName": "야마하 Yamaha 통기타 F310 NAT",
+    "title": "F310",
+    "url": "https://www.freebud.co.kr/products/52265",
+    "color": "CSB",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 195000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52265"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag"
+        ]
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/52265"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52265"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "야마하 Yamaha 통기타 F310 NAT",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "옵션 「CSB」 (바코드 8801380124476) 판매가 195,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "옵션 「CSB」 (바코드 8801380124476)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "증정품: Beyond 통기타 악세서리 패키지, Newtone 접이식 기타스탠드 J40E / A형 접이식 기타거치대",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "옵션 「CSB」 (바코드 8801380124476) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-52265-03",
+    "modelId": "yamaha-f310",
+    "optionId": "yamaha-f310.tbs",
+    "storeId": "freebud-busan",
+    "sku": "52265",
+    "barcode": "8801380126555",
+    "pageName": "야마하 Yamaha 통기타 F310 NAT",
+    "title": "F310",
+    "url": "https://www.freebud.co.kr/products/52265",
+    "color": "TBS",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 195000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52265"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag"
+        ]
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/52265"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52265"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "야마하 Yamaha 통기타 F310 NAT",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "옵션 「TBS」 (바코드 8801380126555) 판매가 195,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "옵션 「TBS」 (바코드 8801380126555)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "증정품: Beyond 통기타 악세서리 패키지, Newtone 접이식 기타스탠드 J40E / A형 접이식 기타거치대",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "옵션 「TBS」 (바코드 8801380126555) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/52265",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-56502",
+    "modelId": "cort-x100",
+    "optionId": "cort-x100.opbk",
+    "storeId": "freebud-busan",
+    "sku": "56502",
+    "barcode": "8801380684062",
+    "pageName": "Cort 일렉기타 X100 Black OPBK (Open Pore) 콜트 기타",
+    "title": "X100 OPBK",
+    "url": "https://www.freebud.co.kr/products/56502",
+    "color": "기본",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 230000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/56502"
+      },
+      "deal": {
+        "amount": 212500,
+        "until": "2026-12-29T09:00:00+09:00"
+      }
+    },
+    "includes": [
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      }
+    ],
+    "note": "사은품을 받지 않으면 7,000원 할인, 포함된 가방은 제외할 수 없다고 적혀 있습니다. 가방이 들어 있는지 매장에 확인하세요.",
+    "states": {
+      "onSale": {
+        "value": "yes",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/56502"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/56502"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/56502",
+        "quote": "Cort 일렉기타 X100 Black OPBK (Open Pore) 콜트 기타",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/56502",
+        "quote": "옵션 「기본」 (바코드 8801380684062) 판매가 230,000원, 타임딜 212,500원 (2026-12-29T09:00:00+09:00까지)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/56502",
+        "quote": "옵션 「기본」 (바코드 8801380684062)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/56502",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/56502",
+        "quote": "옵션 「기본」 (바코드 8801380684062) 선택 가능",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/56502",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-42380",
+    "modelId": "cort-x100",
+    "optionId": "cort-x100.opbc",
+    "storeId": "freebud-busan",
+    "sku": "42380",
+    "barcode": "8801380535425",
+    "pageName": "Cort 일렉기타 X100 Blackcherry OPBC (Open Pore)",
+    "title": "X100 OPBC",
+    "url": "https://www.freebud.co.kr/products/42380",
+    "color": "OPBC(오픈포블랙체리)",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 230000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/42380"
+      },
+      "deal": {
+        "amount": 212500,
+        "until": "2026-12-29T09:00:00+09:00"
+      }
+    },
+    "includes": [
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      }
+    ],
+    "note": "사은품을 받지 않으면 7,000원 할인, 포함된 가방은 제외할 수 없다고 적혀 있습니다. 가방이 들어 있는지 매장에 확인하세요.",
+    "states": {
+      "onSale": {
+        "value": "yes",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/42380"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "now",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/42380"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/42380",
+        "quote": "Cort 일렉기타 X100 Blackcherry OPBC (Open Pore)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/42380",
+        "quote": "옵션 「OPBC(오픈포블랙체리)」 (바코드 8801380535425) 판매가 230,000원, 타임딜 212,500원 (2026-12-29T09:00:00+09:00까지)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/42380",
+        "quote": "옵션 「OPBC(오픈포블랙체리)」 (바코드 8801380535425)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/42380",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/42380",
+        "quote": "옵션 「OPBC(오픈포블랙체리)」 (바코드 8801380535425) 선택 가능",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/42380",
+        "quote": "평일 15시 이전 당일 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-11719-01",
+    "modelId": "cort-g110",
+    "optionId": "cort-g110.bks-shop",
+    "storeId": "freebud-busan",
+    "sku": "11719",
+    "barcode": "8801380124452",
+    "pageName": "콜트기타 Cort 일렉기타 G110",
+    "title": "G110",
+    "url": "https://www.freebud.co.kr/products/11719",
+    "color": "BKS Black Stain",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 220000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/11719"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "VITOOS Miniplug 헤드폰 앰프(증정품)",
+        "kind": "headphoneAmp",
+        "maybe": []
+      },
+      {
+        "name": "Newtone 헤드폰 LX-114(증정품)",
+        "kind": "headphones",
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/11719"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/11719"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "콜트기타 Cort 일렉기타 G110",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「BKS Black Stain」 (바코드 8801380124452) 판매가 220,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「BKS Black Stain」 (바코드 8801380124452)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "증정품: VITOOS 미니헤드폰앰프 Miniplug, Newtone 헤드폰 LX-114, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「BKS Black Stain」 (바코드 8801380124452) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-11719-02",
+    "modelId": "cort-g110",
+    "optionId": "cort-g110.rds-shop",
+    "storeId": "freebud-busan",
+    "sku": "11719",
+    "barcode": "8801380227108",
+    "pageName": "콜트기타 Cort 일렉기타 G110",
+    "title": "G110",
+    "url": "https://www.freebud.co.kr/products/11719",
+    "color": "RDS",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 220000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/11719"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "VITOOS Miniplug 헤드폰 앰프(증정품)",
+        "kind": "headphoneAmp",
+        "maybe": []
+      },
+      {
+        "name": "Newtone 헤드폰 LX-114(증정품)",
+        "kind": "headphones",
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/11719"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/11719"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "콜트기타 Cort 일렉기타 G110",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「RDS」 (바코드 8801380227108) 판매가 220,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「RDS」 (바코드 8801380227108)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "증정품: VITOOS 미니헤드폰앰프 Miniplug, Newtone 헤드폰 LX-114, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「RDS」 (바코드 8801380227108) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-11719-03",
+    "modelId": "cort-g110",
+    "optionId": "cort-g110.2t-shop",
+    "storeId": "freebud-busan",
+    "sku": "11719",
+    "barcode": "8801380465074",
+    "pageName": "콜트기타 Cort 일렉기타 G110",
+    "title": "G110",
+    "url": "https://www.freebud.co.kr/products/11719",
+    "color": "2Tone Burst(2톤버스트)",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 220000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/11719"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "VITOOS Miniplug 헤드폰 앰프(증정품)",
+        "kind": "headphoneAmp",
+        "maybe": []
+      },
+      {
+        "name": "Newtone 헤드폰 LX-114(증정품)",
+        "kind": "headphones",
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/11719"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/11719"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "콜트기타 Cort 일렉기타 G110",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「2Tone Burst(2톤버스트)」 (바코드 8801380465074) 판매가 220,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「2Tone Burst(2톤버스트)」 (바코드 8801380465074)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "증정품: VITOOS 미니헤드폰앰프 Miniplug, Newtone 헤드폰 LX-114, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「2Tone Burst(2톤버스트)」 (바코드 8801380465074) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-11719-04",
+    "modelId": "cort-g110",
+    "optionId": "cort-g110.bk-shop",
+    "storeId": "freebud-busan",
+    "sku": "11719",
+    "barcode": "8801380563527",
+    "pageName": "콜트기타 Cort 일렉기타 G110",
+    "title": "G110",
+    "url": "https://www.freebud.co.kr/products/11719",
+    "color": "BK Black",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 220000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/11719"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "VITOOS Miniplug 헤드폰 앰프(증정품)",
+        "kind": "headphoneAmp",
+        "maybe": []
+      },
+      {
+        "name": "Newtone 헤드폰 LX-114(증정품)",
+        "kind": "headphones",
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/11719"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/11719"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "콜트기타 Cort 일렉기타 G110",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「BK Black」 (바코드 8801380563527) 판매가 220,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「BK Black」 (바코드 8801380563527)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "증정품: VITOOS 미니헤드폰앰프 Miniplug, Newtone 헤드폰 LX-114, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "옵션 「BK Black」 (바코드 8801380563527) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/11719",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-34342",
+    "modelId": "cort-g100",
+    "optionId": "cort-g100.opb",
+    "storeId": "freebud-busan",
+    "sku": "34342",
+    "barcode": "8801380437279",
+    "pageName": "Cort 일렉기타 G Series G100 OPB",
+    "title": "G100 OPB",
+    "url": "https://www.freebud.co.kr/products/34342",
+    "color": "OPB-BLK",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 179000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/34342"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      }
+    ],
+    "note": "사은품을 받지 않으면 7,000원 할인, 포함된 가방은 제외할 수 없다고 적혀 있습니다. 가방이 들어 있는지 매장에 확인하세요.",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/34342"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/34342"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/34342",
+        "quote": "Cort 일렉기타 G Series G100 OPB",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/34342",
+        "quote": "옵션 「OPB-BLK」 (바코드 8801380437279) 판매가 179,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/34342",
+        "quote": "옵션 「OPB-BLK」 (바코드 8801380437279)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/34342",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/34342",
+        "quote": "옵션 「OPB-BLK」 (바코드 8801380437279) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/34342",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-52866-01",
+    "modelId": "cort-g100",
+    "optionId": "cort-g100.opbc",
+    "storeId": "freebud-busan",
+    "sku": "52866",
+    "barcode": "8801380437293",
+    "pageName": "프리버드 가성비 앰프 풀 패키지! Cort 일렉기타 G Series G100",
+    "title": "G100 앰프 풀 패키지",
+    "url": "https://www.freebud.co.kr/products/52866",
+    "color": "OPBC-Cherry",
+    "year": null,
+    "options": [],
+    "pack": true,
+    "price": {
+      "amount": 238600,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52866"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "앰프(모델명 미확인)",
+        "kind": "amp",
+        "maybe": []
+      },
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "제목에 앰프 포함이라고 적혀 있습니다.",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/52866"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52866"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "프리버드 가성비 앰프 풀 패키지! Cort 일렉기타 G Series G100",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "옵션 「OPBC-Cherry」 (바코드 8801380437293) 판매가 238,600원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "옵션 「OPBC-Cherry」 (바코드 8801380437293)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지, Newtone 신형 기타스탠드 J40B, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "옵션 「OPBC-Cherry」 (바코드 8801380437293) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-52866-02",
+    "modelId": "cort-g100",
+    "optionId": "cort-g100.opw",
+    "storeId": "freebud-busan",
+    "sku": "52866",
+    "barcode": "8801380437286",
+    "pageName": "프리버드 가성비 앰프 풀 패키지! Cort 일렉기타 G Series G100",
+    "title": "G100 앰프 풀 패키지",
+    "url": "https://www.freebud.co.kr/products/52866",
+    "color": "OPW-Walnut",
+    "year": null,
+    "options": [],
+    "pack": true,
+    "price": {
+      "amount": 238600,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52866"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "앰프(모델명 미확인)",
+        "kind": "amp",
+        "maybe": []
+      },
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "제목에 앰프 포함이라고 적혀 있습니다.",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/52866"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52866"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "프리버드 가성비 앰프 풀 패키지! Cort 일렉기타 G Series G100",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "옵션 「OPW-Walnut」 (바코드 8801380437286) 판매가 238,600원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "옵션 「OPW-Walnut」 (바코드 8801380437286)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지, Newtone 신형 기타스탠드 J40B, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "옵션 「OPW-Walnut」 (바코드 8801380437286) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-52866-03",
+    "modelId": "cort-g100",
+    "optionId": "cort-g100.opb",
+    "storeId": "freebud-busan",
+    "sku": "52866",
+    "barcode": "8801380437279",
+    "pageName": "프리버드 가성비 앰프 풀 패키지! Cort 일렉기타 G Series G100",
+    "title": "G100 앰프 풀 패키지",
+    "url": "https://www.freebud.co.kr/products/52866",
+    "color": "OPB-BLK",
+    "year": null,
+    "options": [],
+    "pack": true,
+    "price": {
+      "amount": 238600,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52866"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "앰프(모델명 미확인)",
+        "kind": "amp",
+        "maybe": []
+      },
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "제목에 앰프 포함이라고 적혀 있습니다.",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/52866"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/52866"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "프리버드 가성비 앰프 풀 패키지! Cort 일렉기타 G Series G100",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "옵션 「OPB-BLK」 (바코드 8801380437279) 판매가 238,600원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "옵션 「OPB-BLK」 (바코드 8801380437279)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지, Newtone 신형 기타스탠드 J40B, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "옵션 「OPB-BLK」 (바코드 8801380437279) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/52866",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-1000003471-01",
+    "modelId": "yamaha-pac112j",
+    "optionId": "yamaha-pac112j.yns",
+    "storeId": "freebud-busan",
+    "sku": "1000003471",
+    "barcode": "8801380179490",
+    "pageName": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+    "title": "PAC112J",
+    "url": "https://www.freebud.co.kr/products/1000003471",
+    "color": "Yellow Natural Satin",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 310000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000003471"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "VITOOS Miniplug 헤드폰 앰프(증정품)",
+        "kind": "headphoneAmp",
+        "maybe": []
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "yes",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/1000003471"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "now",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000003471"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Yellow Natural Satin」 (바코드 8801380179490) 판매가 310,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Yellow Natural Satin」 (바코드 8801380179490)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "증정품: VITOOS 미니헤드폰앰프 Miniplug, Newtone 접이식 기타스탠드 J40E / A형 접이식 기타거치대, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Yellow Natural Satin」 (바코드 8801380179490) 선택 가능",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "평일 15시 이전 당일 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-1000003471-02",
+    "modelId": "yamaha-pac112j",
+    "optionId": "yamaha-pac112j.ovs",
+    "storeId": "freebud-busan",
+    "sku": "1000003471",
+    "barcode": "8801380078687",
+    "pageName": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+    "title": "PAC112J",
+    "url": "https://www.freebud.co.kr/products/1000003471",
+    "color": "Old Violin Sunburst",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 310000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000003471"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "VITOOS Miniplug 헤드폰 앰프(증정품)",
+        "kind": "headphoneAmp",
+        "maybe": []
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "yes",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/1000003471"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "now",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000003471"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Old Violin Sunburst」 (바코드 8801380078687) 판매가 310,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Old Violin Sunburst」 (바코드 8801380078687)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "증정품: VITOOS 미니헤드폰앰프 Miniplug, Newtone 접이식 기타스탠드 J40E / A형 접이식 기타거치대, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Old Violin Sunburst」 (바코드 8801380078687) 선택 가능",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "평일 15시 이전 당일 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-1000003471-03",
+    "modelId": "yamaha-pac112j",
+    "optionId": "yamaha-pac112j.rm",
+    "storeId": "freebud-busan",
+    "sku": "1000003471",
+    "barcode": "8801380078663",
+    "pageName": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+    "title": "PAC112J",
+    "url": "https://www.freebud.co.kr/products/1000003471",
+    "color": "Red Metallic",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 310000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000003471"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "VITOOS Miniplug 헤드폰 앰프(증정품)",
+        "kind": "headphoneAmp",
+        "maybe": []
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/1000003471"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": null,
+      "check": null
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Red Metallic」 (바코드 8801380078663) 판매가 310,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Red Metallic」 (바코드 8801380078663)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "증정품: VITOOS 미니헤드폰앰프 Miniplug, Newtone 접이식 기타스탠드 J40E / A형 접이식 기타거치대, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Red Metallic」 (바코드 8801380078663) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-1000003471-04",
+    "modelId": "yamaha-pac112j",
+    "optionId": "yamaha-pac112j.lpb",
+    "storeId": "freebud-busan",
+    "sku": "1000003471",
+    "barcode": "8801380078649",
+    "pageName": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+    "title": "PAC112J",
+    "url": "https://www.freebud.co.kr/products/1000003471",
+    "color": "Lake Placid Blue",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 310000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000003471"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "VITOOS Miniplug 헤드폰 앰프(증정품)",
+        "kind": "headphoneAmp",
+        "maybe": []
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "yes",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/1000003471"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "now",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000003471"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Lake Placid Blue」 (바코드 8801380078649) 판매가 310,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Lake Placid Blue」 (바코드 8801380078649)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "증정품: VITOOS 미니헤드폰앰프 Miniplug, Newtone 접이식 기타스탠드 J40E / A형 접이식 기타거치대, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Lake Placid Blue」 (바코드 8801380078649) 선택 가능",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "평일 15시 이전 당일 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-1000003471-05",
+    "modelId": "yamaha-pac112j",
+    "optionId": "yamaha-pac112j.bl",
+    "storeId": "freebud-busan",
+    "sku": "1000003471",
+    "barcode": "8801380078632",
+    "pageName": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+    "title": "PAC112J",
+    "url": "https://www.freebud.co.kr/products/1000003471",
+    "color": "Black",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 310000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000003471"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "VITOOS Miniplug 헤드폰 앰프(증정품)",
+        "kind": "headphoneAmp",
+        "maybe": []
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/1000003471"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": null,
+      "check": null
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Black」 (바코드 8801380078632) 판매가 310,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Black」 (바코드 8801380078632)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "증정품: VITOOS 미니헤드폰앰프 Miniplug, Newtone 접이식 기타스탠드 J40E / A형 접이식 기타거치대, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": "옵션 「Black」 (바코드 8801380078632) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/1000003471",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-1000001423-01",
+    "modelId": "yamaha-pac112j",
+    "optionId": "yamaha-pac112j.bl",
+    "storeId": "freebud-busan",
+    "sku": "1000001423",
+    "barcode": "8801380078632",
+    "pageName": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+    "title": "PAC112J 앰프 풀 패키지",
+    "url": "https://www.freebud.co.kr/products/1000001423",
+    "color": "Black",
+    "year": null,
+    "options": [],
+    "pack": true,
+    "price": {
+      "amount": 379000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000001423"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "앰프(모델명 미확인)",
+        "kind": "amp",
+        "maybe": []
+      },
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/1000001423"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": null,
+      "check": null
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Black」 (바코드 8801380078632) 판매가 379,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Black」 (바코드 8801380078632)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지, Newtone 신형 기타스탠드 J40B, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Black」 (바코드 8801380078632) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-1000001423-02",
+    "modelId": "yamaha-pac112j",
+    "optionId": "yamaha-pac112j.lpb",
+    "storeId": "freebud-busan",
+    "sku": "1000001423",
+    "barcode": "8801380078649",
+    "pageName": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+    "title": "PAC112J 앰프 풀 패키지",
+    "url": "https://www.freebud.co.kr/products/1000001423",
+    "color": "Lake Placid Blue",
+    "year": null,
+    "options": [],
+    "pack": true,
+    "price": {
+      "amount": 379000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000001423"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "앰프(모델명 미확인)",
+        "kind": "amp",
+        "maybe": []
+      },
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "yes",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/1000001423"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "now",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000001423"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Lake Placid Blue」 (바코드 8801380078649) 판매가 379,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Lake Placid Blue」 (바코드 8801380078649)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지, Newtone 신형 기타스탠드 J40B, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Lake Placid Blue」 (바코드 8801380078649) 선택 가능",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "평일 15시 이전 당일 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-1000001423-03",
+    "modelId": "yamaha-pac112j",
+    "optionId": "yamaha-pac112j.rm",
+    "storeId": "freebud-busan",
+    "sku": "1000001423",
+    "barcode": "8801380078663",
+    "pageName": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+    "title": "PAC112J 앰프 풀 패키지",
+    "url": "https://www.freebud.co.kr/products/1000001423",
+    "color": "Red Metallic",
+    "year": null,
+    "options": [],
+    "pack": true,
+    "price": {
+      "amount": 379000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000001423"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "앰프(모델명 미확인)",
+        "kind": "amp",
+        "maybe": []
+      },
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/1000001423"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": null,
+      "check": null
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Red Metallic」 (바코드 8801380078663) 판매가 379,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Red Metallic」 (바코드 8801380078663)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지, Newtone 신형 기타스탠드 J40B, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Red Metallic」 (바코드 8801380078663) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": null,
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-1000001423-04",
+    "modelId": "yamaha-pac112j",
+    "optionId": "yamaha-pac112j.ovs",
+    "storeId": "freebud-busan",
+    "sku": "1000001423",
+    "barcode": "8801380078687",
+    "pageName": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+    "title": "PAC112J 앰프 풀 패키지",
+    "url": "https://www.freebud.co.kr/products/1000001423",
+    "color": "Old Violin Sunburst",
+    "year": null,
+    "options": [],
+    "pack": true,
+    "price": {
+      "amount": 379000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000001423"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "앰프(모델명 미확인)",
+        "kind": "amp",
+        "maybe": []
+      },
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "yes",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/1000001423"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "now",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000001423"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Old Violin Sunburst」 (바코드 8801380078687) 판매가 379,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Old Violin Sunburst」 (바코드 8801380078687)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지, Newtone 신형 기타스탠드 J40B, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Old Violin Sunburst」 (바코드 8801380078687) 선택 가능",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "평일 15시 이전 당일 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-1000001423-05",
+    "modelId": "yamaha-pac112j",
+    "optionId": "yamaha-pac112j.yns",
+    "storeId": "freebud-busan",
+    "sku": "1000001423",
+    "barcode": "8801380179490",
+    "pageName": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+    "title": "PAC112J 앰프 풀 패키지",
+    "url": "https://www.freebud.co.kr/products/1000001423",
+    "color": "Yellow Natural Satin",
+    "year": null,
+    "options": [],
+    "pack": true,
+    "price": {
+      "amount": 379000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000001423"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "앰프(모델명 미확인)",
+        "kind": "amp",
+        "maybe": []
+      },
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      },
+      {
+        "name": "기타 스탠드",
+        "kind": null,
+        "maybe": []
+      },
+      {
+        "name": "외 1종(이름 미확인)",
+        "kind": null,
+        "maybe": []
+      }
+    ],
+    "note": "",
+    "states": {
+      "onSale": {
+        "value": "yes",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/1000001423"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "now",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/1000001423"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "프리버드 가성비 앰프 풀 패키지! 야마하 일렉기타 YAMAHA Pacifica PAC112J 5-Color",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Yellow Natural Satin」 (바코드 8801380179490) 판매가 379,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Yellow Natural Satin」 (바코드 8801380179490)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지, Newtone 신형 기타스탠드 J40B, 외 1종",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "옵션 「Yellow Natural Satin」 (바코드 8801380179490) 선택 가능",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/1000001423",
+        "quote": "평일 15시 이전 당일 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-53414",
+    "modelId": "twoman-study100lh",
+    "optionId": "twoman-study100lh.wh",
+    "storeId": "freebud-busan",
+    "sku": "53414",
+    "barcode": "8801380653419",
+    "pageName": "왼손잡이용 일렉기타 투맨 TwoMan 일렉기타 Study-100 LH (WH)",
+    "title": "Study-100 LH 화이트",
+    "url": "https://www.freebud.co.kr/products/53414",
+    "color": "기본",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 214000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/53414"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "일렉기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag",
+          "cable"
+        ]
+      }
+    ],
+    "note": "사은품을 받지 않으면 7,000원 할인, 포함된 가방은 제외할 수 없다고 적혀 있습니다. 가방이 들어 있는지 매장에 확인하세요.",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/53414"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/53414"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/53414",
+        "quote": "왼손잡이용 일렉기타 투맨 TwoMan 일렉기타 Study-100 LH (WH)",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/53414",
+        "quote": "옵션 「기본」 (바코드 8801380653419) 판매가 214,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/53414",
+        "quote": "옵션 「기본」 (바코드 8801380653419)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/53414",
+        "quote": "증정품: Beyond 일렉기타 악세서리 패키지",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/53414",
+        "quote": "옵션 「기본」 (바코드 8801380653419) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/53414",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  },
+  {
+    "id": "fb-11160",
+    "modelId": "twoman-tm2l",
+    "optionId": "twoman-tm2l.unknown",
+    "storeId": "freebud-busan",
+    "sku": "11160",
+    "barcode": "8801380117874",
+    "pageName": "투맨 Twoman 통기타 TM-2L 왼손기타",
+    "title": "TM-2L",
+    "url": "https://www.freebud.co.kr/products/11160",
+    "color": "기본",
+    "year": null,
+    "options": [],
+    "pack": false,
+    "price": {
+      "amount": 108000,
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/11160"
+      },
+      "deal": null
+    },
+    "includes": [
+      {
+        "name": "통기타 악세서리 패키지(낱개 구성 미확인)",
+        "kind": null,
+        "maybe": [
+          "tuner",
+          "pick",
+          "bag"
+        ]
+      }
+    ],
+    "note": "사은품을 받지 않으면 7,000원 할인, 포함된 가방은 제외할 수 없다고 적혀 있습니다. 가방이 들어 있는지 매장에 확인하세요.",
+    "states": {
+      "onSale": {
+        "value": "no",
+        "check": {
+          "at": "2026-12-29",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/products/11160"
+        }
+      },
+      "storeStock": {
+        "value": null,
+        "check": null
+      },
+      "onDisplay": {
+        "value": null,
+        "check": null
+      },
+      "demoReady": {
+        "value": null,
+        "check": null
+      }
+    },
+    "ship": {
+      "value": "wait",
+      "check": {
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김",
+        "via": "online",
+        "src": "https://www.freebud.co.kr/products/11160"
+      }
+    },
+    "proof": {
+      "title": {
+        "src": "https://www.freebud.co.kr/products/11160",
+        "quote": "투맨 Twoman 통기타 TM-2L 왼손기타",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "price": {
+        "src": "https://www.freebud.co.kr/products/11160",
+        "quote": "옵션 「기본」 (바코드 8801380117874) 판매가 108,000원",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "color": {
+        "src": "https://www.freebud.co.kr/products/11160",
+        "quote": "옵션 「기본」 (바코드 8801380117874)",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "includes": {
+        "src": "https://www.freebud.co.kr/products/11160",
+        "quote": "증정품: Beyond 통기타 악세서리 패키지",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "sale": {
+        "src": "https://www.freebud.co.kr/products/11160",
+        "quote": "옵션 「기본」 (바코드 8801380117874) 품절",
+        "at": "2026-12-29",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "ship": {
+        "src": "https://www.freebud.co.kr/products/11160",
+        "quote": "재고 입고 후 출고",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    },
+    "review": null
+  }
+]

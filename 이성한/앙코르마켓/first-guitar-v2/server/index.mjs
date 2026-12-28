@@ -9,13 +9,14 @@ import { MODEL, askMore, explore } from './ai.mjs'
 import { pick } from '../src/logic/pick.ts'
 import { validate } from '../src/logic/validate.ts'
 import { newReviews } from '../src/logic/review.ts'
-import { AREA, KIND, LIKED, PLAY, ROUTE, ENV } from '../src/logic/words.ts'
+import { apply } from '../src/logic/ledger.ts'
+import { AREA, HUE, KIND, LIKED, PLAY, ROUTE, ENV } from '../src/logic/words.ts'
 
 const PORT = Number(process.env.PORT) || 8790, HOST = process.env.HOST || '127.0.0.1', LIMIT = Number(process.env.AI_LIMIT) || 30
 const lan = HOST === '127.0.0.1' ? [] : Object.values(networkInterfaces()).flat().filter(n => n && n.family === 'IPv4' && !n.internal).map(n => n.address)
 const HOSTS = new Set(['localhost', '127.0.0.1', ...lan].map(h => `${h}:${PORT}`))
 const ROOT = new URL('../', import.meta.url), DATA = new URL(process.env.DATA_DIR ? `file:///${process.env.DATA_DIR.replaceAll('\\', '/').replace(/\/?$/, '/')}` : 'data/', ROOT), LOGS = new URL('logs/', ROOT), PAGES = [new URL('dist/index.html', ROOT), new URL('../앙코르마켓_첫기타_v2.html', ROOT)]
-const NAMES = ['models', 'offers', 'gear', 'stores', 'settings']
+const NAMES = ['brands', 'models', 'options', 'photos', 'offers', 'gear', 'stores', 'settings']
 const client = new Anthropic({ timeout: 60_000, maxRetries: 1 })
 // 진짜 Claude API로 부를 때만 real로 적는다. 가짜 응답은 파일도 따로 쓴다
 const REAL = new URL(client.baseURL).host === 'api.anthropic.com', KINDNAME = REAL ? 'real' : 'mock', TAIL = REAL ? '' : '-mock'
@@ -57,6 +58,7 @@ function condOf(c) {
   return {
     music: (Array.isArray(c.music) ? c.music : []).filter(x => typeof x === 'string').slice(0, 6).map(x => x.slice(0, 20)), artists: typeof c.artists === 'string' ? c.artists.slice(0, 120) : '', play: some(c.play, PLAY),
     type: ['electric', 'acoustic'].includes(c.type) ? c.type : 'any', hand: ['right', 'left'].includes(c.hand) ? c.hand : null, budget: c.budget, liked: some(c.liked, LIKED), owned: some(c.owned, KIND), buy: some(c.buy, KIND), env: Object.hasOwn(ENV, c.env) ? c.env : null, route: Object.hasOwn(ROUTE, c.route) ? c.route : 'store', areas: some(c.areas, AREA), setup: c.setup === true,
+    brands: (Array.isArray(c.brands) ? c.brands : []).filter(x => typeof x === 'string').slice(0, 20).map(x => x.slice(0, 40)), colors: some(c.colors, HUE), colorOnly: c.colorOnly === true,
   }
 }
 function send(res, code, x, type = 'application/json; charset=utf-8') { res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }); res.end(typeof x === 'string' || Buffer.isBuffer(x) ? x : JSON.stringify(x)) }
@@ -64,6 +66,12 @@ async function body(req) {
   const parts = []; let n = 0
   for await (const c of req) { n += c.length; if (n > 1_000_000) throw bad(); parts.push(c) }
   try { return JSON.parse(Buffer.concat(parts).toString('utf8')) } catch { throw bad() }
+}
+/** 자료 파일을 쓴다. 앞의 파일은 .bak으로 남긴다 */
+async function write(data) {
+  const next = { ...data, settings: { ...data.settings, version: new Date().toISOString() } }
+  for (const n of NAMES) { const f = new URL(n + '.json', DATA), tmp = new URL(n + '.tmp', DATA); await copyFile(f, new URL(n + '.json.bak', DATA)); await writeFile(tmp, JSON.stringify(next[n], null, 2) + '\n'); await rename(tmp, f) }
+  return next
 }
 /** 팀 점검 화면에 보일 기록. 실제 AI와 가짜 응답을 섞어 세지 않는다 */
 async function review() {
@@ -88,10 +96,16 @@ createServer(async (req, res) => {
     }
     if (at === 'GET /api/data') return send(res, 200, { data: await load(), ai: { model: MODEL, mock: !REAL }, team: local })
     if (at === 'GET /api/log') return local ? send(res, 200, await review()) : send(res, 403, { error: 'local' })
+    if (at.startsWith('GET /photos/')) {
+      const f = /^GET \/photos\/([\w-]+\.(webp|jpg|png))$/.exec(at), d = f && await load()
+      // 허락을 확인한 사진만 내준다
+      if (!f || !d.photos.some(p => p.file === f[1] && p.permission === 'allowed')) return send(res, 404, { error: 'request' })
+      return send(res, 200, await readFile(new URL('photos/' + f[1], DATA)), 'image/' + (f[2] === 'jpg' ? 'jpeg' : f[2]))
+    }
     if (at === 'GET /favicon.ico') { res.writeHead(204); return res.end() }
     if (req.method !== 'POST' || !from || !req.headers['content-type']?.startsWith('application/json')) return send(res, 404, { error: 'request' })
     const x = await body(req)
-    if (at === 'POST /api/ask') return send(res, 200, await ai('ask', tick => askMore(client, x, tick)))
+    if (at === 'POST /api/ask') { const d = await load(); return send(res, 200, await ai('ask', tick => askMore(client, x, d, tick))) }
     if (at === 'POST /api/explore') {
       const cond = condOf(x.cond), d = await load(), now = Date.now(), r = pick(cond, d, now, x.preview === true, {}, 12)
       if (!r.list.length) return send(res, 200, { picks: [], steps: [], dropped: [], call: null })
@@ -114,9 +128,15 @@ createServer(async (req, res) => {
       const e = validate(x.data); if (e.length) return send(res, 400, { error: 'data', list: e.slice(0, 8) })
       const old = await load(); if (x.version !== old.settings.version) return send(res, 409, { error: 'changed' })
       const fresh = newReviews(old, x.data); if (fresh.length > 1) return send(res, 400, { error: 'data', list: ['대조는 한 번에 하나씩만 저장할 수 있습니다'] })
-      const next = { ...x.data, settings: { ...x.data.settings, version: new Date().toISOString() } }
-      for (const n of NAMES) { const f = new URL(n + '.json', DATA), tmp = new URL(n + '.tmp', DATA); await copyFile(f, new URL(n + '.json.bak', DATA)); await writeFile(tmp, JSON.stringify(next[n], null, 2) + '\n'); await rename(tmp, f) }
-      return send(res, 200, { data: next })
+      return send(res, 200, { data: await write(x.data) })
+    }
+    if (at === 'POST /api/review') {
+      // 다른 브라우저에서 내보낸 검수 기록. 값은 받지 않고 사람이 짚은 기록만, 자료가 그대로일 때 옮긴다
+      if (!local) return send(res, 403, { error: 'local' })
+      const old = await load(); if (x.version !== old.settings.version) return send(res, 409, { error: 'changed' })
+      if (!Array.isArray(x.rows) || x.rows.length > 2000) throw bad()
+      const r = apply(old, x.rows), e = validate(r.data); if (e.length) return send(res, 400, { error: 'data', list: e.slice(0, 8) })
+      return send(res, 200, { ...r, data: r.used.length ? await write(r.data) : old })
     }
     send(res, 404, { error: 'request' })
   } catch (e) { const code = why(e); console.error(new Date().toLocaleTimeString('ko-KR'), req.url, code, code === 'failed' ? e : e?.message); send(res, code === 'request' ? 400 : code === 'limit' ? 429 : 502, { error: code }) }

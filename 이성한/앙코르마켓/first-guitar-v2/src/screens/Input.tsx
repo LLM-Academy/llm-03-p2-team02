@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import type { AreaId, Cond, Data, Env, Hand, Kind, Liked, Route } from '../types.ts'
+import type { AreaId, Cond, Data, Env, Hand, Hue, Kind, Liked, Route } from '../types.ts'
 import { parseMoney } from '../logic/money.ts'
 import { EXTRAS, advice } from '../logic/budget.ts'
-import { AREA, ENV, KIND, LIKED, MUSIC, PLAY, ROUTE, TYPE, won } from '../logic/words.ts'
+import { AREA, ENV, HUE, KIND, LIKED, MUSIC, PLAY, ROUTE, TYPE, won } from '../logic/words.ts'
+import { brandsWith } from '../logic/pick.ts'
 import type { Session } from '../saved.ts'
 import { Cards, Chips, Page, entries } from '../bits.tsx'
 
@@ -30,7 +31,10 @@ export function Part({ n, s, put, data, server }: Props & { n: number }) {
     <fieldset><legend>이미 가지고 있는 것</legend><p className="hint">고른 것은 비용에 더하지 않습니다.</p><Chips name="owned" all={entries(KIND)} on={c.owned} pick={owned => set({ owned })} /></fieldset>
     <fieldset><legend>함께 살 것 (선택)</legend><p className="hint">꼭 사야 하는 것은 아닙니다. 고른 것만 소계에 더합니다.</p><Chips<Kind> name="buy" hint={Object.fromEntries(EXTRAS.map(k => [k, advice(k, c)]))} all={EXTRAS.filter(k => !c.owned.includes(k)).map(k => [k, KIND[k]])} on={c.buy} pick={buy => set({ buy })} /></fieldset></>
   if (n === 2) return <><fieldset><legend>종류</legend><Cards name="type" one hint={{ electric: '소리를 내려면 연습 장비가 필요함', acoustic: '꺼내서 바로 칠 수 있음', any: '둘 다 비교' }} all={entries(TYPE)} on={[c.type]} pick={([type]) => set({ type: type! })} /></fieldset>
-    <fieldset><legend>어느 손으로 칠까요</legend><Cards<Hand | 'ask'> name="hand" one all={[['right', '오른손용'], ['left', '왼손용이 필요해요'], ['ask', '상담하고 정할게요']]} on={[c.hand ?? 'ask']} pick={([h]) => set({ hand: h === 'ask' ? null : (h as Hand) })} /></fieldset></>
+    <fieldset><legend>어느 손으로 칠까요</legend><Cards<Hand | 'ask'> name="hand" one all={[['right', '오른손용'], ['left', '왼손용이 필요해요'], ['ask', '상담하고 정할게요']]} on={[c.hand ?? 'ask']} pick={([h]) => set({ hand: h === 'ask' ? null : (h as Hand) })} /></fieldset>
+    <fieldset><legend>좋아하는 색 (선택)</legend><Chips<Hue> name="color" all={entries(HUE).filter(([k]) => data.options.some(o => o.hues.includes(k)))} on={c.colors} pick={colors => set({ colors, colorOnly: colors.length ? c.colorOnly : false })} />
+      {c.colors.length > 0 && <Cards<'like' | 'only'> name="colorOnly" one hint={{ like: '다른 색도 함께 보여 줌', only: '이 색이 아니면 후보에서 뺌' }} all={[['like', '이 색이면 더 좋아요'], ['only', '이 색만 볼래요']]} on={[c.colorOnly ? 'only' : 'like']} pick={([v]) => set({ colorOnly: v === 'only' })} />}</fieldset>
+    <fieldset><legend>좋아하는 브랜드 (선택)</legend><Chips<string> name="brand" all={brandsWith(data).map(b => [b.id, `${b.ko} ${b.name}`])} on={c.brands} pick={brands => set({ brands })} /><p className="hint">모델 자료를 등록한 브랜드만 고를 수 있습니다. 고르면 먼저 보여 주고, 다른 브랜드도 함께 비교합니다.</p></fieldset></>
   return <><fieldset><legend>연습할 곳</legend><Cards<Env> name="env" one hint={{ quiet: '밤이나 공동주택' }} all={entries(ENV).map(([k, v]) => [k, v.split(' (')[0]!])} on={c.env ? [c.env] : []} pick={([env]) => set({ env: env! })} /></fieldset>
     {c.type !== 'acoustic' && <fieldset><legend>일렉 소리는 어떻게 들을까요</legend><p className="hint">고른 방법에 필요한 장비만 예산에 넣습니다.</p><Cards<Route> name="route" one all={entries(ROUTE)} on={[c.route]} pick={([route]) => set({ route: route! })} /></fieldset>}
     <details className="more" open={server || c.areas.length > 0}><summary>더 알려 주기 (선택)</summary><div className="parts">

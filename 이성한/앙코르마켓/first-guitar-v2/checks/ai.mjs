@@ -11,7 +11,7 @@ let why = null
 try {
   for (let i = 0; ; i++) try { await fetch(U + '/api/data'); break } catch { if (i > 80) throw new Error('서버가 켜지지 않음'); await new Promise(r => setTimeout(r, 100)) }
   // 시험용으로 쓴 가상의 손님 글. 일부러 다른 사람 이야기를 섞었다
-  const cond = { music: ['밴드 록'], artists: '', liked: [], buy: [], play: [], type: 'any', hand: null, budget: 400000, owned: [], env: null, route: 'store', areas: [], setup: true }
+  const cond = { music: ['밴드 록'], artists: '', liked: [], buy: [], play: [], type: 'any', hand: null, budget: 400000, owned: [], env: null, route: 'store', areas: [], setup: true, brands: [], colors: [], colorOnly: false }
   const base = { cond, budgetText: '400,000원', text: '친구가 왼손잡이인데 같이 배우려고요. 일렉으로 리프를 치고 싶고, 밤에 아파트에서 헤드폰으로 연습할 거예요. 튜너는 있어요.', answers: [] }
   const a = await post('/api/ask', { ...base, fixes: [] }); log.push({ 단계: '요구 해석', 답: a })
   ok('요구 해석: 일렉, 조용한 연습, 튜너 보유를 읽음', a.draft.type === 'electric' && a.draft.env === 'quiet' && a.draft.owned.includes('tuner'), JSON.stringify(a.draft))
@@ -22,6 +22,8 @@ try {
   const b = await post('/api/ask', { ...base, answers: a.questions.slice(0, 1).map(q => ({ ask: q.ask, answer: '노래는 안 하고 거친 리프를 치고 싶어요' })), fixes: [fix] }); log.push({ 단계: '추가 질문의 답과 오해 고치기', 고쳐준말: fix, 답: b })
   ok('오해 고치기: 고쳐 준 대로 바뀜', b.draft.hand === 'right' && (fix.label === '방향' || b.draft.route === 'interface'), JSON.stringify(b.draft))
   ok('추가 질문의 답을 반영', b.draft.play.includes('drive'))
+  const h = await post('/api/ask', { ...base, text: '야마하면 좋겠고 파란색이 아니면 안 사요. 일렉으로요.', fixes: [] }); log.push({ 단계: '브랜드와 색 표현', 답: h })
+  ok('브랜드와 색: 손님이 말한 것만 읽고 꼭 지킬 조건으로 봄', h.draft.brands.join() === 'yamaha' && h.draft.colors.join() === 'blue' && h.draft.colorRule === 'only', JSON.stringify(h.draft))
   // 뮤지션 이름과 부딪히는 조건
   const q = await post('/api/ask', { cond: { ...cond, music: [], artists: '너바나' }, budgetText: '400,000원', text: '통기타를 사서 거친 리프를 크게 치고 싶어요.', answers: [], fixes: [] }); log.push({ 단계: '뮤지션과 부딪히는 조건', 답: q })
   ok('뮤지션의 무엇이 좋은지 물음', q.questions.some(i => i.kind === 'artist')); ok('부딪히는 조건을 물음', q.questions.some(i => i.kind === 'conflict'), q.questions.map(i => i.ask).join(' / '))

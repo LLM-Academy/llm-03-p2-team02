@@ -1,18 +1,25 @@
-import type { Cond, Data, Model, Offer, Play, Quote } from '../types.ts'
+import type { Cond, Data, Model, Offer, Option, Play, Quote } from '../types.ts'
 import { bill, type Bill } from './budget.ts'
 import { reviewed } from './review.ts'
 import { fresh, stateOf } from './state.ts'
-import { GUESS, HAND, PLAY, won } from './words.ts'
+import { GUESS, HAND, HUE, PLAY, won } from './words.ts'
 
 export interface Reason { text: string; fact: string | null }
-export interface Candidate { model: Model; offer: Offer; bill: Bill; fits: Reason[]; misses: Reason[]; unknown: string[]; others: { offer: Offer; bill: Bill }[] }
+export interface Candidate { model: Model; option: Option; offer: Offer; bill: Bill; fits: Reason[]; misses: Reason[]; unknown: string[]; others: { offer: Offer; bill: Bill }[] }
 export interface Out { model: Model; why: string }
 /** sold는 온라인 품절이라 후보에서 뺀 것. nowhere는 고른 권역에 등록된 매장이 없다는 뜻 */
 export interface Result { list: Candidate[]; sold: Candidate[]; out: Out[]; unreviewed: number; nowhere: boolean }
 /** 마지막 확인이 품절이면 기한이 지나도 품절로 둔다. 다시 확인하기 전에는 추천으로 되돌리지 않는다 */
 export const soldOut = (o: Offer) => o.states.onSale.value === 'no'
-export const usable = (m: Model, o: Offer) => reviewed('models', m) && reviewed('offers', o)
+export const optionOf = (d: Data, o: Offer) => d.options.find(x => x.id === o.optionId && x.modelId === o.modelId)
+export const usable = (d: Data, m: Model, o: Offer) => { const x = optionOf(d, o); return !!x && reviewed('models', m) && reviewed('options', x) && reviewed('offers', o) }
+/** 모델 자료가 있는 브랜드만 고를 수 있다. 쇼핑몰의 브랜드 분류에 이름만 있는 것은 뺀다 */
+export const brandsWith = (d: Data) => d.brands.filter(b => d.models.some(m => m.brandId === b.id && m.spec.length + d.offers.filter(o => o.modelId === m.id).length > 0))
+const liked = (x: Option | undefined, c: Cond) => !!x && x.hues.some(h => c.colors.includes(h))
 export const storesIn = (c: Cond, d: Data) => d.stores.filter(s => !c.areas.length || c.areas.includes(s.area))
+
+/** 손님의 글에 나온, 모델 자료가 없는 브랜드 */
+export const brandsWithout = (d: Data, text: string) => { const has = brandsWith(d), t = text.toLowerCase(); return d.brands.filter(b => !has.includes(b) && (t.includes(b.ko) || t.includes(b.name.toLowerCase()))) }
 
 export const wanted = (c: Cond): Play[] => c.play.length ? c.play : [...new Set(c.music.flatMap(m => GUESS[m] ?? []))]
 const fact = (m: Model, k: string) => m.spec.find(s => s.id === `${m.id}.${k}`)?.id ?? null
@@ -23,6 +30,9 @@ export function reasons(m: Model, o: Offer, c: Cond, d: Data, now: number) {
   let score = 0
   const fit = (text: string, k: string | null, n = 2) => { fits.push({ text, fact: k && fact(m, k) }); score += n }, miss = (text: string, k: string | null, n = 1) => { misses.push({ text, fact: k && fact(m, k) }); score -= n }
   if (c.hand === 'left') fit('왼손용으로 나온 모델입니다.', null)
+  const color = optionOf(d, o), say = c.colors.map(h => HUE[h]).join(', ')
+  if (c.colors.length && color) liked(color, c) ? fit(`고르신 색(${say})에 드는 「${color.name}」 옵션이 판매 페이지에 있습니다.`, null, 2) : miss(color.hues.length ? `고르신 색(${say})이 아니라 「${color.name}」입니다.` : `「${color.name}」이 어떤 색 계열인지 확인하지 못했습니다.`, null, 1)
+  if (c.brands.length) c.brands.includes(m.brandId) ? fit(`고르신 브랜드 ${m.brand}의 모델입니다.`, null, 2) : miss(`고르신 브랜드가 아니라 ${m.brand}입니다.`, null, 1)
   if (m.type === 'electric') {
     if (P('drive')) H ? fit(`험버커 픽업이 있어 「${PLAY.drive}」에 흔히 쓰는 구성입니다.`, 'pickup') : miss(`싱글코일만 있어 강하게 찌그러뜨린 소리에서는 잡음이 더 들릴 수 있습니다.`, 'pickup')
     if (P('clean')) S ? fit(`싱글코일 픽업이 있어 「${PLAY.clean}」을 시도하기 좋은 구성입니다.`, 'pickup') : miss('싱글코일이 없어 얇고 맑은 소리는 직접 들어 보고 정하세요.', 'pickup')
@@ -56,19 +66,22 @@ export function pick(c: Cond, d: Data, now: number, preview = false, quotes: Rec
   const found: (Candidate & { score: number })[] = [], gone: Candidate[] = [], out: Out[] = [], near = new Set(storesIn(c, d).map(s => s.id)); let unreviewed = 0
   if (!near.size) return { list: [], sold: [], out: [], unreviewed: 0, nowhere: true }
   for (const model of d.models) {
-    const all = d.offers.filter(o => o.modelId === model.id && near.has(o.storeId)), offers = all.filter(o => preview || usable(model, o))
+    const all = d.offers.filter(o => o.modelId === model.id && near.has(o.storeId)), offers = all.filter(o => optionOf(d, o) && (preview || usable(d, model, o)))
     if (all.length ? !offers.length : !preview && !reviewed('models', model)) { unreviewed++; continue }
     if (c.type !== 'any' && model.type !== c.type) continue
     if (c.hand && model.hand !== c.hand) { out.push({ model, why: `${HAND[model.hand]}이라 제외` }); continue }
     if (!offers.length) { out.push({ model, why: '등록된 매장의 판매 페이지와 가격을 찾지 못함' }); continue }
-    const rows = offers.map(offer => ({ offer, bill: bill(offer, model, c, d, now, quotes[offer.id]), sold: soldOut(offer) }))
+    const only = c.colorOnly && c.colors.length ? offers.filter(o => liked(optionOf(d, o), c)) : offers, says = c.colors.map(h => HUE[h]).join(', ')
+    if (!only.length) { out.push({ model, why: `「이 색만」 조건(${says})에 맞는 판매 옵션이 없음` }); continue }
+    const rows = only.map(offer => ({ offer, bill: bill(offer, model, c, d, now, quotes[offer.id]), sold: soldOut(offer) }))
     const ok = rows.filter(r => r.bill.status !== 'over')
     if (!ok.length) { out.push({ model, why: `알려진 비용만 ${won(Math.min(...rows.map(r => r.bill.known)))}으로 총예산을 넘음` }); continue }
     const lost = (r: { bill: Bill }) => (r.bill.lines[0]!.state === 'ask' ? 1 : 0), high = (r: { bill: Bill }) => r.bill.known + r.bill.pending.reduce((s, p) => s + (p.upTo ?? 0), 0)
+    const off = (r: { offer: Offer }) => (c.colors.length && !liked(optionOf(d, r.offer), c) ? 1 : 0)
     const late = (r: { offer: Offer }) => Number(r.offer.ship?.value === 'wait')
-    ok.sort((a, b) => Number(a.sold) - Number(b.sold) || lost(a) - lost(b) || late(a) - late(b) || high(a) - high(b))
+    ok.sort((a, b) => Number(a.sold) - Number(b.sold) || off(a) - off(b) || lost(a) - lost(b) || late(a) - late(b) || high(a) - high(b))
     const best = ok[0]!, r = reasons(model, best.offer, c, d, now)
-    const one = { model, offer: best.offer, bill: best.bill, fits: r.fits, misses: r.misses, unknown: r.unknown, others: rows.filter(x => x !== best).map(({ offer, bill }) => ({ offer, bill })) }
+    const one = { model, option: optionOf(d, best.offer)!, offer: best.offer, bill: best.bill, fits: r.fits, misses: r.misses, unknown: r.unknown, others: rows.filter(x => x !== best).map(({ offer, bill }) => ({ offer, bill })) }
     // 품절은 추천이 아니라 입고 문의로 따로 보여 준다
     if (best.sold) { gone.push(one); continue }
     found.push({ ...one, score: r.score - lost(best) })
@@ -79,8 +92,15 @@ export function pick(c: Cond, d: Data, now: number, preview = false, quotes: Rec
 }
 /** 저장해 둔 결과를 다시 볼 때, 그때의 조건과 지금의 자료로 다시 계산한다 */
 export function again(offerId: string, c: Cond, d: Data, now: number, quotes: Record<string, Quote[]> = {}, preview = true): Candidate | null {
-  const offer = d.offers.find(o => o.id === offerId), model = d.models.find(m => m.id === offer?.modelId)
-  if (!offer || !model) return null
+  const offer = d.offers.find(o => o.id === offerId), model = d.models.find(m => m.id === offer?.modelId), option = offer && optionOf(d, offer)
+  if (!offer || !model || !option) return null
   const r = reasons(model, offer, c, d, now)
-  return { model, offer, bill: bill(offer, model, c, d, now, quotes[offer.id]), fits: r.fits, misses: r.misses, unknown: r.unknown, others: d.offers.filter(o => o.modelId === model.id && o !== offer && (preview || usable(model, o))).map(o => ({ offer: o, bill: bill(o, model, c, d, now, quotes[o.id]) })) }
+  return { model, option, offer, bill: bill(offer, model, c, d, now, quotes[offer.id]), fits: r.fits, misses: r.misses, unknown: r.unknown, others: d.offers.filter(o => o.modelId === model.id && o !== offer && (preview || usable(d, model, o))).map(o => ({ offer: o, bill: bill(o, model, c, d, now, quotes[o.id]) })) }
+}
+/** 색 고르기에 쓰는 목록. 같은 구성(본체끼리, 패키지끼리)의 판매 옵션과, 제조사 목록에만 있는 색을 나눈다 */
+export function colorsOf(x: { model: Model; offer: Offer }, d: Data, preview: boolean, c: Cond) {
+  const sale = d.offers.filter(o => o.modelId === x.model.id && o.storeId === x.offer.storeId && o.pack === x.offer.pack && optionOf(d, o) && (o.id === x.offer.id || preview || usable(d, x.model, o)))
+  const only = c.colorOnly && c.colors.length > 0, fits = sale.filter(o => o.id === x.offer.id || !only || liked(optionOf(d, o), c))
+  const sold = new Set(d.offers.filter(o => o.modelId === x.model.id).map(o => o.optionId))
+  return { hidden: sale.length - fits.length, sale: fits.map(offer => ({ offer, option: optionOf(d, offer)! })), makerOnly: d.options.filter(o => o.modelId === x.model.id && o.maker === 'yes' && !sold.has(o.id)) }
 }

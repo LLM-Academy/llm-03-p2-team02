@@ -1,6 +1,7 @@
 [
   {
     "id": "cort-ad810",
+    "brandId": "cort",
     "brand": "Cort",
     "name": "Standard AD810",
     "type": "acoustic",
@@ -123,6 +124,7 @@
   },
   {
     "id": "cort-af510",
+    "brandId": "cort",
     "brand": "Cort",
     "name": "Standard AF510",
     "type": "acoustic",
@@ -234,6 +236,7 @@
   },
   {
     "id": "yamaha-f310",
+    "brandId": "yamaha",
     "brand": "Yamaha",
     "name": "F310",
     "type": "acoustic",
@@ -334,6 +337,7 @@
   },
   {
     "id": "cort-x100",
+    "brandId": "cort",
     "brand": "Cort",
     "name": "X100",
     "type": "electric",
@@ -445,6 +449,7 @@
   },
   {
     "id": "cort-g110",
+    "brandId": "cort",
     "brand": "Cort",
     "name": "G110",
     "type": "electric",
@@ -556,6 +561,7 @@
   },
   {
     "id": "cort-g100",
+    "brandId": "cort",
     "brand": "Cort",
     "name": "G100",
     "type": "electric",
@@ -656,6 +662,7 @@
   },
   {
     "id": "yamaha-pac112j",
+    "brandId": "yamaha",
     "brand": "Yamaha",
     "name": "Pacifica PAC112J",
     "type": "electric",
@@ -701,7 +708,7 @@
       "via": "maker",
       "src": "https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/electric-guitars/pacifica/specs.html"
     },
-    "note": "",
+    "note": "야마하 미국 공식 페이지에는 Discontinued(단종)로 표시됩니다. 한국 판매와 재고는 매장에 물어야 합니다.",
     "review": null,
     "proof": {
       "name": {
@@ -756,6 +763,7 @@
   },
   {
     "id": "yamaha-pac112jl",
+    "brandId": "yamaha",
     "brand": "Yamaha",
     "name": "Pacifica PAC112JL (왼손용)",
     "type": "electric",
@@ -856,6 +864,7 @@
   },
   {
     "id": "twoman-study100lh",
+    "brandId": "twoman",
     "brand": "TwoMan",
     "name": "Study-100 LH (왼손용)",
     "type": "electric",
@@ -884,6 +893,7 @@
   },
   {
     "id": "twoman-tm2l",
+    "brandId": "twoman",
     "brand": "TwoMan",
     "name": "TM-2L (왼손용)",
     "type": "acoustic",

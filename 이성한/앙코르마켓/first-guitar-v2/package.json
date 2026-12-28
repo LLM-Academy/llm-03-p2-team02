@@ -17,7 +17,9 @@
     "ai:check": "node --env-file-if-exists=.env checks/ai.mjs",
     "ai:check:mock": "node checks/ai.mjs --mock",
     "start": "node --env-file-if-exists=.env server/index.mjs",
-    "start:mock": "node server/mock.mjs"
+    "start:mock": "node server/mock.mjs",
+    "team": "node --env-file-if-exists=.env server/team.mjs",
+    "data:add": "node server/add-data.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",

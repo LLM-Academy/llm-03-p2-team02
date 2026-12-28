@@ -1,0 +1,128 @@
+[
+  {
+    "id": "freebud-busan",
+    "name": "프리버드 부산점",
+    "area": "east",
+    "district": "동구",
+    "station": "초량역",
+    "address": "부산광역시 동구 중앙대로 312 한솔빌딩 1층",
+    "way": "초량역 12번 출구에서 걸어서 4분(매장 안내 표기)",
+    "hours": "평일 11:00~20:00 · 토 11:00~18:00 · 일 12:00~18:00 · 연중무휴",
+    "channels": [
+      {
+        "kind": "tel",
+        "label": "전화 070-7011-4275",
+        "url": "tel:070-7011-4275"
+      },
+      {
+        "kind": "chat",
+        "label": "카카오톡 상담",
+        "url": "https://open.kakao.com/o/sqfAWsJ"
+      },
+      {
+        "kind": "map",
+        "label": "카카오맵 길찾기",
+        "url": "https://map.kakao.com/link/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C%20312"
+      },
+      {
+        "kind": "source",
+        "label": "매장 안내 원문",
+        "url": "https://www.freebud.co.kr/customer-service/store/f012"
+      },
+      {
+        "kind": "source",
+        "label": "인스타그램 원문",
+        "url": "https://www.instagram.com/freebud_busan"
+      }
+    ],
+    "check": {
+      "at": "2026-12-28",
+      "by": "AI(Claude)가 원문에서 옮김",
+      "via": "online",
+      "src": "https://www.freebud.co.kr/customer-service/store/f012"
+    },
+    "services": [
+      {
+        "id": "setup",
+        "label": "셋업",
+        "headerPrice": null,
+        "fee": {
+          "kind": "unknown",
+          "amount": null
+        },
+        "text": "기타류 기본 셋업(넥 릴리프, 줄 높이 조정)은 구입일부터 3년 보증. 줄 교체나 전체 셋업은 추가 비용이 생길 수 있음.",
+        "check": {
+          "at": "2026-12-28",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/customer-service/faq?category=A%2FS"
+        }
+      },
+      {
+        "id": "as",
+        "label": "사후관리",
+        "headerPrice": null,
+        "fee": {
+          "kind": "unknown",
+          "amount": null
+        },
+        "text": "구매 제품은 구입일부터 1년 보증. 기간은 보통 입고 후 7~14영업일. 2차 구매자와 개조한 제품은 제외.",
+        "check": {
+          "at": "2026-12-28",
+          "by": "AI(Claude)가 원문에서 옮김",
+          "via": "online",
+          "src": "https://www.freebud.co.kr/customer-service/faq?category=A%2FS"
+        }
+      }
+    ],
+    "demo": {
+      "text": null,
+      "check": null
+    },
+    "review": null,
+    "proof": {
+      "name": {
+        "src": "https://www.freebud.co.kr/customer-service/store/f012",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "address": {
+        "src": "https://www.freebud.co.kr/customer-service/store/f012",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "hours": {
+        "src": "https://www.freebud.co.kr/customer-service/store/f012",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "way": {
+        "src": "https://www.freebud.co.kr/customer-service/store/f012",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "tel": {
+        "src": "https://www.freebud.co.kr/customer-service/store/f012",
+        "quote": null,
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "svc.setup": {
+        "src": "https://www.freebud.co.kr/customer-service/faq?category=A%2FS",
+        "quote": "기타류 기본셋업 서비스의 경우 구입일로부터 3년 보증 (넥 릴리프 및 스트링 높이 조정) / 스트링 교체 후 전체셋업은 추가비용이 발생할 수 있습니다.",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      },
+      "svc.as": {
+        "src": "https://www.freebud.co.kr/customer-service/faq?category=A%2FS",
+        "quote": "구입일로부터 1년간의 A/S 보증기간 / 일반적으로 입고 후 7~14 영업일 내외 / 2차 구매고객은 A/S대상에서 제외됩니다.",
+        "at": "2026-12-28",
+        "by": "AI(Claude)가 원문에서 옮김"
+      }
+    }
+  }
+]

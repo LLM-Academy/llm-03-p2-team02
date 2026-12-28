@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Cond, Data, Quote, StateKey, Store } from '../types.ts'
 import { again, soldOut } from '../logic/pick.ts'
 import { SHIP, reviewed } from '../logic/review.ts'
@@ -9,10 +9,13 @@ import { STATE, won } from '../logic/words.ts'
 import type { Inquiry, Quotes } from '../saved.ts'
 import { Chips, Page } from '../bits.tsx'
 import { BillTable } from './Results.tsx'
+import { Colors, Shot } from './Color.tsx'
 
 const when = (at: string) => new Date(at).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })
-export function Visit({ offerId, cond, more, mock, stale, data, now, quotes, setQuotes, inq, setInq, back }: { offerId: string | null; cond: Cond | null; more: string[]; mock: boolean; stale: boolean; data: Data; now: number; quotes: Quotes; setQuotes: (f: (q: Quotes) => Quotes) => void; inq: Inquiry; setInq: (f: (i: Inquiry) => Inquiry) => void; back: () => void }) {
+export function Visit({ offerId, tint, preview, cond, more, mock, stale, data, now, quotes, setQuotes, inq, setInq, back }: { offerId: string | null; tint: (id: string) => void; preview: boolean; cond: Cond | null; more: string[]; mock: boolean; stale: boolean; data: Data; now: number; quotes: Quotes; setQuotes: (f: (q: Quotes) => Quotes) => void; inq: Inquiry; setInq: (f: (i: Inquiry) => Inquiry) => void; back: () => void }) {
   const [said, setSaid] = useState(''), [who, setWho] = useState(''), [txt, setTxt] = useState(''), [facts, setFacts] = useState<Partial<Record<StateKey, 'yes' | 'no'>>>({}), [on, setOn] = useState(''), [tried, setTried] = useState<'y' | 'n'>('n'), [got, setGot] = useState(''), [qa, setQa] = useState(''), [qk, setQk] = useState<Quote['kind']>('setup'), [qw, setQw] = useState(''), [flip, setFlip] = useState<string[]>([])
+  // 다른 색을 고르면 적던 답과 금액을 비운다. 앞 색의 답이 옮겨 붙지 않는다
+  useEffect(() => { setSaid(''); setWho(''); setTxt(''); setFacts({}); setOn(''); setTried('n'); setGot(''); setQa(''); setQw(''); setFlip([]) }, [offerId])
   const x = offerId && cond ? again(offerId, cond, data, now, quotes) : null
   if (!x || !cond) return <Page id="none" narrow title={<>먼저 기타를 골라 주세요</>}><button type="button" className="btn wide" onClick={back}>후보로 돌아가기</button></Page>
   const store = data.stores.find(s => s.id === x.offer.storeId)!, base = questions(x, cond, data, now), all = [...base, ...more], first = [...base.slice(0, FIRST), ...more.slice(0, 1)], asks = all.filter(m => first.includes(m) !== flip.includes(m)), text = sheet(x, cond, data, now, asks), sold = soldOut(x.offer), mine = quotes[x.offer.id] ?? [], q = parseMoney(qa), ttl = data.settings.ttlDays, stamp = () => new Date().toISOString()
@@ -24,6 +27,7 @@ export function Visit({ offerId, cond, more, mock, stale, data, now, quotes, set
   return <Page id="visit" art="a4" say={`${store.name}에 물어볼`} title={sold ? <>입고 문의 준비서</> : <>상담 준비서</>} lead={<div className="row"><span className="plate">{x.model.brand} {x.model.name}</span><button type="button" className="btn line" onClick={back}>다른 후보 보기</button></div>}>
     {stale && <div className="note warn"><b>이전 조건으로 만든 준비서입니다</b><button type="button" className="btn line" onClick={back}>후보 화면에서 다시 찾기</button></div>}
     {sold && <div className="note warn"><b>온라인 품절 상품입니다</b><p>바로 살 수 있는 후보가 아닙니다. 준비서는 매장에 남은 실물과 입고 일정을 묻는 내용입니다.</p></div>}
+    <section className="hue"><Shot x={x} data={data} preview={preview} /><div className="stack"><Colors x={x} data={data} now={now} cond={cond} preview={preview} pick={tint} /><p className="hint">색을 바꾸면 아래의 가격, 상태, 준비서가 함께 바뀝니다. 매장에서 들은 답과 비용은 색마다 따로 적습니다.</p></div></section>
     {x.bill.status === 'over' && <p className="verdict over">다시 계산하니 총예산을 넘습니다. 비용을 확인하세요.</p>}
     <div className="todo"><section className="ticket"><b className="nth">1</b><h2>준비서 복사</h2><p>예산, 연주, 가진 장비, 보고 싶은 기타, 물어볼 것을 짧게 적었습니다.</p><button type="button" className="btn wide" onClick={() => void copy()}>준비서 복사하기</button><p role="status" className="read">{said}</p>
       <details className="added"><summary>물어볼 것 고르기 ({asks.length}/{all.length})</summary><p className="hint">켠 것만 준비서에 들어갑니다. 매장이 읽기 쉽게 5개 안팎을 권합니다.</p><Chips<string> name="asks" all={all.map(m => [m, m])} hint={Object.fromEntries(more.map(m => [m, mock ? '가짜 응답이 더한 질문' : 'AI가 더한 질문']))} on={asks} pick={v => setFlip(all.filter(m => first.includes(m) !== v.includes(m)))} /></details>

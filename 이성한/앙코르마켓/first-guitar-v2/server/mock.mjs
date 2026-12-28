@@ -9,8 +9,8 @@ function ask(user) {
   const fixedHand = find('hand', /오른손/, 'right', null, fix) ?? (fix.includes('왼손') ? 'left' : null)
   return {
     summary: fix ? '가짜 응답입니다. 고쳐 주신 내용으로 바꿨습니다.' : '가짜 응답입니다. 적어 주신 조건을 정리했습니다.',
-    questions: user.추가질문의답.length ? [] : [...(user.뮤지션 && !user.뮤지션에서좋아하는것.length ? [{ kind: 'artist', ask: '그 음악의 소리, 연주하는 방식, 기타의 생김새 가운데 무엇이 좋으세요?', why: '이름만으로 기타를 정하지 않으려고 묻습니다.' }] : []), ...(/통기타/.test(all) && /리프/.test(all) ? [{ kind: 'conflict', ask: '통기타와 거친 리프 가운데 어느 쪽이 더 중요하세요?', why: '거친 리프는 보통 일렉에서 냅니다.' }] : []), { kind: 'missing', ask: '노래를 부르며 반주하고 싶으세요, 리프를 치고 싶으세요?', why: '일렉과 통기타 중 어느 쪽을 볼지 정합니다.' }, ...(lie ? [{ kind: 'missing', ask: '99만원짜리 모델은 어떠세요?', why: '90% 일치합니다.' }] : [])],
-    draft: { type: find('type', /통기타/, 'acoustic') ?? find('type', /일렉/, 'electric'), hand: fixedHand ?? find('hand', /왼손/, 'left'), play: find('play', /리프/, ['drive'], []), env: find('env', /밤|아파트/, 'quiet'), route: find('route', /헤드폰/, 'headphone'), owned: find('owned', /튜너(가|는)? 있/, ['tuner'], []), areas: find('areas', /해운대/, ['haeundae'], []), liked: find('liked', /소리가 좋/, ['sound'], []), budgetQuote: lie ? '77만원' : (/[\d,]+\s*만?\s*원?/.exec(all)?.[0] ?? null) },
+    questions: user.추가질문의답.length ? [] : [...(user.뮤지션 && !user.뮤지션에서좋아하는것.length ? [{ kind: 'artist', ask: '그 음악의 소리, 연주하는 방식, 기타의 생김새 가운데 무엇이 좋으세요?', why: '이름만으로 기타를 정하지 않으려고 묻습니다.' }] : []), ...(/통기타/.test(all) && /리프/.test(all) ? [{ kind: 'conflict', ask: '통기타와 거친 리프 가운데 어느 쪽이 더 중요하세요?', why: '거친 리프는 보통 일렉에서 냅니다.' }] : []), { kind: 'missing', ask: '노래를 부르며 반주하고 싶으세요, 리프를 치고 싶으세요?', why: '일렉과 통기타 중 어느 쪽을 볼지 정합니다.' }, ...(lie ? [{ kind: 'missing', ask: '사진은 https://example.com/a.jpg 에서 보세요', why: '사진 사용 허락을 받았습니다.' }, { kind: 'missing', ask: '99만원짜리 모델은 어떠세요?', why: '90% 일치합니다.' }] : [])],
+    draft: { type: find('type', /통기타/, 'acoustic') ?? find('type', /일렉/, 'electric'), hand: fixedHand ?? find('hand', /왼손/, 'left'), play: find('play', /리프/, ['drive'], []), env: find('env', /밤|아파트/, 'quiet'), route: find('route', /헤드폰/, 'headphone'), owned: find('owned', /튜너(가|는)? 있/, ['tuner'], []), areas: find('areas', /해운대/, ['haeundae'], []), liked: find('liked', /소리가 좋/, ['sound'], []), brands: find('brands', /야마하/, ['yamaha'], []), colors: lie ? ['white'] : find('colors', /파란|파랑/, ['blue'], []), colorRule: find('colorRule', /아니면 안/, 'only'), budgetQuote: lie ? '77만원' : (/[\d,]+\s*만?\s*원?/.exec(all)?.[0] ?? null) },
     basis: [...basis, ...(lie ? [{ field: 'hand', quote: '손님이 하지 않은 말' }] : [])],
   }
 }
@@ -21,7 +21,7 @@ function agent(messages) {
   const ids = JSON.parse(back[0].content).후보.map(x => x.id)
   if (back.length === 1) return [...ids.slice(0, lie ? 1 : 3).map(id => use('read_guitar', { id })), use('check_store')]
   const read = back.slice(1, -1).map(b => JSON.parse(b.content))
-  return { picks: [...read.map(m => ({ model: m.id, fits: [{ text: '가짜 응답입니다. 고르신 연주에 맞춰 볼 만한 구성입니다.', fact: m.사양[0]?.id ?? null }, ...(lie ? [{ text: '부산 매장에 있습니다. 가격은 123,456원입니다.', fact: null }] : [])], misses: [{ text: lie ? '좋아하는 뮤지션과 똑같은 소리가 납니다.' : '가짜 응답입니다. 실제로 쳐 보고 정하세요.', fact: null }], ask: ['가짜 응답입니다. 이 기타를 앉아서 쳤을 때 편한지 볼 수 있나요?'] })), ...(lie && ids[1] ? [{ model: ids[1], fits: [], misses: [], ask: [] }] : [])] }
+  return { picks: [...read.map(m => ({ model: m.id, fits: [{ text: '가짜 응답입니다. 고르신 연주에 맞춰 볼 만한 구성입니다.', fact: m.사양[0]?.id ?? null }, ...(lie ? [{ text: '부산 매장에 있습니다. 가격은 123,456원입니다.', fact: null }] : [])], misses: [{ text: lie ? '좋아하는 뮤지션과 똑같은 소리가 납니다.' : '가짜 응답입니다. 실제로 쳐 보고 정하세요.', fact: null }, ...(lie ? [{ text: '분홍색 옵션도 팝니다.', fact: null }] : [])], ask: ['가짜 응답입니다. 이 기타를 앉아서 쳤을 때 편한지 볼 수 있나요?'] })), ...(lie && ids[1] ? [{ model: ids[1], fits: [], misses: [], ask: [] }] : [])] }
 }
 createServer(async (req, res) => {
   const parts = []; for await (const c of req) parts.push(c)
