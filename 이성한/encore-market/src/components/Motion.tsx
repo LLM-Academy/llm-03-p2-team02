@@ -1,18 +1,19 @@
 import { useEffect, useState, type MouseEvent, type PointerEvent } from 'react'
 import { Bag } from './Encore'
+import { Ink, Ring } from './Ink'
 import { themes } from '../data/seed'
 import type { Theme, ThemeId } from '../types'
 
 export const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches
 
-/** 처음 열 때 한 번: 음반이 담긴 장바구니가 내려오고 이름이 뜬 뒤 위로 걷힌다. 누르거나 스크롤하면 바로 끝난다 */
+/** 처음 열 때 한 번: 하얗게 날아간 화면에 음반이 담긴 장바구니가 내려오고, 그 위로 낙서 선이 그어진 뒤 위로 걷힌다. 누르거나 스크롤하면 바로 끝난다 */
 export function Intro({ done }: { done: () => void }) {
   useEffect(() => {
     const names = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const
     names.forEach(n => addEventListener(n, done, { passive: true })); const t = setTimeout(done, 3100)
     return () => { clearTimeout(t); names.forEach(n => removeEventListener(n, done)) }
   }, [done])
-  return <div className="intro" aria-hidden="true" onAnimationEnd={e => { if (e.target === e.currentTarget) done() }}><b>앙코르</b><Bag /><b>마켓</b><p>부산 작은 매장의 공연용 소품 기획전</p></div>
+  return <div className="intro" aria-hidden="true" onAnimationEnd={e => { if (e.target === e.currentTarget) done() }}><Ink /><b>앙코르</b><div className="pack"><i className="ghost" /><i className="ghost two" /><Bag /><Ring /></div><b>마켓</b><p>부산 작은 매장의 공연용 소품 기획전</p></div>
 }
 
 /** 첫 화면 카드. 진행 막대가 다 차면 다음 장으로 넘어간다 */
