@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { shotOf } from '../data/shots'
+import { drawnOf } from './Drawn'
 import type { Color, Kind, Product } from '../types'
 
 export const HEX: Record<Color, string> = { 검정: '#2b2329', 흰색: '#f7f2f4', 회색: '#8c858f', 은색: '#b9b6c2', 베이지: '#e2c99d', 갈색: '#a06f4c', 빨강: '#e01e45', 분홍: '#ff7fae', 노랑: '#f7c433', 파랑: '#4f9fd6', 초록: '#4c8a5f' }
@@ -23,5 +24,5 @@ export function Art({ p, alt = false }: { p: Product; alt?: boolean }) {
   if (!p.photo && p.source === 'real') return <span className="art nophoto">사진 없음</span>
   const src = p.photo ?? shotOf(p)?.src
   if (src) return <img className="art" src={src} alt={alt ? p.name + (p.photo ? '' : ' 샘플 사진') : ''} />
-  return <svg className="art" viewBox="0 0 160 150" {...(alt ? { role: 'img', 'aria-label': `${p.name} 그림` } : { 'aria-hidden': true })}><g filter="url(#cloth)">{SHAPES[p.kind](HEX[p.color])}</g></svg>
+  return <svg className="art" viewBox="0 0 160 150" {...(alt ? { role: 'img', 'aria-label': `${p.name} 그림` } : { 'aria-hidden': true })}><g filter="url(#cloth)">{drawnOf(p) ?? SHAPES[p.kind](HEX[p.color])}</g></svg>
 }
