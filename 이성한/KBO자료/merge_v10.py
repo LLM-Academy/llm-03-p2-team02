@@ -123,9 +123,9 @@ if "--local-records" in sys.argv:
         r["team_2026-12-29"] = r["team"]
     for n, a, b, kind, day, deal, src in MOVES:
         if a == b: continue
-        hit = [r for r in rec["players"] if r["name"] == n and (r["team"] == TEAM[a] or a == "FREE")
-               and (n != "박민" or r["pos"] == "내야수")]  # KIA에 동명이인이 있음
-        if len(hit) != 1: miss.append((n, a, [r["team"] for r in rec["players"] if r["name"] == n])); continue
-        hit[0]["team_2026-12-29"] = TEAM[b]; hit[0]["move"] = kind
+        hit = [r for r in rec["players"] if r["name"] == n and (r["team"] == TEAM[a] or a == "FREE")]
+        if len({r["id"] for r in hit}) != 1: miss.append((n, a, [r["team"] for r in rec["players"] if r["name"] == n])); continue
+        for r in hit:  # 같은 선수가 1군·퓨처스 명단에 두 번 있을 수 있음
+            r["team_2026-12-29"] = TEAM[b]; r["move"] = kind
     (SRC / "KBO 선수 기록DB_v3_2026-12-29.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
     print("기록DB에서 한 명으로 정해지지 않아 안 바꾼 선수:", miss)
