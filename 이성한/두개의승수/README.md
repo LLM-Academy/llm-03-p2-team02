@@ -5,7 +5,8 @@
 
 ## 실행
 
-- 바로 보기: `npm install`, `npm run build` 뒤 `dist/index.html`을 더블클릭
+- 바로 보기: `dist/index.html`을 내려받아 더블클릭 (설치 필요 없음)
+- 소스를 고친 뒤: `npm install`, `npm run build`로 `dist/index.html`을 다시 만들어 함께 올리기
 - 고치면서 보기: `npm run dev`
 - 점검: `npm run test`(계산), `python checks/flow.py main`(화면, 그 밖에 errors·repeat·phone·keys·svg)
 - 3D 없는 대체 장면 보기: 주소 끝에 `?scene=svg`
