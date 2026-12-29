@@ -1,12 +1,15 @@
 /**
  * 1승의 가치. 숫자는 모두 송성민의 조사노트(송성민/research/롯데 1승의 가치/, 2026-12-29)에서 옮겼다.
  * 식: log(평균 관중) = 구단 효과 + 연도 효과 + b × 승률  (10개 구단 8개 시즌, 80건)
- * 관중까지가 계산이고, 사업 수입은 "관중에 비례한다"는 가정, 가게 매출은 가설이다.
+ * 관중까지가 계산이고, 굿즈 매출은 "늘어난 관중도 지금만큼 산다"는 가정, 가게 매출은 가설이다.
+ * 관중 1명당 금액, 구단 매출, 홈경기 날 상권 자료는 정효림의 mvp_data.json을 그대로 읽는다 (읽기만).
  */
+import { clubRevenue, gameDayCrowd, perFan, tradeArea } from '../../../../정효림/사직_데이터/mvp_data.json'
+export { clubRevenue, gameDayCrowd, perFan, tradeArea }
 // 1승과_관중_계산.mjs의 A(그해 승률만) 결과. 노트에는 0.74 (0.33~1.36)로 반올림해 적혀 있다
 export const B = { mid: 0.7375, lo: 0.3274, hi: 1.3554 } // 90% 구간
-/** 롯데 2026년 기준값. 입장 수입과 사업 수입은 억 원. 사업 수입은 2025년 값이고 구성(상품·식음·광고)은 확인 전 */
-export const LOTTE = { wins: 64, decided: 141, att: 1_360_401, avg: 19_161, games: 71, gate: 229.7, biz: 249, seats: 23_200 }
+/** 롯데 2026년 기준값. 입장 수입은 억 원 */
+export const LOTTE = { wins: 64, decided: 141, att: 1_360_401, avg: 19_161, games: 71, gate: 229.7, seats: 23_200 }
 export const MAX_WINS = 15
 
 /** 조건을 바꿔도 b가 0보다 큰지 (조사노트 표) */
@@ -31,7 +34,8 @@ const range = (wins: number, base: number): Range => ({ mid: base * lift(wins, B
 export const seasonFans = (w: number) => range(w, LOTTE.att)
 export const fansPerGame = (w: number) => range(w, LOTTE.avg)
 export const gate = (w: number) => range(w, LOTTE.gate)
-export const biz = (w: number) => range(w, LOTTE.biz)
+/** 굿즈 매출(억 원): 늘어난 관중 × 관중 1명당 굿즈 금액 */
+export const goods = (w: number) => times(seasonFans(w), perFan.goods / 1e8)
 export const winRate = (w: number) => (LOTTE.wins + w) / LOTTE.decided
 
 /** 가게 매출(가설): 늘어난 관중 100명 중 per100명이 와서 한 사람이 spend원을 쓴다고 볼 때. 결과는 원 */

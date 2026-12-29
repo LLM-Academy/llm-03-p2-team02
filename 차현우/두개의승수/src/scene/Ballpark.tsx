@@ -100,12 +100,23 @@ export default function Ballpark({ phase, board, hot, presses, still, onAnchors 
         <circle cx="250" cy="550" r="4.5" fill="#f2c230" /><circle cx="750" cy="550" r="4.5" fill="#f2c230" />
         {FIELDERS.map(([x, y]) => <g key={`${x}${y}`}><circle cx={x + 1.5} cy={y + 2.5} r="6" fill="#14264a" opacity=".25" /><circle cx={x} cy={y} r="6" fill="#fff" stroke="#14264a" strokeWidth="2.2" /></g>)}
         <circle cx="514" cy="798" r="6" fill="#c4470f" stroke="#fff" strokeWidth="2.2" />
-        {/* 더그아웃: 1루 쪽, 3루 쪽 */}
+        {/* 더그아웃: 1루 쪽, 3루 쪽. 위(−y)가 그라운드 쪽이다. 뒤는 지붕, 앞은 한 단 낮은 바닥에 벤치와 난간 */}
         {[[683, 707, -56.4, ''], [317, 707, 56.4, 'f-dug']].map(([x, y, r, c]) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}>
-          <rect x="-36" y="-8" width="80" height="24" rx="5" fill="#14264a" opacity=".2" />
-          <rect className={c as string} x="-40" y="-12" width="80" height="24" rx="5" fill="#1d3766" stroke={c && hot === 'dug' ? '#ff8a3d' : '#14264a'} strokeWidth={c && hot === 'dug' ? 4 : 2} />
-          <rect x="-34" y="-7" width="68" height="5" rx="2.5" fill="#fdf8ea" opacity=".85" />
-          {[-26, -13, 0, 13, 26].map(i => <circle key={i} cx={i} cy={-17} r="3.6" fill={c ? '#c4470f' : '#fff'} stroke="#14264a" strokeWidth="1.4" />)}
+          <rect x="-49" y="-12" width="104" height="33" rx="4" fill="#14264a" opacity=".22" />
+          <rect className={c as string} x="-52" y="-16" width="104" height="33" rx="4" fill="#7d8078" stroke={c && hot === 'dug' ? '#ff8a3d' : '#14264a'} strokeWidth={c && hot === 'dug' ? 4 : 2} />
+          <rect x="-50" y="-14" width="100" height="14" fill="#9a9c93" /><rect x="-50" y="-3" width="100" height="3" fill="#14264a" opacity=".28" />
+          {/* 지붕 */}
+          <path d="M-51 0H51V13a3 3 0 0 1-3 3H-48a3 3 0 0 1-3-3Z" fill="#1d3766" /><rect x="-51" y="0" width="102" height="2.6" fill="#44639c" />
+          {[-38, -25, -12, 1, 14, 27, 40].map(i => <line key={i} x1={i} x2={i} y1="3.5" y2="15" stroke="#2c4a80" strokeWidth="1.2" />)}
+          {/* 벤치와 앉은 선수 */}
+          <rect x="-40" y="-6.2" width="70" height="4.4" rx="1.4" fill="#c9a26b" stroke="#6f5330" strokeWidth="1" />
+          {[-33, -21, -9, 3, 15].map(i => <g key={i}><ellipse cx={i} cy={-6.6} rx="4.6" ry="2.6" fill="#fdf8ea" stroke="#14264a" strokeWidth="1" /><circle cx={i} cy={-8.2} r="2.9" fill={c ? '#c4470f' : '#1d3766'} stroke="#14264a" strokeWidth="1" /></g>)}
+          {/* 난간에 기대 선 선수, 음료통, 방망이 꽂이, 그라운드로 나가는 계단 */}
+          <ellipse cx="25" cy="-12.2" rx="4.6" ry="2.6" fill="#fdf8ea" stroke="#14264a" strokeWidth="1" /><circle cx="25" cy="-13.6" r="2.9" fill={c ? '#c4470f' : '#1d3766'} stroke="#14264a" strokeWidth="1" />
+          <circle cx="-46" cy="-5" r="3" fill="#f2a33a" stroke="#14264a" strokeWidth="1" /><circle cx="-46" cy="-5" r="1" fill="#fff" />
+          <rect x="33" y="-7.5" width="8" height="6.5" rx="1" fill="#5b4a36" />{[35, 37, 39].map(i => <line key={i} x1={i} x2={i} y1="-9.5" y2="-2" stroke="#ead7ad" strokeWidth="1.3" strokeLinecap="round" />)}
+          {[-14.5, -11.5, -8.5].map(i => <rect key={i} x="43" y={i} width="7" height="2.2" fill="#c3c5bc" stroke="#6b6e66" strokeWidth=".5" />)}
+          <line x1="-50" x2="41" y1="-14.6" y2="-14.6" stroke="#fdf8ea" strokeWidth="2.2" strokeLinecap="round" />{[-50, -37, -24, -11, 2, 15, 28, 41].map(i => <circle key={i} cx={i} cy={-14.6} r="1.5" fill="#14264a" />)}
         </g>)}
         {/* 전광판 */}
         <g><rect x="376" y="124" width="260" height="96" rx="8" fill="#14264a" opacity=".2" />

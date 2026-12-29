@@ -1,10 +1,10 @@
 import { expect, test } from 'vitest'
-import { B, LOTTE, MAX_WINS, biz, fansPerGame, gate, lift, seasonFans, shopPerGame, winRate } from './winValue.ts'
+import { B, LOTTE, MAX_WINS, goods, perFan, fansPerGame, gate, lift, seasonFans, shopPerGame, winRate } from './winValue.ts'
 
-test('조사노트와 같은 값: 1승 = 관중 7,134명, 입장 수입 1.20억(0.53~2.22), 사업 수입 +1.31억', () => {
+test('조사노트와 같은 값: 1승 = 관중 7,134명, 입장 수입 1.20억(0.53~2.22), 굿즈 +0.32억', () => {
   expect(Math.round(seasonFans(1).mid)).toBe(7134)
   expect(gate(1).mid.toFixed(2)).toBe('1.20'); expect(gate(1).lo.toFixed(2)).toBe('0.53'); expect(gate(1).hi.toFixed(2)).toBe('2.22')
-  expect(biz(1).mid.toFixed(2)).toBe('1.31')
+  expect(perFan.goods).toBe(4439); expect(goods(1).mid.toFixed(2)).toBe('0.32'); expect(goods(1).mid).toBeCloseTo(seasonFans(1).mid * 4439 / 1e8, 9)
   expect(Math.round(fansPerGame(3).mid)).toBe(303)
 })
 test('0승이면 모두 0, 승률은 64승 77패에서 시작', () => {

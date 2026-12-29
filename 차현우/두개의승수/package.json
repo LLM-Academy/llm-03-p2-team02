@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "data": "python scripts/build_data.py",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "build": "tsc --noEmit && vite build"
+    "build": "tsc --noEmit && vite build",
+    "verify": "vitest run && npm run build && python checks/flow.py all"
   },
   "dependencies": {
     "react": "^19.3.1",

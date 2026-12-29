@@ -1,7 +1,6 @@
-import type { Draft, Pair } from './types.ts'
-/** 실제 선수가 아닌 가상 예시. A는 기획안 3장의 가상 타자(600타석, 3.7승)와 같다. */
-export const EXAMPLES: Pair<Draft> = {
-  a: { name: '가상 선수 A', pa: '600', per600: '3.7' },
-  b: { name: '가상 선수 B', pa: '380', per600: '4.8' },
-}
-export const isExample = (d: Draft, s: 'a' | 'b') => (['name', 'pa', 'per600'] as const).every(k => d[k].trim() === EXAMPLES[s][k])
+import { PLAYERS, type Player } from '../data/players.ts'
+import type { Draft } from './types.ts'
+/** 자료의 선수를 입력란에 넣는 모양으로 */
+export const draftOf = (p: Player): Draft => ({ name: p.name, pa: String(p.pa), per600: p.per600.toFixed(2) })
+/** 입력란이 자료에서 고른 그대로면 그 선수 */
+export const fromData = (d: Draft) => PLAYERS.find(p => p.name === d.name.trim() && draftOf(p).pa === d.pa.trim() && draftOf(p).per600 === d.per600.trim())
