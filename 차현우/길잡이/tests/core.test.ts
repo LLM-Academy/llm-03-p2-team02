@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { addMonths, answerQuestion, check, holdReasons, stopReasons, type Input } from "../lib/rules.ts";
 import { canUseVisitors, recommend, type Dong, type Priority, type Table } from "../lib/recommend.ts";
-import { cleanExtraction } from "../lib/extract.ts";
+import { cleanExtraction, cleanPapers } from "../lib/extract.ts";
 import { badDate, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
 import { landUrl } from "../lib/land.ts";
 import { findZone } from "../lib/zone.ts";
@@ -100,6 +100,12 @@ test("상가주택은 사는 부분의 용도를 따로 본다 (시험 R01)", ()
   assert.equal(v({ ...yes, buildingUse: "상가용" }, "H04"), "확인 필요");
 });
 
+test("문서에 적힌 서류: 원문에 이름이 있는 것만 한 번씩", () => {
+  const p = (name: unknown, quote: unknown) => ({ name, quote, page: 1 });
+  assert.deepEqual(cleanPapers({ papers: [p("임대차 계약서", "낼 서류: 임대차계약서"), p("임대차계약서", "임대차계약서"), p("인감증명서", "신분증"), p(1, null), null] }).map((x) => x.name), ["임대차 계약서"]);
+  for (const raw of [null, "x", {}, { papers: "x" }]) assert.deepEqual(cleanPapers(raw), []);
+});
+
 test("직접 집으로 바꿔 산 경우는 결론 내지 않는다", () => {
   for (const converted of ["직접 바꿈", "모름", ""] as const) {
     assert.equal(holdReasons({ ...live, converted }).length, 1);
@@ -113,6 +119,8 @@ test("구역 확인: 아는 주소만 말한다", () => {
   assert.equal(findZone("부산 해운대구 중동 1516-5").side, "out");
   assert.deepEqual(findZone("중동 1516-5").nearby, ["중동6"]);
   assert.equal(findZone("중동 797-5").side, "edge");
+  // 건물 번호 없이 길 이름만 적으면 큰길의 다른 건물로 읽지 않습니다.
+  for (const a of ["좌동순환로468번길", "좌동순환로 468번길 지하1층", "해운대구 달맞이길 65번길"]) assert.equal(findZone(a).side, "unknown", a);
   for (const a of ["경기 부천시 중동 785-8", "부천시중동785-8", "중동 785", "중동", "중동 9999", "수영구 광안동 539-1", ""]) assert.equal(findZone(a).side, "unknown", a);
   assert.ok(findZone("부산 수영구 광안동 539-1").nearby.includes("광안3"));
   assert.ok(findZone("해운대구 우1동 100").nearby.includes("우동3"));

@@ -55,6 +55,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const state: State = hold.length ? "HOLD" : "RESULT";
   const stageAt = STAGES.indexOf(s.stage);
   const guide = stages.guides.find((g) => g.stages.includes(s.stage));
+  const papers = [...new Set(s.docs.flatMap((d) => (d.papers ?? []).map((p) => p.name)))];
   const isSample = s.docs.some((d) => d.source === "예시");
 
   let reco: ReturnType<typeof recommend> | null = null;
@@ -195,7 +196,14 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
 
       {!stop.length && (
         <div className="on-print" hidden={tab !== "서류"}>
-          <p className="banner"><strong>초안입니다.</strong> {checklist.note}</p>
+          {papers.length > 0 && (
+            <section>
+              <h2>올린 문서에 적힌 서류{isSample && " (가상 문서)"}</h2>
+              <p className="small">이 목록이 아래 일반 목록보다 먼저입니다.</p>
+              {papers.map((name) => { const id = "문서:" + name; return <label key={id} className="check"><input type="checkbox" checked={s.checked.includes(id)} onChange={(e) => put({ checked: e.target.checked ? [...s.checked, id] : s.checked.filter((x) => x !== id) })} /><span>{name}</span></label>; })}
+            </section>
+          )}
+          <p className="banner"><strong>{papers.length ? "아래는 일반 목록의 초안입니다." : "초안입니다."}</strong> {checklist.note}</p>
           {checklist.groups.filter((g) => !g.livesOnly || i.livesIn === "예").map((g) => (
             <section key={g.when}>
               <h2>{g.when}</h2>
@@ -238,7 +246,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                   <li key={r.dong_code}>
                     <h3>{r.gu} {r.dong_name}</h3>
                     <p>
-                      지금 가게에서 {r.metrics.dist_km}km입니다. {industry} 점포가 {r.metrics.same_count}곳으로 전체 점포의 {pct(r.metrics.same_share)}입니다
+                      중동5구역 가운데에서 {r.metrics.dist_km}km입니다. {industry} 점포가 {r.metrics.same_count}곳으로 전체 점포의 {pct(r.metrics.same_share)}입니다
                       {priority === "few_competitors" || priority === "clustered" ? ` (비교한 동네 평균 ${pct(r.reason.candidates_mean)}).` : "."}
                       {priority === "students" && ` 동네 가운데에서 ${table.meta.school_radius_km}km 안에 초·중·고 ${r.metrics.schools.count}곳, 학생 ${r.metrics.schools.students.toLocaleString()}명이 있습니다(비교한 동네 평균 ${Math.round(r.reason.candidates_mean).toLocaleString()}명, ${table.meta.school_year}년 공시).`}
                       {r.widened_to_mid && ` 같은 업종이 5곳이 안 되어 ${r.mid_name} 전체로 넓히면 ${r.mid_count}곳입니다.`}

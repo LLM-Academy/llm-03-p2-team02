@@ -91,7 +91,7 @@ export default function App() {
       if (!res.ok || body?.state !== "CONFIRM") return setDocError(body?.message ?? "문서를 읽지 못했습니다. 다시 하거나 직접 적어 주세요.");
       if (preview) URL.revokeObjectURL(preview.url);
       setPreview({ url: URL.createObjectURL(f), image: f.type.startsWith("image/") });
-      addDoc({ name: f.name, source: "AI", model: body.model, extraction: body.extraction });
+      addDoc({ name: f.name, source: "AI", model: body.model, extraction: body.extraction, papers: body.papers });
     } catch {
       setDocError("인터넷 연결을 확인하고 다시 해 주세요.");
     } finally {
@@ -137,7 +137,7 @@ export default function App() {
             <p className="small">답한 내용은 이 휴대폰(브라우저)에만 저장됩니다.</p>
             <section>
               <h2>자주 하는 오해</h2>
-              {help.myths.map((m) => <details key={m.wrong}><summary>&ldquo;{m.wrong}&rdquo;</summary><p>{m.right}</p><p className="small">근거: {m.law} ({help.checked} 확인)</p></details>)}
+              {help.myths.map((m) => <details key={m.wrong}><summary>&ldquo;{m.wrong}&rdquo;</summary><p>{m.right}</p><p className="small">근거: {m.law}. 사람이 원문과 다시 맞춰 보기 전입니다.</p></details>)}
             </section>
           </>
         )}
@@ -148,7 +148,7 @@ export default function App() {
             <form className="field" onSubmit={(e) => { e.preventDefault(); if (!addr.trim()) return; const w = findZone(addr); setWhere(w); if (w.side === "in") set({ projectType: "재개발" }); }}>
               <label className="label" htmlFor="ad">가게 주소</label>
               <p className="hint" id="ad-h">건너뛰어도 됩니다. 주소는 이 휴대폰 안에서만 찾아보고 저장하지 않습니다.</p>
-              <input id="ad" type="text" maxLength={100} autoComplete="off" aria-describedby="ad-h" value={addr} onChange={(e) => { setAddr(e.target.value); setWhere(null); }} placeholder="예: 해운대구 중동 785-8" />
+              <input id="ad" type="text" maxLength={100} autoComplete="off" aria-describedby="ad-h" value={addr} onChange={(e) => { setAddr(e.target.value); if (where?.side === "in") set({ projectType: "" }); setWhere(null); }} placeholder="예: 해운대구 중동 785-8" />
               <button className="plain">구역 확인하기</button>
               <div aria-live="polite">{where && (
                 <div className="notice">
@@ -157,6 +157,7 @@ export default function App() {
                   {where.side === "out" && <p><strong>고시 도면으로 보면 중동5구역 밖입니다.</strong></p>}
                   {where.side === "unknown" && <p><strong>이 주소가 구역 안인지 확인하지 못했습니다.</strong> 구역 밖이라는 뜻이 아닙니다. 지번 주소나 도로명 주소로 다시 적어 보세요.</p>}
                   {where.side !== "in" && where.nearby.length > 0 && <p>같은 동네에 있는 재개발 구역: {where.nearby.join(", ")}. 이 구역들은 경계 자료가 없어 안인지 말씀드릴 수 없습니다.</p>}
+                  {where.side !== "in" && <p>이 서비스의 동네 추천은 중동5구역에서 잰 거리로 순서를 정합니다. 다른 곳의 가게라면 순서가 맞지 않습니다.</p>}
                   {where.side !== "in" && <p><a href="https://www.eum.go.kr" target="_blank" rel="noreferrer">토지이음에서 주소로 찾아보기</a>. 구청 정비사업 담당 부서에서도 확인할 수 있습니다.</p>}
                 </div>
               )}</div>
@@ -233,7 +234,7 @@ export default function App() {
             <div aria-live="polite">{busy && <p className="notice">길면 1분쯤 걸립니다. 화면을 닫지 마세요.</p>}{docError && <p className="error">{docError}</p>}</div>
             <div className="or">
               <button className="plain" disabled={busy} onClick={() => go(6, s.docs.some((d) => d.source === "예시") ? withDocs([]) : { approved: false })}>문서를 보며 직접 적기</button>
-              {!s.docs.some((d) => d.source === "AI") && <button className="plain" disabled={busy} onClick={() => addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction })}>가상 문서로 연습해 보기</button>}
+              {!s.docs.some((d) => d.source === "AI") && <button className="plain" disabled={busy} onClick={() => addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers })}>가상 문서로 연습해 보기</button>}
             </div>
           </>
         )}
@@ -334,6 +335,19 @@ function Confirm({ s, head, preview, put, onRemove, onMore, onDone }: { s: Saved
           {STAGES.map((x) => <option key={x}>{x}</option>)}
         </select>
       </section>
+
+      {s.docs.some((d) => d.papers?.length) && (
+        <section className="field">
+          <h2>문서에 적힌 서류</h2>
+          <p className="hint">서류 목록 맨 위에 보여 드립니다. 원문과 다르면 빼 주세요.</p>
+          {s.docs.flatMap((d, n) => (d.papers ?? []).map((p) => (
+            <div key={n + p.name}>
+              <p><strong>{p.name}</strong> <button className="link" aria-label={`${p.name} 빼기`} onClick={() => put({ docs: s.docs.map((x) => (x === d ? { ...x, papers: x.papers!.filter((y) => y !== p) } : x)) })}>빼기</button></p>
+              <p className="source"><span className="sr">문서 원문: </span><mark>{p.quote}</mark><small>{d.name}{p.page ? `, ${p.page}쪽` : ""}</small></p>
+            </div>
+          )))}
+        </section>
+      )}
 
       {edited && (
         <div className="field">

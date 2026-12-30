@@ -1,8 +1,8 @@
-import { FIELDS, type Extraction, type FieldKey } from "./extract.ts";
+import { FIELDS, type Extraction, type FieldKey, type Paper } from "./extract.ts";
 import industries from "../data/industries.json" with { type: "json" };
 import type { Input } from "./rules";
 
-export type Doc = { name: string; source: "AI" | "예시"; model: string | null; extraction: Extraction };
+export type Doc = { name: string; source: "AI" | "예시"; model: string | null; extraction: Extraction; papers?: Paper[] };
 export type Edit = { field: FieldKey; from: string; to: string; reason: string };
 export type Saved = {
   step: number;
@@ -47,7 +47,7 @@ export function load(): Saved | null {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? "null");
     const ok = (d: Doc) => d?.extraction && FIELDS.every((k) => d.extraction[k]);
-    return s && typeof s.step === "number" && s.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked) ? { ...initial, ...s, input: { ...initial.input, ...s.input, permitNeed: permitNeedOf(s.input.industry) } } : null;
+    return s && typeof s.step === "number" && s.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked) ? { ...initial, ...s, step: s.input.livesIn === "예" && !s.input.converted ? Math.min(s.step, 4) : s.step, input: { ...initial.input, ...s.input, permitNeed: permitNeedOf(s.input.industry) } } : null;
   } catch {
     return null;
   }

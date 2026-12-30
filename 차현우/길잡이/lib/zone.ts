@@ -10,7 +10,7 @@ export function findZone(address: string): Where {
   const s = text.replace(/(?<!\d)\s+|\s+(?!\d)/g, "").replace(/^해운대구/, "");
   // 맨 앞부터 맞춰 "부천시 중동" 같은 다른 곳을 걸러 냅니다.
   const lot = s.match(/^중[12]?동(산?\d+(?:-\d+)?)/);
-  const road = s.match(/^[가-힣]+?(?:대로|로|길)(?:\d+번[가-힣]?길)?\d+(?:-\d+)?/);
+  const road = s.match(/^[가-힣]+?(?:대로|로|길)(?:\d+번[가-힣]?길)?\d+(?:-\d+)?(?![\d-]|번[가-힣]?길)/);
   const key = lot ? "중동" + lot[1] : road?.[0];
   const side = (["in", "edge", "out"] as const).find((k) => key && data[k].includes(key));
   const words = text.split(/[\s,()]+/).map((w) => w.replace(/\d[\d-]*(번지.*)?$/, "").replace(/\d+(?=동$)/, ""));

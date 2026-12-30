@@ -3,6 +3,8 @@ export const FIELDS = ["zoneName", "noticeDate", "designationDate", "stage", "pr
 export type FieldKey = (typeof FIELDS)[number];
 export type Extraction = Record<FieldKey, Field>;
 
+export type Paper = { name: string; page: number | null; quote: string };
+
 const empty: Field = { value: null, page: null, quote: null };
 const squeeze = (s: string) => s.replace(/\s/g, "");
 
@@ -42,4 +44,17 @@ export function cleanExtraction(raw: unknown): Extraction {
   const n = out.noticeDate;
   if (n.value && (n.value === out.designationDate.value || !isNoticeQuote(n.value, n.quote!, out.stage.quote ?? ""))) out.noticeDate = empty;
   return out;
+}
+
+/** 문서에 적힌 제출 서류. 인용에 이름이 없는 서류는 버립니다. */
+export function cleanPapers(raw: unknown): Paper[] {
+  const list = (raw as { papers?: unknown } | null)?.papers;
+  const seen = new Set<string>();
+  return (Array.isArray(list) ? list : []).flatMap((p) => {
+    const name = typeof p?.name === "string" ? p.name.trim().slice(0, 60) : "";
+    const quote = typeof p?.quote === "string" ? p.quote.trim().slice(0, 300) : "";
+    if (!name || !squeeze(quote).includes(squeeze(name)) || seen.has(squeeze(name))) return [];
+    seen.add(squeeze(name));
+    return [{ name, quote, page: Number.isInteger(p.page) ? (p.page as number) : null }];
+  }).slice(0, 30);
 }
