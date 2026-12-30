@@ -1,0 +1,1901 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+		<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+		
+		<title>
+		한국부동산원 - 국민소통 - 보상관련 - 휴업보상
+		</title>
+		<meta name="keywords" content="한국부동산원">
+		<meta name="description" content="한국부동산원-휴업보상">
+		<meta name="referrer" content="no-referrer-when-downgrade" />
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="한국부동산원-휴업보상">
+		<meta property="og:description" content="한국부동산원-휴업보상">
+		<meta property="og:url" content="https://www.reb.or.kr/reb/main.do">
+		<link rel="shortcut icon" href="/images/favicon/reb.ico">
+		<link rel="icon" href="/images/favicon/reb.ico">
+		<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+		
+
+		<link rel="stylesheet" href="/css/com/jquery/jquery-ui.min.css" media="all">
+		<link rel="stylesheet" href="/css/com/jquery/jquery-confirm.min.css" media="all">
+		<link rel="stylesheet" href="/css/co/na/ntt.css">
+		<link rel="stylesheet" href="/resources/js/mCustomScrollbar/jquery.mCustomScrollbar.css" media="all">
+		<link rel="stylesheet" href="/css/web/reb/sub.css?ver=20230906-1" media="all">
+
+		<script src="/resources/js/html5shiv.js"></script>
+		<script src="/resources/js/jquery.min.js"></script>
+		<script src="/resources/js/jquery-ui.min.js"></script>
+		<script src="/resources/js/jquery.form.min.js"></script>
+		<script src="/resources/js/jquery-confirm.min.js"></script>
+		<script src="/resources/js/modernizr-2.6.2.min.js"></script>
+		<script src="/resources/js/slick.min.js"></script>
+		<script src="/resources/js/mCustomScrollbar/jquery.mCustomScrollbar.js"></script>
+		<script src="/resources/js/jquery.mousewheel.min.js"></script>
+		<script src="/resources/js/ScrollMagic.min.js"></script>
+		<script src="/js/common/common.js"></script>
+
+		<script src="/js/web/reb/layout.js"></script>
+		<script src="/js/web/reb/sub.js"></script>
+		<script src="/resources/js/con_com.js"></script>
+		<!-- 웹로그 -->
+		<script src="/js/xtractor/UserScriptConf.js"></script>
+		<script>
+		  if(=="1299"){
+				location.href = "/";
+			}
+
+		  if(=="1277"){
+				location.href = "/reb/na/ntt/selectNttList.do?mi=9666&bbsId=1175";
+			}
+		</script>
+	</head>
+	<body>
+		
+		
+
+
+
+
+<script>
+$(function () {
+	//리스트 팝업 : 보기, 취소
+	$(".viewPopListBtn").click(function(){
+		var btnTy = $(this).attr("id");
+		
+		if ( btnTy == "close" ) {
+				//팝업 목록 닫기
+				$(".pop_header").hide();				
+		} else {			
+			$("#listPopup").dialog({
+			    autoOpen: true,
+			    modal: false,
+			    resizeable : false,
+			    title: "한국부동산원 팝업 목록",
+			    width: 380,
+			    height: 350,
+			    show:{
+			  		effect:"blind",
+			  		duration: 100
+			    },
+			    hide:{
+			   	 	effect:"blind",
+			   	 	duration: 100
+			    },						    
+			    position: {my:'left+50 top+50', at: 'left top' }
+			}).dialog('open');				
+		}		
+	});
+	
+	//리스트 팝업 : 팝업 보기 
+	$(".viewPopupBtn").click(function(){
+		var popupSn = $(this).attr("data-seq");
+		var popupTitle = $(this).attr("title"); 
+		var popupWidth = $("#popupData"+popupSn).attr("data-width");
+		var popupHeight = $("#popupData"+popupSn).attr("data-height");
+		var popupWidthLc = $("#popupData"+popupSn).attr("data-widthLc");
+		var popupHeightLc = $("#popupData"+popupSn).attr("data-heightLc");
+		var popupFileId = $("#popupData"+popupSn).attr("data-fileId");
+		var popupFileList = $("#popupData"+popupSn).attr("data-fileList");
+		
+		
+		var fileHeight = "";
+		if( popupFileId != "" && popupFileList != "" ) {
+			fileHeight = popupFileList.split("},").length;
+			popupHeight = parseInt(popupHeight) + parseInt(fileHeight)*20;
+			popupWidth = parseInt(popupWidth) + parseInt(fileHeight)*5;
+			
+		}
+	
+		$("#popupNormal"+popupSn).dialog({
+		    autoOpen: true,
+		    modal: false,
+		    resizeable : false,
+		    title: popupTitle,
+		    width: popupWidth,
+		    height: popupHeight,
+		    show:{
+		  		effect:"blind",
+		  		duration: 100
+		    },
+		    hide:{
+		   	 	effect:"blind",
+		   	 	duration: 100
+		    },						    
+		    position: {my:'left+'+popupWidthLc+' top+'+popupHeightLc+'', at: 'left top'}
+		}).dialog('open');	
+		
+	});
+});
+	
+$(document).ready(function(){
+	var cnt = 0;	
+	popupStart();
+});
+
+function popupStart() {
+	var width = $(window).width();
+	var height = $(window).height();
+	
+	
+	
+	
+	
+}
+
+//새창팝업 
+function popPList(){
+	var width = $(window).width();
+	var height = $(window).height();
+	
+	
+} 
+
+
+//팝업리스트
+function popUpListViewCall(){
+	var width = $(window).width();
+	var height = $(window).height();
+	
+	
+	
+	
+	
+	//팝업 사이즈 조정(모바일시)
+	var popWidth = '450';
+	var popHeight = 'auto';
+	
+	if(width < popWidth){
+		popWidth = width;
+	}
+	
+	if(height < popHeight){
+		popHeight = height;
+	}
+	
+	var popupWidthLc = 100;
+	var popupheightLc = 150;
+	
+	var usePopYN = getCookie("popCookiePopUpList_reb");
+	if(usePopYN != "hide") {
+		$("#popUpList").dialog({
+		    autoOpen: true,
+		    modal: false,
+		    resizeable : false,
+		    title: "팝업리스트",
+		    width: popWidth,
+		    height: popHeight,
+		    show:{
+		  		effect:"blind",
+		  		duration: 100
+		    },
+		    hide:{
+		   	 	effect:"blind",
+		   	 	duration: 100
+		    },						    
+		    position: {my:'left+'+popupWidthLc+' top+'+popupheightLc+'', at: 'left top' }
+		}).dialog('open');		
+	}
+}
+
+function getPopupCnt() {
+	var cnt = 0;
+	var usePopYN = "";
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	return cnt;
+}
+
+
+//팝업리스트 상세보기
+function popUpListCall(sysId, popupSn){
+
+	$.ajax({
+		type : "POST",
+		datatype : "json",
+		data : {
+			sysId : sysId,
+			popupSn : popupSn
+		},
+		url : "/"+sysId+"/ap/pm/view/selectPopUpListInfo.do",
+		success : function(result){
+			var result = JSON.parse(result);
+						
+			//조회된 기관 리스트 추가		 		
+			if ( result.resultAt == 'Y'){
+				
+				var popUpListInfo = result.popUpListInfo
+				var width = $(window).width();
+				var height = $(window).height();
+				
+				
+				var popWidth = parseInt(popUpListInfo.popupWidth) + 30;
+				var popHeight = parseInt(popUpListInfo.popupHeight) + 100;
+				if(popUpListInfo.atchmnflId != null && popUpListInfo.atchFileList != null){
+					var fileCnt = popUpListInfo.atchFileList.length;
+					var fileHeight = fileCnt*20;
+					popHeight = popHeight + fileHeight;
+				}
+				
+				//팝업 사이즈 조정(모바일시)
+				if(width < popWidth){
+					popWidth = width;
+				}
+				
+				if(height < popHeight){
+					popHeight = height;
+				}
+				
+				var popupWidthLc = parseInt(popUpListInfo.widthLc);
+				var popupheightLc = parseInt(popUpListInfo.heightLc);
+				popHeight = "auto";
+				var usePopYN = getCookie("popCookie"+popUpListInfo.popupInsttSn);
+				if(usePopYN != "hide") {
+					$("#"+"popupNormal"+popUpListInfo.popupInsttSn).dialog({
+					    autoOpen: true,
+					    modal: false,
+					    resizeable : false,
+					    title: popUpListInfo.popupTitle,
+					    width: popWidth,
+					    height: popHeight,
+					    show:{
+					  		effect:"blind",
+					  		duration: 100
+					    },
+					    hide:{
+					   	 	effect:"blind",
+					   	 	duration: 100
+					    },						    
+					    position: {my:'left+'+popupWidthLc+' top+'+popupheightLc+'', at: 'left top' }
+					}).dialog('open');		
+				}
+					
+			} else {
+				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");	
+			}
+		},
+		error : function(data) {   
+			alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+		}
+	});
+	
+}
+
+$(window).load(function(){
+	setTimeout(function(){
+		popPList();
+	}, 0);
+});
+</script>
+
+		<!-- 바로가기 -->
+		<div id="skipArea">
+			<a href="#gnb" class="skip-link">메인메뉴 바로가기</a> <a href="#skipNavHome"
+				class="skip-link">본문으로 바로가기</a>
+		</div>
+
+
+		<!-- wrap -->
+		<div id="wrap">
+
+			<!-- header  -->
+			
+
+
+
+
+
+<!-- 상단 팝업 -->
+
+
+
+
+
+<!-- //상단 팝업 -->
+
+
+<div class="utilWrap" id="topUtil">
+	<div class="utilArea">
+		<p>공정한 시장질서와 국민 주거안정을 실현하는 부동산 정책인프라기관, 한국부동산원</p>
+		<div>
+
+			
+			<p class="num-cs"><span class="txt-cs">고객센터 </span><a href="tel:1644-2828">1644-2828</a></p>
+			<style>
+			@media (max-width: 1024px) {
+				.utilWrap .num-cs .txt-cs { display: none; }
+			}
+			</style>
+			<p class="num-cs" style="padding: 0 5px;"><a href="/reb/cm/cntnts/cntntsView.do?mi=9975&cntntsId=1291">개인정보처리방침</a></p>
+			<div class="selectWrap lang">
+				<button type="button" class="selectBtn" aria-expanded="false"
+					aria-controls="langList" aria-label="언어 선택">KOR</button>
+				<ul id="langList" class="list-select" hidden>
+					<li><a href="/rebEng/main.do" target="_blank" rel="noopener"
+						lang="en">ENG</a></li>
+				</ul>
+			</div>
+			
+		</div>
+	</div>
+</div>
+
+
+<header>
+	<div id="header">
+		<h1>
+			<a href="/reb/main.do"><span class="hid">REB 한국부동산원</span></a>
+		</h1>
+		<div class="search">
+			<a class="btn-search searchOpen" aria-expanded="false"
+				aria-controls="searchWrap" href="#searchFull">통합검색</a>
+		</div>
+	</div>
+	<div id="gnb">
+		<div>
+			<ul class="main">
+				<!--START-->
+				<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9776&cntntsId=1164"  >주요사업</a>
+					<div class="sub">
+						<ul>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9776&cntntsId=1164"   aria-expanded="false">부동산 가격공시</a>
+								<div class="detail">
+								<strong class="txt-title">공동주택가격 공시전담</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9776&cntntsId=1164"  >공동주택가격 공시전담</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9773&cntntsId=1161"  >단독주택가격 공시전담</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9771&cntntsId=1168"  >토지가격 공시총괄</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10333&cntntsId=1033&statId=S234820263"   aria-expanded="false">부동산조사·통계</a>
+								<div class="detail">
+								<strong class="txt-title">전국주택가격동향조사</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10333&cntntsId=1033&statId=S234820263"  >전국주택가격동향조사</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10334&cntntsId=1027&statId=S227720243"  >전국지가변동률조사</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10335&cntntsId=1049&statId=S237220284"  >상업용부동산 임대동향조사</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10336&cntntsId=1055&statId=S235920285"  >오피스텔가격동향조사</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10337&cntntsId=1193&statId=S231520283"  >공동주택 실거래가격지수</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10338&cntntsId=1061&statId=S234220286"  >부동산거래현황</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10339&cntntsId=1515&statId=S237120287"  >외국인주택소유현황</a></li>
+									<li><a href="http://www.rtech.or.kr/"  >시세정보</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9821&cntntsId=1202"   aria-expanded="false">부동산 시장관리</a>
+								<div class="detail">
+								<strong class="txt-title">부동산거래관리시스템</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9821&cntntsId=1202"  >부동산거래관리시스템</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10293&cntntsId=1522"  >부동산거래질서교란행위 신고센터</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10222&cntntsId=1460"  >중개대상물 인터넷 표시·광고 모니터링 업무</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9911&cntntsId=1205"  >부동산거래 전자계약시스템</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9825&cntntsId=1207"  >부동산거래 신고내용 조사 업무</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10254&cntntsId=1479"  >임대차분쟁조정위원회</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10277&cntntsId=1508"  >주택공급통계정보시스템</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10278&cntntsId=1509"  >주택시장 분석 및 연구조사</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9830&cntntsId=1210"   aria-expanded="false">부동산 소비자보호</a>
+								<div class="detail">
+								<strong class="txt-title">리츠 심사·감독지원 업무</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9822&cntntsId=1203"  >리츠 심사·감독지원 업무</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9823&cntntsId=1204"  >공동주택관리정보(K-apt)</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9830&cntntsId=1210"  >타당성 기초조사</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9831&cntntsId=1211"  >감정평가 표본조사</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9833&cntntsId=1212"  >보상평가서 검토</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9841&cntntsId=1218"  >사전표본 기준가격조사</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10170&cntntsId=1416"  >택지비평가서 검토</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9849&cntntsId=1224"   aria-expanded="false">보상수탁</a>
+								<div class="detail">
+								<strong class="txt-title">보상수탁업무</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9849&cntntsId=1224"  >보상수탁업무</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9854&cntntsId=1229"  >손실보상의 종류</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9757&cntntsId=1156"  >고객마당</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9750&cntntsId=1158"  >조직 및 연락처</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9867&cntntsId=1234"   aria-expanded="false">도시정비사업</a>
+								<div class="detail">
+								<strong class="txt-title">소규모주택정비사업</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10326&cntntsId=1553"  >소규모주택정비사업</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10341&cntntsId=1571"  >노후주거지정비 지원사업</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9870&cntntsId=1237"  >빈집정비사업</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10262&cntntsId=1485"  >공사중단 건축물 정비사업</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9875&cntntsId=1242"  >관리처분계획 타당성 검증</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9881&cntntsId=1248"  >재개발·재건축 사업성 검증</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10318&cntntsId=1547"  >재건축부담금 검증</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9886&cntntsId=1253"  >정비사업 공사비 검증</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10347&cntntsId=1597"  >신규 정비구역 지정 지원 컨설팅</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10342&cntntsId=1572"  >정비사업 조합운영 실태점검 지원</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9890&cntntsId=1257"  >공공지원민간임대 연계형 정비사업</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9866&cntntsId=1260"  >자료실</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9894&cntntsId=1261"   aria-expanded="false">녹색건축</a>
+								<div class="detail">
+								<strong class="txt-title">녹색건축업무 소개</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9894&cntntsId=1261"  >녹색건축업무 소개</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9895&cntntsId=1262"  >건축물 에너지·온실가스 정보체계 운영</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10090&cntntsId=1398"  >녹색건축 인증·검토 업무</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10343&cntntsId=1573"  >건축행정시스템(세움터) 운영</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10344&cntntsId=1574"  >건축서비스산업 정보체계(건축HUB) 운영</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10345&cntntsId=1575"  >그린리모델링 창조센터 운영</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10356&cntntsId=1592"  >공공건축지원센터 운영</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9906&cntntsId=1272"  >부동산R&D</a>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9910&cntntsId=1276"  >청약업무</a>
+							</li>
+						</ul>
+					</div>
+				</li>
+				<li><a href="/reb/na/ntt/selectNttList.do?mi=9564&bbsId=1134"  >알림마당</a>
+					<div class="sub">
+						<ul>
+							<li><a href="/reb/na/ntt/selectNttList.do?mi=9564&bbsId=1134"  >공지사항</a>
+							</li>
+							<li><a href="/reb/na/ntt/selectNttList.do?mi=9565&bbsId=1154"  >보도자료</a>
+							</li>
+							<li><a href="/reb/na/ntt/selectNttList.do?mi=9576&bbsId=1138"   aria-expanded="false">계약정보</a>
+								<div class="detail">
+								<strong class="txt-title">입찰정보 사전공개</strong>
+								<ul>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9576&bbsId=1138"  >입찰정보 사전공개</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9577&bbsId=1139"  >입찰정보</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9578&bbsId=1243"  >수의계약내역 공개</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9579&bbsId=1141"  >계약관련 자료실</a></li>
+									<li><a href="/reb/es/estiSmtList.do?mi=9580"  >수의계약 견적제출</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/na/ntt/selectNttList.do?mi=9582&bbsId=1142"   aria-expanded="false">보상정보</a>
+								<div class="detail">
+								<strong class="txt-title">감정평가법인등 선정 공고</strong>
+								<ul>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9582&bbsId=1142"  >감정평가법인등 선정 공고</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9583&bbsId=1143"  >보상계획 공고</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9584&bbsId=1144"  >협의 공고</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9585&bbsId=1145"  >분묘개장 공고</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/na/ntt/selectNttList.do?mi=9587&bbsId=1210"  >직원마당</a>
+							</li>
+						</ul>
+					</div>
+				</li>
+				<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10190&cntntsId=1432"  >열린경영</a>
+					<div class="sub">
+						<ul>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10190&cntntsId=1432"   aria-expanded="false">윤리준법경영</a>
+								<div class="detail">
+								<strong class="txt-title">윤리준법경영소개</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10190&cntntsId=1432"  >윤리준법경영소개</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10193&cntntsId=1434"  >윤리준법경영시스템</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10197&cntntsId=1437"  >제도 및 규범</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10201&cntntsId=1440"  >윤리준법경영활동</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9594&cntntsId=1099"   aria-expanded="false">반부패·청렴시책</a>
+								<div class="detail">
+								<strong class="txt-title">추진조직</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9594&cntntsId=1099"  >추진조직</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9593&bbsId=1146"  >반부패·청렴 행동기준</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9592&cntntsId=1098"  >실천프로그램</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9595&bbsId=1147"  >반부패·청렴 추진활동</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10206&cntntsId=1443"   aria-expanded="false">인권경영</a>
+								<div class="detail">
+								<strong class="txt-title">인권경영 소개</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10206&cntntsId=1443"  >인권경영 소개</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10209&cntntsId=1445"  >제도 및 규범</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10212&cntntsId=1447"  >인권경영활동</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10242&cntntsId=1468"   aria-expanded="false">안전경영</a>
+								<div class="detail">
+								<strong class="txt-title">안전보건경영방침</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10241&cntntsId=1467"  >안전보건경영방침</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10242&cntntsId=1468"  >안전보건조직도</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10239&cntntsId=1470"  >안전보건경영시스템</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10246&cntntsId=1472"  >재난안전시스템</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10245&cntntsId=1471"  >안전관리공시</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10243&cntntsId=1469"  >주요 안전보건활동</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10268&cntntsId=1493"  >안전보건 제안 및 신고</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10217&cntntsId=1450"   aria-expanded="false">신고센터</a>
+								<div class="detail">
+								<strong class="txt-title">비윤리행위·이해충돌행위 신고</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10217&cntntsId=1450"  >비윤리행위·이해충돌행위 신고</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9597&cntntsId=1100"  >반부패·청렴센터</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10219&cntntsId=1452"  >인권침해신고</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10331&cntntsId=1559"  >소극행정 신고</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9748&cntntsId=1155"   aria-expanded="false">공정거래 자율준수 프로그램</a>
+								<div class="detail">
+								<strong class="txt-title">CEO 선언문</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9748&cntntsId=1155"  >CEO 선언문</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9637&cntntsId=1120"  >CP 소개</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9639&bbsId=1151"  >CP 자료실</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9640&cntntsId=1122"  >CP 신고</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10230&cntntsId=1429"   aria-expanded="false">REB 동반성장</a>
+								<div class="detail">
+								<strong class="txt-title">동반성장 추진전략</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10230&cntntsId=1429"  >동반성장 추진전략</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10232&cntntsId=1431"  >조직도</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10233&cntntsId=1506"  >중소기업 지원제도</a></li>
+								</ul>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</li>
+				<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9643&cntntsId=1123"  >국민소통</a>
+					<div class="sub">
+						<ul>
+							<li><a href="#?mi=10349"   aria-expanded="false">고객헌장</a>
+								<div class="detail">
+								<strong class="txt-title">고객헌장 전문</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9643&cntntsId=1123"  >고객헌장 전문</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10350&cntntsId=1584"  >핵심서비스 이행표준</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10351&cntntsId=1585"  >고객응대서비스 이행표준</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/na/ntt/selectNttList.do?mi=9665&bbsId=1152"   aria-expanded="false">고객의 소리</a>
+								<div class="detail">
+								<strong class="txt-title">자주묻는질문</strong>
+								<ul>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9665&bbsId=1152"  >자주묻는질문</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9666&bbsId=1175"  >고객상담</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10183&cntntsId=1422"  >기업성장응답센터</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9940&cntntsId=1279"  >규제개선 목소리</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9633&cntntsId=1119"  >공공시설개방</a>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9648&cntntsId=1127"   aria-expanded="false">시장관리 관련</a>
+								<div class="detail">
+								<strong class="txt-title">부동산거래질서 교란행위 신고센터</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9648&cntntsId=1127"  >부동산거래질서 교란행위 신고센터</a></li>
+									<li><a href="/reb/rtemInfo/info.do?mi=9649"  >실거래 조사 소명자료 제출</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10305&cntntsId=1535"   aria-expanded="false">도시정비 관련</a>
+								<div class="detail">
+								<strong class="txt-title">미래도시지원센터</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10305&cntntsId=1535"  >미래도시지원센터</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10367&cntntsId=1618"  >범정부 주택공급 현장 애로해소 지원센터</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9652&cntntsId=1552"  >소규모주택정비사업 통합지원센터</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cr/calcCropFarm.do?mi=9654"   aria-expanded="false">보상관련</a>
+								<div class="detail">
+								<strong class="txt-title">공익보상 지원센터</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10332&cntntsId=1569"  >공익보상 지원센터</a></li>
+									<li><a href="/reb/cr/calcCropFarm.do?mi=9654"  >농업손실</a></li>
+									<li><a href="/reb/rm/calcResideMps.do?mi=9655"  >주거이전비</a></li>
+									<li><a href="/reb/hm/calcHouseMps.do?mi=9656"  >이사비</a></li>
+									<li><a href="/reb/er/EndReward.do?mi=9657"  >폐업보상</a></li>
+									<li><a href="/reb/sr/calcSssReward.do?mi=9658"  >휴업보상</a></li>
+									<li><a href="/reb/nb/calcNrtBsn.do?mi=9659"  >무허가영업보상</a></li>
+									<li><a href="/reb/fr/calcFarmReward.do?mi=9660"  >이농·이어비보상</a></li>
+									<li><a href="/reb/lr/LsindReward.do?mi=9661"  >축산보상</a></li>
+									<li><a href="/reb/or/OffReward.do?mi=9662"  >휴직·실직보상</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10119&cntntsId=1414"   aria-expanded="false">자료실</a>
+								<div class="detail">
+								<strong class="txt-title">발간도서 안내</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10119&cntntsId=1414"  >발간도서 안내</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10360&cntntsId=1601"  >도시정비 발간도서</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9754&bbsId=1093"  >책자 정오표</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=10352&bbsId=1288"  >기타</a></li>
+								</ul>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</li>
+				<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9672&cntntsId=1130"  >ESG경영</a>
+					<div class="sub">
+						<ul>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9672&cntntsId=1130"   aria-expanded="false">개요</a>
+								<div class="detail">
+								<strong class="txt-title">추진체계</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9672&cntntsId=1130"  >추진체계</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9761&cntntsId=1437"  >공동선언문</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9676&cntntsId=1134"  >위원회</a>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9674&cntntsId=1132"   aria-expanded="false">일자리창출</a>
+								<div class="detail">
+								<strong class="txt-title">일자리창출 소개</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9674&cntntsId=1132"  >일자리창출 소개</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9675&cntntsId=1133"   aria-expanded="false">지역상생</a>
+								<div class="detail">
+								<strong class="txt-title">지역상생 소개</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9675&cntntsId=1133"  >지역상생 소개</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9678&bbsId=1176"  >주요 지역상생활동</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9677&cntntsId=1324"  >수상실적</a>
+							</li>
+						</ul>
+					</div>
+				</li>
+				<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9682&cntntsId=1138"  >기관소개</a>
+					<div class="sub">
+						<ul>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9682&cntntsId=1138"  >설립목적 및 연혁</a>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9683&cntntsId=1140"  >미션과 비전</a>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9687&cntntsId=1141"   aria-expanded="false">원장실</a>
+								<div class="detail">
+								<strong class="txt-title">인사말</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9687&cntntsId=1141"  >인사말</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10045&cntntsId=1143"   aria-expanded="false">임원현황</a>
+								<div class="detail">
+								<strong class="txt-title">임원현황</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10045&cntntsId=1143"  >임원현황</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=10027&bbsId=1296"  >이사회</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9694&cntntsId=1146"   aria-expanded="false">조직안내</a>
+								<div class="detail">
+								<strong class="txt-title">조직도</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9694&cntntsId=1146"  >조직도</a></li>
+									<li><a href="/reb/jo/jobshare/selectJobShareView.do?mi=10023"  >부서소개</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/lm/location/locationMapView.do?mi=9699"   aria-expanded="false">본지사안내</a>
+								<div class="detail">
+								<strong class="txt-title">본사 안내</strong>
+								<ul>
+									<li><a href="/reb/lm/location/locationMapView.do?mi=9699"  >본사 안내</a></li>
+									<li><a href="/reb/bg/brffcguidance.do?mi=9698"  >지사 안내</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9700&cntntsId=1148"  >기관 상징(CI) 소개</a>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10270&cntntsId=1494"   aria-expanded="false">마스코트·전용서체 안내</a>
+								<div class="detail">
+								<strong class="txt-title">마스코트</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10270&cntntsId=1494"  >마스코트</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10329&cntntsId=1555"  >전용서체</a></li>
+								</ul>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</li>
+				<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9614&cntntsId=1109"  >정보공개</a>
+					<div class="sub">
+						<ul>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9614&cntntsId=1109"   aria-expanded="false">정보공개</a>
+								<div class="detail">
+								<strong class="txt-title">정보공개제도 안내</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9614&cntntsId=1109"  >정보공개제도 안내</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9623&cntntsId=1154"  >정보공개청구</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9621&cntntsId=1113"  >정보목록공개</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10303&cntntsId=1526"  >관련법령 서식</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10302&cntntsId=1525"  >비공개세부기준</a></li>
+									<li><a href="/reb/ad/bs/beffatinfosport/view/selectBeffatinfoList.do?mi=9624"  >사전정보공표</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9626&cntntsId=1114"   aria-expanded="false">공공데이터개방</a>
+								<div class="detail">
+								<strong class="txt-title">공공데이터 개방 소개</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9626&cntntsId=1114"  >공공데이터 개방 소개</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=10251&bbsId=1268"  >공공데이터 자료실</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9627&cntntsId=1500"  >공공데이터 설문조사 </a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9741&bbsId=1173"  >공공데이터 품질오류 신고센터</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10272&cntntsId=1501"  >공공데이터 소통 창구</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9608&cntntsId=1108"  >결산공고</a>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9589&cntntsId=1096"  >경영공시</a>
+							</li>
+							<li><a href="/reb/na/ntt/selectNttList.do?mi=9610&bbsId=1244"   aria-expanded="false">내규</a>
+								<div class="detail">
+								<strong class="txt-title">내규공개</strong>
+								<ul>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9610&bbsId=1244"  >내규공개</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9611&bbsId=1245"  >내규제개정사전예고</a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9629&cntntsId=1115"   aria-expanded="false">사업실명제</a>
+								<div class="detail">
+								<strong class="txt-title">사업실명제 개요</strong>
+								<ul>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9629&cntntsId=1115"  >사업실명제 개요</a></li>
+									<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9630&cntntsId=1116"  >선정기준 및 현황</a></li>
+									<li><a href="/reb/na/ntt/selectNttList.do?mi=9631&bbsId=1150"  >대상사업 리스트</a></li>
+								</ul>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</li>
+				<!--END-->
+			</ul>
+
+			<button type="button" class="btn-sitemap" aria-expanded="false"
+				aria-controls="gnb" aria-label="전체메뉴 열기">전체메뉴</button>
+			<button type="button" class="btn-gnb-close" aria-label="전체메뉴 닫기"
+				hidden>
+				<span class="hid">닫기</span>
+			</button>
+		</div>
+	</div>
+</header>
+
+<div class="searchWrap" id="searchWrap" hidden>
+	<form name="srchForm" id="searchForm" method="post" action="https://www.reb.or.kr/search/front/Search.jsp" class="clearfix" onsubmit="return searchGo(this);" target="_blank" rel="noopener">
+	<input type="hidden" name="divId" value="reb">
+	<input type="hidden" name="sysName" value="한국부동산원">
+	<div class="box-search" style="margin: auto;">
+		<label for="siteSearch" class="hid">검색어</label> <input
+			type="text" name="qt" id="total_search" title="검색어 입력 폼" placeholder="검색어를 입력하세요">
+		<button type="button" class="search" onclick="searchGo2();">
+			<span class="hid">검색</span>
+		</button>
+	</div>
+	</form>
+</div>
+<div id="shadowWrap" hidden></div>
+<!--//header-->
+
+
+			<!-- //header  -->
+
+			<!-- contents -->
+			<div id="contents">
+				<!-- sub_content_wrap -->
+				<div class="sub_content_wrap">
+					<!-- 서브 비주얼 -->
+					<div class="sub_visual">
+						<!-- 서브페이지 이미지 노출 css 이미지 제외하고 작업해야함 -->
+						
+							
+							<img alt="" src="/reb/common/si/img/imgFileDownload.do?fileKey=1010"/>
+							
+						
+						<div class="inner">
+							<h2>국민소통</h2>
+						</div>
+					</div>
+					<!-- //서브 비주얼 -->
+					<!-- container -->
+					<div id="container">
+						<!-- left -->
+						
+
+
+
+<nav id="snb">
+<!--START-->
+	
+	
+	
+	
+		<h2><a href="/reb/cm/cntnts/cntntsView.do?mi=9643&cntntsId=1123">국민소통</a></h2>
+		<ul class="dep02">
+			<li id="10349"><a href="#?mi=10349"  >고객헌장</a>
+				<ul class="dep03">
+					<li id="9643"><a href="/reb/cm/cntnts/cntntsView.do?mi=9643&cntntsId=1123"  ><span>고객헌장 전문</span></a></li>
+					<li id="10350"><a href="/reb/cm/cntnts/cntntsView.do?mi=10350&cntntsId=1584"  ><span>핵심서비스 이행표준</span></a></li>
+					<li id="10351"><a href="/reb/cm/cntnts/cntntsView.do?mi=10351&cntntsId=1585"  ><span>고객응대서비스 이행표준</span></a></li>
+				</ul>
+			</li>
+			<li id="9664"><a href="/reb/na/ntt/selectNttList.do?mi=9665&bbsId=1152"  >고객의 소리</a>
+				<ul class="dep03">
+					<li id="9665"><a href="/reb/na/ntt/selectNttList.do?mi=9665&bbsId=1152"  ><span>자주묻는질문</span></a></li>
+					<li id="9666"><a href="/reb/na/ntt/selectNttList.do?mi=9666&bbsId=1175"  ><span>고객상담</span></a></li>
+					<li id="10182"><a href="/reb/cm/cntnts/cntntsView.do?mi=10183&cntntsId=1422"  ><span>기업성장응답센터</span></a></li>
+					<li id="9940"><a href="/reb/cm/cntnts/cntntsView.do?mi=9940&cntntsId=1279"  ><span>규제개선 목소리</span></a></li>
+				</ul>
+			</li>
+			<li id="9633"><a href="/reb/cm/cntnts/cntntsView.do?mi=9633&cntntsId=1119"  >공공시설개방</a></li>
+			<li id="9647"><a href="/reb/cm/cntnts/cntntsView.do?mi=9648&cntntsId=1127"  >시장관리 관련</a>
+				<ul class="dep03">
+					<li id="9648"><a href="/reb/cm/cntnts/cntntsView.do?mi=9648&cntntsId=1127"  ><span>부동산거래질서 교란행위 신고센터</span></a></li>
+					<li id="9649"><a href="/reb/rtemInfo/info.do?mi=9649"  ><span>실거래 조사 소명자료 제출</span></a></li>
+				</ul>
+			</li>
+			<li id="9650"><a href="/reb/cm/cntnts/cntntsView.do?mi=10305&cntntsId=1535"  >도시정비 관련</a>
+				<ul class="dep03">
+					<li id="9651"><a href="/reb/cm/cntnts/cntntsView.do?mi=10305&cntntsId=1535"  ><span>미래도시지원센터</span></a>
+						<ul class="dep04">
+							<li id="10305"><a href="/reb/cm/cntnts/cntntsView.do?mi=10305&cntntsId=1535"  ><span>미래도시지원센터 정비사업 종합 컨설팅</span></a></li>
+							<li id="10368"><a href="/reb/cm/cntnts/cntntsView.do?mi=10368&cntntsId=1620"  ><span>조합운영 컨설팅</span></a></li>
+						</ul>
+					<li id="10367"><a href="/reb/cm/cntnts/cntntsView.do?mi=10367&cntntsId=1618"  ><span>범정부 주택공급 현장 애로해소 지원센터</span></a></li>
+					<li id="9652"><a href="/reb/cm/cntnts/cntntsView.do?mi=9652&cntntsId=1552"  ><span>소규모주택정비사업 통합지원센터</span></a></li>
+				</ul>
+			</li>
+			<li id="9653"><a href="/reb/cr/calcCropFarm.do?mi=9654"  >보상관련</a>
+				<ul class="dep03">
+					<li id="10332"><a href="/reb/cm/cntnts/cntntsView.do?mi=10332&cntntsId=1569"  ><span>공익보상 지원센터</span></a></li>
+					<li id="9654"><a href="/reb/cr/calcCropFarm.do?mi=9654"  ><span>농업손실</span></a></li>
+					<li id="9655"><a href="/reb/rm/calcResideMps.do?mi=9655"  ><span>주거이전비</span></a></li>
+					<li id="9656"><a href="/reb/hm/calcHouseMps.do?mi=9656"  ><span>이사비</span></a></li>
+					<li id="9657"><a href="/reb/er/EndReward.do?mi=9657"  ><span>폐업보상</span></a></li>
+					<li id="9658"><a href="/reb/sr/calcSssReward.do?mi=9658"  ><span>휴업보상</span></a></li>
+					<li id="9659"><a href="/reb/nb/calcNrtBsn.do?mi=9659"  ><span>무허가영업보상</span></a></li>
+					<li id="9660"><a href="/reb/fr/calcFarmReward.do?mi=9660"  ><span>이농·이어비보상</span></a></li>
+					<li id="9661"><a href="/reb/lr/LsindReward.do?mi=9661"  ><span>축산보상</span></a></li>
+					<li id="9662"><a href="/reb/or/OffReward.do?mi=9662"  ><span>휴직·실직보상</span></a></li>
+				</ul>
+			</li>
+			<li id="9751"><a href="/reb/cm/cntnts/cntntsView.do?mi=10119&cntntsId=1414"  >자료실</a>
+				<ul class="dep03">
+					<li id="9753"><a href="/reb/cm/cntnts/cntntsView.do?mi=10119&cntntsId=1414"  ><span>발간도서 안내</span></a></li>
+					<li id="10360"><a href="/reb/cm/cntnts/cntntsView.do?mi=10360&cntntsId=1601"  ><span>도시정비 발간도서</span></a></li>
+					<li id="9754"><a href="/reb/na/ntt/selectNttList.do?mi=9754&bbsId=1093"  ><span>책자 정오표</span></a></li>
+					<li id="10352"><a href="/reb/na/ntt/selectNttList.do?mi=10352&bbsId=1288"  ><span>기타</span></a></li>
+				</ul>
+			</li>
+		</ul>
+	
+	
+	
+	
+<!--END-->
+
+	<!-- 열린경영, 사회적가치실현 일 경우 링크 추가 -->
+	
+	<!-- <div class="often">
+		<h3>자주찾는정보</h3>
+		<ul class="list_st1">
+			<li><a href="">보상평가서 검토</a></li>
+			<li><a href="">법규보상액 산정</a></li>
+			<li><a href="">사업지역별, 지목별 연간평균보상단가</a></li>
+			<li><a href="">보상수탁사업 조직도 및 인원</a></li>
+			<li><a href="">보상관련 각종 서식</a></li>
+			<li><a href="">손실보상 절차 및 기준</a></li>
+		</ul>
+	</div> -->
+</nav>
+
+						<!-- //left -->
+						<!-- 서브콘텐츠 -->
+						<div id="sub_content">
+							<!-- location -->
+							
+
+
+
+
+
+
+
+<ul class="location">
+	<li class="home"><a id="skipNavHome" href="/reb/main.do">홈</a></li>
+	
+		<li>국민소통</li>
+	
+		<li>보상관련</li>
+	
+	<li>휴업보상</li>
+</ul>
+<span id="menuTitle" style="display:none;">휴업보상</span>
+<span id="currMenuId" style="display:none;">9658</span>
+<span id="tabBaseId" style="display:none;">9658</span>
+							<!-- //location -->
+							<div class="titleWrap">
+								<!-- title -->
+								<h3 class="pageTitle">휴업보상</h3>
+								<!-- //title -->
+								<!-- sns -->
+								
+
+
+<script>
+function goPrint() {
+	var popW = 1000;  // 팝업창 넓이
+	var popH = 900;  // 팝업창 높이
+	var popX  = (document.body.clientWidth / 2) - (popW / 2) + window.screenLeft; // 팝업창 X 좌표 계산
+	var popY  = (document.body.clientHeight / 2) - (popH) + window.screenTop; // 팝업창 Y 좌표 계산
+	var referer = encodeURIComponent(location.href); 
+	var popUrl = "/reb/pr/printPage.do?referer="+referer;
+	var popup = window.open('', "printPage",'noopener.noreferrer,top='+popY+',left='+popX+',width='+popW+',height='+popH+',scrollbars=yes');
+	popup.location = popUrl;
+	return popup;
+}
+
+function goSns(shareTy){ 
+	var htmlTitle = '한국부동산원';
+	var title = ''; // 메뉴타이틀의 경우 스크립트 추가되어 오류  <span>국민소통</span><span>보상관련</span>;
+	var menuTitle = '휴업보상';
+	var mi = '9658';
+	var _br2  = encodeURIComponent('\n'); 
+	var linkUrl = location.href;
+	
+	if(linkUrl.indexOf('?') > -1) {
+		if(linkUrl.indexOf('mi=') < 0) {
+			linkUrl = linkUrl + '&mi=' +mi	
+		}
+	} else {
+		if(linkUrl.indexOf('mi=') < 0) {
+			linkUrl = linkUrl + '?mi=' +mi	
+		}
+	}
+	
+	linkUrl = encodeURIComponent(linkUrl);
+	
+	if(menuTitle != '메뉴명없음') {
+		title = htmlTitle + ' : ' + menuTitle;
+	} else {
+		title = htmlTitle;
+	}
+	
+	title = encodeURIComponent(title);
+
+	if(shareTy == "fbook") {
+		var popUrl = 'https://www.facebook.com/sharer/sharer.php?u='+ linkUrl;
+		var popup = window.open('', 'facebook', 'width=626,height=436');
+	} else if(shareTy == "twt") {
+		var popUrl = 'https://twitter.com/intent/tweet?url='+ linkUrl + '&text=' + title + '&original_referer=' + linkUrl;
+		var popup = window.open('', 'twitter', 'width=626,height=436');
+	} else if(shareTy == "kkot") {
+		var popUrl = 'https://story.kakao.com/s/share?url='+ linkUrl + '&text=' + title;
+		var popup = window.open('', 'kakaostory', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=400,width=600');
+	} else if(shareTy == "band") {
+		var popUrl = 'http://band.us/plugin/share?body='+ title + _br2 + linkUrl + '&route=' + linkUrl;
+		var popup = window.open('', 'band', 'width=410, height=540, resizable=no');
+	} else if(shareTy == "blog") {
+		var popUrl = 'https://share.naver.com/web/shareView.nhn?url='+ linkUrl + '&title='+title;
+		var popup = window.open('', 'blog', 'width=410, height=540, resizable=no');
+	}
+	
+	popup.opener = null;
+	popup.location = popUrl;
+	return popup;
+	
+	/* SNS공유 이력 등록 */
+	$.ajax({
+		type : "post",
+		datatype : "json",
+		data : {
+			shareUrl : location.href,
+			snsTy : shareTy,
+			//cntntsNm : $('#location').children('span').text() + '>' + $('#location').children('strong').text()
+			cntntsNm : menuTitle
+		},
+		url : "/reb/st/Sns/insertSnsInfo.do",
+		success : function(data){
+		},
+		error : function(data){
+			//alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+   		}	
+	});
+}
+
+</script>
+<!-- 웹접근성 2025 : aria-expanded 사용자 선택에 따라 변화하는 기능 설명 -->
+<ul class="shareWrap">
+	<li><a href="#shareList" class="hashToggleClass" id="hashToggleClass" title="공유 열기" aria-expanded="false" aria-controls="shareList"><span class="hid">공유 열기</span><i class="xi-share-alt-o" aria-hidden="true"></i></a>
+		<ul id="shareList">
+			<li><a href="javascript:" onclick="goSns('fbook');" title="페이스북 바로가기 새창 열림" rel="noopener"><span class="hid">페이스북 바로가기</span><i class="xi-facebook" aria-hidden="true"></i></a></li>
+			<li><a href="javascript:" onclick="goSns('twt');" title="트위터 바로가기 새창 열림" rel="noopener"><span class="hid">트위터 바로가기</span><i class="xi-twitter" aria-hidden="true"></i></a></li>
+			<li><a href="javascript:" onclick="goSns('kkot');" title="카카오스토리 바로가기 새창 열림" rel="noopener"><span class="hid">카카오스토리 바로가기</span><i class="xi-kakaostory" aria-hidden="true"></i></a></li>
+		</ul>
+	</li>
+	<li><a href="javascript:" onclick="goPrint();" title="인쇄 새창 열림" rel="noopener"><span class="hid">인쇄</span><i class="xi-print" aria-hidden="true"></i></a></li>
+</ul>
+
+<script>
+$('#hashToggleClass').on('click', function (e) {
+	e.preventDefault();
+	const $btn = $(this);
+	const expanded = $btn.attr('aria-expanded')==='true';
+	$btn.attr('aria-expanded', !expanded);	
+})
+</script>
+								<!-- //sns -->
+							</div>
+							<div id="contView">
+								<!-- tab -->
+								
+
+
+
+
+
+
+<!--START-->										
+<!-- 9770 UPPER TAB START-->
+
+<!-- 9770 UPPER TAB END-->
+										
+<!-- 9772 UPPER TAB START-->
+
+<!-- 9772 UPPER TAB END-->
+										
+<!-- 9824 UPPER TAB START-->
+
+<!-- 9824 UPPER TAB END-->
+										
+<!-- 10174 UPPER TAB START-->
+
+<!-- 10174 UPPER TAB END-->
+										
+<!-- 9832 UPPER TAB START-->
+
+<!-- 9832 UPPER TAB END-->
+										
+<!-- 9840 UPPER TAB START-->
+
+<!-- 9840 UPPER TAB END-->
+										
+<!-- 9846 UPPER TAB START-->
+
+<!-- 9846 UPPER TAB END-->
+										
+<!-- 9848 UPPER TAB START-->
+
+<!-- 9848 UPPER TAB END-->
+										
+<!-- 10091 UPPER TAB START-->
+
+<!-- 10091 UPPER TAB END-->
+										
+<!-- 9749 UPPER TAB START-->
+
+<!-- 9749 UPPER TAB END-->
+										
+<!-- 9860 UPPER TAB START-->
+
+<!-- 9860 UPPER TAB END-->
+										
+<!-- 9861 UPPER TAB START-->
+
+<!-- 9861 UPPER TAB END-->
+										
+<!-- 10260 UPPER TAB START-->
+
+<!-- 10260 UPPER TAB END-->
+										
+<!-- 9862 UPPER TAB START-->
+
+<!-- 9862 UPPER TAB END-->
+										
+<!-- 9863 UPPER TAB START-->
+
+<!-- 9863 UPPER TAB END-->
+										
+<!-- 10317 UPPER TAB START-->
+
+<!-- 10317 UPPER TAB END-->
+										
+<!-- 9864 UPPER TAB START-->
+
+<!-- 9864 UPPER TAB END-->
+										
+<!-- 10346 UPPER TAB START-->
+
+<!-- 10346 UPPER TAB END-->
+										
+<!-- 9865 UPPER TAB START-->
+
+<!-- 9865 UPPER TAB END-->
+										
+<!-- 9905 UPPER TAB START-->
+
+<!-- 9905 UPPER TAB END-->
+										
+<!-- 10192 UPPER TAB START-->
+
+<!-- 10192 UPPER TAB END-->
+										
+<!-- 10196 UPPER TAB START-->
+
+<!-- 10196 UPPER TAB END-->
+										
+<!-- 10200 UPPER TAB START-->
+
+<!-- 10200 UPPER TAB END-->
+										
+<!-- 10205 UPPER TAB START-->
+
+<!-- 10205 UPPER TAB END-->
+										
+<!-- 10208 UPPER TAB START-->
+
+<!-- 10208 UPPER TAB END-->
+										
+<!-- 10211 UPPER TAB START-->
+
+<!-- 10211 UPPER TAB END-->
+										
+<!-- 10240 UPPER TAB START-->
+
+<!-- 10240 UPPER TAB END-->
+										
+<!-- 9601 UPPER TAB START-->
+
+<!-- 9601 UPPER TAB END-->
+										
+<!-- 10229 UPPER TAB START-->
+
+<!-- 10229 UPPER TAB END-->
+										
+<!-- 10182 UPPER TAB START-->
+
+<!-- 10182 UPPER TAB END-->
+										
+<!-- 9753 UPPER TAB START-->
+
+<!-- 9753 UPPER TAB END-->
+										
+<!-- 9690 UPPER TAB START-->
+
+<!-- 9690 UPPER TAB END-->
+										
+<!-- 9693 UPPER TAB START-->
+
+<!-- 9693 UPPER TAB END-->
+										
+<!-- 9613 UPPER TAB START-->
+
+<!-- 9613 UPPER TAB END-->
+										
+<!-- 9620 UPPER TAB START-->
+
+<!-- 9620 UPPER TAB END-->
+										
+<!--END-->
+
+								<!-- //tab -->
+								<!-- 서브페이지 -->
+								
+
+<link href="/css/com/jquery/jquery-confirm.min.css" rel="stylesheet">
+<script src="/resources/js/jquery-confirm.min.js"></script>
+
+<script>
+
+$(document).on('click','.calcmoney',function(){
+	if($('#month').valueEmpty()){
+		alert("휴업기간을 입력하세요.");
+		$('#p_id').empty();
+		return false;
+	}
+	
+	if($('#month').val() > '4'){
+		alert("4개월 이내로 입력하세요.");
+		$('#p_id').empty();
+		return false;
+	}
+	
+	//년도, 분기 데이터 분리
+	var yearQuater = $("#yearType").val() == "year" ? $("#searchYear").val() : $("#searchQuater").val();
+	var year = yearQuater.substring(0,4)
+	var quater = yearQuater.substring(4,5);
+	$("#year").val(year);
+	$("#quater").val(quater);
+	
+	$.ajax({
+		type: "POST",
+		dataType:"json",
+		data: $('#calcSssReward').serialize(),
+		url: "/reb/sr/calcMoneySssReward.do",
+		success:function(result){
+			if(result.resultAt == 'Y') {
+				$('#p_id').empty();
+				$('#p_id2').empty();
+				
+				var obj = "";
+				
+				var moneySssReward = result.moneySssReward;
+				for(var i=0; i<moneySssReward.length; i++) {
+					var moneySssRewardInfo = moneySssReward[i];
+					var result = moneySssRewardInfo.result;
+					var outcome = moneySssRewardInfo.outcome;
+				}
+
+				obj += "<p>"+ result +"</p>";
+				$('#p_id').append(obj)
+				
+				obj = "";
+				obj += "<p>"+ "3인가구 기준 도시근로자가구 월평균가계지출비:" + "&emsp;" + outcome + "원" +"</p>";
+				$('#p_id2').append(obj);
+				
+			}else {
+				alert("실패하였습니다.");
+				return false;
+			}
+		},
+		error:function(data) {
+			alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+			return false;
+		}
+	});
+});
+
+//기준구분 년도, 분기 선택
+$(document).on('click','.yearType',function(){
+	if($(this).val() == 'year'){
+		//년도 사용처리
+		$("#searchYear").css("display", "");
+		$("#searchYear").attr("disabled", false);
+		//분기 미사용처리
+		$("#searchQuater").css("display", "none");
+		$("#searchQuater").attr("disabled", true);
+	}else {
+		//분기 사용처리
+		$("#searchQuater").css("display", "");
+		$("#searchQuater").attr("disabled", false);
+		//년도 미사용처리
+		$("#searchYear").css("display", "none");
+		$("#searchYear").attr("disabled", true);
+	}
+});
+
+function numkeyCheck(obj) {
+	$(obj).keyup(function() {
+		$(this).val($(this).val().replace(/[^0-9]/g, ""));
+	});
+}
+
+</script>
+
+<form name="calcSssReward" id="calcSssReward" method="post">
+	<input type="hidden" name="year" id="year" value=""/>
+	<input type="hidden" name="quater" id="quater" value=""/>
+	
+	<div>
+		<h3 class="tit1">휴업보상규정 중 개인의 휴업기간 영업이익 하한액 산정</h3>
+		<div class="tbl_st">
+			<table>
+				<caption>휴업보상규정과 관련된 법 조항 : 법조항, 산정방법, 비고</caption>
+				<colgroup>
+					<col style="width:30%;">
+					<col style="width:55%;">
+					<col style="width:15%;">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="col">법조항</th>
+						<th scope="col">산정방법</th>
+						<th scope="col">비고</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>토지보상법 시행규칙 제47조 제5항</td>
+						<td>영업이익 하한액 = 3인가구 기준 도시근로자가구 월평균가계지출비</td>
+						<td>개인영업</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<h3 class="tit1">산정액 계산</h3>
+		<div class="tbl_st">
+			<table>
+				<caption>산정액 계산 : 시점구분, 대상여부, 산출식, 적용 유의사항</caption>
+				<colgroup>
+					<col style="width:15%;">
+					<col style="width:25%;">
+					<col style="width:15%;">
+					<col style="width:30%;">
+					<col style="width:15%;">
+				</colgroup>
+				<tbody>
+					<tr>
+						<th scope="row">시점구분</th>
+						<td>
+							<div class="eleBox">
+								<select name="yearType" id="yearType" class="input_w100 yearType" title="년도, 분기 구분">
+									<option value="year"  >년도</option>
+									
+								</select>
+							</div>
+							<div class="eleBox">
+								
+								
+								<select name="searchYear" id="searchYear" class="input_w100" title="년도">
+									
+										<option value="20250">2025년</option>
+									
+										<option value="20240">2024년</option>
+									
+										<option value="20230">2023년</option>
+									
+										<option value="20220">2022년</option>
+									
+										<option value="20210">2021년</option>
+									
+										<option value="20200">2020년</option>
+									
+										<option value="20090">2009년</option>
+									
+										<option value="20080">2008년</option>
+									
+										<option value="20070">2007년</option>
+									
+										<option value="20060">2006년</option>
+									
+										<option value="20050">2005년</option>
+									
+										<option value="20040">2004년</option>
+									
+										<option value="20030">2003년</option>
+									
+										<option value="20020">2002년</option>
+									
+								</select>
+								
+								
+							</div>
+						</td>
+						<th scope="row">대상여부</th>
+						<td>
+							<div class="eleBox">
+								<label for="month" class="input_w20">휴업기간</label>
+								<input type="text" name="month" id="month" class="input_w60" title="휴업기간" maxlength="1" onkeydown="numkeyCheck(this);">
+								<span>개월</span>
+							</div>
+						</td>
+						<td class="vm">
+							<div class="btn_st">
+								<a href="javascript:" title="검색" class="blue calcmoney">산정액 계산</a>
+								<p id="p_id"></p>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">산출식</th>
+						<td colspan="4" class="al">
+							<ul class="list_st2">
+								<li><p id="p_id2">3인가구 기준 도시근로자가구 월평균가계지출비:&emsp;5,685,604원</li>
+								<li>3인가구 기준 월평균가계지출비 × 휴업기간(4개월 이내)</li>
+							</ul>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">적용 유의사항</th>
+						<td colspan="4" class="al">
+							본 시스템은 관련 통계자료 수집의 편의를 제공하기 위해 운영되는 참고자료이므로, 실제 보상금 산정 및 집행 시에는 관련법령과 원본자료를 반드시 재확인하시기 바랍니다.
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<h3 class="tit1">참고자료</h3>
+		<div class="tbl_st">
+			<table>
+				<caption>참고자료 : 통계자료 조사주기, 통계자료 검색방법, 산정액 계산에 활용된 통계자료</caption>
+				<colgroup>
+					<col style="width:20%;">
+					<col style="width:20%;">
+					<col style="width:60%;">
+				</colgroup>
+				<tbody>
+					<tr>
+						<th colspan="2">통계자료 조사주기</th>
+						<td>연간</td>
+					</tr>
+					<tr>
+						<th rowspan="1">통계자료 검색방법</th>
+						<td class="vm"><a href="http://kosis.kr/statHtml/statHtml.do?orgId=101&amp;tblId=DT_1L9U027&amp;conn_path=I2" target="_blank" class="bu_link">가구원수별 명목 가계지출비</a></td>													   						
+						<td class="al">국가통계포털 &gt; 국내통계 &gt; 주제별 통계 &gt; 소득&middot;소비&middot;자산 &gt; 가계소득지출 &gt; 가계동향조사(2019년~) &gt; 1인 이상 가구(농림어가 포함) &gt; 도시(명목) &gt; 가구원수별 가구당 월평균 가계수지(1도시, 1인이상)</td>
+					</tr>
+					<tr>
+						<th colspan="2">산정액 계산에 활용된 통계자료</th>
+						<td class="al">
+							<a href="/reb/cf/fileDownload.do?fileKey=809ff7b627aa8f74a2b0093205bfef03" class="bu_link">통계자료 다운로드(가구원수별 명목 가계지출비)</a>
+						</td>		
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="box_st2 wnrn">
+			<p class="bu_wnrn">「도시근로자 월평균 가계지출비」통계가 ‘연‘ 또는 ‘분기’로 발표되는 데, ‘분기’단위 자료를 적용할 경우 보상시기에 따라 보상금액의 변동이 커지는 등 정당보상에 반하는 결과 초래 우려로, ‘연’ 단위 통계자료 기준으로 보상액 산정 타당(토지정책과-6934, 2020.8.6)</p>
+		</div>
+	</div>
+</form>
+								<!-- //서브페이지 -->
+
+								<!-- 페이지 만족도 및 담당자 -->
+								<div id="charge-satisfy">
+									<div class="satisfaction">
+										
+										
+
+
+
+
+
+									</div>
+								</div>
+								<!-- //페이지 만족도 및 담당자 -->
+							</div>
+							<!-- //서브콘텐츠 -->
+						</div>
+						<!-- //서브 우측 -->
+					</div>
+					<!-- //container -->
+				</div>
+				<!-- //sub_content_wrap -->
+			</div>
+			<!-- //contents -->
+
+			<!-- 퀵메뉴 -->
+            
+
+
+	
+
+
+
+	<div class="Quickmn">
+		<h2 class="hid">바로가기</h2>
+		<ul id="quickList">
+		</ul>
+		<a href="#none" title="상단으로 이동하기" class="top"><span class="hid">상단으로 이동하기</span><i class="xi-long-arrow-up"></i></a>
+	</div>
+	<script>
+	$(function(){
+		selectAutoChViewList();
+		function selectAutoChViewList(){
+			var quickListHtml= "";
+			var optionPtrn = "<li><a href='%URL'%TARGET%TITLE>%DATA</a></li>";
+			$.ajax({
+				type : "POST",
+				url : "/reb/gl/link/selectLinkList.do",
+				success : function(result){
+					for(var i=0;i<result.length;i++){
+						 
+						var glanWordsInfo1 = result[i].aTitle;
+						var glanWordsInfo2 = result[i].glanWordsInfo;
+						
+						var glanLinkInfo = result[i].glanLinkInfo;
+						
+						var glanLinkUseAt = result[i].glanLinkUseAt;
+						
+						var newWinAt = result[i].newWinAt;
+						if(glanLinkUseAt == "Y"){
+							
+							var targetInfo = "";
+							var titleAddMsg = "";
+							if(newWinAt == "Y"){
+								targetInfo = " target='_blank' ";
+								titleAddMsg ="(새창)";
+							}
+							
+							if(glanLinkInfo.indexOf("http://") < 0 && glanLinkInfo.indexOf("https://") < 0){
+								glanLinkInfo = glanLinkInfo;
+							} 
+							
+							quickListHtml += optionPtrn.replace('%URL', glanLinkInfo).replace('%TARGET',targetInfo).replace('%TITLE', ' title="'+glanWordsInfo1+" 바로가기"+titleAddMsg+'"').replace('%DATA',glanWordsInfo2);
+						}
+ 					}
+					$('#quickList').append(quickListHtml);
+				},
+				error : function(result){   
+					alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+				}	
+			});
+		}
+				
+	})		
+ 	</script>
+
+            <!-- 퀵메뉴 -->
+
+			<!-- footer -->
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--footer-->
+<footer>
+	<div class="familyWrap">
+		<div>
+			<ul class="link-family">
+				
+					
+						
+							
+								
+								<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9614&amp;cntntsId=1109" onclick="mainLinkStats('정보공개', '/reb/cm/cntnts/cntntsView.do?mi=9614&amp;cntntsId=1109', 'reb', 'N');" >정보공개</a></li>
+								
+							
+						
+							
+								
+								<li><a href="/reb/na/ntt/selectNttList.do?mi=9665&amp;bbsId=1152" onclick="mainLinkStats('고객의 소리', '/reb/na/ntt/selectNttList.do?mi=9665&amp;bbsId=1152', 'reb', 'N');" >고객의 소리</a></li>
+								
+							
+						
+							
+								
+								<li><a href="javascript:void(0)" onclick="return app_link();">부동산정보앱</a></li>
+								
+							
+						
+							
+								
+								<li><a href="https://rms.reb.or.kr/main/rmsLogin.do" onclick="mainLinkStats('협력공인중개사', 'https://rms.reb.or.kr/main/rmsLogin.do', 'reb', 'Y');" target="_blank" title="새창 이동">협력공인중개사</a></li>
+								
+							
+						
+					
+				
+			</ul>
+			<div class="select-family">
+				
+					
+						
+							<div class="selectWrap related">
+								<button type="button" class="selectBtn" aria-expanded="false"
+									aria-controls="relatedSiteList">관련사이트</button>
+								<ul id="relatedSiteList" class="list-select" hidden>
+									
+										<li><a href="https://www.clean.go.kr/index.es?sid=a1"
+											target="_blank" title="새창 이동">국민권익위원회 운영 청렴포털 부패공익신고</a></li>
+									
+										<li><a href="https://plus.gov.kr/"
+											target="_blank" title="새창 이동">정부24</a></li>
+									
+										<li><a href="https://data.iros.go.kr/"
+											target="_blank" title="새창 이동">대한민국 법원 등기정보광장</a></li>
+									
+										<li><a href="https://www.molit.go.kr/"
+											target="_blank" title="새창 이동">국토교통부</a></li>
+									
+										<li><a href="http://rebp.co.kr/"
+											target="_blank" title="새창 이동">REB파트너스(주)</a></li>
+									
+								</ul>
+							</div>
+						
+						
+					
+						
+						
+							<div class="selectWrap partner">
+								<button type="button" class="selectBtn" aria-expanded="false"
+									aria-controls="partnerSiteList">협력사이트</button>
+								<ul id="partnerSiteList" class="list-select" hidden>
+									
+										<li><a href="https://www.kais.kr/login/login.htm"
+											target="_blank" title="새창 이동">감정평가 정보체계</a></li>
+									
+										<li><a href="https://eapt.reb.or.kr:448/eapt/index.jsp?"
+											target="_blank" title="새창 이동">부동산 공시업무 지원시스템</a></li>
+									
+								</ul>
+							</div>
+						
+					
+				
+			</div>
+		</div>
+	</div>
+	<div id="footer">
+		<div>
+			<div class="infoWrap">
+				<h2>
+					<a href="/reb/main.do"><span class="hid">REB 한국부동산원</span></a>
+				</h2>
+				<p class="address">(우)41068 대구광역시 동구 이노밸리로 291(신서동)</p>
+				<div class="cs">
+					<p>
+						<a href="tel:1644-2828"><span>한국부동산원 콜센터</span><span>1644-2828</span></a>
+					</p>
+					<p>
+						<a href="tel:1644-7445"><span>청약홈 콜센터</span><span>1644-7445</span></a>
+					</p>
+				</div>
+			</div>
+			<nav>
+				<h3 class="hid">SNS 채널</h3>
+				<ul class="snsWrap">
+					<li><a href="https://www.instagram.com/reb_kr_pr" target="blank" rel="noopener" title="새창 열기"><span class="hid">인스타</span></a></li>
+	                <li><a href="https://www.youtube.com/channel/UCXiDk1r8MDRqTD0j2BxNWWQ" target="blank" rel="noopener" title="새창 열기"><span class="hid">유튜브</span></a></li>
+	                <li><a href="https://pf.kakao.com/_DpKwb" target="blank" rel="noopener" title="새창 열기"><span class="hid">카카오채널</span></a></li>
+	                <li><a href="https://www.facebook.com/kabforu" target="blank" rel="noopener" title="새창 열기"><span class="hid">페이스북</span></a></li>
+				</ul>
+			</nav>
+		</div>
+		<div>
+			<div class="policyWrap">
+				<h3 class="hid">이용약관</h3>
+				<ul>
+					
+						
+							
+								<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9975&cntntsId=1291" >개인정보처리방침</a></li>
+							
+								<li><a href="/reb/cm/cntnts/cntntsView.do?mi=10267&cntntsId=1332" >고정형 영상정보처리기기 운영·방침</a></li>
+							
+								<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9976&cntntsId=1292" >공공데이터 이용정책</a></li>
+							
+								<li><a href="/reb/cm/cntnts/cntntsView.do?mi=9977&cntntsId=1293" >저작권정책</a></li>
+							
+						
+					
+				</ul>
+				<p>&copy; KOREA REAL ESTATE BOARD. ALL RIGHTS RESERVED.</p>
+			</div>
+			<div class="markWrap">
+				<a title="새창" href="http://www.wa.or.kr/board/list.asp?BoardID=0006" target="_blank" rel="noopener"><img alt="(사)한국장애인단체총연합회 한국정보접근성인증평가원 웹 접근성 우수사이트 인증마크(WA인증마크)" src="/images/web/reb/layout/mark.png"></a>
+			</div>
+		</div>
+	</div>
+</footer>
+<!--//footer-->
+<script>
+window.onload = function(){
+	var os = mobileChk();
+	var item = document.querySelector(".shareWrap > li + li");
+	if(os==="nomobile"){
+		item.style.display = "block";
+	}
+
+	var btnItem = document.querySelector(".btns2");
+	if(os!=="nomobile"){
+		btnItem.style.display = "block";
+	}
+}
+
+
+function app_link(){
+	var os = mobileChk();
+	if(os==="android"){
+		alert("플레이스토어로 이동합니다.");
+		location.href="https://play.google.com/store/apps/details?id=kr.co.kba";
+	}else if(os==="ios"){
+		alert("앱스토어로 이동합니다.");
+		location.href="https://apps.apple.com/app/id961500660";
+	}else if(os==="nomobile"){
+		alert("모바일에서 이용가능합니다.");
+	}
+}
+
+
+function mobileChk(){
+   var mobile = (/iphone|ipad|ipod|android/i.test(navigator.userAgent.toLowerCase()));
+   if (mobile) {// 유저에이전트를 불러와서 OS를 구분합니다.
+      var userAgent = navigator.userAgent.toLowerCase();
+      if (userAgent.search("android") > -1)
+         currentOS = "android";
+      else if ((userAgent.search("iphone") > -1) || (userAgent.search("ipod") > -1) || (userAgent.search("ipad") > -1))
+         currentOS = "ios";
+      else currentOS = "nomobile";
+   } else {// 모바일이 아닐 때
+      currentOS = "nomobile";
+   }
+   return currentOS;
+}
+
+</script>
+
+
+
+			<!-- // footer -->
+
+		</div>
+		<!-- //wrap -->
+
+		<!-- menuForm -->
+		
+
+
+<!--공통 메뉴 Form -->
+<form name="mainMenuForm" id="mainMenuForm" method="post">
+	<input type="hidden" name="mi" id="nowMenuId" value="" />
+	<input type="hidden" name="paramNm" id="paramNm" value=""/>
+	<input type="hidden" name="paramVal" id="paramVal" value=""/>
+</form>
+<!--/공통 메뉴 Form -->
+	
+<script>
+$(function() {	
+	//공통 submit
+	$(".menuFormBtn").click(function(){
+		var paramVal = $(this).attr('data-param'); 
+		var paramNm = $(this).attr('data-nm');
+		var paramUrl = $(this).attr('data-url');
+		$("#paramVal").val(paramVal);
+		$("#paramNm").val(paramNm);
+		setTrimMenuId();
+		$("#mainMenuForm").attr('action', paramUrl).submit();
+	});	
+});
+
+//파라미터 페이지 이동 
+function goParamPage( setVal, setNm, setUrl ) {
+	$("#paramNm").val(setNm);
+	$("#paramVal").val(setVal);
+	setTrimMenuId();
+	$("#mainMenuForm").attr('action', setUrl).submit();
+};
+
+//메뉴 아이디 공백제거
+function setTrimMenuId(){
+	var nowMenuId = $.trim($("#nowMenuId").val());
+	$("nowMenuId").val(nowMenuId);
+};
+</script>
+		<!-- /menuForm -->
+
+    	
+		
+
+
+
+<!-- 개별 홈페이지 소스 분리 -->
+
+
+
+
+
+<script>
+
+$(document).ready(function(){
+	
+	//팝업 사이즈 조정(모바일시)
+	var width = $(window).width();
+	var height = $(window).height();
+	
+	
+	
+	
+	var widthPopUpList = $(window).width();
+	var heightPopUpList = $(window).height();
+	
+	
+	
+});
+</script>
+
+<!-- 일반팝업 리스트 -->
+
+
+<!-- //일반팝업리스트 -->
+
+
+<!-- 팝업 리스트 -->
+
+<div id="popUpList" style="display:none;">
+	<div style="background:url('/images/ap/cm/popupBg.png') no-repeat; background-size:100% 100%; width:100%; height:100%;">
+		<div style="position:relative; padding:15px 15px;">
+			<div style="background:#fff;">
+				
+			</div>
+		</div>
+	</div>
+	<div style="background-color:#3b568f; height:20px; text-align:right; width:100%"><a href="javascript:" class="popupCookieSet" data-expiredays="1" style="color:#fff" data-seq="popCookiePopUpList_reb" >하루동안 열지 않음 [ 클릭 ] </a></div>
+</div>
+<!-- //팝업 리스트 -->
+
+<!-- 팝업 리스트 상세보기 -->
+
+
+<!-- //팝업 리스트 상세보기 -->
+    </body>
+    <!-- 웹접근성 2025 : aria-expanded 사용자 선택에 따라 변화하는 기능 설명 -->
+    
+    <script src="/js/common/common_main.js"></script>
+</html>
+
+
