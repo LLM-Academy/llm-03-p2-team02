@@ -1,0 +1,20 @@
+{
+  "name": "giljabi-eval-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cases": "tsx validate-cases.ts",
+    "score": "tsx extract-scorer.ts",
+    "banned": "tsx banned-phrase-check.ts",
+    "grounding": "tsx grounding-check.ts",
+    "claims": "tsx unsupported-claim-check.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.23.18",
+    "typescript": "^5"
+  }
+}
