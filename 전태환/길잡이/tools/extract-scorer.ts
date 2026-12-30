@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseCsv, toCsv } from "./lib/csv.ts";
 import { FIELDS, blankToNull, readExtraction, toField, toPage, type Extracted, type Extraction, type Field } from "./lib/extraction.ts";
-import { EXAM, InputError, TOOLS, readJson, readText, runIfMain } from "./lib/io.ts";
+import { EXAM, InputError, TOOLS, readJson, readText, runIfMain, truthPath } from "./lib/io.ts";
 import { QUOTE_FAIL, checkQuote, readPages, type Pages } from "./lib/pages.ts";
 import { findDates, squeeze } from "./lib/text.ts";
 
@@ -18,6 +18,9 @@ export interface Scored {
 /** 사람이 아직 정답을 적지 않은 칸. 맞았다고도 틀렸다고도 할 수 없다. */
 const UNCONFIRMED = new Set(["", "미확인", "사람이적을칸"]);
 
+/** 사람이 원문과 대조하고 이름과 날짜를 적은 줄만 정답으로 쓴다. "AI 대조 초안(전태환 확인 전)"은 정답이 아니다. */
+const checkedByPerson = (who: string, when: string) => squeeze(who) !== "" && !/AI|초안|확인전|미확인/i.test(squeeze(who)) && findDates(when).length === 1;
+
 export function readTruth(csv: string): Truth[] {
   const [head, ...rows] = parseCsv(csv);
   const col = (name: string) => {
@@ -25,14 +28,14 @@ export function readTruth(csv: string): Truth[] {
     if (at < 0) throw new InputError(`정답표에 "${name}" 열이 없습니다`);
     return at;
   };
-  const [doc, item, value, page] = [col("문서ID"), col("항목"), col("정답값"), col("쪽수")];
+  const [doc, item, value, page, who, when] = [col("문서ID"), col("항목"), col("정답값"), col("쪽수"), col("확인한 사람"), col("확인한 날짜")];
   const seen = new Set<string>();
   const truths = rows.map((r, i): Truth => {
     const id = (r[doc] ?? "").trim(), field = toField(r[item] ?? "");
     if (!/^D\d{2}$/.test(id) || !field) throw new InputError(`정답표 ${i + 2}번째 줄의 문서ID나 항목이 잘못됨: ${id} / ${r[item]}`);
     if (seen.has(id + field)) throw new InputError(`정답표에 ${id} ${field} 줄이 두 번 있습니다`);
     seen.add(id + field);
-    const confirmed = !UNCONFIRMED.has(squeeze(r[value] ?? ""));
+    const confirmed = !UNCONFIRMED.has(squeeze(r[value] ?? "")) && checkedByPerson(r[who] ?? "", r[when] ?? "");
     const truth = blankToNull(r[value] ?? "");
     if (confirmed && truth !== null && field === "기준일" && findDates(truth).length !== 1) throw new InputError(`정답표 ${id} 기준일이 날짜가 아닙니다: ${truth}`);
     return { doc: id, field, confirmed, value: truth, page: confirmed ? toPage(r[page] ?? "") : null };
@@ -104,7 +107,7 @@ export function summarize(rows: Scored[]) {
 runIfMain(import.meta.url, (args) => {
   if (args.length > 2) throw new InputError("사용: npx tsx extract-scorer.ts [시험 폴더] [출력 csv]");
   const exam = path.resolve(args[0] ?? EXAM), out = path.resolve(args[1] ?? path.join(TOOLS, "out/추출채점.csv"));
-  const truths = readTruth(readText(path.join(exam, "정답표.csv")));
+  const truths = readTruth(readText(truthPath(exam)));
   const file = (doc: string) => path.join(exam, "실행결과", `${doc}.json`);
   if (!truths.some((t) => fs.existsSync(file(t.doc)))) throw new InputError(`실행결과가 하나도 없습니다: ${path.dirname(file("D01"))}`);
   const rows = score(

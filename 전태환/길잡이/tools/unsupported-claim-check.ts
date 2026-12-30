@@ -9,7 +9,7 @@ import { NO_AMOUNT } from "./banned-phrase-check.ts";
 import { MONEY_KEY } from "./lib/amount.ts";
 import { findClaims, supports, type Claim } from "./lib/claims.ts";
 import { parseCsv } from "./lib/csv.ts";
-import { EXAM, InputError, TOOLS, isObject, readJson, readText, runIfMain } from "./lib/io.ts";
+import { EXAM, InputError, TOOLS, isObject, readJson, readText, runIfMain, truthPath } from "./lib/io.ts";
 import { caseIdOf, filesIn, leaves, readOutput } from "./lib/output.ts";
 import { readPages } from "./lib/pages.ts";
 import { squeeze } from "./lib/text.ts";
@@ -59,8 +59,8 @@ export function checkClaims(output: unknown, caseId: string, evidence: Evidence,
 
 /** 문서 이름을 문서ID로. "D05_가상.pdf"는 이름에서, 다른 폴더의 문서는 정답표의 파일 이름에서 찾는다. */
 function docIdOf(name: string, exam: string): string | null {
-  const own = /^(D\d{2})(?!\d)/.exec(path.basename(name))?.[1];
-  const table = path.join(exam, "정답표.csv");
+  const own = /^([DV]\d{2})(?!\d)/.exec(path.basename(name))?.[1];
+  const table = truthPath(exam);
   if (own || !fs.existsSync(table)) return own ?? null;
   const [head, ...rows] = parseCsv(readText(table));
   const id = head!.findIndex((h) => squeeze(h) === "문서ID"), file = head!.findIndex((h) => squeeze(h) === "파일이름");

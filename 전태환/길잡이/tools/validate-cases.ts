@@ -33,7 +33,7 @@ const INPUT: Record<string, Rule> = {
   project_type: oneOf("재개발", "재건축", "재정비촉진지구"), business_type: orNull(text), business_start_date: orNull(date),
   biz_registered: orNull(bool), biz_registration_date: orNull(date),
   permit: oneOf("있음", "없음", "모름", null), permit_date: orNull(date), operating: oneOf("영업 중", "휴업 중", "폐업", null), lives_in_shop: orNull(bool),
-  move_in_report_date: orNull(date), residence_start_date: orNull(date), moving_planned: orNull(bool), building_use: oneOf("주거용", "주거용 아님", "무허가", "모름", null),
+  move_in_report_date: orNull(date), residence_start_date: orNull(date), moving_planned: oneOf("구역 밖", "구역 안", "모름", null), building_use: oneOf("주거용", "주거용 아님", "무허가", "모름", null),
   documents: (v) => Array.isArray(v) && v.every(text), user_question: orNull(text), recommend: orNull(isObject),
 };
 const RECOMMEND: Record<string, Rule> = {
