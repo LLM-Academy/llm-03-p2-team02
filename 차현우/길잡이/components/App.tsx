@@ -5,7 +5,7 @@ import sample from "@/data/sample_doc.json";
 import checklist from "@/data/checklist.json";
 import { check, stopReasons, type Input } from "@/lib/rules";
 import { FIELDS, fromText, type Extraction, type FieldKey } from "@/lib/extract";
-import { canOpen, DATES, gather, required, badDate, clear, HOME_NOTICE, HOME_ZONE, initial, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
+import { canOpen, DATES, gather, required, badDate, clear, HOME_NOTICE, HOME_ZONE, initial, isDemo, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
 import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
@@ -434,7 +434,7 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
     <>
       <h1 ref={head} tabIndex={-1}>{s.docs.length ? <>문서와 맞는지 <i>확인해 주세요</i></> : <>문서를 보며 <i>적어 주세요</i></>}</h1>
       {isSample && (
-        <div className="banner"><strong>시연용 가상 날짜와 문서입니다.</strong> 실제 구역이 아니고, AI가 읽은 것이 아니라 미리 적어 둔 값입니다.
+        <div className="banner"><strong>시연용 가상 날짜와 문서입니다.</strong> 실제 구역이 아니고, AI가 읽은 것이 아니라 미리 적어 둔 값입니다.{isDemo() && " 가게 정보도 시연용으로 채운 가상 가게입니다."}
           <details open><summary>넣은 가상 고시문 보기</summary>{sample.pages.map((p, k) => <div key={k}><Paper text={p} page={k + 1} /><Terms text={p} /></div>)}</details>
         </div>
       )}

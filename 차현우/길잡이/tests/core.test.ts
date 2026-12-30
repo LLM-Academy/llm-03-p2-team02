@@ -6,7 +6,7 @@ import { canUseVisitors, recommend, type Dong, type Priority, type Table } from 
 import { cleanExtraction, cleanPapers, fromText } from "../lib/extract.ts";
 import { termsIn } from "../lib/terms.ts";
 import { mixupsFor } from "../lib/mixups.ts";
-import { canOpen, dropHome, initial, badDate, keepPast, isHomeZone, stageOf, STAGES, gather } from "../lib/state.ts";
+import { canOpen, dropHome, initial, badDate, keepPast, isHomeZone, stageOf, STAGES, gather, demo } from "../lib/state.ts";
 import { landUrl } from "../lib/land.ts";
 import { findZone } from "../lib/zone.ts";
 import rulesJson from "../data/rules.json" with { type: "json" };
@@ -308,4 +308,10 @@ test("가상 고시문의 인용은 모두 문서에 그대로 있고, 답은 �
   const s = { ...initial, approved: true, zoneName: "가상1구역", stage: "이주", docs: [{ name: "가", source: "예시" as const, model: null, extraction: doc.extraction }], input: { ...initial.input, projectType: "재개발" as const, industry: "카페", noticeDate: "2021-06-01" } };
   assert.deepEqual(gather(s), [["사업", "재개발, 가상1구역, 이주"], ["가게", "카페"], ["문서", "가"], ["공람 공고일", "2021-06-01 (시연용 가상 날짜)"]]);
   assert.deepEqual(gather({ ...s, docs: [], input: { ...s.input, noticeDate: "" } }).slice(2), [["문서", "직접 적음"], ["공람 공고일", "모름"]]);
+});
+
+test("발표용 답은 문서 화면까지 빠짐없이 채워져 있고 요건 다섯 개가 모두 맞을 수 있음이다", () => {
+  assert.equal(demo.step, 0);
+  assert.ok(canOpen(demo, 4));
+  assert.deepEqual(check({ ...demo.input, noticeDate: "2021-06-01" }, true).map((r) => r.verdict), Array(5).fill("맞을 수 있음"));
 });

@@ -85,6 +85,10 @@ export function gather(s: Saved): [string, string][] {
 
 const KEY = "giljabi:v1";
 
+/** 발표용 주소(/?demo)입니다. 가상 가게의 답을 채워 첫 화면부터 열고, 이 브라우저에 저장된 기록은 읽지도 바꾸지도 않습니다. */
+export const isDemo = () => typeof location !== "undefined" && new URLSearchParams(location.search).has("demo");
+export const demo: Saved = { ...initial, input: { ...initial.input, projectType: "재개발", tenure: "임차", industry: "카페", permitNeed: permitNeedOf("카페"), startDate: "2015-03-02", registered: "예", regDate: "2015-03-02", operating: "영업 중", permit: "있음", permitDate: "2015-03-02", buildingUse: "상가용", unlicensed: "아니오" } };
+
 /** 거주 화면(4번)을 빼기 전에 저장한 기록을 새 화면 번호로 옮깁니다. 거주 답은 지워서 한 번만 옮겨집니다. */
 export function dropHome(s: Saved): Saved {
   if (!("livesIn" in s.input)) return s;
@@ -93,6 +97,7 @@ export function dropHome(s: Saved): Saved {
 }
 
 export function load(): Saved | null {
+  if (isDemo()) return demo;
   try {
     const old = JSON.parse(localStorage.getItem(KEY) ?? "null");
     const s = old?.input ? dropHome(old) : old;
@@ -104,8 +109,10 @@ export function load(): Saved | null {
 }
 // 저장 공간이 막힌 브라우저에서도 앱은 계속 쓸 수 있어야 하므로 실패를 넘깁니다.
 export function save(s: Saved) {
+  if (isDemo()) return;
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
 }
 export function clear() {
+  if (isDemo()) return;
   try { localStorage.removeItem(KEY); } catch {}
 }
