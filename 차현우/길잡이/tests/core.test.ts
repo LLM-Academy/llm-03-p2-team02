@@ -6,7 +6,8 @@ import { canUseVisitors, recommend, type Dong, type Priority, type Table } from 
 import { cleanExtraction, cleanPapers, fromText } from "../lib/extract.ts";
 import { termsIn } from "../lib/terms.ts";
 import { mixupsFor } from "../lib/mixups.ts";
-import { canOpen, dropHome, initial, badDate, keepPast, isHomeZone, stageOf, STAGES, gather, demo } from "../lib/state.ts";
+import { revive, initial, badDate, keepPast, isHomeZone, stageOf, STAGES, gather, demo } from "../lib/state.ts";
+import { applies, firstGap, nextScreen } from "../lib/flow.ts";
 import { landUrl } from "../lib/land.ts";
 import { findZone } from "../lib/zone.ts";
 import rulesJson from "../data/rules.json" with { type: "json" };
@@ -132,23 +133,38 @@ test("어려운 말 풀이: 원문에 나온 말만", () => {
   assert.deepEqual(t("임대차계약서, 사업자등록증"), []);
 });
 
-test("단계 바로 가기: 빠진 답이 있으면 그 화면까지만", () => {
-  const open = (p: object, input: Partial<Input> = {}) => [1, 2, 3, 4, 5, 6].filter((k) => canOpen({ ...initial, ...p, input: { ...base, ...input } }, k));
-  assert.deepEqual([1, 2, 6].filter((k) => canOpen(initial, k)), [1]);
-  assert.deepEqual(open({ approved: true }), [1, 2, 3, 4, 5, 6]);
-  assert.deepEqual(open({}), [1, 2, 3, 4]);
-  assert.deepEqual(open({ approved: true }, { startDate: "" }), [1, 2]);
-  assert.deepEqual(open({ approved: true }, { startDate: "", unknown: ["startDate"] }), [1, 2, 3, 4, 5, 6]);
-  assert.deepEqual(open({ approved: true }, { startDate: "2999-01-01" }), [1, 2]);
-  assert.deepEqual(open({}, { projectType: "기타" }), [1, 6]);
+test("화면 순서: 지금 답에 필요한 질문만 묻는다", () => {
+  const at = (input: Partial<Input>, p: object = {}) => ({ ...initial, ...p, input: { ...base, ...input } });
+  assert.equal(nextScreen("addr", at({}, { side: "in" })), "zone");
+  assert.equal(nextScreen("zone", at({}, { side: "in" })), "paper");
+  assert.equal(nextScreen("addr", at({ projectType: "" })), "project");
+  // 점검할 수 없는 답은 바로 멈춤 화면으로 갑니다.
+  assert.equal(nextScreen("project", at({ projectType: "기타" })), "stop");
+  assert.equal(nextScreen("tenure", at({ tenure: "소유" })), "stop");
+  assert.equal(nextScreen("zonename", at({}, { zoneName: "가나 재건축구역" })), "stop");
+  // 신고가 필요 없는 업종, 사업자등록 안 함
+  assert.equal(nextScreen("operating", at({ permitNeed: "불필요" })), "use");
+  assert.equal(nextScreen("registered", at({ registered: "아니오" })), "operating");
+  assert.equal(nextScreen("unlicensed", at({ unlicensed: "아니오" })), "answers");
+  assert.equal(nextScreen("unlicensed", at({ unlicensed: "예" })), "old1989");
+  assert.ok(!applies("industry", at({ tenure: "" })));
 });
 
-test("거주 화면을 빼기 전의 기록은 한 번만 옮긴다", () => {
-  const old = (step: number) => ({ ...initial, step, input: { ...base, livesIn: "예", moveTo: "구역 밖" } }) as typeof initial;
-  assert.deepEqual([0, 3, 4, 5, 6, 7].map((k) => dropHome(old(k)).step), [0, 3, 4, 4, 5, 6]);
-  const once = dropHome(old(7));
-  assert.deepEqual(once.input, base);
-  assert.deepEqual(dropHome(once), once);
+test("결과 전에 빠진 답을 찾는다. 날짜 모름은 답한 것이다", () => {
+  const done = { ...initial, approved: true, input: { ...base } };
+  assert.equal(firstGap(done), "");
+  assert.equal(firstGap({ ...done, approved: false, input: { ...base, noticeDate: "" } }), "date");
+  assert.equal(firstGap({ ...done, input: { ...base, startDate: "", unknown: ["startDate"] } }), "");
+  assert.equal(firstGap({ ...done, input: { ...base, startDate: "" } }), "startDate");
+  assert.equal(firstGap({ ...done, input: { ...base, permitNeed: "불필요", permit: "" } }), "");
+});
+
+test("예전 화면 번호로 저장한 기록도 읽는다", () => {
+  const { trail, side, ...saved } = initial;
+  const old = { ...saved, step: 6, input: { ...base, projectType: "재건축", livesIn: "예" } };
+  const s = revive(old)!;
+  assert.deepEqual([s.trail, s.side, s.input.projectType, "step" in s], [[], "", "기타", false]);
+  assert.equal(revive(null), null);
 });
 
 test("규칙 버전이 바뀌어도 예전 결과를 남긴다", () => {
@@ -327,7 +343,8 @@ test("가상 고시문의 인용은 모두 문서에 그대로 있고, 답은 �
 });
 
 test("발표용 답은 문서 화면까지 빠짐없이 채워져 있고 요건 다섯 개가 모두 맞을 수 있음이다", () => {
-  assert.equal(demo.step, 0);
-  assert.ok(canOpen(demo, 4));
+  assert.deepEqual(demo.trail, []);
+  // 날짜 화면만 남아 있습니다.
+  assert.equal(firstGap(demo), "date");
   assert.deepEqual(check({ ...demo.input, noticeDate: "2021-06-01" }, true).map((r) => r.verdict), Array(5).fill("맞을 수 있음"));
 });

@@ -1,13 +1,16 @@
 import { FIELDS, type Extraction, type FieldKey, type Paper } from "./extract.ts";
 import industries from "../data/industries.json" with { type: "json" };
-import { stopReasons, type Input } from "./rules.ts";
+import { type Input } from "./rules.ts";
 
 export type Doc = { name: string; source: "AI" | "기기" | "예시"; model: string | null; extraction: Extraction; papers?: Paper[] };
 export type Edit = { field: FieldKey; from: string; to: string; reason: string };
 /** 어느 규칙 버전으로 나온 결과인지 남기는 기록 */
 export type Past = { rules: string; date: string; noticeDate: string; sample: boolean; results: { title: string; verdict: string }[] };
 export type Saved = {
-  step: number;
+  /** 지나온 화면. 마지막이 지금 화면입니다. */
+  trail: string[];
+  /** 주소 검색으로 본 중동5 안팎. 주소는 저장하지 않습니다. */
+  side: "" | "in" | "edge" | "out" | "unknown";
   input: Input;
   zoneName: string;
   stage: string;
@@ -37,26 +40,6 @@ export const permitNeedOf = (industry: string) => (industries.items.find((x) => 
 export const today = () => new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
 export const badDate = (d: string) => d < "1950-01-01" || d > today();
 
-/** 화면마다 꼭 답해야 하는 칸 */
-export function required(step: number, i: Input): (keyof Input)[] {
-  if (step === 1) return ["projectType", "tenure"];
-  if (step === 2) return ["industry", "startDate", "takeover", "registered", ...(i.registered === "예" ? (["regDate"] as const) : []), "operating"];
-  if (step === 3) return ["permit", "buildingUse", "unlicensed", ...(i.unlicensed === "예" ? (["old1989"] as const) : [])];
-  return [];
-}
-export const DATES: Record<number, (keyof Input)[]> = { 2: ["startDate", "regDate"], 3: ["permitDate"] };
-
-/** 위쪽 단계 이름이나 뒤로 가기로 바로 열 수 있는 화면인지. 빠진 답이 있으면 그 화면까지만 열립니다. */
-export function canOpen(s: Saved, step: number): boolean {
-  const i = s.input;
-  if (step <= 1) return true;
-  const gap = (k: number) => required(k, i).some((x) => !i[x] && !i.unknown?.includes(x)) || (DATES[k] ?? []).some((x) => i[x] && badDate(i[x] as string));
-  if (gap(1)) return false;
-  if (stopReasons(i).length) return step === 6;
-  if ([2, 3].some((k) => k < step && gap(k))) return false;
-  return step <= 4 || s.approved || (step === 5 && (s.docs.length > 0 || s.step === 5));
-}
-
 /** 거리 자료가 중동5구역 기준이라, 문서의 구역이 중동5인지 봅니다. */
 export const HOME_ZONE = "중동5구역";
 /** 중동5를 처음 지정하려고 낸 주민공람의 공고일. 근거: 이하은/길잡이/공람공고일_확보기록.md */
@@ -64,7 +47,8 @@ export const HOME_NOTICE = { date: "2021-08-27", label: "2021년 8월 27일", no
 export const isHomeZone = (name: string) => /중동제?5(?!\d)/.test(name.replace(/\s/g, ""));
 
 export const initial: Saved = {
-  step: 0,
+  trail: [],
+  side: "",
   input: { projectType: "", tenure: "", industry: "", permitNeed: "모름", startDate: "", takeover: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", noticeDate: "", unknown: [] },
   zoneName: "", stage: "", docType: "", docs: [], edits: [], approved: false, checked: [], past: [],
 };
@@ -89,23 +73,21 @@ const KEY = "giljabi:v1";
 export const isDemo = () => typeof location !== "undefined" && new URLSearchParams(location.search).has("demo");
 export const demo: Saved = { ...initial, input: { ...initial.input, projectType: "재개발", tenure: "임차", industry: "카페", permitNeed: permitNeedOf("카페"), startDate: "2015-03-02", takeover: "아니오", registered: "예", regDate: "2015-03-02", operating: "영업 중", permit: "있음", permitDate: "2015-03-02", buildingUse: "상가용", unlicensed: "아니오" } };
 
-/** 거주 화면(4번)을 빼기 전에 저장한 기록을 새 화면 번호로 옮깁니다. 거주 답은 지워서 한 번만 옮겨집니다. */
-export function dropHome(s: Saved): Saved {
-  if (!("livesIn" in s.input)) return s;
-  const { livesIn, liveUse, converted, moveInDate, liveStart, moveTo, ...input } = s.input as Input & Record<string, unknown>;
-  return { ...s, step: s.step > 4 ? s.step - 1 : s.step, input: input as Input };
-}
-
 export function load(): Saved | null {
   if (isDemo()) return demo;
   try {
-    const old = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    const s = old?.input ? dropHome(old) : old;
-    const ok = (d: Doc) => d?.extraction && FIELDS.every((k) => d.extraction[k]);
-    return s && typeof s.step === "number" && s.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked) ? { ...initial, ...s, past: Array.isArray(s.past) ? s.past : [], input: { ...initial.input, ...s.input, ...(s.input.projectType === "재건축" ? { projectType: "기타" } : {}), permitNeed: permitNeedOf(s.input.industry) } } : null;
+    return revive(JSON.parse(localStorage.getItem(KEY) ?? "null"));
   } catch {
     return null;
   }
+}
+
+/** 저장된 기록을 지금 모양으로 바꿉니다. 화면 번호(step)를 쓰던 예전 기록은 trail이 없어 비어 있는 채로 돌려줍니다. */
+export function revive(s: any): Saved | null {
+  const ok = (d: Doc) => d?.extraction && FIELDS.every((k) => d.extraction[k]);
+  if (!(s?.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked))) return null;
+  const { step, ...rest } = s;
+  return { ...initial, ...rest, trail: Array.isArray(s.trail) ? s.trail : [], past: Array.isArray(s.past) ? s.past : [], input: { ...initial.input, ...s.input, ...(s.input.projectType === "재건축" ? { projectType: "기타" } : {}), permitNeed: permitNeedOf(s.input.industry) } };
 }
 // 저장 공간이 막힌 브라우저에서도 앱은 계속 쓸 수 있어야 하므로 실패를 넘깁니다.
 export function save(s: Saved) {
