@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import industries from "@/data/industries.json";
 import sample from "@/data/sample_doc.json";
-import { stopReasons, type Input } from "@/lib/rules";
+import checklist from "@/data/checklist.json";
+import { check, stopReasons, type Input } from "@/lib/rules";
 import { FIELDS, fromText, type Extraction, type FieldKey } from "@/lib/extract";
 import { canOpen, DATES, gather, required, badDate, clear, HOME_NOTICE, HOME_ZONE, initial, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
 import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
@@ -191,7 +192,7 @@ export default function App() {
     setMerging(all);
     setBusy(true);
     window.scrollTo(0, 0);
-    later(2600, () => { setMerging(null); setBusy(false); go(6, all); });
+    later(4600, () => { setMerging(null); setBusy(false); go(6, all); });
   }
 
   return (
@@ -328,8 +329,9 @@ export default function App() {
 
         {merging && (
           <div className="merge" role="status">
-            <h1>답한 내용을 <i>모으고 있습니다</i></h1>
-            <ol>{gather(merging).map(([k, v], n, all) => <li key={k} style={{ "--k": (all.length - 1) / 2 - n, "--n": n } as React.CSSProperties}><strong>{k}</strong><span>{v}</span></li>)}</ol>
+            <h1>결과를 <i>정리하고 있습니다</i></h1>
+            <ul className="doing">{jobs(merging).map((x, n) => <li key={x} style={{ "--n": n } as React.CSSProperties}>{x}</li>)}</ul>
+            <ol>{gather(merging).map(([k, v], n) => <li key={k} style={{ "--n": n } as React.CSSProperties}><strong>{k}</strong><span>{v}</span></li>)}</ol>
           </div>
         )}
         {s.step === 5 && !merging && <Confirm key={s.docs.length} zoneHint={where?.side === "out" || where?.side === "unknown" ? "" : HOME_ZONE} s={s} head={head} preview={preview} put={put} onRemove={(d) => put(withDocs(s.docs.filter((x) => x !== d)))} onMore={() => go(4)} onDone={finish} />}
@@ -347,6 +349,16 @@ export default function App() {
   );
 }
 
+
+/** 결과 화면이 실제로 하는 일만 적습니다. 수는 이 사장님의 답에서 셉니다. */
+function jobs(s: Saved): string[] {
+  const papers = new Set(s.docs.flatMap((d) => (d.papers ?? []).map((p) => p.name))).size + checklist.groups.flatMap((g) => g.items).length;
+  return [
+    `답한 내용 ${gather(s).length}가지를 한 장으로 모으기`,
+    ...(stopReasons(s.input, s.docType, s.zoneName).length ? ["재개발 기준으로 볼 수 있는지 확인하기"] : [`영업보상 요건 ${check(s.input, false).length}개와 맞춰 보기`, `챙길 서류 ${papers}개 정리하기`]),
+    "옮길 동네의 점포 자료 비교하기",
+  ];
+}
 
 /** 가상 문서를 고시문처럼 보여 줍니다. 번호나 쌍점이 없는 짧은 줄(제목, 고시 번호, 날짜, 보낸 사람)은 가운데로 모읍니다. */
 function Paper({ text, page }: { text: string; page?: number }) {
