@@ -85,7 +85,7 @@ export async function POST(req: Request) {
     const raw = JSON.parse(text);
     const extraction = cleanExtraction(raw);
     const papers = cleanPapers(raw);
-    if (!papers.length && FIELDS.every((k) => extraction[k].value === null)) return fail("NOTHING_FOUND", "문서에서 필요한 내용을 찾지 못했습니다. 더 밝은 곳에서 다시 찍거나 직접 적어 주세요.", 422);
+    if (!papers.length && FIELDS.every((k) => extraction[k].value === null)) return fail("NOTHING_FOUND", "문서에서 필요한 내용을 찾지 못했습니다. 다시 올리거나, 더 밝은 곳에서 다시 찍거나, 직접 적어 주세요.", 422);
     return Response.json({ state: "CONFIRM", model, extraction, papers });
   } catch (e) {
     if (e instanceof Error && e.name === "TimeoutError") return fail("AI_FAILED", "AI의 답이 너무 늦어 멈췄습니다. 몇 분 뒤 다시 하거나 직접 적어 주세요.", 502);

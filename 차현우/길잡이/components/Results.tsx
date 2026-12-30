@@ -211,7 +211,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                   <p className="small" aria-live="polite">{copied}</p>
                 </section>
               )}
-              {s.edits.length > 0 && <details><summary>내가 고친 값 {s.edits.length}개</summary><ul>{s.edits.map((e) => <li key={e.field}>{e.from} 에서 {e.to || "모름"}(으)로{e.reason && `. 이유: ${e.reason}`}</li>)}</ul></details>}
+              {s.edits.length > 0 && <details><summary>내가 고친 값 {s.edits.length}개</summary><ul>{s.edits.map((e) => <li key={e.field}>{e.from}에서 {e.to || "모름"}(으)로{e.reason && `. 이유: ${e.reason}`}</li>)}</ul></details>}
             </>
           )}
 
