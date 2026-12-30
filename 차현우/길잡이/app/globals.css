@@ -62,6 +62,7 @@ a { color: var(--green); text-underline-offset: 4px; }
 .gets { list-style: none; padding: 0; margin: 1rem 0; border-top: 1px solid var(--line); }
 .gets li { padding: .85rem 0; border-bottom: 1px solid var(--line); }
 .notice { background: var(--wash); padding: 1rem 1.15rem; border-radius: var(--radius); margin: 1.5rem 0; }
+.owner { animation: rise .4s; }
 .banner { border: 1px dashed var(--ink); padding: .85rem 1.1rem; margin: 1rem 0; }
 .error { color: var(--brick); font-weight: 600; }
 .error:empty { display: none; }

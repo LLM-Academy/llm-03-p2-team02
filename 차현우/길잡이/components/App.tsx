@@ -125,7 +125,13 @@ export default function App() {
   }
 
   function next() {
-    if (s!.step === 1 && need(required(1, i))) go(stopReasons(i).length ? 6 : 2);
+    if (s!.step === 1 && need(required(1, i))) {
+      if (i.tenure !== "소유") return go(stopReasons(i).length ? 6 : 2);
+      setMerging(s);
+      setBusy(true);
+      window.scrollTo(0, 0);
+      later(3500, () => { setMerging(null); setBusy(false); go(6); });
+    }
     if (s!.step === 2 && need(required(2, i), { industry: "업종을 골라 주세요.", startDate: "영업을 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요.", regDate: "사업자등록일을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(3);
     if (s!.step === 3 && need(required(3, i))) go(4);
     if (s!.step === 4) go(5);
@@ -235,7 +241,7 @@ export default function App() {
           </>
         )}
 
-        {s.step === 1 && (
+        {s.step === 1 && !merging && (
           <>
             <h1 ref={head} tabIndex={-1}>우리 가게가 <i>구역 안인가요?</i></h1>
             <form className="field" onSubmit={(e) => { e.preventDefault(); locate(addr.trim()); }}>
@@ -266,6 +272,7 @@ export default function App() {
               options={[{ value: "재개발", label: "재개발" }, { value: "재건축", label: "재건축" }, { value: "재정비촉진지구", label: "재정비촉진지구(뉴타운)" }, { value: "모름", label: "잘 모르겠어요" }]} />
             <Choice legend="가게는 빌린 건가요, 내 것인가요?" value={i.tenure} onChange={(v) => set({ tenure: v })} error={errors.tenure}
               options={[{ value: "임차", label: "빌려서 장사합니다" }, { value: "소유", label: "내 가게입니다" }]} />
+            <div role="status">{i.tenure === "소유" && <p className="notice owner">가게 주인의 보상은 이 서비스에서 점검하지 않습니다. <strong>다음</strong>을 누르면 이유와 동네 비교로 넘어갑니다.</p>}</div>
           </>
         )}
 
@@ -329,7 +336,7 @@ export default function App() {
 
         {merging && (
           <div className="merge" role="status">
-            <h1>결과를 <i>정리하고 있습니다</i></h1>
+            <h1>{merging.input.tenure === "소유" ? <>이유와 동네 비교로 <i>넘어갑니다</i></> : <>결과를 <i>정리하고 있습니다</i></>}</h1>
             <ul className="doing">{jobs(merging).map((x, n) => <li key={x} style={{ "--n": n } as React.CSSProperties}>{x}</li>)}</ul>
             <ol>{gather(merging).map(([k, v], n) => <li key={k} style={{ "--n": n } as React.CSSProperties}><strong>{k}</strong><span>{v}</span></li>)}</ol>
           </div>
@@ -355,7 +362,7 @@ function jobs(s: Saved): string[] {
   const papers = new Set(s.docs.flatMap((d) => (d.papers ?? []).map((p) => p.name))).size + checklist.groups.flatMap((g) => g.items).length;
   return [
     `답한 내용 ${gather(s).length}가지를 한 장으로 모으기`,
-    ...(stopReasons(s.input, s.docType, s.zoneName).length ? ["재개발 기준으로 볼 수 있는지 확인하기"] : [`영업보상 요건 ${check(s.input, false).length}개와 맞춰 보기`, `챙길 서류 ${papers}개 정리하기`]),
+    ...(stopReasons(s.input, s.docType, s.zoneName).length ? [s.input.tenure === "소유" ? "보상을 점검하지 않는 이유 정리하기" : "재개발 기준으로 볼 수 있는지 확인하기"] : [`영업보상 요건 ${check(s.input, false).length}개와 맞춰 보기`, `챙길 서류 ${papers}개 정리하기`]),
     "옮길 동네의 점포 자료 비교하기",
   ];
 }
