@@ -63,6 +63,7 @@ input:disabled, select:disabled { background: #eef1ef; }
 .primary, .plain { display: block; width: 100%; min-height: 3.6rem; padding: .6rem 1.25rem; font: inherit; font-weight: 600; font-size: 1.25rem; border-radius: var(--radius); cursor: pointer; border: 2px solid var(--awning); }
 .primary { background: var(--awning); color: #fff; }
 .primary:hover { background: #084835; }
+a.primary { text-align: center; text-decoration: none; }
 .plain { background: #fff; color: var(--awning); font-size: 1.1875rem; margin: .75rem 0; }
 .plain:hover { background: var(--awning-soft); }
 button:disabled { opacity: .55; cursor: default; }

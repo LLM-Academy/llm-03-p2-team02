@@ -69,8 +69,8 @@ export default function App() {
   function next() {
     if (s!.step === 1 && need(["projectType", "tenure"])) go(stopReasons(i).length ? 7 : 2);
     if (s!.step === 2 && need(["industry", "startDate", "registered", ...(i.registered === "예" ? (["regDate"] as const) : []), "operating"], { industry: "업종을 골라 주세요.", startDate: "영업을 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요.", regDate: "사업자등록일을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(3);
-    if (s!.step === 3 && need(["permit", "buildingUse", "unlicensed"])) go(4);
-    if (s!.step === 4 && need(["livesIn", ...(i.livesIn === "예" ? (["moveInDate", "liveStart", "moveTo"] as const) : [])], { moveInDate: "전입신고일을 적거나 아래 칸을 골라 주세요.", liveStart: "살기 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(5);
+    if (s!.step === 3 && need(["permit", "buildingUse", "unlicensed", ...(i.unlicensed === "예" ? (["old1989"] as const) : [])])) go(4);
+    if (s!.step === 4 && need(["livesIn", ...(i.livesIn === "예" ? ([...(i.buildingUse === "상가와 주거 함께" ? (["liveUse"] as const) : []), "moveInDate", "liveStart", "moveTo"] as const) : [])], { moveInDate: "전입신고일을 적거나 아래 칸을 골라 주세요.", liveStart: "살기 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(5);
   }
 
   async function upload(file: File) {
@@ -108,7 +108,7 @@ export default function App() {
     <>
       <header className="awning">
         <div className="awning-in">
-          <p className="brand">재개발 상가 이전 길잡이</p>
+          <p className="brand">챙김터</p>
           {s.step > 0 && <button className="wipe" disabled={busy} onClick={() => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); go(0, initial); }}>기록 지우기</button>}
         </div>
         <ol className="stripes" aria-label="진행 단계">
@@ -173,6 +173,7 @@ export default function App() {
             <Choice legend="건축물대장에 적힌 건물 용도" hint="건축물대장은 정부24(gov.kr)에서 볼 수 있습니다." value={i.buildingUse} onChange={(v) => set({ buildingUse: v })} error={errors.buildingUse}
               options={[{ value: "상가용", label: "상가용", note: "근린생활시설, 판매시설 등" }, { value: "주거용", label: "주거용", note: "단독주택, 공동주택 등" }, { value: "상가와 주거 함께", label: "상가와 주거가 함께 적혀 있음" }, { value: "모름", label: "아직 확인 못 했어요" }]} />
             <Choice legend="무허가 건물이거나, 허가 없이 용도를 바꾼 건물인가요?" value={i.unlicensed} onChange={(v) => set({ unlicensed: v })} error={errors.unlicensed} options={[{ value: "아니오", label: "아닙니다" }, { value: "예", label: "그렇습니다" }, { value: "모름", label: "잘 모르겠어요" }]} />
+            {i.unlicensed === "예" && <Choice legend="1989년 1월 24일에도 이미 무허가 건물이었거나 허가 없이 용도를 바꾼 상태였나요?" hint="이때 이미 있던 건물은 기준이 달라질 수 있습니다." value={i.old1989} onChange={(v) => set({ old1989: v })} error={errors.old1989} options={[{ value: "예", label: "네" }, { value: "아니오", label: "아니요, 그 뒤입니다" }, { value: "모름", label: "잘 모르겠어요" }]} />}
           </>
         )}
 
@@ -182,6 +183,7 @@ export default function App() {
             <Choice legend="가게에 딸린 방에서 지내는 경우도 포함합니다" value={i.livesIn} onChange={(v) => set({ livesIn: v, ...(v === "아니오" ? { moveInDate: "", liveStart: "", moveTo: "" } : {}) })} error={errors.livesIn} options={[{ value: "예", label: "네, 여기서 삽니다" }, { value: "아니오", label: "아니요, 집은 따로 있습니다" }]} />
             {i.livesIn === "예" && (
               <>
+                {i.buildingUse === "상가와 주거 함께" && <Choice legend="살고 있는 부분은 건축물대장에 주거용으로 적혀 있나요?" hint="건축물대장은 층마다 용도가 따로 적혀 있습니다." value={i.liveUse} onChange={(v) => set({ liveUse: v })} error={errors.liveUse} options={[{ value: "예", label: "네, 주거용입니다" }, { value: "아니오", label: "아니요, 상가용입니다" }, { value: "모름", label: "아직 확인 못 했어요" }]} />}
                 <DateField label="전입신고일" hint="주민등록 초본에 적혀 있습니다." value={i.moveInDate} onChange={(v) => set({ moveInDate: v })} error={errors.moveInDate} unknown={dontKnow("moveInDate", "전입신고를 안 했거나 날짜를 모릅니다")} />
                 <DateField label="실제로 살기 시작한 날" value={i.liveStart} onChange={(v) => set({ liveStart: v })} error={errors.liveStart} unknown={dontKnow("liveStart")} />
                 <Choice legend="이사할 예정인가요?" value={i.moveTo} onChange={(v) => set({ moveTo: v })} error={errors.moveTo} options={[{ value: "구역 밖", label: "재개발 구역 밖으로 이사합니다" }, { value: "구역 안", label: "구역 안의 다른 곳으로 이사합니다" }, { value: "모름", label: "아직 정하지 못했습니다" }]} />

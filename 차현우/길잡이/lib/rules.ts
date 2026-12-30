@@ -14,8 +14,12 @@ export type Input = {
   permitDate: string;
   buildingUse: "상가용" | "주거용" | "상가와 주거 함께" | "모름" | "";
   unlicensed: "예" | "아니오" | "모름" | "";
+  /** 1989년 1월 24일에 이미 무허가 건물이었는지 */
+  old1989: "예" | "아니오" | "모름" | "";
   operating: "영업 중" | "휴업 중" | "폐업" | "";
   livesIn: "예" | "아니오" | "";
+  /** 상가와 주거가 함께 적힌 건물에서, 사는 부분이 주거용인지 */
+  liveUse: "예" | "아니오" | "모름" | "";
   moveInDate: string;
   liveStart: string;
   moveTo: "구역 밖" | "구역 안" | "모름" | "";
@@ -37,6 +41,9 @@ export function addMonths(iso: string, n: number): string {
   return first.toISOString().slice(0, 10);
 }
 
+/** 사는 곳이 건축물대장에 주거용으로 적혀 있는지. 상가주택은 사는 부분만 따로 봅니다. */
+export const homeUse = (i: Input) => i.buildingUse === "주거용" || (i.buildingUse === "상가와 주거 함께" && i.liveUse === "예");
+
 /** 점검 자체를 하지 않는 이유. docType과 zoneName은 문서에서 읽은 사업 유형과 구역 이름입니다. */
 export function stopReasons(i: Input, docType = "", zoneName = ""): string[] {
   const r: string[] = [];
@@ -53,14 +60,15 @@ export function stopReasons(i: Input, docType = "", zoneName = ""): string[] {
 export function holdReasons(i: Input): string[] {
   const r: string[] = [];
   if (!i.noticeDate) r.push("공람 공고일을 모릅니다. 정비구역 지정일로 대신하지 않습니다.");
-  if (i.livesIn === "예" && i.buildingUse !== "주거용") r.push("주거용으로 확인되지 않은 건물에 살고 계십니다. 주거로 인정되는지는 이 서비스가 판단하지 않습니다.");
+  if (i.livesIn === "예" && !homeUse(i)) r.push("주거용으로 확인되지 않은 곳에 살고 계십니다. 주거로 인정되는지는 이 서비스가 판단하지 않습니다.");
   return r;
 }
 
 type Out = [Verdict, string];
 const noNotice: Out = ["확인 불가", "공람 공고일을 알아야 따져 볼 수 있습니다."];
 const blank: Out = ["확인 필요", "아직 답하지 않았거나 모르는 칸이 있습니다."];
-const OLD = " 아주 오래된 건물이면 달라질 수 있으니 언제 지은 건물인지도 확인하세요.";
+// 시행규칙 부칙: 1989년 1월 24일 당시의 무허가 건물은 적법한 건축물로 봅니다. 그 뒤에 생겼다고 답한 경우에만 1년 조건으로 결론 냅니다.
+const late = (i: Input, why: string): Out => i.old1989 === "아니오" ? ["맞지 않을 수 있음", why] : ["확인 필요", why + " 다만 1989년 1월 24일에 이미 무허가 건물이었다면 기준이 달라질 수 있으니, 언제부터 그랬는지 구청에 확인하세요."];
 
 function evalRule(id: string, i: Input): Out | null {
   switch (id) {
@@ -92,9 +100,9 @@ function evalRule(id: string, i: Input): Out | null {
     case "B04":
       if (i.unlicensed === "예") {
         if (!i.registered) return blank;
-        if (i.registered === "아니오") return ["맞지 않을 수 있음", "무허가 건물을 빌린 경우 사업자등록을 한 지 1년이 넘었는지 봅니다. 등록하지 않았다고 답하셨습니다." + OLD];
+        if (i.registered === "아니오") return late(i, "무허가 건물을 빌린 경우 사업자등록을 한 지 1년이 넘었는지 봅니다. 등록하지 않았다고 답하셨습니다.");
         if (!i.regDate || !i.startDate || !i.noticeDate) return ["확인 필요", "무허가 건물을 빌린 경우 공람 공고일 1년 전부터 사업자등록을 하고 영업했는지 봅니다. 아직 모르는 날짜가 있습니다."];
-        if (addMonths(i.regDate, 12) > i.noticeDate) return ["맞지 않을 수 있음", `무허가 건물을 빌린 경우의 기준입니다. 사업자등록일(${i.regDate})이 공람 공고일(${i.noticeDate})보다 1년 이상 앞서지 않습니다.` + OLD];
+        if (addMonths(i.regDate, 12) > i.noticeDate) return late(i, `무허가 건물을 빌린 경우의 기준입니다. 사업자등록일(${i.regDate})이 공람 공고일(${i.noticeDate})보다 1년 이상 앞서지 않습니다.`);
         // 원문이 "1년 이전부터 등록을 하고 행하고 있는 영업"이라, 영업만 늦게 시작했으면 결론 내지 않습니다.
         if (addMonths(i.startDate, 12) > i.noticeDate) return ["확인 필요", "사업자등록은 공람 공고일보다 1년 이상 앞서지만 영업 시작일은 그렇지 않습니다."];
         return ["맞을 수 있음", `무허가 건물을 빌린 경우의 기준입니다. 공람 공고일(${i.noticeDate})보다 1년 이상 앞서 사업자등록(${i.regDate})을 하고 영업했습니다.`];
@@ -105,7 +113,7 @@ function evalRule(id: string, i: Input): Out | null {
       return ["맞을 수 있음", "상가로 쓸 수 있는 건물이라고 답하셨습니다."];
     case "B05":
       if (!i.operating) return blank;
-      if (i.operating === "폐업") return ["맞지 않을 수 있음", "폐업했다고 답하셨습니다."];
+      if (i.operating === "폐업") return ["확인 필요", "문을 닫았다고 답하셨습니다. 문을 닫은 때와 이유에 따라 달라질 수 있으니 조합에 확인하세요."];
       if (i.operating === "휴업 중") return ["확인 필요", "쉬는 기간이 있으면 계속 영업으로 볼지 확인이 필요합니다."];
       return ["맞을 수 있음", "지금 영업 중이라고 답하셨습니다."];
     case "H01":
@@ -113,29 +121,29 @@ function evalRule(id: string, i: Input): Out | null {
       if (!i.liveStart) return blank;
       if (!i.noticeDate) return noNotice;
       // 허가 없이 용도를 바꾼 건물이면 3개월이 아니라 1년 요건(H02)이 걸릴 수 있어 여기서 결론 내지 않습니다.
-      if (i.unlicensed !== "아니오" || i.buildingUse !== "주거용") return ["확인 필요", "주거용으로 확인된 건물이 아니어서 3개월 기준을 그대로 쓸 수 있는지 알 수 없습니다."];
+      if (i.unlicensed !== "아니오" || !homeUse(i)) return ["확인 필요", "주거용으로 확인된 건물이 아니어서 3개월 기준을 그대로 쓸 수 있는지 알 수 없습니다."];
       if (!i.moveInDate || i.moveInDate !== i.liveStart) return ["확인 필요", "전입신고일과 실제로 살기 시작한 날이 다르거나 비어 있습니다. 어느 날짜로 보는지 확인이 필요합니다."];
       return addMonths(i.liveStart, 3) <= i.noticeDate
         ? ["맞을 수 있음", "공람 공고일 기준으로 3개월 이상 살았습니다."]
         : ["맞지 않을 수 있음", "공람 공고일 기준으로 산 기간이 3개월이 안 됩니다."];
     case "H02":
-      if (i.unlicensed === "아니오" && i.buildingUse === "주거용") return null;
+      if (i.unlicensed === "아니오" && homeUse(i)) return null;
       if (i.unlicensed !== "예") return ["확인 필요", "무허가 건물이거나 허가 없이 용도를 바꾼 건물인지 확인해 주세요. 그렇다면 1년 이상 거주가 기준입니다."];
       // 세입자가 직접 주거용으로 바꿔 산 경우는 조문과 판례가 다르게 읽혀 결론 내지 않습니다.
-      if (i.buildingUse !== "주거용") return ["확인 필요", "주거용이 아닌 건물입니다. 누가 언제 주거용으로 바꿨는지에 따라 달라질 수 있습니다."];
+      if (!homeUse(i)) return ["확인 필요", "주거용으로 확인되지 않은 곳입니다. 누가 언제 주거용으로 바꿨는지에 따라 달라질 수 있습니다."];
       if (!i.liveStart) return blank;
       if (!i.noticeDate) return noNotice;
       return addMonths(i.liveStart, 12) <= i.noticeDate
         ? ["맞을 수 있음", "공람 공고일 기준으로 1년 이상 살았습니다."]
-        : ["맞지 않을 수 있음", "공람 공고일 기준으로 산 기간이 1년이 안 됩니다." + OLD];
+        : late(i, "공람 공고일 기준으로 산 기간이 1년이 안 됩니다.");
     case "H03":
-      if (i.buildingUse !== "주거용") return ["확인 필요", "건물 용도가 주거용이 아니거나 확인되지 않았습니다."];
+      if (!homeUse(i)) return ["확인 필요", "사는 곳의 용도가 주거용이 아니거나 확인되지 않았습니다."];
       if (!i.moveTo) return blank;
       if (i.moveTo === "모름") return ["확인 필요", "이사할 곳이 아직 정해지지 않았습니다."];
       return i.moveTo === "구역 밖" ? ["맞을 수 있음", "주거용 건물에 살다가 구역 밖으로 이사한다고 답하셨습니다."] : ["확인 필요", "구역 안의 다른 곳으로 이사하면 이사비 안내가 달라질 수 있습니다."];
     case "H04":
-      return i.buildingUse === "주거용"
-        ? ["맞을 수 있음", "건축물대장 용도가 주거용이라고 답하셨습니다."]
+      return homeUse(i)
+        ? ["맞을 수 있음", "사는 곳이 건축물대장에 주거용으로 적혀 있다고 답하셨습니다."]
         : ["확인 필요", "주거용이 아닌 건물에 사는 경우는 인정 여부가 갈릴 수 있어 이 서비스가 판단하지 않습니다."];
   }
   return null;

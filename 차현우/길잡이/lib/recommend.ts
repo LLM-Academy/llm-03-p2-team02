@@ -1,5 +1,5 @@
 // 이성한/길잡이/src/recommend.ts 와 입력·출력·오류 이름이 같습니다. 그 파일이 완성되면 이 파일과 바꿉니다.
-export type Dong = { dong_code: string; dong_name: string; gu: string; dist_km: number; total_stores: number; sub_counts: Record<string, number>; mid_counts: Record<string, number>; visit_pop: number | null; redev_overlap: boolean | null; redev_names: string[] };
+export type Dong = { dong_code: string; dong_name: string; gu: string; lat: number; lng: number; dist_km: number; total_stores: number; sub_counts: Record<string, number>; mid_counts: Record<string, number>; visit_pop: number | null; redev_overlap: boolean | null; redev_names: string[] };
 export type Table = { meta: { store_data_asof: string; visit_pop_asof: string | null; origin: { dong_code: string }; categories: { sub_name: string; mid_name: string }[] }; dongs: Dong[] };
 export type Priority = "few_competitors" | "clustered" | "near" | "visitors";
 

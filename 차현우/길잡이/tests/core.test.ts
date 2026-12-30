@@ -4,11 +4,12 @@ import { addMonths, answerQuestion, check, holdReasons, stopReasons, type Input 
 import { canUseVisitors, recommend, type Dong, type Priority, type Table } from "../lib/recommend.ts";
 import { cleanExtraction } from "../lib/extract.ts";
 import { badDate, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
+import { landUrl } from "../lib/land.ts";
 import stages from "../data/stages.json" with { type: "json" };
 import industries from "../data/industries.json" with { type: "json" };
 import table from "../data/dong_table.json" with { type: "json" };
 
-const base: Input = { projectType: "재개발", tenure: "임차", industry: "백반/한정식", permitNeed: "필요", startDate: "2019-03-02", registered: "예", regDate: "2019-03-02", permit: "있음", permitDate: "2019-02-20", buildingUse: "상가용", unlicensed: "아니오", operating: "영업 중", livesIn: "아니오", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "2021-06-01" };
+const base: Input = { projectType: "재개발", tenure: "임차", industry: "백반/한정식", permitNeed: "필요", startDate: "2019-03-02", registered: "예", regDate: "2019-03-02", permit: "있음", permitDate: "2019-02-20", buildingUse: "상가용", unlicensed: "아니오", old1989: "아니오", operating: "영업 중", livesIn: "아니오", liveUse: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "2021-06-01" };
 const v = (i: Input, id: string) => check(i, true).find((r) => r.id === id)?.verdict;
 
 test("달력 기준 개월 더하기", () => {
@@ -30,7 +31,7 @@ test("영업보상 요건", () => {
 });
 
 test("빈 답을 답한 것처럼 쓰지 않는다", () => {
-  const none: Input = { projectType: "재개발", tenure: "임차", industry: "", permitNeed: "필요", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", operating: "", livesIn: "예", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "" };
+  const none: Input = { projectType: "재개발", tenure: "임차", industry: "", permitNeed: "필요", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", livesIn: "예", liveUse: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "" };
   const all = check(none, true);
   assert.equal(all.length, 9);
   for (const r of all) assert.equal(r.verdict, "확인 필요", r.id);
@@ -74,6 +75,34 @@ test("주거 이전 요건", () => {
   assert.equal(v({ ...bad, liveStart: "2020-06-01", buildingUse: "상가용" }, "H02"), "확인 필요");
 });
 
+test("1989년 예외: 그 뒤에 생겼다고 답한 경우에만 맞지 않을 수 있음", () => {
+  for (const [old1989, want] of [["아니오", "맞지 않을 수 있음"], ["예", "확인 필요"], ["모름", "확인 필요"], ["", "확인 필요"]] as const) {
+    const shop = { ...base, unlicensed: "예" as const, old1989 };
+    assert.equal(v({ ...shop, regDate: "2020-06-02" }, "B04"), want);
+    assert.equal(v({ ...shop, registered: "아니오", regDate: "" }, "B04"), want);
+    assert.equal(v({ ...live, unlicensed: "예", old1989 }, "H02"), want);
+  }
+});
+
+test("상가주택은 사는 부분의 용도를 따로 본다 (시험 R01)", () => {
+  const both = { ...live, buildingUse: "상가와 주거 함께" as const };
+  const yes = { ...both, liveUse: "예" as const };
+  assert.equal(holdReasons(yes).length, 0);
+  assert.equal(v(yes, "B04"), "맞을 수 있음");
+  for (const id of ["H01", "H03", "H04"]) assert.equal(v(yes, id), "맞을 수 있음", id);
+  assert.equal(v(yes, "H02"), undefined);
+  for (const liveUse of ["아니오", "모름", ""] as const) {
+    assert.equal(holdReasons({ ...both, liveUse }).length, 1);
+    for (const id of ["H01", "H02", "H03", "H04"]) assert.equal(v({ ...both, liveUse }, id), "확인 필요", id);
+  }
+  // 건물을 다시 고르면 예전 답은 쓰지 않는다
+  assert.equal(v({ ...yes, buildingUse: "상가용" }, "H04"), "확인 필요");
+});
+
+test("네이버부동산 주소", () => {
+  assert.match(landUrl(35.169, 129.178), /center=3ALYlO-2z9rZS&zoom=15&tradeTypes=B2&realEstateTypes=D02$/);
+});
+
 test("원문 대조 전 규칙은 결론을 숨긴다", () => {
   for (const r of check(live)) assert.equal(r.verdict === null, !r.verified, r.id);
   assert.equal(check(live).find((r) => r.id === "B01")?.verdict, null);
@@ -97,7 +126,7 @@ test("멈추는 경우와 금지 표현", () => {
   assert.doesNotMatch(text, /\d[\d,]*\s*만?\s*원/);
 });
 
-const d = (n: string, dist: number, same: number, visit: number | null = null, total = 100): Dong => ({ dong_code: n, dong_name: n, gu: "구", dist_km: dist, total_stores: total, sub_counts: { 가: same }, mid_counts: { 나: same * 2 }, visit_pop: visit, redev_overlap: false, redev_names: [] });
+const d = (n: string, dist: number, same: number, visit: number | null = null, total = 100): Dong => ({ dong_code: n, dong_name: n, gu: "구", lat: 0, lng: 0, dist_km: dist, total_stores: total, sub_counts: { 가: same }, mid_counts: { 나: same * 2 }, visit_pop: visit, redev_overlap: false, redev_names: [] });
 const T = (...dongs: Dong[]): Table => ({ meta: { store_data_asof: "2026-09-30", visit_pop_asof: null, origin: { dong_code: "O" }, categories: [{ sub_name: "가", mid_name: "나" }] }, dongs: [d("O", 0, 9), ...dongs] });
 const four = T(d("A", 1, 10), d("B", 2, 20), d("C", 3, 30), d("D", 4, 40));
 const go = (t: Table, priority: Priority, maxKm = 5) => recommend(t, { industry: "가", maxKm, priority }).results;
@@ -164,7 +193,7 @@ test("송성민 검수 기록 2장의 경계 날짜 (공람 공고일 2024-03-15
     [{ ...shop, permitDate: "2024-03-15" }, "B03", "맞지 않을 수 있음"],
     [{ ...shop, unlicensed: "예", regDate: "2023-03-15" }, "B04", "맞을 수 있음"],
     [{ ...shop, unlicensed: "예", regDate: "2023-03-16" }, "B04", "맞지 않을 수 있음"],
-    [{ ...shop, operating: "폐업" }, "B05", "맞지 않을 수 있음"],
+    [{ ...shop, operating: "폐업" }, "B05", "확인 필요"],
     [{ ...shop, operating: "휴업 중" }, "B05", "확인 필요"],
     [{ ...home, ...lived("2023-12-15") }, "H01", "맞을 수 있음"],
     [{ ...home, ...lived("2023-12-16") }, "H01", "맞지 않을 수 있음"],

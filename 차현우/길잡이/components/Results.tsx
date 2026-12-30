@@ -4,8 +4,9 @@ import tableJson from "@/data/dong_table.json";
 import checklist from "@/data/checklist.json";
 import stages from "@/data/stages.json";
 import pkg from "@/package.json";
-import { answerQuestion, check, holdReasons, RULES_VERSION, stopReasons, type State, type Verdict } from "@/lib/rules";
+import { answerQuestion, check, holdReasons, homeUse, RULES_VERSION, stopReasons, type State, type Verdict } from "@/lib/rules";
 import { canUseVisitors, recommend, type Priority, type Table } from "@/lib/recommend";
+import { landUrl } from "@/lib/land";
 import { isHomeZone, STAGES, type Saved } from "@/lib/state";
 
 const SHOW = process.env.NEXT_PUBLIC_SHOW_UNVERIFIED === "1";
@@ -35,6 +36,9 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const [maxKm, setMaxKm] = useState(5);
   const [priority, setPriority] = useState<Priority>("few_competitors");
   const [extra, setExtra] = useState<string[]>([]);
+  const [pick, setPick] = useState("");
+  const [deposit, setDeposit] = useState("");
+  const [rent, setRent] = useState("");
   const [q, setQ] = useState("");
   const [answer, setAnswer] = useState<{ q: string; state: State; text: string } | null>(null);
   const [copied, setCopied] = useState("");
@@ -60,10 +64,13 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const ranked = reco ? [home, ...reco.results.map((r) => table.dongs.find((d) => d.dong_code === r.dong_code)!)] : [];
   const cols = [...ranked, ...table.dongs.filter((d) => extra.includes(d.dong_code) && !ranked.includes(d))];
 
+  const spot = cols.slice(1).find((d) => d.dong_code === pick) ?? cols[1];
+  const budget = [deposit && `보증금 ${Number(deposit).toLocaleString()}만 원 이하`, rent && `월세 ${Number(rent).toLocaleString()}만 원 이하`].filter(Boolean).join(", ");
+
   const from = s.docs.map((d) => ({ name: d.name, f: d.extraction.noticeDate })).find((x) => x.f.value === i.noticeDate);
   const noticePage = from?.f.page ? ` (${from.name}, ${from.f.page}쪽)` : "";
   const known = [["사업", i.projectType], ["구역", s.zoneName], ["사업 단계", s.stage], ["공람 공고일", i.noticeDate && i.noticeDate + noticePage], ["업종", i.industry], ["영업 시작일", i.startDate], ["사업자등록일", i.regDate]].filter(([, v]) => v);
-  const unknown = [!i.noticeDate && !stop.length && "공람 공고일", !s.stage && !stop.length && "사업 단계", i.projectType === "모름" && "사업 종류", i.livesIn === "예" && i.buildingUse !== "주거용" && "살고 있는 건물이 주거로 인정되는지"].filter(Boolean) as string[];
+  const unknown = [!i.noticeDate && !stop.length && "공람 공고일", !s.stage && !stop.length && "사업 단계", i.projectType === "모름" && "사업 종류", i.livesIn === "예" && !homeUse(i) && "살고 있는 곳이 주거로 인정되는지"].filter(Boolean) as string[];
   const asks = results.filter((r) => r.verdict !== "맞을 수 있음").map((r) => r.ask);
 
   async function copy() {
@@ -148,6 +155,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                         </li>
                       ))}
                     </ul>
+                    {g === "주거" && <p className="notice">영업보상과 주거이전비를 함께 받을 수 있는지는 조합에 확인하세요.</p>}
                   </section>
                 );
               })}
@@ -239,6 +247,19 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                 <select id="ex" value="" disabled={extra.length >= 3} onChange={(e) => setExtra([...extra, e.target.value])}><option value="">고르기</option>{table.dongs.filter((d) => d.dong_code !== home.dong_code && !cols.includes(d)).map((d) => <option key={d.dong_code} value={d.dong_code}>{d.gu} {d.dong_name}</option>)}</select>
                 <p className="small" aria-live="polite">{extra.length > 0 && `위 비교표 오른쪽에 ${extra.length}곳을 넣었습니다.`}</p>
                 {extra.length > 0 && <button className="plain" onClick={() => setExtra([])}>넣은 동네 빼기</button>}</div>
+              <section>
+                <h2>상가 매물 보기</h2>
+                <div className="field"><label className="label" htmlFor="ld">매물을 볼 동네</label>
+                  <select id="ld" value={spot.dong_code} onChange={(e) => setPick(e.target.value)}>{cols.slice(1).map((d) => <option key={d.dong_code} value={d.dong_code}>{d.gu} {d.dong_name}</option>)}</select></div>
+                <div className="field"><label className="label" htmlFor="dp">보증금 한도 (만 원)</label>
+                  <input id="dp" type="text" inputMode="numeric" maxLength={7} value={deposit} onChange={(e) => setDeposit(e.target.value.replace(/\D/g, ""))} placeholder="예: 3000" /></div>
+                <div className="field"><label className="label" htmlFor="rt">월세 한도 (만 원)</label>
+                  <input id="rt" type="text" inputMode="numeric" maxLength={5} value={rent} onChange={(e) => setRent(e.target.value.replace(/\D/g, ""))} placeholder="예: 150" /></div>
+                {spot.redev_overlap && <p className="error">이 동네에도 재개발 구역이 있습니다: {spot.redev_names.join(", ")}. 가게 주소가 구역 안인지 먼저 확인하세요.</p>}
+                <p aria-live="polite">상가와 월세는 맞춰 두었습니다. {budget ? <>열린 지도에서 &ldquo;가격&rdquo;을 눌러 <strong>{budget}</strong>로 맞춰 보세요.</> : "예산을 적으면 지도에서 맞출 조건을 알려 드립니다."}</p>
+                <p><a className="primary" href={landUrl(spot.lat, spot.lng)} target="_blank" rel="noreferrer">네이버부동산에서 {spot.dong_name} 매물 보기 (새 창)</a></p>
+                <p className="small">매물 정보는 네이버부동산에서 제공합니다. 이미 나간 매물일 수 있으니 중개사에게 확인하세요.</p>
+              </section>
             </>
           )}
           <p className="notice">이 순서는 고른 조건에 가까운 정도일 뿐이고 매출이나 성공을 뜻하지 않습니다. 임대료와 매출은 순위에 들어 있지 않습니다. 꼭 직접 가 보고 정하세요. 자료: 소상공인시장진흥공단 상가(상권)정보, {table.meta.store_data_asof} 기준. 거리는 중동5구역 가운데에서 그 동네 점포들의 가운데까지 직선으로 쟀습니다. 재개발 구역은 대표 번지가 있는 동네 기준이라 실제 경계와 다를 수 있습니다.</p>
