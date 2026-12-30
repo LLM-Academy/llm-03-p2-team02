@@ -1,0 +1,4012 @@
+
+
+
+
+<!DOCTYPE HTML>
+<html lang="ko">
+
+<head>
+    <link rel="shortcut icon" href="/img/common/favicon.png">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<!-- oak core -->
+    <title>OAK 국가리포지터리</title>
+    
+    <!-- 2015. 11. 27 portal css start-->
+    
+   	<link rel="stylesheet" href="/css/user/common.css">
+	<!-- oak portal layout -->
+	<link rel="stylesheet" href="/css/user/oak_portal.css">
+	<link rel="stylesheet" href="/css/user/oak_portal_gnb.css">
+	<!-- oak portal contents -->
+	<link rel="stylesheet" href="/css/user/oak_portal_contents.css">
+	<link rel="stylesheet" href="/css/user/oak_portal_search.css">
+	<link type="text/css" href="/css/user/slider_style.css" rel="stylesheet" />
+	
+	
+	<link type="text/css" href="/css/bootstrap/css/bootstrap.css" rel="stylesheet">
+	<!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous"> -->
+	<link type="text/css" href="/css/new2019/style.css" rel="stylesheet">
+	
+	
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+	<link type="text/css" href="/css/new2019/common.css" rel="stylesheet">
+	<link type="text/css" href="/css/new2019/style.css" rel="stylesheet">
+	<link rel="stylesheet" href="/css/new2020/oak_portal_2020.css">
+	<link type="text/css" href="/css/slick/slick.css" rel="stylesheet">
+	
+	<link rel="stylesheet" href="../css/new2021/oak_portal_2021.css">
+	<link rel="stylesheet" href="../css/new2021/menu.css">
+    <!-- 2015. 11. 27 portal css end-->
+    
+
+	
+	<script type="text/javascript" src="/js/constants.js"></script>
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+
+	<script type="text/javascript" src="/js/jquery/jquery.selectbox.js" ></script>
+	
+
+	<script type="text/javascript" src="/js/jquery/jquery.selectbox.js" ></script>
+	<script type="text/javascript" src="/js/jquery/jquery.blockUI.js" ></script>	
+	<script type="text/javascript" src="/js/jquery/jquery.cycle.lite.1.0.js" ></script>
+	
+	<!--2015. 11.27 js 추가-->
+	<script type="text/javascript" src="/js/jquery-1.10.2.js"></script>
+	<script type="text/javascript" src="/js/jquery-ui.js"></script>
+	<!--2015. 11.27 js 추가-->
+	
+	<script type="text/javascript" src="/js/jquery.i18n.properties-min.js" ></script>
+	
+	<script type="text/javascript" src="/js/general.js"></script>
+	<script type="text/javascript" src="/js/common.js"></script>
+	<script type="text/javascript" src="/js/search.js"></script>
+	<script type="text/javascript" src="/js/jsDate.js"></script>
+	<script type="text/javascript" src="/js/json.js"></script>
+	<script type="text/javascript" src="/js/k4upload.js"></script>
+
+
+	<script type="text/javascript" src="/js/swfUpload/swfupload.js"></script>
+	<script type="text/javascript" src="/js/swfUpload/jquery.swfupload.js"></script>
+	<script type="text/javascript" src="/js/k4upload.js"></script>
+	<!-- <script type="text/javascript" src="/js/share.js"></script> -->
+	
+	<script type="text/javascript" src="/js/common_search.js"></script>
+	<script type="text/javascript" src="/js/common_string.js"></script>
+	
+	<script type="text/javascript" src="/js/numFormatUtil.js"></script>
+	
+	
+<!-- 	<script type="text/javascript" src="http://s7.addthis.com/js/250/addthis_widget.js#pub=openaccesskorea"></script> -->
+	
+	<script type="text/javascript" src="/js/log.js"></script>
+	<script type="text/javascript" src="/js/httpsteak.js"></script>
+	
+	<script type="text/javascript" src="/js/cal.js"></script>
+	<script type="text/javascript" src="/js/jquery.twbsPagination.js"></script>
+	
+	
+	
+    <script  type="text/javascript">
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+        ga('create', 'UA-3019526-17', 'auto');
+        ga('send', 'pageview');
+    </script>
+    
+	
+	<script type="text/javascript">
+	
+		if(!document.location.href.indexOf("index.jsp") || !document.location.href.indexOf("main.jspx")){
+			document.write('<script type="text/javascript" src="/js/share.js"><\/script>');
+			document.write('<script type="text/javascript" src="http://s7.addthis.com/js/250/addthis_widget.js#pub=openaccesskorea"><\/script>');
+		}
+		
+		//jQuery.ajaxSetup({cache:false});
+		//alert(location.href);
+		var url1 = location.href; 
+		
+		
+		Number.prototype.numberFormat = function(decimals, dec_point, thousands_sep) { 
+		    dec_point = typeof dec_point !== 'undefined' ? dec_point : '.'; 
+		    thousands_sep = typeof thousands_sep !== 'undefined' ? thousands_sep : ','; 
+		 
+		    var parts = this.toFixed(decimals).toString().split(dec_point); 
+		    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, thousands_sep); 
+		 
+		    return parts.join(dec_point); 
+		};
+		
+		String.prototype.getFloat = function(dec_point, thousands_sep) { 
+		    dec_point = typeof dec_point !== 'undefined' ? dec_point : '.'; 
+		    thousands_sep = typeof thousands_sep !== 'undefined' ? thousands_sep : ','; 
+		 
+		    var parts = this.split(dec_point); 
+		    var re = new RegExp("[" + thousands_sep + "]"); 
+		    parts[0] = parts[0].replace(re, ''); 
+		 
+		    return parseFloat(parts.join(dec_point)); 
+		};
+	</script>
+	
+<!-- 	
+ 	<style type="text/css">
+		body{ font-family: Gulim, AppleGothic, sans-serif }
+		.content_middle01 { margin-top: -8px; min-height: 700px; }
+ 		.button_search { margin-right:3px; }
+		.ui-widget-header { border:1px solid #4B6D5A; }
+		
+		#header .head_bar { padding-top:0px; margin-top:-10px; }
+		#header .head_bar .bar { font-family: Gulim, AppleGothic, sans-serif }
+		.herepage span { font-size:12px; }
+		.herepage span.bold { font-size:12px; }
+		.herepage { padding:0 0 10px 9px; }
+		
+		.area_search22 { margin:10px 0 7px; }
+		.check_style01 { height:12px; width:12px; }
+		.check_txt { font-size:12px; }
+		.gray_color{ color:#4f4f4f; }
+		
+		.footer01 { height:85px; }
+		.footer01 .copyright { padding-top:26px }
+		.footer02 { height:24px; }
+		.footer02 ul { font-size:12px; margin-top:-5px; }
+		.footer02 .logo { padding-top:5px; width:50px; }
+		
+		.topsearch_box { width:425px; }
+		.report_list dd { margin: 0 0 10px 15px; color: #41443D; font-size: 12px; line-height: 15px; }		
+		.report_list dt { font-size:12px; margin:0 0 10px; }		
+		.category_prat ul li { background:''; color:#6B6D70; font-size:11px; margin:0 0 8px; padding:0 0 0 0; }
+		.right_menu { padding: 8px 7px 4px 10px; position: absolute; right: 0; top: 0; text-align: left; display: block; }
+		
+		.ellipsis {
+			white-space:nowrap;
+			overflow:hidden;
+			-o-text-overflow:ellipsis; /*Opera 9*/
+			-ms-text-overflow:ellipsis; /* IE 8 above */
+			-moz-binding: url('/css/ellipsis.xml#ellipsis'); /* firefox 3*/
+			text-overflow:ellipsis; 
+		}
+		
+		.pagetop_area { float:right; text-align:right; width:300px; }
+		.icon_here a { float:right; margin:0 6px 0 0; }
+		
+		.font_bold{ font-weight: bold; }
+		.font_normal{ font-weight: none; }
+		
+		#wrap_header #header { height:145px; margin-top:-10px; }
+		
+
+		.popup_style02 h5 { text-align : justify; }
+		.con_type11 { border-top:1px solid #2F642F; }
+		 
+	</style>
+	-->	
+	
+	<body>
+		<div id="div_confirm" style="display: none;"> 
+			<div class="cen_pop01a">
+				<div class="cen_bbg01a">
+					<div class="cen_pcon01a">
+						<div class="por_under01a">
+							<div class="articles_conpa mgb0">
+								<p class="paer_poptxt">
+									콘텐츠가 저장되었습니다.<br>
+									내서재 콘텐츠함으로 이동하시겠습니까?
+								</p>
+							</div>
+						</div>
+					</div>
+					<div class="pop_btna01">
+						<img src="/images/button/btn_mycontents.gif" onclick="open_cook_div(COOKIE_STORAGE_CONTENTS); jQuery('#div_confirm').dialog('close');"  style="cursor:pointer">
+						<img src="/images/button/btn_popclose.gif" onclick="jQuery('#div_confirm').dialog('close');" style="cursor:pointer">
+					</div>
+					<a href="#none" class="pop_close01a"><img onclick="jQuery('#div_confirm').dialog('close');" src="/images/button/btn_pclose.gif" ></a>
+				 </div>
+			</div>
+		</div>
+	</body>
+	
+	
+</head>
+
+<body>
+
+	<!-- 개발완료후 삭제(TODO) -->
+	<pre id="formValue" style="width:95%; word-break:break-all; word-wrap:break-word; display:none;"></pre>
+	
+	<div id="oak_wrap">
+	    <div id="wrap_header"  style="z-index: 1000">
+	        
+
+
+
+
+
+
+
+<!DOCTYPE html>
+
+
+
+
+ 
+<head>
+<script type="text/javascript" src="/js/totalSearch.js" ></script>
+
+<!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css"> -->
+<style type="text/css">
+.textfdstyle::placeholder{
+	color: #000000;
+}
+.animenu_nav_child li {
+	float: left;
+	list-style: none;
+	position: relative;
+}
+
+.animenu_nav_child ul {
+	background-color: #3B4951;
+	display: none;
+	padding: 0;
+	position: absolute;
+	left: 70%;
+	top: -55%;
+	width: 135px;
+}
+
+.animenu_nav_child ul li {
+	float: none;
+}
+
+.animenu_nav_child ul a {
+	color: black;
+}
+
+.animenu_nav_child ul ul {
+	left: 100%;
+	top: 0;
+}
+
+.animenu_nav_child li:hover > ul{
+	display: block;
+}
+
+.animenu_nav_child li:focus-within > ul{
+	display: block;
+}
+</style>
+
+
+<script type="text/javascript">
+function subMiniSearch(){
+	var tot_search = $("#tot_search_m").val();
+	$("#search").val(tot_search);
+	$("#input01").val(tot_search);
+	search_keyword2();
+}
+
+function subMiniSearch1(){
+	var tot_search = $("#aoInput").val();
+	$("#search").val(tot_search);
+	$("#input01").val(tot_search);
+	search_keyword2();
+}
+
+
+function search_keyword2() {
+	 
+	var frm = document.searchForm;
+	/* var query =  frm.search_query.value; */
+	// 2015. 11. 19
+	var query =  frm.search.value;
+	//2016.07.22 추가
+	$("#BlockPage").val("1");
+	$("#currPage").val("1");
+	$("#sortby").val("");
+	$("#sortorder").val("");
+	//2016.07.22 추가
+	//2016.08.04 기관 선택 초기화
+	$("input:checkbox[name='srchOrganNameKr']").prop("checked",false);
+	$("input:checkbox[name='srchOrganNameKrAll']").prop("checked",false);
+	//2016.08.04 기관 선택 초기화
+	$("#selectYearStart > option[value=]").attr("selected", "true");
+	//XSS 조치 2019-05-08
+	query = query.replace("<", "&lt;").replace(">", "&gt;");
+	query = query.replace("'", "&quot;").replace('"', '&#39;');
+	
+	
+	if ((query == "" || query == "검색어를 입력하세요")) {
+		
+		alert("검색어를 입력해 주십시오.");
+		/* frm.search_query.focus(); */
+		// 2015. 11. 19
+		frm.search.focus();
+		return;
+	}else{
+		select_tab();
+	}
+}
+
+$(function(){
+	$("a").on("click", function() {
+		let menuSeq = $(this).data("menu-seq")||"";
+		let url = "/about/aboutOak.do"
+		let params = {
+			"menuSeq" : menuSeq
+		}
+		if(menuSeq != ""){
+			do_post(url, params)
+		}
+	});
+	
+	function do_post(url, parm){
+		var f = document.createElement('form');
+		var objs, value;
+		for(var key in parm){
+			value = parm[key];
+			objs = document.createElement('input');
+			objs.setAttribute('type', 'hidden');
+			objs.setAttribute('name', key);
+			objs.setAttribute('value', value);
+			f.appendChild(objs);
+		}
+		f.setAttribute('method', 'post');
+		f.setAttribute('action', url);
+		document.body.appendChild(f);
+		f.submit();
+	}
+	
+	$(".subBtnA").on('keyup', function(e){
+		var tot_search = $("#tot_search_m").val();
+		var keycode = e.keyCode;
+		
+		if(keycode == '13'){
+			$("#search").val(tot_search);
+			$("#input01").val(tot_search);
+			search_keyword2();
+			
+		}else{
+			return false;
+		}
+	});
+	
+	/* $(".animenu_nav_child li").hover(function(){
+		$('ul:first',this).show();
+	}, function(){
+		$('ul:first',this).hide();
+	}); */
+  
+	$(".animenu_nav_child>li:has(ul)>a").each( function() {
+    	$(this).html( $(this).html()+'&nbsp; &rang;' );
+  	});
+  	
+	$(".animenu_nav_child ul li:has(ul)")
+	    .find("a:first")
+	    .append("<p style='float:right;margin:-3px'>&#9656;</p>");
+});
+
+$(function(){
+	
+	jQuery('#sortByTab > span > a').each(
+		function(i)
+		{
+			if('' == jQuery(this).attr("code")) 
+				jQuery(this).addClass("on");	
+			else
+				jQuery(this).removeClass("on");
+		}
+	);
+
+	$("#select").on("change",function(){
+		var val = $("#select").val();
+		
+		if(val == 'central'){
+			$("#searchForm").hide();
+			$("#searchbox").show();
+			$(".selectbox input").val("");
+			$("#select option:eq(0)").prop("selected", true);
+			
+		}
+	});
+	
+	$("#search_select2").on("change",function(){
+		var val = $("#search_select2").val();
+		if(val == 'portal'){
+			$("#searchForm").show();
+			$("#searchbox").hide();
+			$(".selectbox input").val("");
+			$("#search_select2 option:eq(0)").prop("selected", true);
+			
+		}
+	});
+	 
+// 	$("input:checkbox[name='srchDataTypeAll']").click(function() {
+// 		if($("input:checkbox[name='srchDataTypeAll']").is(":checked")){
+// 			$("input:checkbox[name='srchDataType']").attr("checked", true);
+// 		}else{
+// 			$("input:checkbox[name='srchDataType']").attr("checked", false);
+// 		}
+// 	});
+// 	$("input:checkbox[name='srchOrganNameKrAll']").click(function() {
+// 		if($("input:checkbox[name='srchOrganNameKrAll']").is(":checked"))
+// 			$("input:checkbox[name='srchOrganNameKr']").attr("checked", true);
+// 		else 
+// 			$("input:checkbox[name='srchOrganNameKr']").attr("checked", false);
+// 	});
+	$("input:checkbox[name='srchDataTypeAll']").click(function() {
+		if($("input:checkbox[name='srchDataTypeAll']").prop("checked")){
+			$("input:checkbox[name='srchDataType']").prop("checked", true);
+		}else{
+			$("input:checkbox[name='srchDataType']").prop("checked", false);
+		}
+	});
+	$("input:checkbox[name='srchOrganNameKrAll']").click(function() {
+		if($("input:checkbox[name='srchOrganNameKrAll']").prop("checked"))
+			$("input:checkbox[name='srchOrganNameKr']").prop("checked", true);
+		else 
+			$("input:checkbox[name='srchOrganNameKr']").prop("checked", false);
+	});
+
+ 	
+	var checkedDataTypeLen = jQuery("input:checkbox[name=srchDataType]:checked").length;
+	if(checkedDataTypeLen > 1 || checkedDataTypeLen == 0 || jQuery('#div_col_name_kr').val() == "") {
+		jQuery('#current_selected > a > span').html("전체");
+	} else {
+		jQuery('#current_selected > a > span').html(jQuery('#div_col_name_kr').val());
+	}
+
+	jQuery("#ul_page > option[value=]").attr("selected", true);
+
+	if(jQuery("#sortorder1").val() == ''){
+		jQuery("#sortorder1").val("descending");
+	}
+	if(jQuery("#sortorder2").val() == ''){
+		jQuery("#sortorder2").val("descending");
+	}
+	if(jQuery("#sortorder3").val() == ''){
+		jQuery("#sortorder3").val("ascending");
+	}
+
+	
+	/* 20151209 사용하지 않으니 주석처리.
+	
+	if('Y'==''){ 
+		jQuery('#selectInfo').html("결과 내 재검색 결과입니다.");
+		
+	}
+	if('Y'==''){ 
+		jQuery('#selectInfo').html("상세검색 결과입니다.");
+	}
+	*/
+	
+	jQuery("#languageBrowse").dialog({
+		autoOpen: false,
+		resizable : false,
+		width : 525,
+		//height: auto,
+		modal: false,
+		draggable: true,
+		position: ["center", 63]
+	});	
+	 
+	
+	jQuery("#languagePop").bind("click", function(){
+		lf_languageBrowse('a', 'C');
+		//jQuery('#languageBrowse').dialog('open');
+	});
+	
+});
+
+
+//=================================
+//특수문자 입력 NDSL 연계
+//2012-09-04
+//=================================
+
+function lf_closeLanguagePop(){
+	jQuery("#languageBrowse").dialog("close");
+}
+
+
+function lf_languageBrowse(btnposition,displayid){
+	var url = "/search/total/exclude/if_ndsl.jsp";
+	http = jQuery.ajax({
+		url		: url,
+		type	: "POST",
+		data	: {"btnposition":btnposition, "displayid":displayid},
+		dataType: 'html',
+		async	: true,
+		error	: function(xml){
+			alert("error1="+xml.status);
+		},
+		success : function(xml){
+			jQuery('#languageBrowse').dialog({title : "다국어 입력 "});
+			jQuery('#languageBrowse').dialog('open');
+			jQuery("#languageBrowse_sub").html(xml);
+			jQuery('#sel_lang').selectbox({
+				inputClass:"langbox", 
+				containerClass: "langbox-wrapper"
+			});
+		}
+	});
+}
+
+function gf_LanguageSet(as_result){
+	
+	if (as_result == -1 || as_result == null || as_result == '') return;
+
+	var arr_result_all = as_result.split('＠');
+	if(arr_result_all.length < 3) return;
+
+	var btnposition = arr_result_all[1];
+	var displayid = arr_result_all[2];
+	var ls_result = arr_result_all[0];
+    
+	/* var txt_input = jQuery('#search_query').val(); */
+	// 2015. 11. 19
+	var txt_input = jQuery('#search').val();
+
+	alert("txt_input");
+	
+	if(txt_input == "검색어를 입력하세요") 
+		txt_input = "";
+	
+    /* jQuery('#search_query').val(txt_input+ls_result); */
+    // 2015. 11. 19
+    jQuery('#search').val(txt_input+ls_result);
+
+	return;
+}
+
+ 
+ $(function(){
+	$('select.select_option').change(function(){
+		var key = $("#select option:selected").text();
+		var val = $("#select option:selected").val();
+		sel_col(val, key);
+	});
+ });
+ 
+//=================================
+//상세검색
+//=================================
+	
+function detailSearch(currPage, sort) {
+	if (jQuery("#input01").val() == '' && jQuery("#input02").val() == '' && jQuery("#input03").val() == '' && jQuery("#input04").val() == '' ) {
+		alert("검색어를 입력해 주십시오.");
+		$("#input01").focus();
+		return;
+	}
+	
+	var frm = document.searchForm;
+	/* var query =  frm.search_query.value; */
+	// 2015. 11. 19
+	var query =  frm.search.value;
+	
+	if(currPage != undefined && currPage != "") {
+		jQuery('#currPage').val(currPage);	
+	} else {
+		jQuery('#currPage').val('1');	
+	}
+		
+	frm.action = "/search/total.do";
+	
+	var checkedOrganNameKrLen = jQuery("input:checkbox[name=srchOrganNameKr]:checked").length;
+	if(checkedOrganNameKrLen == 0) {
+		$("input:checkbox[name='srchOrganNameKrAll']").attr("checked", false);
+		$("input:checkbox[name='srchOrganNameKr']").attr("checked", false);
+	}
+	var checkedDataTypeLen = jQuery("input:checkbox[name=srchDataType]:checked").length;
+	if(checkedDataTypeLen > 1) {
+		frm.hits.value = "3";
+		frm.cmd.disabled = true;
+	} else if(checkedDataTypeLen == 0) {
+		$("input:checkbox[name='srchDataTypeAll']").attr("checked", true);
+		$("input:checkbox[name='srchDataType']").attr("checked", true);
+		frm.hits.value = "3";
+		frm.cmd.disabled = true;
+	} else {
+		frm.cmd.value = "searchColList";
+		if(jQuery("#ul_page") == undefined || jQuery("#ul_page").val() == undefined || jQuery("#ul_page").val() == "")
+			frm.hits.value = "10";
+	}
+
+	var sOrgQuery = "";
+	var g_ViewQuery = "";
+	var sOrgQueryAdded = "";
+	var lastSrch = 0;
+	
+	if(jQuery("#input01").val() != ""){
+		
+		g_ViewQuery = jQuery("#select01 > option:selected").val() + ":("+jQuery("#input01").val()+") " + jQuery("#selectDiv01 > option:selected").val() + " ";
+		sOrgQuery = g_ViewQuery;
+		sOrgQueryAdded = jQuery("#input01").val() + " " + initCap(jQuery("#selectDiv01 > option:selected").val()) + " ";
+	}
+	if(jQuery("#input02").val() != ""){
+		
+		g_ViewQuery = jQuery("#select02 > option:selected").val() + ":("+jQuery("#input02").val()+") " + jQuery("#selectDiv02 > option:selected").val() + " ";
+		sOrgQuery 	 = sOrgQuery + g_ViewQuery;	
+		sOrgQueryAdded = sOrgQueryAdded + " " + jQuery("#input02").val() + " " + initCap(jQuery("#selectDiv02 > option:selected").val()) + " ";		
+	}
+	if(jQuery("#input03").val() != ""){
+		
+		g_ViewQuery = jQuery("#select03 > option:selected").val() + ":("+jQuery("#input03").val()+") " + jQuery("#selectDiv03 > option:selected").val() + " ";
+		sOrgQuery 	 = sOrgQuery + g_ViewQuery;	
+		sOrgQueryAdded = sOrgQueryAdded + " " + jQuery("#input03").val() + " " + initCap(jQuery("#selectDiv03 > option:selected").val()) + " ";
+	}
+	if(jQuery("#input04").val() != ""){
+		
+		lastSrch = 1;
+		g_ViewQuery = jQuery("#select04 > option:selected").val() + ":("+jQuery("#input04").val()+")";
+		sOrgQuery 	 = sOrgQuery + g_ViewQuery;	
+		sOrgQueryAdded = sOrgQueryAdded + " " + jQuery("#input04").val();
+	}
+	
+	// 마지막 문자 제거 AND, OR, NOT등 - 4자를 잘라내므로 더 길 경우 확인필요
+	if(lastSrch == 0) {
+		sOrgQuery = sOrgQuery.substring(0, sOrgQuery.lastIndexOf(")") + 1);
+		sOrgQueryAdded = sOrgQueryAdded.substring(0, (sOrgQueryAdded.length - 4));
+	}
+	
+	if(jQuery("#selectYearStart > option:selected").val() != "" && jQuery("#selectYearEnd > option:selected").val() != "" ){
+		g_ViewQuery= "PY:["+jQuery("#selectYearStart > option:selected").val()+" TO "+jQuery("#selectYearEnd > option:selected").val()+"]";
+		sOrgQuery = sOrgQuery + " AND " +  g_ViewQuery;	
+		sOrgQueryAdded = sOrgQueryAdded + " AND " + jQuery("#selectYearStart > option:selected").val() + "~" + jQuery("#selectYearEnd > option:selected").val();
+	}
+	
+	//jQuery("#search_query").val(jQuery("#input01").val() + " And More");
+	/* jQuery("#search_query").val(jQuery("#input01").val()); */
+	// 2015. 11. 19
+	jQuery("#search").val(jQuery("#input01").val());
+
+	//lf_setCookieSearch();
+
+	jQuery('#detail_div').val('Y');
+	
+	frm.orgTxt.value = sOrgQueryAdded;
+	frm.vquery.value = sOrgQuery;
+	
+	if(sort != undefined && sort != "") {
+		sorting(frm, sort);
+	}
+	
+	frm.submit();
+}
+
+
+		
+	
+
+//=================================
+//검색초기화
+//=================================
+
+function detailSearchReset(){
+	$("input:checkbox[name='srchDataTypeAll']").attr("checked", false);
+	$("input:checkbox[name='srchDataType']").attr("checked", false);
+	$("input:checkbox[name='srchOrganNameKrAll']").attr("checked", false);
+	$("input:checkbox[name='srchOrganNameKr']").attr("checked", false);
+	jQuery("#input01").val("");
+	jQuery("#input02").val("");
+	jQuery("#input03").val("");
+	jQuery("#input04").val("");
+	jQuery("#select01 > option[value=TI01]").attr("selected", "true");
+	jQuery("#select02 > option[value=KW01]").attr("selected", "true");
+	jQuery("#select03 > option[value=AB01]").attr("selected", "true");
+	jQuery("#select04 > option[value=AU01]").attr("selected", "true");
+	jQuery("#selectDiv01 > option[value=AND]").attr("selected", "true");
+	jQuery("#selectDiv02 > option[value=AND]").attr("selected", "true");
+	jQuery("#selectDiv03 > option[value=AND]").attr("selected", "true");
+	jQuery("#selectYearStart > option[value=]").attr("selected", "true");
+	jQuery("#selectYearEnd > option[value=]").attr("selected", "true");
+
+}
+
+ function sorting(frm, sort) {
+
+		if(sort == '' || sort == 'N') {
+			frm.sortby.value = "";
+			frm.sortorder.value = "";
+		} else if(sort == 'ss01') {
+			frm.sortby.value = "ss01";
+			if(jQuery("#sortorder1").val() == 'descending') {
+				jQuery("#sortorder1").val("ascending");
+				jQuery("#sortorder").val("ascending");
+			} else {
+				jQuery("#sortorder1").val("descending");
+				jQuery("#sortorder").val("descending");
+			}
+		} else if(sort == 'ss05') {
+			frm.sortby.value = "ss05";
+			if(jQuery("#sortorder2").val() == 'descending') {
+				jQuery("#sortorder2").val("ascending");
+				jQuery("#sortorder").val("ascending");
+			} else {
+				jQuery("#sortorder2").val("descending");
+				jQuery("#sortorder").val("descending");
+			}
+		} else if(sort == 'py') {
+			frm.sortby.value = "py";
+			if(jQuery("#sortorder3").val() == 'ascending') {
+				jQuery("#sortorder3").val("descending");
+				jQuery("#sortorder").val("descending");
+			} else {
+				jQuery("#sortorder3").val("ascending");
+				jQuery("#sortorder").val("ascending");
+			}
+		}
+		
+	}
+ 
+ function sel_col(val, key) {
+	 
+		if(val == 'all' || val == "" || val == undefined) {
+			$("input:checkbox[name='srchDataTypeAll']").attr("checked", true);
+			$("input:checkbox[name='srchDataType']").attr("checked", true);
+			jQuery('#div_col_name_kr').val("전체");
+			// 정렬을 초기화 시킴
+// 			sorting(document.searchForm, "N");
+		} else {
+
+			$("input:checkbox[name='srchDataTypeAll']").attr("checked", false);
+			$("input:checkbox[name='srchDataType']").each(function() {
+				if($(this).val() == val)
+					$(this).attr("checked", true);
+				else 
+					$(this).attr("checked", false);
+			});
+			
+			jQuery('#div_col_name_kr').val(key);
+		}
+	}
+  
+//=================================
+//탭 클릭
+//2012-08-20  하나
+//=================================
+function select_type(val, key, sort, currPage) {
+	var checkedDataTypeLen = jQuery("input:checkbox[name=srchDataType]:checked").length;
+	if(checkedDataTypeLen == 1 && val == undefined) {
+		val = jQuery("input:checkbox[name=srchDataType]:checked").val();
+		if(key == undefined && jQuery('#current_selected > a > span').html() != "")
+			key = jQuery('#current_selected > a > span').html();
+	}
+	
+	sel_col(val, key);
+	
+	// 상세 검색일 경우 상세검색으로 넘김
+	if(jQuery('#detail_div').val() == 'Y') {
+		detailSearch(currPage, sort);
+		return;
+	}
+	
+	var frm = document.searchForm;
+	/* var query =  frm.search_query.value; */
+	// 2015. 11. 19
+	var query =  frm.search.value;
+
+	query = gf_CutSpecialCharPlus(query);
+	query = Str_Replace(query, "()", " ");	//() 제거 , 오류남
+	if(gf_ParenthesesCheck(query) > 0){	// (, ) 갯수 체크 
+		return "";
+	}
+
+	query = gf_Trim(query, 'a');
+	
+	if(jQuery('#currPage').val() != "") {
+		jQuery('#currPage').val(currPage);	
+	} else {
+		jQuery('#currPage').val('1');	
+	}
+	
+	var jnx=0;
+	var iQuotCnt=0;
+	if( query.length > 0 ) {
+		for( jnx=0; jnx < query.length; jnx++ ) {
+			if( query.charAt(jnx) == '"' )  iQuotCnt++;
+		}
+
+		if( iQuotCnt % 2 != 0 ) {
+			alert( "문장 속의 쌍따옴표 개수가 다릅니다." );
+			/* frm.search_query.focus(); */
+			// 2015. 11. 19
+			frm.search.focus();
+			return;
+		}
+
+	}
+	
+	var checkedOrganNameKrLen = jQuery("input:checkbox[name=srchOrganNameKr]:checked").length;
+	if(checkedOrganNameKrLen == 0) {
+		$("input:checkbox[name='srchOrganNameKrAll']").attr("checked", false);
+		$("input:checkbox[name='srchOrganNameKr']").attr("checked", false);
+	}
+	
+	// 데이터 체크여부 확인 ? 위에서 sel_col()에서 자동 체크 하므로 다시 카운트 함
+	checkedDataTypeLen = jQuery("input:checkbox[name=srchDataType]:checked").length;
+	
+	frm.action = "/search/total.do";
+	if(checkedDataTypeLen > 1) {
+		frm.cmd.disabled = true;
+		frm.hits.value = "3";
+	} else if(checkedDataTypeLen == 0) {
+		$("input:checkbox[name='srchDataTypeAll']").attr("checked", true);
+		$("input:checkbox[name='srchDataType']").attr("checked", true);
+		frm.hits.value = "3";
+		frm.cmd.disabled = true;
+	} else {
+		frm.cmd.value = "searchColList";
+		if(jQuery("#ul_page") == undefined || jQuery("#ul_page").val() == undefined || jQuery("#ul_page").val() == "")
+			frm.hits.value = "10";
+	}
+	
+	if(jQuery("#cbx_res").is(":checked")) {
+		// 결과내 재검색일 경우
+		var sOrgQuery = jQuery("input[name='vquery']").val();
+		var g_ViewQuery = "";
+
+		if(query != "") {
+			g_ViewQuery= "BI:("+query+")";
+			frm.orgTxt.value = frm.orgTxt.value + " AND " + query;
+		}
+		
+		if(sOrgQuery != "" && g_ViewQuery !="" ) {
+			sOrgQuery 	 = sOrgQuery + " AND " +  g_ViewQuery;			
+		} else {
+			sOrgQuery = sOrgQuery + g_ViewQuery;
+		}
+
+		frm.vquery.value = sOrgQuery;
+		
+	} else {
+		// 결과내 재검색이 아닐 경우
+		frm.orgTxt.value = query;
+		frm.vquery.value = "";
+
+		/* frm.orgTxt.value = frm.search_query.value; */
+		// 2015. 11. 19
+		frm.orgTxt.value = frm.search.value;
+	}
+	
+	if(sort != undefined && sort != "") {
+		sorting(frm, sort);
+	}
+
+	//lf_setCookieSearch();
+
+// 	jQuery('#detail_div').val('N');
+	
+	jQuery('#selType').val("Y");
+	frm.submit();
+
+}
+
+function select_tab(val, key, sort, currPage) {
+	
+	/* alert(val + " / " + key + " / " + sort + " / " + currPage) */
+	
+	var frm = document.searchForm;
+	/* var query =  frm.search_query.value; */
+	// 2015. 11. 19
+	var query =  frm.search.value;
+	
+	jQuery('#detail_div').val('N');
+	
+	if (query == "" || query == "통합검색어를 입력하세요") {
+		select_type(val, key, sort, currPage);
+	}else{
+		
+// 		document.getElementById('selType').disable = true;
+		document.getElementById('selType').value="";
+		
+		var checkedDataTypeLen = jQuery("input:checkbox[name=srchDataType]:checked").length;
+
+		if(checkedDataTypeLen == 1 && val == undefined) {
+			val = jQuery("input:checkbox[name=srchDataType]:checked").val();
+			if(key == undefined && $("#select option:selected").text() != "")
+				key = $("#select option:selected").text();
+		}
+
+		sel_col(val, key);
+
+		// 상세 검색일 경우 상세검색으로 넘김
+		if(jQuery('#detail_div').val() == 'Y') {
+			detailSearch(currPage, sort);
+			return;
+		}
+		
+		query = gf_CutSpecialCharPlus(query);
+		query = Str_Replace(query, "()", " ");	//() 제거 , 오류남
+		if(gf_ParenthesesCheck(query) > 0){	// (, ) 갯수 체크 
+			return "";
+		}
+	
+		query = gf_Trim(query, 'a');
+		/* 2016.07.22 추가 및 수정 */
+		if(currPage != "" && currPage != undefined) {
+			jQuery('#currPage').val(currPage);	
+		} else {
+			jQuery('#currPage').val('1');	
+		}
+		var blockPage =  $("#BlockPage").val();
+		if(blockPage != "" && blockPage != undefined) {
+			$("#BlockPage").val();
+		}else{
+			$("#BlockPage").val("1");
+		}
+		
+		var jnx=0;
+		var iQuotCnt=0;
+		if( query.length > 0 ) {
+			for( jnx=0; jnx < query.length; jnx++ ) {
+				if( query.charAt(jnx) == '"' )  iQuotCnt++;
+			}
+	
+			if( iQuotCnt % 2 != 0 ) {
+				alert( "문장 속의 쌍따옴표 개수가 다릅니다." );
+				/* frm.search_query.focus(); */
+				// 2015. 11. 19
+				frm.search.focus();
+				return;
+			}
+	
+		}
+		
+		if (query == "" || query == "검색어를 입력하세요") {
+			alert("검색어를 입력해 주십시오.");
+			/* frm.search_query.focus(); */
+			// 2015. 11. 19
+			frm.search.focus();
+			return;
+		}
+		
+		var checkedOrganNameKrLen = jQuery("input:checkbox[name=srchOrganNameKr]:checked").length;
+		if(checkedOrganNameKrLen == 0) {
+			
+			$("input:checkbox[name='srchOrganNameKrAll']").attr("checked", false);
+			$("input:checkbox[name='srchOrganNameKr']").attr("checked", false);
+		}
+		
+		// 데이터 체크여부 확인 ? 위에서 sel_col()에서 자동 체크 하므로 다시 카운트 함
+		checkedDataTypeLen = jQuery("input:checkbox[name=srchDataType]:checked").length;
+		frm.action = "/search/total.do";
+		if(checkedDataTypeLen > 1) {
+			frm.cmd.disabled = true;
+			frm.hits.value = "3";
+		} else if(checkedDataTypeLen == 0) {
+			$("input:checkbox[name='srchDataTypeAll']").attr("checked", true);
+			$("input:checkbox[name='srchDataType']").attr("checked", true);
+			frm.hits.value = "3";
+			frm.cmd.disabled = true;
+		} else {
+			frm.cmd.value = "searchColList";
+			if(jQuery("#ul_page") == undefined || jQuery("#ul_page").val() == undefined || jQuery("#ul_page").val() == "")
+				frm.hits.value = "10";
+		}
+		
+		if(jQuery("#cbx_res").is(":checked")) {
+			// 결과내 재검색일 경우
+			var sOrgQuery = jQuery("input[name='vquery']").val();
+			var g_ViewQuery = "";
+	
+			if(query != "") {
+				g_ViewQuery= "BI:("+query+")";
+				frm.orgTxt.value = frm.orgTxt.value + " AND " + query;
+			}
+			
+			if(sOrgQuery != "" && g_ViewQuery !="" ) {
+				sOrgQuery 	 = sOrgQuery + " AND " +  g_ViewQuery;			
+			} else {
+				sOrgQuery = sOrgQuery + g_ViewQuery;
+			}
+	
+			frm.vquery.value = sOrgQuery;
+			
+		} else {
+			// 결과내 재검색이 아닐 경우
+			frm.orgTxt.value = query;
+			frm.vquery.value = "";
+
+			/* frm.orgTxt.value = frm.search_query.value; */
+			// 2015. 11. 19
+			frm.orgTxt.value = frm.search.value;
+			
+			/* 일반 검색 시 vquery 설정 */
+			selectId = $("#select option:selected").attr("id");
+			searchVal = $("#search").val();
+			
+			if(selectId != "selectedAll") {
+				/* 발행기관 검색 시 일치하는 항목만 출력 */
+				if(selectId == "PB01"){
+					$("#vquery").val(selectId+":\"" + searchVal + "\"");
+				} else {
+					$("#vquery").val(selectId+":(" + searchVal + ")");
+				}
+			}
+			
+			if(selectId != "TI01" && selectId != "selectedAll"){
+				$("#search").val("");
+			}
+		}
+		
+		if(sort != undefined && sort != "") {
+			sorting(frm, sort);
+		}
+	
+		//lf_setCookieSearch();
+	
+// 		jQuery('#detail_div').val('N');
+		$("#selType").val(val);
+		
+		frm.submit();
+	}
+
+	//레이어 컨트롤
+	function showHideSrchLayer(id) {
+		jQuery("#" + id).toggle();
+	}
+
+	function initCap(str) {
+		var str = str.substring(0, 1).toUpperCase() + str.substring(1, str.length).toLowerCase();
+		return str;
+	
+}
+
+//=================================
+//최근 검색어 저장
+//2010-10-05
+//=================================
+	
+function lf_setCookieSearch(){
+	/* var value = jQuery('#search_query').val(); */
+	// 2015. 11. 19
+	var value = jQuery('#search').val();
+	setCookie(COOKIE_RECENT_SEARCH, value, 1);
+	var cnt = jQuery('#srchedCnt').html();
+	if(cnt == undefined) {
+		setCookie(COOKIE_RECENT_SEARCH_CNT, '0', 1);
+	} else {
+		setCookie(COOKIE_RECENT_SEARCH_CNT, cnt.replace(/,/g, '#'), 1);
+	}
+}
+
+//nav 메뉴 이벤트 등록
+$(document).on('hover','.nav li',function(e){
+	if(e.type == "mouseenter"){
+	 	$('ul', this).slideDown(100);
+	 	$(this).children('a:first').addClass("on");
+	} else {
+	 	$('ul', this).slideUp(50);
+	 	$(this).children('a:first').removeClass("on");
+	}
+});
+
+}
+
+function search_keyword() {
+	
+	var frm = document.searchForm;
+	/* var query =  frm.search_query.value; */
+	// 2015. 11. 19
+	var query =  frm.search.value;
+	//2016.07.22 추가
+	$("#BlockPage").val("1");
+	$("#currPage").val("1");
+	$("#sortby").val("");
+	$("#sortorder").val("");
+	//2016.07.22 추가
+	//2016.08.04 기관 선택 초기화
+	$("input:checkbox[name='srchOrganNameKr']").prop("checked",false);
+	$("input:checkbox[name='srchOrganNameKrAll']").prop("checked",false);
+	//2016.08.04 기관 선택 초기화
+	$("#selectYearStart > option[value=]").attr("selected", "true");
+	//XSS 조치 2019-05-08
+	query = query.replace("<", "&lt;").replace(">", "&gt;");
+	query = query.replace("'", "&quot;").replace('"', '&#39;');
+	
+	
+	if ((query == "" || query == "검색어를 입력하세요")) {
+		
+		alert("검색어를 입력해 주십시오.");
+		/* frm.search_query.focus(); */
+		// 2015. 11. 19
+		frm.search.focus();
+		return;
+	}else{
+		select_tab();
+	}
+}
+</script>
+<script type="text/javascript">
+	$(document).ready(function(){
+		var target = $(".hide_div");
+
+		$(".openMenu").on("click", function(){
+			$(".hide_div").css('display', 'block');
+			$('body').css('overflow', 'hidden');
+			
+			var windowWidth = $( window ).width();
+			
+			if (windowWidth >= 750 && windowWidth <= 980) {
+				$('.col-lg-2').attr('class','col-lg-2 p-0');
+			}
+		});
+		
+		$(".hide_div_openMenu").on('click',function(){
+			$(".hide_div").css('display', 'none');
+			$('body').css('overflow-x', 'hidden');
+		})
+			
+		$("#x_logo").on("click", function() {
+			$(".hide_div").css('display', 'none')
+		});
+			
+		$('.sitemapPlus').click(function(){
+			
+			var submenu = $(this).parent().next("ul");
+	 
+			// submenu 가 화면상에 보일때는 위로 보드랍게 접고 아니면 아래로 보드랍게 펼치기
+	        if( submenu.is(":visible") ){
+	            submenu.slideUp();
+			}else{
+	            submenu.slideDown();
+			}
+		});
+		 
+   });
+
+	$(function() {
+		$(".hide_div").css('position','fixed');
+		$(".hide_div").css('top','0');
+		$(".hide_div").css('left','0');
+		$(".hide_div").css('background','white');
+		$(".hide_div").css('height','100%');
+		$(".hide_div").css('z-index','22');
+		$(".hide_div").css('overflow-y','auto');
+	
+		$(".miniSearch").on("click", function(){
+			if($(".main-hide-search").attr('data-click-state') == 1) {
+					$(".main-hide-search").attr('data-click-state', 0)
+					$(".main-hide-search").css('display', 'flex')
+				} else {
+					$(".main-hide-search").attr('data-click-state', 1)
+					$(".main-hide-search").css('display', 'none')
+				}
+		});
+		
+		
+		$(".hide_div_search").on("click", function(){
+			if($(".hide-search").attr('data-click-state') == 1) {
+					$(".hide-search").attr('data-click-state', 0)
+					$(".hide-search").css('display', 'flex')
+				} else {
+					$(".hide-search").attr('data-click-state', 1)
+					$(".hide-search").css('display', 'none')
+				}
+		});
+	});
+</script>
+
+<!--  nlogger.js include --> 
+<script type="text/javascript" src="https://ds.nl.go.kr/js/nlogger.js" ></script>
+ <!-- 로깅 설정  -->
+<script type="text/javascript"> 
+	nLogger.configure({
+		nth_service_id: "oak", // 로그 생성 단위, 첨부파일 참조
+		nth_logging_url_base_http: "https://ds.nl.go.kr/nlog", // 수집 서버 주소
+		nth_logging_url_base_https: "https://ds.nl.go.kr/nlog" // 수집 서버 주소
+	});
+</script>
+ <!-- 기본 페이지뷰 로깅  -->
+<script type="text/javascript"> 
+	nLogger.log();
+</script>
+
+
+<!-- This script is for AceCounter START -->
+<!-- <script type="text/javascript">
+var _skey = "";
+</script> -->
+<!-- AceCounter END -->
+
+<!-- AceCounter Log Gathering Script V.71.2010011401 -->
+<script type="text/javascript">
+/* if(typeof _GUL == 'undefined'){
+var _GUL = 'weblog.nl.go.kr';
+var _GPT='8000';
+var _SGPT='443';
+var _AIMG = new Image();
+var _bn=navigator.appName;
+var _PR = location.protocol=="https:"?"https://"+_GUL+":"+_SGPT:"http://"+_GUL+":"+_GPT;
+if( _bn.indexOf("Netscape") > -1 || _bn=="Mozilla"){
+	setTimeout("_AIMG.src = _PR+'/?cookie';",1); 
+} else{ _AIMG.src = _PR+'/?cookie'; };
+} */
+
+/* monitoring popup */
+function openMonitoringBoardPopup(){
+	var popUrl = "/mainPop/monitoringBoard.jsp"
+	var popOption = "toolbar=no, status=no, scrollbars=yes, resizable=yes, width=850, height=570, top=-400, left=400";
+	window.open(popUrl,"",popOption);
+}
+</script>
+<!-- <noscript><img src='https://weblog.nl.go.kr:8000/?uid=29&amp;je=n&amp;' alt=""></noscript> -->
+<!-- AceCounter Log Gathering Script End -->
+</head>
+<div class="oaksubmenu">
+	<div class="subtoplogo">
+		<a href="/main/main.do" target="_parent">
+			<img src="../images/n2021/toplogo1.png" alt="" />
+		</a>
+	</div>
+	<!-- 수정된 내용 -->
+	<div class="nav_bg sub_nav">
+		<div id="nav">
+			<div class="animenu">
+				<ul class="animenu_nav sub_animenu_nav"	style="max-width: 100%; margin: 0 auto;">
+					<li class="mainmenu01txt" tabindex="0">
+						<a tabindex="-1" class="mainmenu01link" href="javascript:void(0);" data-menu-seq="97">OA 실천선언</a>
+						<ul class="animenu_nav_child">
+							<li><a href="javascript:void(0);" data-menu-seq="97">선언문</a></li>
+							<li><a href="javascript:void(0);" data-menu-seq="98">OA 실천 선언 참여자</a></li>
+							<li><a href="javascript:void(0);" data-menu-seq="99">OA 실천 선언 동참</a></li>
+						</ul>
+					</li>
+					<li class="mainmenu01txt" tabindex="0">
+						<a tabindex="-1" class="mainmenu01link" href="javascript:void(0);" data-menu-seq="85">기관별보기</a>
+					</li>
+					<li class="mainmenu01txt" tabindex="0">
+						<a tabindex="-1" class="mainmenu01link" href="javascript:void(0);" data-menu-seq="90">유형별보기</a>
+					</li>
+					<li class="mainmenu01txt" tabindex="0">
+						<a tabindex="-1" class="mainmenu01link" href="/central/journallist/journalbrowse.do">OA 학술지</a>
+						
+					</li>
+					<li class="mainmenu01txt" tabindex="0">
+						<a tabindex="-1" class="mainmenu01link" href="javascript:void(0);" data-menu-seq="81">OAK 소개</a>
+						<ul class="animenu_nav_child">
+							<li><a href="javascript:void(0);" data-menu-seq="81">OAK (Open Access Korea)</a></li>
+							<li><a href="javascript:void(0);" data-menu-seq="79">OAK 리포지터리</a></li>
+							<li><a href="javascript:void(0);" data-menu-seq="82">OAK 서비스</a></li>
+							<li><a href="javascript:void(0);" data-menu-seq="80">Open Access</a></li>
+							<li><a href="javascript:void(0);" data-menu-seq="96">CI 다운로드</a></li>
+							<!-- <li><a href="/board/viewBoard.do?menuSeq=77&amp;board_kind=1&amp;type=r&amp;display=1&amp;tab=2&amp;bbsId=BBSMSTR_000000000031" >용어사전</a></li>
+							<li><a href="javascript:void(0);" data-menu-seq="89">홍보/교육 동영상</a></li> -->
+						</ul>
+					</li>
+					<li class="mainmenu01txt" tabindex="0">
+						<a tabindex="-1" class="mainmenu01link" href="/board/viewBoard.do?menuSeq=47&amp;board_kind=2&amp;type=r&amp;display=1&amp;tab=1&amp;bbsId=BBSMSTR_000000000011">소통/참여</a>
+						<ul class="animenu_nav_child">
+							<li><a href="/board/viewBoard.do?menuSeq=47&amp;board_kind=2&amp;type=r&amp;display=1&amp;tab=1&amp;bbsId=BBSMSTR_000000000011">공지사항</a></li>
+							<li><a href="/board/viewBoard.do?menuSeq=39&amp;board_kind=1&amp;type=r&amp;display=1&amp;tab=1&amp;bbsId=BBSMSTR_000000000013">보도자료</a></li>
+							<li><a href="/board/viewBoard.do?menuSeq=66&amp;board_kind=1&amp;type=r&amp;display=1&amp;tab=1&amp;bbsId=BBSMSTR_000000000016">자료실</a></li>
+							<li><a href="#">연계 API</a>
+								<ul>
+									<li style="width: 100%;"><a href="javascript:void(0);" data-menu-seq="93" style="color: white;">Open API</a></li>
+									<li style="width: 100%;"><a href="javascript:void(0);" data-menu-seq="95" style="color: white;">OAI Provider</a></li>
+								</ul>
+							</li>
+							<li><a href="/board/viewBoard.do?menuSeq=78&amp;board_kind=1&amp;type=r&amp;display=1&amp;tab=1&amp;bbsId=BBSMSTR_000000000032">자주하는 질문</a></li>
+						</ul>
+					</li>
+<!-- 					<li class="mainmenu01txt" tabindex="0"> -->
+<!-- 						<a tabindex="-1" class="mainmenu01link" style="line-height: 20px;" href="javascript:openMonitoringBoardPopup();">모니터링 게시판</a> -->
+<!-- 					</li> -->
+				</ul>
+			</div>
+		</div>
+	</div>
+	<!-- 수정된 내용 -->
+	<!-- 수정된 내용 -->
+	<div class="subtotalm">
+		<button type="button" style="background: none; width: 35px;">
+		<img alt="검색" class="miniSearch" src="../images/n2021/sub-top-search.png"/>
+		</button>
+		<button type="button" style="background: none;">
+		<img alt="전체 메뉴" class="openMenu" src="../images/n2021/sub-t-menu.png"/>
+		</button>
+	</div>
+	<!-- 수정된 내용 -->
+</div>
+
+
+<!-- <select id="search_select" class="select_option" style="border: none; width: 55%; text-align: center; cursor: pointer;"> -->
+
+<div class="main-hide-search" data-click-state="1">
+	<div class="mtsearchwrap">
+		<div class="">
+		</div>
+		<div class="">
+			<div class="mtsearchwrap" style="    width: 700px;">
+				<div class="hide-search-select">
+					<div class="dropdown">
+						<select id="search_select" class="select_option" style="border: none; width: 80%; text-align: center; font-weight: 600;	background: url(../images/n2021/selectBoxArrow.png) no-repeat right 0px center #fff; background-size: 10px; cursor: pointer; -webkit-appearance:none; -moz-appearance:none; appearance:none;" title="검색구분">
+							<option class="sOption" value="selectedAll">전체</option>
+							<option class="sOption" value="TI01">제목</option>
+							<option class="sOption" value="AU01">저자</option>
+							<!-- <option class="sOption" value="KW01">키워드</option>
+							<option class="sOption" value="AB01">초록</option> -->
+							<option class="sOption" value="PB01">소장기관</option>
+							<option class="sOption" value="">ISSN</option>
+							<option class="sOption" value="central">OA 학술지(XML)</option>
+						</select>
+					</div>
+				</div>
+				<div class="search-hide-form">
+					<input title="검색어" type="text" class="textfdstyle" id="tot_search_m" placeholder="검색어를 입력하세요." value="" onkeypress="if (event.keyCode==13){subMiniSearch(); return false;}">
+				</div>
+				<div class="search-hide-btn">
+					<button class="subBtnA" type="button" style="background: none;">
+						<img style="cursor: pointer;" src="../images/n2021/sub-visual-search.png" width="40" height="39" alt="검색버튼" id="searchBtn" onclick="subMiniSearch();"/>
+					</button>
+						<img src="../images/n2021/sub-visual-search.png" width="40" height="39" alt="검색버튼" id="searchBtn2" style="display: none; cursor: pointer;"/>
+				</div>
+				
+				<div class="mtsearchwrap" id="centSearch" style="display: none;">
+					<!-- <span>central 검색</span> -->
+					<select id="search_select2" class="select_option">
+						<!-- style="display:none;" -->
+						<option value="central">OAK XML 학술지</option>
+						<option value="portal">OAK 통합검색</option>
+					</select>
+					<input id="tot_search2_m" value="" style="background-color: #fff; border: none; color: #000;">
+				</div>
+			</div>
+		</div>
+		<div class="">
+		</div>
+	</div>
+</div>
+
+<div class="hide_div" style="display: none; width: 100%; border: 1px solid black">
+	<div class="hide row">
+		<div class="hide_logo col-7">
+			<a tabindex="0">
+				<img alt="OAK Open Access Korea 국가리포지터리" class="logo02" src="../images/n2021/toplogo.png"/>
+			</a>
+		</div>
+		<div class="hide_div_button col-5">
+			<button style="background: white; border: none;">
+				<!-- <img class="hide_div_search" src="../images/n2021/sub-visual-search.png" /> -->
+				<img alt="숨기기" class="hide_div_openMenu" src="../images/n2021/t-menu.png" />
+			</button>
+			<button type="button" style="background: none;">
+				<img alt="메뉴 닫기" class="ml-auto" src="../images/n2021/x_logo.png"
+					id="x_logo" />
+			</button>
+		</div>
+	</div>
+	
+	<div class="siteMap row">
+		<div style="width:90px;"></div>
+		<div class="col-md">
+			<h2 class="mb-3 menuDiv">
+				<a style="color: #333; display: block; padding: 0px;"
+					href="javascript:void(0);" data-menu-seq="97"> OA 실천선언 </a> <img
+					src="../images/n2021/plus.png" class="sitemapPlus" alt="plus"
+					style="float: right; width: 15px" />
+			</h2>
+			<ul class="menuUl"
+				style="overflow: hidden; display: block; padding-left: 0px;">
+				<li class="mb-3 pb-3"><a
+					style="color: #333; display: block; padding: 0px;"
+					href="javascript:void(0);" data-menu-seq="97">선언문</a></li>
+				<li class="mb-3 pb-3"><a
+					style="color: #333; display: block; padding: 0px;"
+					href="javascript:void(0);" data-menu-seq="98">OA 실천 선언 참여자</a></li>
+				<li class="mb-3 pb-3"><a
+					style="color: #333; display: block; padding: 0px;"
+					href="javascript:void(0);" data-menu-seq="99">OA 실천 선언 동참</a></li>
+			</ul>
+		</div>
+		<div class="col-md">
+			<h2 class="mb-3 menuDiv">
+				<a href="javascript:void(0);" data-menu-seq="85" style="color: #333; display: block; padding: 0px;">기관별보기</a>
+			</h2>
+			<!-- <ul class="menuUl"></ul> -->
+		</div>
+		<div class="col-md">
+			<h2 class="mb-3 menuDiv">
+				<a style="color: #333; display: block; padding: 0px;" href="javascript:void(0);" data-menu-seq="90">유형별보기</a>
+			</h2>
+			<!-- <ul class="menuUl"></ul> -->
+		</div>
+		<div class="col-md">
+			<h2 class="mb-3 menuDiv">
+				<a style="color: #333; display: block; padding: 0px;" href="/central/journallist/journalbrowse.do" >OA 학술지</a>
+				<!-- <img src="../images/n2021/plus.png" class="sitemapPlus" alt="" style="float: right; width: 15px"/> -->
+			</h2>
+			
+		</div>
+		<div class="col-md">
+			<h2 class="mb-3 menuDiv">
+				<a style="color: #333; display: block; padding: 0px;" href="javascript:void(0);" data-menu-seq="81">OAK 소개</a>
+				<img src="../images/n2021/plus.png" class="sitemapPlus" alt="" style="float: right; width: 15px"/>
+			</h2>
+			<ul class="menuUl" style="overflow: hidden; display: block; padding-left:0px;">
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="javascript:void(0);" data-menu-seq="81">OAK (Open Access Korea)</a></li>
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="javascript:void(0);" data-menu-seq="79">OAK 리포지터리</a></li>
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="javascript:void(0);" data-menu-seq="82">OAK 서비스</a></li>
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="javascript:void(0);" data-menu-seq="80">Open Access</a></li>
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="javascript:void(0);" data-menu-seq="96">CI 다운로드</a></li>
+				<!-- <li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="/board/viewBoard.do?menuSeq=77&amp;board_kind=1&amp;type=r&amp;display=1&amp;tab=2&amp;bbsId=BBSMSTR_000000000031" >용어사전</a></li>
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="javascript:void(0);" data-menu-seq="89">홍보/교육 동영상</a></li> -->
+			</ul>
+		</div>
+		<div class="col-md">
+			<h2 class="mb-3 menuDiv">
+				<a style="color: #333; display: block; padding: 0px;" href="/board/viewBoard.do?menuSeq=47&amp;board_kind=2&amp;type=r&amp;display=1&amp;tab=1&amp;bbsId=BBSMSTR_000000000011" >소통/참여</a>
+				<img src="../images/n2021/plus.png" class="sitemapPlus" alt="" style="float: right; width: 15px"/>
+			</h2>
+			<ul class="menuUl" style="overflow: hidden; display: block; padding-left:0px;">
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="/board/viewBoard.do?menuSeq=47&amp;board_kind=2&amp;type=r&amp;display=1&amp;tab=1&amp;bbsId=BBSMSTR_000000000011">공지사항</a></li>
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="/board/viewBoard.do?menuSeq=39&amp;board_kind=1&amp;type=r&amp;display=1&amp;tab=1&amp;bbsId=BBSMSTR_000000000013">보도자료</a></li>
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="/board/viewBoard.do?menuSeq=66&amp;board_kind=1&amp;type=r&amp;display=1&amp;tab=1&amp;bbsId=BBSMSTR_000000000016">자료실</a></li>
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="javascript:void(0);" data-menu-seq="93">Open API</a></li>
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="javascript:void(0);" data-menu-seq="95">OAI Provider</a></li>
+				<li class="mb-3 pb-3"><a style="color: #333; display: block; padding: 0px;" href="/board/viewBoard.do?menuSeq=78&amp;board_kind=1&amp;type=r&amp;display=1&amp;tab=1&amp;bbsId=BBSMSTR_000000000032">자주하는 질문</a></li>
+			</ul>
+		</div>
+		<div style="width:90px;"></div>
+	</div>
+</div>
+
+<form id="searchForm"  name="searchForm" method="post"  onsubmit="return false;" action="#">
+	<div class="oaksubvisual">
+		
+			
+			
+			
+				<div class="subvisualtit1">
+					자료유형 '' 에서 검색
+				</div>
+			
+			
+			
+			
+		
+		
+		
+			<div class="subtopsearchwrap" >
+				<input type="hidden" id="content_division" name="content_division" value="">
+				<input type="hidden" id="cmd" name="cmd"  value="">
+				<div class="lefttit">
+					<select id="select" title="select" class="select_option" style="background: #fff url(../images/n2021/selectBoxArrow.png) no-repeat right 9px center; cursor: pointer; background-size: 10px; ">
+						<option id="selectedAll" value="all">전체</option>
+						<option id="TI01" value="all"   >제목</option>
+						<option id="AU01" value="all" >저자</option>
+						<option id="KW01" value="all" >키워드</option>
+						<option id="AB01" value="all" >초록</option>
+						<option id="PB01" value="all" >기관</option>
+						<!-- <option value="central" >OAK XML 학술지</option> -->
+					</select>
+					<!-- <img src="../images/n2021/selectBoxArrow.png" width="8" height="7" style="cursor: pointer;"> -->
+				</div>			
+				<input id="search" type="text" title="검색어" name="search" placeholder="검색어를 입력하세요." style="height: auto;" value="" >
+				<div class="searchbtn">
+					<span class="btnbox" ><!-- id="cmd" -->
+						<input id="seach_keyword" class="btn_search" type="image"  onclick="javascript:search_keyword();" onkeypress="if (event.keyCode==13){search_keyword(); return false;}" src="../images/n2021/sub-visual-search.png" width="50" height="39" alt="검색">
+						<!-- <a href="javascript:search_keyword();"><input id="" class="btn_search" type="submit" value="검색"></a> -->
+						<!-- <input id="seach_keyword" class="btn_search" type="button" value="검색"  onclick="javascript:seach_keyword();"> -->
+						<input type="hidden" id="div_col_name_kr" 	name="div_col_name_kr" 		value="" >
+						<input type="hidden" id="hits"				name="hits"					value ="" >
+						<input type="hidden" id="currPage"			name="currPage" 			value="" >
+						<input type="hidden" id="vquery"			name="vquery"				value="" >
+						<input type="hidden" id="BlockPage"			name="BlockPage"			value ="" >
+						<!-- 통합검색  -->
+						<input type="hidden" id="orgTxt"			name="orgTxt"				value="" >
+						<input type="hidden" id="sortby"			name="sortby"				value ="" >
+						<input type="hidden" id="sortorder"			name="sortorder"			value ="" >
+						<input type="hidden" id="sortorder1"		name="sortorder1"			value ="" >
+						<input type="hidden" id="sortorder2"		name="sortorder2"			value ="" >
+						<input type="hidden" id="sortorder3"		name="sortorder3"			value ="" >
+						<input type="hidden" id="detail_div"		name="detail_div"			value ="" >
+						<input type="hidden" id="selType"			name="selType"				value ="" >
+						<input type="hidden" id="metadataSeq" 		name="metadataSeq" 			value="48301620" >
+					</span>
+				</div>
+			</div>
+		
+		<div class="subvsearch">
+		</div>
+	</div>
+	<!-- adv search 상세검색-->
+		<div id="overlay_t"></div> 
+		<div id="srchDetailLayer" class="content_bg">
+			<h2 class="content_header">상세검색</h2>
+			<div class="filter_wrap">
+				<h3>자료유형선택</h3>
+				<input type="checkbox" name="srchDataTypeAll" value="Y" id="srchDataTypeAll" 
+					><label for="srchDataTypeAll">전체</label>
+				
+					
+					<input type="checkbox"  name="srchDataType" id="srchDataType1" value="PART" 
+						 >
+					<label for="srchDataType1">논문</label>
+				
+					
+					<input type="checkbox"  name="srchDataType" id="srchDataType2" value="PTHE" 
+						 >
+					<label for="srchDataType2">학위논문</label>
+				
+					
+					<input type="checkbox"  name="srchDataType" id="srchDataType3" value="PBOK" 
+						 >
+					<label for="srchDataType3">단행본</label>
+				
+					
+					<input type="checkbox"  name="srchDataType" id="srchDataType4" value="PDAT" 
+						 >
+					<label for="srchDataType4">데이터셋</label>
+				
+					
+					<input type="checkbox"  name="srchDataType" id="srchDataType5" value="PPAT" 
+						 >
+					<label for="srchDataType5">특허</label>
+				
+					
+					<input type="checkbox"  name="srchDataType" id="srchDataType6" value="PRPT" 
+						 >
+					<label for="srchDataType6">보고서</label>
+				
+					
+					<input type="checkbox"  name="srchDataType" id="srchDataType7" value="PMLT" 
+						 >
+					<label for="srchDataType7">멀티미디어</label>
+				
+					
+					<input type="checkbox"  name="srchDataType" id="srchDataType8" value="PETC" 
+						 >
+					<label for="srchDataType8">기타</label>
+				
+					
+					<input type="checkbox"  name="srchDataType" id="srchDataType9" value="PPRE" 
+						 >
+					<label for="srchDataType9">프레젠테이션</label>
+				
+			</div>
+			<div class="searchbox_wrap">
+				<div id="searchbox_d1">
+					<div class="select_d">
+						<select id="select01" title="select01" name="select01" >
+							<option value="TI01"  selected="selected" >제목</option>
+							<option value="AU01" >저자</option>
+							<option value="KW01" >키워드</option>
+							<option value="AB01" >초록</option>
+						</select>
+					</div>
+					<div class="search_d">
+						<!-- <input id="search" type="text"> -->
+						<input id="input01" name="input01" title="input01" type="text" value="" class="por_inp01" onkeydown="if(event.keyCode==13){detailSearch();return false;}" >
+					</div>
+					<div class="select2_d">
+						<select id="selectDiv01" title="selectDiv01" name="selectDiv01" class="por_select w78px">
+							<option value="AND" selected="selected" >AND</option>
+							<option value="OR" >OR</option>
+							<option value="NOT" >NOT</option>
+						</select> 
+					</div>
+				</div>
+				<div id="searchbox_d2">
+					<div class="select_d">
+						<select id="select02" title="select02" name="select02" >
+							<option value="TI01"  >제목</option>
+							<option value="AU01" selected="selected">저자</option>
+							<option value="KW01" >키워드</option>
+							<option value="AB01" >초록</option>
+						</select>
+					</div>
+					<div class="search_d">
+						<!-- <input id="search" type="text"> -->
+						<input id="input02" name="input02" title="input02" type="text" value="" class="por_inp01" onkeydown="if(event.keyCode==13){detailSearch();return false;}">
+					</div>
+					<div class="select2_d">
+						<select id="selectDiv02" title="selectDiv02" name="selectDiv02">
+							<option value="AND" selected="selected" >AND</option>
+							<option value="OR" >OR</option>
+							<option value="NOT" >NOT</option>
+						</select> 
+					</div>
+				</div>
+				<div id="searchbox_d3">
+				
+					<div class="select_d">
+						<select id="select03" title="select03" name="select03">
+							<option value="TI01"  >제목</option>
+							<option value="AU01" >저자</option>
+							<option value="KW01" selected="selected">키워드</option>
+							<option value="AB01" >초록</option>
+						</select>
+					</div>
+					<div class="search_d">
+						<!-- <input id="search" type="text"> -->
+						<input id="input03" name="input03" title="input03" type="text" value="" class="por_inp01" onkeydown="if(event.keyCode==13){detailSearch();return false;}">
+					</div>
+					<div class="select2_d">
+						<select id="selectDiv03" title="selectDiv03" name="selectDiv03">
+							<option value="AND" selected="selected" >AND</option>
+							<option value="OR" >OR</option>
+							<option value="NOT" >NOT</option>
+						</select> 
+					</div>
+				</div>
+				<div id="searchbox_d4">
+					<div class="select_d">
+						<select id="select04" title="select04" name="select04">
+							<option value="TI01"  >제목</option>
+							<option value="AU01" >저자</option>
+							<option value="KW01" >키워드</option>
+							<option value="AB01" selected="selected">초록</option>
+						</select>
+					</div>
+					<div class="search_d">
+						<!-- <input id="search" type="text"> -->
+						<input id="input04" name="input04" title="input04" type="text" value="" class="por_inp01" onkeydown="if(event.keyCode==13){detailSearch();return false;}">
+					</div>
+				</div>
+			</div>
+			
+			<div class="content_filter_wrap">
+				<h3>발행연도 </h3>
+				<select id="selectYearStart" title="selectYearStart" name="selectYearStart" class="por_select w58px">
+					
+					<option value="">선택</option>
+					
+						
+						<option value="2026" >2026</option>
+					
+						
+						<option value="2025" >2025</option>
+					
+						
+						<option value="2024" >2024</option>
+					
+						
+						<option value="2023" >2023</option>
+					
+						
+						<option value="2022" >2022</option>
+					
+						
+						<option value="2021" >2021</option>
+					
+						
+						<option value="2020" >2020</option>
+					
+						
+						<option value="2019" >2019</option>
+					
+						
+						<option value="2018" >2018</option>
+					
+						
+						<option value="2017" >2017</option>
+					
+						
+						<option value="2016" >2016</option>
+					
+						
+						<option value="2015" >2015</option>
+					
+						
+						<option value="2014" >2014</option>
+					
+						
+						<option value="2013" >2013</option>
+					
+						
+						<option value="2012" >2012</option>
+					
+						
+						<option value="2011" >2011</option>
+					
+						
+						<option value="2010" >2010</option>
+					
+						
+						<option value="2009" >2009</option>
+					
+						
+						<option value="2008" >2008</option>
+					
+						
+						<option value="2007" >2007</option>
+					
+						
+						<option value="2006" >2006</option>
+					
+						
+						<option value="2005" >2005</option>
+					
+						
+						<option value="2004" >2004</option>
+					
+						
+						<option value="2003" >2003</option>
+					
+						
+						<option value="2002" >2002</option>
+					
+						
+						<option value="2001" >2001</option>
+					
+						
+						<option value="2000" >2000</option>
+					
+						
+						<option value="1999" >1999</option>
+					
+						
+						<option value="1998" >1998</option>
+					
+						
+						<option value="1997" >1997</option>
+					
+						
+						<option value="1996" >1996</option>
+					
+						
+						<option value="1995" >1995</option>
+					
+						
+						<option value="1994" >1994</option>
+					
+						
+						<option value="1993" >1993</option>
+					
+						
+						<option value="1992" >1992</option>
+					
+						
+						<option value="1991" >1991</option>
+					
+						
+						<option value="1990" >1990</option>
+					
+						
+						<option value="1989" >1989</option>
+					
+						
+						<option value="1988" >1988</option>
+					
+						
+						<option value="1987" >1987</option>
+					
+						
+						<option value="1986" >1986</option>
+					
+						
+						<option value="1985" >1985</option>
+					
+						
+						<option value="1984" >1984</option>
+					
+						
+						<option value="1983" >1983</option>
+					
+						
+						<option value="1982" >1982</option>
+					
+						
+						<option value="1981" >1981</option>
+					
+						
+						<option value="1980" >1980</option>
+					
+						
+						<option value="1979" >1979</option>
+					
+						
+						<option value="1978" >1978</option>
+					
+						
+						<option value="1977" >1977</option>
+					
+						
+						<option value="1976" >1976</option>
+					
+						
+						<option value="1975" >1975</option>
+					
+						
+						<option value="1974" >1974</option>
+					
+						
+						<option value="1973" >1973</option>
+					
+						
+						<option value="1972" >1972</option>
+					
+						
+						<option value="1971" >1971</option>
+					
+						
+						<option value="1970" >1970</option>
+					
+						
+						<option value="1969" >1969</option>
+					
+						
+						<option value="1968" >1968</option>
+					
+						
+						<option value="1967" >1967</option>
+					
+						
+						<option value="1966" >1966</option>
+					
+						
+						<option value="1965" >1965</option>
+					
+						
+						<option value="1964" >1964</option>
+					
+						
+						<option value="1963" >1963</option>
+					
+						
+						<option value="1962" >1962</option>
+					
+						
+						<option value="1961" >1961</option>
+					
+						
+						<option value="1960" >1960</option>
+					
+						
+						<option value="1959" >1959</option>
+					
+						
+						<option value="1958" >1958</option>
+					
+						
+						<option value="1957" >1957</option>
+					
+						
+						<option value="1956" >1956</option>
+					
+						
+						<option value="1955" >1955</option>
+					
+						
+						<option value="1954" >1954</option>
+					
+						
+						<option value="1953" >1953</option>
+					
+						
+						<option value="1952" >1952</option>
+					
+						
+						<option value="1951" >1951</option>
+					
+						
+						<option value="1950" >1950</option>
+					
+						
+						<option value="1949" >1949</option>
+					
+						
+						<option value="1948" >1948</option>
+					
+						
+						<option value="1947" >1947</option>
+					
+						
+						<option value="1946" >1946</option>
+					
+						
+						<option value="1945" >1945</option>
+					
+						
+						<option value="1944" >1944</option>
+					
+						
+						<option value="1943" >1943</option>
+					
+						
+						<option value="1942" >1942</option>
+					
+						
+						<option value="1941" >1941</option>
+					
+						
+						<option value="1940" >1940</option>
+					
+						
+						<option value="1939" >1939</option>
+					
+						
+						<option value="1938" >1938</option>
+					
+						
+						<option value="1937" >1937</option>
+					
+						
+						<option value="1936" >1936</option>
+					
+						
+						<option value="1935" >1935</option>
+					
+						
+						<option value="1934" >1934</option>
+					
+						
+						<option value="1933" >1933</option>
+					
+						
+						<option value="1932" >1932</option>
+					
+						
+						<option value="1931" >1931</option>
+					
+						
+						<option value="1930" >1930</option>
+					
+						
+						<option value="1929" >1929</option>
+					
+						
+						<option value="1928" >1928</option>
+					
+						
+						<option value="1927" >1927</option>
+					
+						
+						<option value="1926" >1926</option>
+					
+						
+						<option value="1925" >1925</option>
+					
+						
+						<option value="1924" >1924</option>
+					
+						
+						<option value="1923" >1923</option>
+					
+						
+						<option value="1922" >1922</option>
+					
+						
+						<option value="1921" >1921</option>
+					
+						
+						<option value="1920" >1920</option>
+					
+						
+						<option value="1919" >1919</option>
+					
+						
+						<option value="1918" >1918</option>
+					
+						
+						<option value="1917" >1917</option>
+					
+						
+						<option value="1916" >1916</option>
+					
+						
+						<option value="1915" >1915</option>
+					
+						
+						<option value="1914" >1914</option>
+					
+						
+						<option value="1913" >1913</option>
+					
+						
+						<option value="1912" >1912</option>
+					
+						
+						<option value="1911" >1911</option>
+					
+						
+						<option value="1910" >1910</option>
+					
+						
+						<option value="1909" >1909</option>
+					
+						
+						<option value="1908" >1908</option>
+					
+						
+						<option value="1907" >1907</option>
+					
+						
+						<option value="1906" >1906</option>
+					
+						
+						<option value="1905" >1905</option>
+					
+						
+						<option value="1904" >1904</option>
+					
+						
+						<option value="1903" >1903</option>
+					
+						
+						<option value="1902" >1902</option>
+					
+						
+						<option value="1901" >1901</option>
+					
+						
+						<option value="1900" >1900</option>
+					
+				</select>
+				<span> ~ </span>
+				<select  id="selectYearEnd" title="selectYearEnd" name="selectYearEnd" class="por_select w58px">
+					<option value="" selected="selected">선택</option>
+					
+						
+						<option value="2026" >2026</option>
+					
+						
+						<option value="2025" >2025</option>
+					
+						
+						<option value="2024" >2024</option>
+					
+						
+						<option value="2023" >2023</option>
+					
+						
+						<option value="2022" >2022</option>
+					
+						
+						<option value="2021" >2021</option>
+					
+						
+						<option value="2020" >2020</option>
+					
+						
+						<option value="2019" >2019</option>
+					
+						
+						<option value="2018" >2018</option>
+					
+						
+						<option value="2017" >2017</option>
+					
+						
+						<option value="2016" >2016</option>
+					
+						
+						<option value="2015" >2015</option>
+					
+						
+						<option value="2014" >2014</option>
+					
+						
+						<option value="2013" >2013</option>
+					
+						
+						<option value="2012" >2012</option>
+					
+						
+						<option value="2011" >2011</option>
+					
+						
+						<option value="2010" >2010</option>
+					
+						
+						<option value="2009" >2009</option>
+					
+						
+						<option value="2008" >2008</option>
+					
+						
+						<option value="2007" >2007</option>
+					
+						
+						<option value="2006" >2006</option>
+					
+						
+						<option value="2005" >2005</option>
+					
+						
+						<option value="2004" >2004</option>
+					
+						
+						<option value="2003" >2003</option>
+					
+						
+						<option value="2002" >2002</option>
+					
+						
+						<option value="2001" >2001</option>
+					
+						
+						<option value="2000" >2000</option>
+					
+						
+						<option value="1999" >1999</option>
+					
+						
+						<option value="1998" >1998</option>
+					
+						
+						<option value="1997" >1997</option>
+					
+						
+						<option value="1996" >1996</option>
+					
+						
+						<option value="1995" >1995</option>
+					
+						
+						<option value="1994" >1994</option>
+					
+						
+						<option value="1993" >1993</option>
+					
+						
+						<option value="1992" >1992</option>
+					
+						
+						<option value="1991" >1991</option>
+					
+						
+						<option value="1990" >1990</option>
+					
+						
+						<option value="1989" >1989</option>
+					
+						
+						<option value="1988" >1988</option>
+					
+						
+						<option value="1987" >1987</option>
+					
+						
+						<option value="1986" >1986</option>
+					
+						
+						<option value="1985" >1985</option>
+					
+						
+						<option value="1984" >1984</option>
+					
+						
+						<option value="1983" >1983</option>
+					
+						
+						<option value="1982" >1982</option>
+					
+						
+						<option value="1981" >1981</option>
+					
+						
+						<option value="1980" >1980</option>
+					
+						
+						<option value="1979" >1979</option>
+					
+						
+						<option value="1978" >1978</option>
+					
+						
+						<option value="1977" >1977</option>
+					
+						
+						<option value="1976" >1976</option>
+					
+						
+						<option value="1975" >1975</option>
+					
+						
+						<option value="1974" >1974</option>
+					
+						
+						<option value="1973" >1973</option>
+					
+						
+						<option value="1972" >1972</option>
+					
+						
+						<option value="1971" >1971</option>
+					
+						
+						<option value="1970" >1970</option>
+					
+						
+						<option value="1969" >1969</option>
+					
+						
+						<option value="1968" >1968</option>
+					
+						
+						<option value="1967" >1967</option>
+					
+						
+						<option value="1966" >1966</option>
+					
+						
+						<option value="1965" >1965</option>
+					
+						
+						<option value="1964" >1964</option>
+					
+						
+						<option value="1963" >1963</option>
+					
+						
+						<option value="1962" >1962</option>
+					
+						
+						<option value="1961" >1961</option>
+					
+						
+						<option value="1960" >1960</option>
+					
+						
+						<option value="1959" >1959</option>
+					
+						
+						<option value="1958" >1958</option>
+					
+						
+						<option value="1957" >1957</option>
+					
+						
+						<option value="1956" >1956</option>
+					
+						
+						<option value="1955" >1955</option>
+					
+						
+						<option value="1954" >1954</option>
+					
+						
+						<option value="1953" >1953</option>
+					
+						
+						<option value="1952" >1952</option>
+					
+						
+						<option value="1951" >1951</option>
+					
+						
+						<option value="1950" >1950</option>
+					
+						
+						<option value="1949" >1949</option>
+					
+						
+						<option value="1948" >1948</option>
+					
+						
+						<option value="1947" >1947</option>
+					
+						
+						<option value="1946" >1946</option>
+					
+						
+						<option value="1945" >1945</option>
+					
+						
+						<option value="1944" >1944</option>
+					
+						
+						<option value="1943" >1943</option>
+					
+						
+						<option value="1942" >1942</option>
+					
+						
+						<option value="1941" >1941</option>
+					
+						
+						<option value="1940" >1940</option>
+					
+						
+						<option value="1939" >1939</option>
+					
+						
+						<option value="1938" >1938</option>
+					
+						
+						<option value="1937" >1937</option>
+					
+						
+						<option value="1936" >1936</option>
+					
+						
+						<option value="1935" >1935</option>
+					
+						
+						<option value="1934" >1934</option>
+					
+						
+						<option value="1933" >1933</option>
+					
+						
+						<option value="1932" >1932</option>
+					
+						
+						<option value="1931" >1931</option>
+					
+						
+						<option value="1930" >1930</option>
+					
+						
+						<option value="1929" >1929</option>
+					
+						
+						<option value="1928" >1928</option>
+					
+						
+						<option value="1927" >1927</option>
+					
+						
+						<option value="1926" >1926</option>
+					
+						
+						<option value="1925" >1925</option>
+					
+						
+						<option value="1924" >1924</option>
+					
+						
+						<option value="1923" >1923</option>
+					
+						
+						<option value="1922" >1922</option>
+					
+						
+						<option value="1921" >1921</option>
+					
+						
+						<option value="1920" >1920</option>
+					
+						
+						<option value="1919" >1919</option>
+					
+						
+						<option value="1918" >1918</option>
+					
+						
+						<option value="1917" >1917</option>
+					
+						
+						<option value="1916" >1916</option>
+					
+						
+						<option value="1915" >1915</option>
+					
+						
+						<option value="1914" >1914</option>
+					
+						
+						<option value="1913" >1913</option>
+					
+						
+						<option value="1912" >1912</option>
+					
+						
+						<option value="1911" >1911</option>
+					
+						
+						<option value="1910" >1910</option>
+					
+						
+						<option value="1909" >1909</option>
+					
+						
+						<option value="1908" >1908</option>
+					
+						
+						<option value="1907" >1907</option>
+					
+						
+						<option value="1906" >1906</option>
+					
+						
+						<option value="1905" >1905</option>
+					
+						
+						<option value="1904" >1904</option>
+					
+						
+						<option value="1903" >1903</option>
+					
+						
+						<option value="1902" >1902</option>
+					
+						
+						<option value="1901" >1901</option>
+					
+						
+						<option value="1900" >1900</option>
+					
+				</select>
+			</div>
+			
+			<div class="content_filter_wrap">
+				<h3>기관선택</h3>
+					<div class="list_wrap"  style="padding-bottom: 20px;">
+<!-- 						<ul> -->
+<!-- 							<li><input type="checkbox" name="srchOrganNameKrAll" value="Y" id="srchOrganNameKrAll"  -->
+
+<!-- 							</li> -->
+
+
+
+<!-- 									<li> -->
+
+<!-- 									</li> -->
+
+
+<!-- 						</ul> -->
+						<table>
+							<tr>
+								<td colspan="3">
+									<input type="checkbox" title="input" name="srchOrganNameKrAll" value="Y" id="srchOrganNameKrAll"
+									 ><label for="srchOrganNameKrAll">&nbsp;전체</label>
+								</td>
+							</tr>
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr1" value="DGIST" >
+											
+												
+													<label for="srchOrganNameKr1">대구경북과학기술원(DGIST)</label>
+												
+												
+												
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr2" value="KAIST" >
+											
+												
+												
+													<label for="srchOrganNameKr2">한국과학기술원(KAIST)</label>
+												
+												
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr3" value="KOTRA" >
+											
+												
+												
+												
+													<label for="srchOrganNameKr3">대한무역투자진흥공사(KOTRA)</label>
+												
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr4" value="건강보험심사평가원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr4">건강보험심사평가원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr5" value="계명대학교 의학도서관" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr5">계명대학교 의학도서관</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr6" value="광주과학기술원(GIST)" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr6">광주과학기술원(GIST)</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr7" value="국립생태원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr7">국립생태원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr8" value="국민건강보험 일산병원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr8">국민건강보험 일산병원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr9" value="국민대학교 성곡도서관" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr9">국민대학교 성곡도서관</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr10" value="국토연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr10">국토연구원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr11" value="극지연구소" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr11">극지연구소</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr12" value="기초과학연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr12">기초과학연구원</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr13" value="부경대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr13">부경대학교</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr14" value="부산대학교병원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr14">부산대학교병원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr15" value="산업연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr15">산업연구원</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr16" value="서울대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr16">서울대학교</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr17" value="서울도서관" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr17">서울도서관</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr18" value="성신여자대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr18">성신여자대학교</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr19" value="순천향대천안병원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr19">순천향대천안병원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr20" value="아주대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr20">아주대학교</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr21" value="아주대학교 의학문헌정보센터" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr21">아주대학교 의학문헌정보센터</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr22" value="연세대학교 의학도서관" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr22">연세대학교 의학도서관</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr23" value="울산과학기술원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr23">울산과학기술원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr24" value="울산대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr24">울산대학교</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr25" value="육아정책연구소" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr25">육아정책연구소</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr26" value="이화여자대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr26">이화여자대학교</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr27" value="전북연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr27">전북연구원</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr28" value="제주대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr28">제주대학교</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr29" value="조선대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr29">조선대학교</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr30" value="충남연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr30">충남연구원</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr31" value="통일연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr31">통일연구원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr32" value="포항공과대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr32">포항공과대학교</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr33" value="한국개발연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr33">한국개발연구원</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr34" value="한국과학기술연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr34">한국과학기술연구원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr35" value="한국과학기술정보연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr35">한국과학기술정보연구원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr36" value="한국노동연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr36">한국노동연구원</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr37" value="한국농촌경제연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr37">한국농촌경제연구원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr38" value="한국법제연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr38">한국법제연구원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr39" value="한국보건사회연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr39">한국보건사회연구원</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr40" value="한국생명공학연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr40">한국생명공학연구원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr41" value="한국소비자원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr41">한국소비자원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr42" value="한국조세재정연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr42">한국조세재정연구원</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr43" value="한국직업능력연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr43">한국직업능력연구원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr44" value="한국청소년정책연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr44">한국청소년정책연구원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr45" value="한국학중앙연구원 한국학도서관" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr45">한국학중앙연구원 한국학도서관</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr46" value="한국한의약진흥원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr46">한국한의약진흥원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr47" value="한국해양과학기술원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr47">한국해양과학기술원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr48" value="한국해양대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr48">한국해양대학교</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+								
+									<tr>
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr49" value="한국환경연구원" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr49">한국환경연구원</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr50" value="한성대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr50">한성대학교</label>
+												
+											
+										</td>
+								
+							
+								
+										<td width="25%">
+											
+											<input type="checkbox" title="input" name="srchOrganNameKr" id="srchOrganNameKr51" value="한양대학교" >
+											
+												
+												
+												
+												
+													<label for="srchOrganNameKr51">한양대학교</label>
+												
+											
+										</td>
+								
+									</tr>
+								
+							
+						</table>
+					</div>
+					<div class="content_filter_wrap">
+						<h3>OAK XML 학술지</h3>
+						<select id="journalName" title="journalName" name="journalName" >
+							<option value="">선택</option>
+							
+								<option value="ALGAE" >ALGAE</option>
+							
+								<option value="Acta Koreana" >Acta Koreana</option>
+							
+								<option value="Animal Systematics, Evolution and Diversity" >Animal Systematics, Evolution and Diversity</option>
+							
+								<option value="Architectural Research" >Architectural Research</option>
+							
+								<option value="Asia-Pacific Journal of Business Venturing and Entrepreneurship" >Asia-Pacific Journal of Business Venturing and Entrepreneurship</option>
+							
+								<option value="Asian Journal of Innovation and Policy" >Asian Journal of Innovation and Policy</option>
+							
+								<option value="Asian Women" >Asian Women</option>
+							
+								<option value="Association Culturelle Franco-Coreenne" >Association Culturelle Franco-Coreenne</option>
+							
+								<option value="Bilingual Research" >Bilingual Research</option>
+							
+								<option value="CELLMED" >CELLMED</option>
+							
+								<option value="Carbon letters" >Carbon letters</option>
+							
+								<option value="China and WTO Review" >China and WTO Review</option>
+							
+								<option value="Clean Technology" >Clean Technology</option>
+							
+								<option value="Clinical and Experimental Pediatrics" >Clinical and Experimental Pediatrics</option>
+							
+								<option value="Current Optics and Photonics" >Current Optics and Photonics</option>
+							
+								<option value="Development and Society" >Development and Society</option>
+							
+								<option value="Drama Research" >Drama Research</option>
+							
+								<option value="East Asian Journal of Business Management" >East Asian Journal of Business Management</option>
+							
+								<option value="Emille: the Journal of the Korean Electro-Acoustic Music Society" >Emille: the Journal of the Korean Electro-Acoustic Music Society</option>
+							
+								<option value="Environmental Engineering Research" >Environmental Engineering Research</option>
+							
+								<option value="Feminist Studies in English Literature" >Feminist Studies in English Literature</option>
+							
+								<option value="Fisheries and aquatic sciences" >Fisheries and aquatic sciences</option>
+							
+								<option value="Food Law &amp; Policy" >Food Law &amp; Policy</option>
+							
+								<option value="Hantopic" >Hantopic</option>
+							
+								<option value="INTERNATIONAL JOURNAL OF KNOWLEDGE CONTENT DEVELOPMENT and TECHNOLOGY" >INTERNATIONAL JOURNAL OF KNOWLEDGE CONTENT DEVELOPMENT and TECHNOLOGY</option>
+							
+								<option value="Industrial Engineering and Management Systems" >Industrial Engineering and Management Systems</option>
+							
+								<option value="International Economic Journal" >International Economic Journal</option>
+							
+								<option value="International Journal Aeronautical and Space Sciences" >International Journal Aeronautical and Space Sciences</option>
+							
+								<option value="International Journal of Advanced Culture Technology" >International Journal of Advanced Culture Technology</option>
+							
+								<option value="International Journal of Buddhist Thought and Culture" >International Journal of Buddhist Thought and Culture</option>
+							
+								<option value="International Journal of Fuzzy Logic and Intelligent Systems" >International Journal of Fuzzy Logic and Intelligent Systems</option>
+							
+								<option value="International Journal of Industrial Distribution &amp; Business" >International Journal of Industrial Distribution &amp; Business</option>
+							
+								<option value="International Journal of Industrial Entomology" >International Journal of Industrial Entomology</option>
+							
+								<option value="International Journal of Knowledge Content Development &amp; Technology" >International Journal of Knowledge Content Development &amp; Technology</option>
+							
+								<option value="International Journal of Naval Architecture and Ocean Engineering" >International Journal of Naval Architecture and Ocean Engineering</option>
+							
+								<option value="JCPC(Journal of Confucian Philosophy and Culture)" >JCPC(Journal of Confucian Philosophy and Culture)</option>
+							
+								<option value="Journal of Asian Finance, Economics and Business" >Journal of Asian Finance, Economics and Business</option>
+							
+								<option value="Journal of Astronomy and Space Sciences" >Journal of Astronomy and Space Sciences</option>
+							
+								<option value="Journal of Business, Economics and Environmental Studies" >Journal of Business, Economics and Environmental Studies</option>
+							
+								<option value="Journal of CheongRam Korean Language Educatiln" >Journal of CheongRam Korean Language Educatiln</option>
+							
+								<option value="Journal of Cognitive Science" >Journal of Cognitive Science</option>
+							
+								<option value="Journal of Communication Science" >Journal of Communication Science</option>
+							
+								<option value="Journal of Computing Science and Engineering" >Journal of Computing Science and Engineering</option>
+							
+								<option value="Journal of Dental Hygiene Science" >Journal of Dental Hygiene Science</option>
+							
+								<option value="Journal of Distribution Science" >Journal of Distribution Science</option>
+							
+								<option value="Journal of Drive and Control" >Journal of Drive and Control</option>
+							
+								<option value="Journal of East Asia and International Law" >Journal of East Asia and International Law</option>
+							
+								<option value="Journal of Ecology and Environment" >Journal of Ecology and Environment</option>
+							
+								<option value="Journal of Human Resource Management Research" >Journal of Human Resource Management Research</option>
+							
+								<option value="Journal of Information Management" >Journal of Information Management</option>
+							
+								<option value="Journal of Information Science Theory and Practice" >Journal of Information Science Theory and Practice</option>
+							
+								<option value="Journal of Interdisciplinary Genomics" >Journal of Interdisciplinary Genomics</option>
+							
+								<option value="Journal of Korea Trade" >Journal of Korea Trade</option>
+							
+								<option value="Journal of Korean Art and Archaeology" >Journal of Korean Art and Archaeology</option>
+							
+								<option value="Journal of Korean Dental Science" >Journal of Korean Dental Science</option>
+							
+								<option value="Journal of Korean Language Education" >Journal of Korean Language Education</option>
+							
+								<option value="Journal of Korean Library and Information Science Society" >Journal of Korean Library and Information Science Society</option>
+							
+								<option value="Journal of Korean Society of Archives and Records Management" >Journal of Korean Society of Archives and Records Management</option>
+							
+								<option value="Journal of Leisure and Recreation Studies" >Journal of Leisure and Recreation Studies</option>
+							
+								<option value="Journal of Ocean &amp; Culture" >Journal of Ocean &amp; Culture</option>
+							
+								<option value="Journal of Ocean Engineering and Technology" >Journal of Ocean Engineering and Technology</option>
+							
+								<option value="Journal of Oriental Neuropsychiatry" >Journal of Oriental Neuropsychiatry</option>
+							
+								<option value="Journal of Pharmacopuncture" >Journal of Pharmacopuncture</option>
+							
+								<option value="Journal of Positioning, Navigation, and Timing" >Journal of Positioning, Navigation, and Timing</option>
+							
+								<option value="Journal of Sasang Constitutional Medicine" >Journal of Sasang Constitutional Medicine</option>
+							
+								<option value="Journal of The Korean Geomorphological Association" >Journal of The Korean Geomorphological Association</option>
+							
+								<option value="Journal of Wetlands Research" >Journal of Wetlands Research</option>
+							
+								<option value="Journal of electromagnetic engineering and science" >Journal of electromagnetic engineering and science</option>
+							
+								<option value="Journal of information and communication convergence engineering" >Journal of information and communication convergence engineering</option>
+							
+								<option value="Journal of the Korea Institute of Information and Communication Engineering" >Journal of the Korea Institute of Information and Communication Engineering</option>
+							
+								<option value="Journal of the Korean Academy of Child and Adolescent Psychiatry" >Journal of the Korean Academy of Child and Adolescent Psychiatry</option>
+							
+								<option value="Journal of the Korean BIBLIA Society for library and Information Science" >Journal of the Korean BIBLIA Society for library and Information Science</option>
+							
+								<option value="Journal of the Korean Biblia Society for Library and Information Science" >Journal of the Korean Biblia Society for Library and Information Science</option>
+							
+								<option value="Journal of the Korean Society for Clothing Industry" >Journal of the Korean Society for Clothing Industry</option>
+							
+								<option value="Journal of the Korean society of child welfare" >Journal of the Korean society of child welfare</option>
+							
+								<option value="Journal of the Optical Society of Korea" >Journal of the Optical Society of Korea</option>
+							
+								<option value="Journal of the Society of Naval Architects of Korea" >Journal of the Society of Naval Architects of Korea</option>
+							
+								<option value="KOREAN COMMERCIAL LAW ASSOCIATION" >KOREAN COMMERCIAL LAW ASSOCIATION</option>
+							
+								<option value="Korea Academic Society of Hotel Administration" >Korea Academic Society of Hotel Administration</option>
+							
+								<option value="Korea Journal" >Korea Journal</option>
+							
+								<option value="Korea Social Policy Review" >Korea Social Policy Review</option>
+							
+								<option value="Korean Chemical Engineering Research" >Korean Chemical Engineering Research</option>
+							
+								<option value="Korean Comparative Government Review" >Korean Comparative Government Review</option>
+							
+								<option value="Korean Journal Of Counseling And Psychotherapy" >Korean Journal Of Counseling And Psychotherapy</option>
+							
+								<option value="Korean Journal of Clinical Psychology" >Korean Journal of Clinical Psychology</option>
+							
+								<option value="Korean Journal of Early Childhood Education" >Korean Journal of Early Childhood Education</option>
+							
+								<option value="Korean Journal of Family Welfare" >Korean Journal of Family Welfare</option>
+							
+								<option value="Korean Journal of Fisheries and Aquatic Sciences" >Korean Journal of Fisheries and Aquatic Sciences</option>
+							
+								<option value="Korean Journal of Health Psychology" >Korean Journal of Health Psychology</option>
+							
+								<option value="Korean Journal of Local Government &amp; Administration Studies" >Korean Journal of Local Government &amp; Administration Studies</option>
+							
+								<option value="Korean Journal of Medical Education" >Korean Journal of Medical Education</option>
+							
+								<option value="Korean Journal of Sociology" >Korean Journal of Sociology</option>
+							
+								<option value="Literature and Environment" >Literature and Environment</option>
+							
+								<option value="Madang: Journal of Contextual Theology" >Madang: Journal of Contextual Theology</option>
+							
+								<option value="Mass Spectrometry Letters" >Mass Spectrometry Letters</option>
+							
+								<option value="Nuclear Engineering and Technology" >Nuclear Engineering and Technology</option>
+							
+								<option value="Ocean and Polar Research" >Ocean and Polar Research</option>
+							
+								<option value="Oikonomos" >Oikonomos</option>
+							
+								<option value="Proceedings of National Institute of Ecology" >Proceedings of National Institute of Ecology</option>
+							
+								<option value="Seoul Journal of Economics" >Seoul Journal of Economics</option>
+							
+								<option value="Study on Accounting, Taxation &amp; Auditing" >Study on Accounting, Taxation &amp; Auditing</option>
+							
+								<option value="T&amp;I REVIEW" >T&amp;I REVIEW</option>
+							
+								<option value="TANG" >TANG</option>
+							
+								<option value="The Journal of English Language and Literature" >The Journal of English Language and Literature</option>
+							
+								<option value="The Journal of The Korean Association of Geographic and Environmental Education" >The Journal of The Korean Association of Geographic and Environmental Education</option>
+							
+								<option value="The Korean Association of Police Science Review" >The Korean Association of Police Science Review</option>
+							
+								<option value="The Korean Journal of Consumer and Advertising Psychology" >The Korean Journal of Consumer and Advertising Psychology</option>
+							
+								<option value="The Korean Journal of Human Resource Development Quarterly" >The Korean Journal of Human Resource Development Quarterly</option>
+							
+								<option value="The Korean Journal of School Psychology" >The Korean Journal of School Psychology</option>
+							
+								<option value="The Quarterly Journal of Defense Policy Studies" >The Quarterly Journal of Defense Policy Studies</option>
+							
+								<option value="The Review of Korean Studies" >The Review of Korean Studies</option>
+							
+								<option value="Transactions on Electrical and Electronic Materials" >Transactions on Electrical and Electronic Materials</option>
+							
+								<option value="Tribology and Lubricants" >Tribology and Lubricants</option>
+							
+								<option value="Weed &amp; Turfgrass Science" >Weed &amp; Turfgrass Science</option>
+							
+								<option value="World Technopolis Review" >World Technopolis Review</option>
+							
+								<option value="교양교육실천연구" >교양교육실천연구</option>
+							
+								<option value="구약논집" >구약논집</option>
+							
+								<option value="농촌경제" >농촌경제</option>
+							
+								<option value="대중서사연구" >대중서사연구</option>
+							
+								<option value="대한정형도수물리치료학회지" >대한정형도수물리치료학회지</option>
+							
+								<option value="대한치과의료관리학회지" >대한치과의료관리학회지</option>
+							
+								<option value="무역금융보험연구" >무역금융보험연구</option>
+							
+								<option value="문화재" >문화재</option>
+							
+								<option value="상허학보" >상허학보</option>
+							
+								<option value="생명윤리정책연구" >생명윤리정책연구</option>
+							
+								<option value="에밀레: 한국전자음악협회" >에밀레: 한국전자음악협회</option>
+							
+								<option value="영어영문학" >영어영문학</option>
+							
+								<option value="의료·복지 건축" >의료·복지 건축</option>
+							
+								<option value="의학교육논단" >의학교육논단</option>
+							
+								<option value="인간연구" >인간연구</option>
+							
+								<option value="중세근세영문학" >중세근세영문학</option>
+							
+								<option value="차세대 인문사회연구" >차세대 인문사회연구</option>
+							
+								<option value="창의융합연구" >창의융합연구</option>
+							
+								<option value="치안정책연구" >치안정책연구</option>
+							
+								<option value="포스트휴먼교양교육실천연구" >포스트휴먼교양교육실천연구</option>
+							
+								<option value="한국군사" >한국군사</option>
+							
+								<option value="한국군사학논집" >한국군사학논집</option>
+							
+								<option value="한국농촌간호학회지" >한국농촌간호학회지</option>
+							
+								<option value="한국도서관정보학회지" >한국도서관정보학회지</option>
+							
+								<option value="한국리듬운동학회지" >한국리듬운동학회지</option>
+							
+								<option value="한국문헌정보학회지" >한국문헌정보학회지</option>
+							
+								<option value="한국물환경학회지" >한국물환경학회지</option>
+							
+								<option value="한국발달심리학회지" >한국발달심리학회지</option>
+							
+								<option value="한국심리학회지: 사회 및 성격" >한국심리학회지: 사회 및 성격</option>
+							
+								<option value="한국심리학회지: 산업 및 조직" >한국심리학회지: 산업 및 조직</option>
+							
+								<option value="한국심리학회지: 상담 및 심리치료" >한국심리학회지: 상담 및 심리치료</option>
+							
+								<option value="한국심리학회지: 임상심리 연구와 실제" >한국심리학회지: 임상심리 연구와 실제</option>
+							
+								<option value="한국심리학회지: 코칭" >한국심리학회지: 코칭</option>
+							
+								<option value="한국전자통신학회 논문지" >한국전자통신학회 논문지</option>
+							
+								<option value="한국지식정보기술학회 논문지" >한국지식정보기술학회 논문지</option>
+							
+								<option value="한국지식정보기술학회논문지" >한국지식정보기술학회논문지</option>
+							
+								<option value="한국치위생학회지" >한국치위생학회지</option>
+							
+								<option value="한국학" >한국학</option>
+							
+								<option value="한국환경농학회지" >한국환경농학회지</option>
+							
+								<option value="현대영화연구" >현대영화연구</option>
+							
+						</select>
+					</div>
+					<div class="search_reset_wrap">
+						<div class="btn_search_bottom"><a href="#" onclick="javascript:detailSearch(); return false;">검색</a></div>
+						<div class="btn_reset"><a href="#" onclick="javascript:detailSearchReset(); return false;">초기화</a></div>
+					</div>
+			</div>
+			<div class="pop_close01" >
+				<a href="#">닫기</a>
+			</div>
+		</div><!-- 상세검색 레이어 끝 -->
+</form><!-- search form -->
+
+
+<script type="text/javascript" src="/js/articles.js"></script>
+	    </div>
+	
+	
+	    <!-- Contents -->
+	    <div id="wrap01" style="z-index: 1;">
+	        
+
+
+
+
+
+<!DOCTYPE html>
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" />
+<link type="text/css" href="/css/essay.css" rel="stylesheet" />
+<link href="/css/user/oak_portal_article.css" rel="stylesheet" />
+
+<script src="/css/bootstrap/js/bootstrap.bundle.min.js" type="text/javascript"></script>
+<style type="text/css">
+	#summaryInfoTable{
+		font-size: 13px;
+		color: rgb(102, 102, 102);
+	}
+	#summaryInfoTable td{
+		padding: 6px 0px;
+	}
+	.summary-title{
+		text-align: justify;
+	}
+	.essay-content{
+		margin-top: 20px;
+	}
+	
+	.boardLiLi{
+		color: black !important;
+		font-size: 0.94rem;
+		font-weight: 400;
+	}
+</style>
+
+<script type="text/javascript">
+	/*
+ 	$(document).ready(function(){
+		
+		goOriginLink();
+		
+	});
+	*/
+	$(document).ready(function(){
+		$(".toggle_area").click(function(){
+			
+			var getId = $(this).parent().parent().attr("id");
+			$("#"+ getId + " .toggle_area p").toggle();
+			$("#"+getId +" li.toggle_hidden").toggle();
+		});
+	})
+	
+	function goOriginLink(){
+		var originUrl = 'https://repository.hanyang.ac.kr/handle/20.500.11754/36299'
+		if(originUrl != null && originUrl != ''){
+			$('#goLink').attr("href",originUrl);
+		} else {
+			$('#goLink').remove();
+		}
+	} 
+	
+	function go_originUrl(path){
+		window.open(path);
+	}		
+	
+	
+	
+	//더보기
+	function more(id){
+		$('.'+id).each(function(idx){
+			if(idx != 0){
+				if($(this).css("display") == "none"){
+					$(this).show();
+				} else {
+					$(this).hide();
+				}
+			}
+		}) ;
+	}
+	
+	/**
+	* 엑셀로 내보내기
+	*/
+	function exportExcelType(metadataSeq){
+// 		jQuery('#metadataSeq').val(metadataSeq);
+		//2017.01.02 수정
+		$("#excelExport input[name=metadataSeq]").val(metadataSeq);
+		
+		jQuery('#excelExport').attr("method","POST");
+		jQuery("#excelExport").attr('action','/main/downloadExcelFile.do');
+		jQuery("#excelExport").submit();
+	}
+	
+	
+	/* 인쇄 버튼 클릭시 HTML 바디를 잠시 체인지 한다. IE 에서만 동작 크롬은 전체 인쇄 됨*/
+	var tempHtmlContent; 
+
+	function pagePrint () { 
+		var objBrowse = window.navigator;
+		if (objBrowse.appName == 'Opera' || objBrowse.appName == 'Netscape') {
+			ELSEPrint();
+		} else {
+			IEPrint();
+		}
+	}
+
+	function IEPrint(){
+		window.onbeforeprint = beforeDivs;
+		window.onafterprint = afterDivs;
+		window.print();
+	}
+	
+	function ELSEPrint(){
+		setTimeout('window.print()', 1000);
+	}
+	
+	function beforeDivs() {
+		tempHtmlContent = document.body.innerHTML;
+		var head = document.getElementsByTagName('head')[0];
+// 		document.body.innerHTML = '<link href="/css/essay.css" rel="stylesheet" type="text/css"/>' + body_div.innerHTML;
+		var fileref=document.createElement("link");
+  		fileref.setAttribute("rel", "stylesheet");
+  		fileref.setAttribute("type", "text/css");
+  		fileref.setAttribute("href", "/css/essay.css");
+  		var printHTML = body_div.innerHTML;
+		document.body.innerHTML = printHTML;
+		jQuery(".function").remove();  
+		
+		head.appendChild(fileref);
+	} 
+
+	function afterDivs() {
+		document.body.innerHTML = tempHtmlContent;
+	}
+	
+	// left facet 관련
+	function searchType(cdValue, cdName){
+		$("#BlockPage").val("1");
+		$("#CurrPage").val("1");
+		$("input:checkbox[name='srchOrganNameKr']").prop("checked",false);
+		$("input:checkbox[name='srchOrganNameKrAll']").prop("checked",false);
+		$("#selectYearStart > option[value=]").attr("selected", "true");
+		if($("#detail_div").val() == "Y"){
+			detailSearch();	
+		}else if($("#detail_div").val() == "N"){
+			select_tab(cdValue, cdName);
+		}else{
+			select_tab(cdValue, cdName);
+		}
+	}
+	
+	function searchOrgan(cdValue, cdName){
+		$("#BlockPage").val("1");
+		$("#CurrPage").val("1");
+		$("#selectYearStart > option[value=]").attr("selected", "true");
+		if($("#detail_div").val() == "Y"){
+			detailSearch();	
+		}else if($("#detail_div").val() == "N"){
+			$("input:checkbox[name='srchOrganNameKr']").prop("checked",false);
+			$("input:checkbox[value='"+cdName+"']").prop("checked",true);
+			select_tab();
+		}else {
+			$("input:checkbox[name='srchOrganNameKr']").prop("checked",false);
+			$("input:checkbox[value='"+cdName+"']").prop("checked",true);
+			select_tab();
+		}
+	}
+	
+	function searchYear(year){
+		$("#BlockPage").val("1");
+		$("#CurrPage").val("1");
+		$("#selectYearStart").val(year).attr("selected", "selected");
+		select_tab();
+	}
+
+	function searchXml(xml){
+		$("#BlockPage").val("1");
+		$("#CurrPage").val("1");
+		$("#journalName").val(xml).attr("selected", "selected");
+		select_tab();
+	}
+	
+	
+	function history_back(){
+		history.back();
+	}
+	// left facet 관련
+</script>
+	
+		<!-- 20161108  left menu check 위해 -->
+	
+	
+	<!-- 20161108  left menu check 위해 -->
+	
+<div id="contents">
+	<div class="subcontainer1">
+		<div class="sublocation">
+			<ul>
+				<li><img src="../images/n2021/location-home.png" width="13"
+					height="14" alt="홈"></li>
+				<li>기관별 보기</li>
+			</ul>
+		</div>
+	</div>
+	<!-- left_contents start -->
+	
+	<div id="main_contents2">
+		<div id="main_content_AA" class="content_bg">
+			
+			<form id="excelExport" name="excelExport" method="post">
+				<input type="hidden" id="metadataSeq" 	name="metadataSeq"  value="">
+				<input type="hidden" id="metadataTitle" name="metadataTitle"  value="">
+			</form>
+		
+			<div class="btn_list top">
+				<!-- <a href="javascript:pagePrint();">인쇄</a> -->
+				
+					
+					
+						<button type="button" class="subtopbtn01" style="float: left;" onclick="select_type('',''); return false;">
+							이전으로
+						</button>
+					
+				
+				
+				<i class="fa fa-print fa-2x" aria-hidden="true" style="cursor: pointer;" onclick="javascript:pagePrint();"></i>
+				<!-- <button type="button" class="subtopbtn01" onclick="javascript:pagePrint();">인쇄</button> -->
+				
+				<!-- <a href="#" target ="_blank" id= "goLink">원문보기</a> -->
+				
+				
+				
+				
+				
+
+				<!-- <a href="javascript:history.back()">뒤로가기</a> -->
+			</div>
+			<div class="content_text" id="conte">
+				<div class="board_text">
+				
+					<div id='title' class="boardTextTitle">
+						도심재개발사업의 상가세입자 정당보상에 관한 연구  - 용산 구역 사례를 중심으로 -
+						<span class="slistbtn slbcolor01" onclick="go_originUrl('https://repository.hanyang.ac.kr/handle/20.500.11754/36299');" style="cursor: pointer; padding: 0px 5px !important;">
+							원문보기 &nbsp;<img src="../images/n2021/newwindow.png" width="12" height="12" alt="newwindow"/>
+						</span>
+					</div>
+					
+					<ul class="board" id="info">
+						
+							<li class="boardLiLi">
+								<div class="content_info" >저&emsp;&emsp;자&nbsp;:&nbsp;이주형,임영인</div>
+							</li>
+						
+						
+							<li class="boardLiLi">
+								<div class="content_info" >발행기관&nbsp;:&nbsp;한국토지공법학회</div>
+							</li>
+						
+						
+							<li class="boardLiLi">
+								<div class="content_info">발&nbsp;행&nbsp;일&nbsp;&nbsp;:&nbsp;2011-11</div>
+							</li>
+						
+						
+							<li class="boardLiLi">
+								<div class="content_info">식&nbsp;별&nbsp;자&nbsp;&nbsp;:&nbsp;토지공법연구 (2011): 59-76. / 1226-251X / </div>
+							</li>
+						
+						
+							<li class="boardLiLi">
+								
+									
+									
+									
+										<div class="content_info">언&emsp;&emsp;어&nbsp;:&nbsp; 한국어</div>
+									
+									
+									
+									
+									
+									
+									
+									
+									
+									
+									
+								
+							</li>
+						
+					</ul>
+					<div class="board_text">
+						
+							<div id="abstract" class="essay-content">
+								<h4>초록</h4>
+								<p class="essay-text">
+									본 연구는 주택세입자에 비해 상대적으로 보상제도가 미비한 상가세입자들의 도심재개발사업에서 상가세입자의 정당보상요구에 대한 분석을 실시하였다. 이를 위하여 상가세입자들이 현행 영업보상에 대한 만족도와 요구사항을 포함한 사회적 인식을 분석하였다.|||| 상가세입자 정당보상에 대한 인식분석 결과 도시정비사사업에서 상가세입자 손실보상은 최초 3년간의 평균이익을 기준으로 하여 최대 4개월분만 보상하는 기준에 대해 상가세입자들은 90.2%가 불합리적이며 개선이 필요하다고 응답하였으며, 영업손실에 대한 정당한 보상을 위해 어떠한 사항이 반영될 필요가 있는지 분석결과 대부분의 상가세입자들은 권리금 보상과 개발이후에 우선 입주권 등 재입주할 수 있는 권리를 보장해 주는 것이 필요하다고 판단하고 있음을 알 수 있었다.|||| 이상의 분석결과를 기반으로 상가세입자 정당보상을 위한 시사점은 다음과 같다. 첫째, 권리금을 보상해 주어야 한다. 현재의 영업보상에서 이주대책이 없는 상태로 가장 큰 불만은 보상액 과소인 권리금 인정여부였음을 살펴 볼 수 있었다. 둘째, 도시정비사업 완료 후 기존 세입자에게 사전 협상 및 우선 입주 권리를 보장해 줄 필요가 있다. 셋째, 영세 상가세입자들의 재정착률 제고를 위해서 공공이 영세 상가세입자를 대상으로 저렴한 임차료로 공공임대상가를 운영할 필요가 있다.This study has committed an analysis on the proper compensation requirements for commercial tenants in urban redevelopment. For this, the requirements and social perception of the commercial tenants to current business compensation were analysed.|||| After the cognition analysis on proper compensation for commercial tenants, 90.2% of the commercial tenants replied that the loss compensation with the standard of compensating only maximum 4 months according to initial 3 years of average profit is unreasonable and needs improvement. Through the analysis to find out what other factors can be reflected for proper compensation on business compensation, it was realized that most commercial tenants had made a judgement that compensation of the premium and priority of moving, things that insure the right to move in again were needed.|||| Based on above analysis results, the implication for the proper compensation of commercial tenants are as following: First, the premium money must be compensated. The major discontent for not having a migration alternative was the underestimation of the compensation money without the acknowledgement of premium money. Second, negotiation beforehand with the tenant and priority of moving needs to be ensured after the completion of urban redevelopment. Third, a public leased commercial district on inexpensive rent should be run in order to enhance the rate of resettlement of small-scale commercial tenants.
+								</p>
+							</div>
+						
+						
+						
+							 <div id="keywords" class="essay-content">
+								<h4>Keyword</h4>
+								<p class="essay-text">
+									도심재개발사업, 상가세입자, 정당보상, 공공임대상가, 재정착, Urban Redevelopment, Commercial Tenants, proper Compensation, Public Leasable Commercial Quarters, Resettlement
+								</p>
+							</div>
+						
+					</div>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+	
+</div>
+
+	    </div>
+	
+	
+	    <!-- Footer -->
+	    <div id="footer">
+	        
+
+<!-- 2021. 11. 29 신규디자인 -->
+<!-- footer -->
+<div class="footer2021wrap" style="clear: both;">
+	<div class="addresswrap">
+		<div class="footerlogo">
+			<img src="../images/n2021/logo.png" width="210" height="53"	alt="문화체육관광부 국립중앙도서관" />
+		</div>
+		<div class="footeraddress">
+			(우)06579 서울시 서초구 반포대로 201(반포동) <br>
+			Tel. 02-537-6389 ｜ Fax. 02-590-0571 ｜ 문의 : oak2014@korea.kr<br>
+			Copyright(c) National Library of Korea. All rights reserved.
+		</div>
+		<div class="privacytxt01">
+			<a href="https://www.nl.go.kr/NL/contents/N70101000000.do" target="_blank">개인정보처리방침</a>
+		</div>
+		<div class="sitelink">
+			<div class="btn-group dropup" style="width: 200px;">
+				<button type="button" class="btn btn-secondary dropdown-toggle"	data-toggle="dropdown" aria-expanded="false">
+					유관 사이트
+				</button>
+				<div class="dropdown-menu">
+					<h1 class="dropdown-header">국내 기관</h1>
+					<div class="dropdown-divider"></div>
+					<a class="dropdown-item" target="_blank" href="http://www.nl.go.kr/">국립중앙도서관</a>
+					<a class="dropdown-item" target="_blank" href="http://copyright.oak.go.kr/">학술지저작권안내시스템</a>
+					<a class="dropdown-item" target="_blank" href="http://www.kisti.re.kr/">한국과학기술정보연구원</a>
+					<a class="dropdown-item" target="_blank" href="http://www.kofst.or.kr/">한국과학기술단체총연합회</a>
+					<a class="dropdown-item" target="_blank" href="http://www.nrf.re.kr/">한국연구재단</a>
+					<a class="dropdown-item" target="_blank" href="https://ccl.cckorea.org/">CCL - Creative Commons License</a>
+					<div class="dropdown-divider"></div>
+					<h1 class="dropdown-header">국외 기관</h1>
+					<div class="dropdown-divider"></div>
+					<a class="dropdown-item" target="_blank" href="https://v2.sherpa.ac.uk/romeo/">SHERPA/RoMEO</a>
+					<a class="dropdown-item" target="_blank" href="https://v2.sherpa.ac.uk/opendoar/">OpenDOAR</a>
+					<a class="dropdown-item" target="_blank" href="http://roar.eprints.org/">ROAR</a>
+					<a class="dropdown-item" target="_blank" href="http://www.openaccessweek.org">Open Access Week</a>
+					<a class="dropdown-item" target="_blank" href="http://openaccess.mpg.de/BerlinOA">Berlin Conference</a>
+					<a class="dropdown-item" target="_blank" href="https://www.coar-repositories.org">COAR - Confederation of Open Access Repositories</a>
+					<a class="dropdown-item" target="_blank" href="https://rd-alliance.org/">RDA - Research Data Alliance</a>
+					<a class="dropdown-item" target="_blank" href="https://www.jisc.ac.uk/open-access">JISC - Joint Information Systems Committee</a>
+					<a class="dropdown-item" target="_blank" href="http://www.nii.ac.jp">NII - National Institute of Informatics</a>
+					<a class="dropdown-item" target="_blank" href="http://www.jst.go.jp">JST - Japan Science and Technology Agency</a>
+					<a class="dropdown-item" target="_blank" href="http://road.issn.org/">ROAD - Directory of Open Access Scholarly Resources</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+	    </div>
+
+    </div>
+	<!-- 히든처리페이지 -->
+	<!-- 웹 취약점 처리사항 -->
+	<iframe id="c_cm" name="c_cm"  title="hidden command page" style="display:none"></iframe>
+
+    <script type="text/javascript">
+        //기능바 숨기기
+        //jQuery('div.footer01 > div.footer02').hide();
+       	function fn_open_link(){
+			window.open($("#open_link").val());
+		}
+    </script>
+    
+</body>
+</html>
