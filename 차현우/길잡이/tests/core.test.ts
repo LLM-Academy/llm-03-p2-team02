@@ -5,7 +5,7 @@ import { canUseVisitors, recommend, type Dong, type Priority, type Table } from 
 import { cleanExtraction, cleanPapers } from "../lib/extract.ts";
 import { termsIn } from "../lib/terms.ts";
 import { mixupsFor } from "../lib/mixups.ts";
-import { badDate, keepPast, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
+import { canOpen, initial, badDate, keepPast, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
 import { landUrl } from "../lib/land.ts";
 import { findZone } from "../lib/zone.ts";
 import rulesJson from "../data/rules.json" with { type: "json" };
@@ -165,6 +165,17 @@ test("어려운 말 풀이: 원문에 나온 말만", () => {
   assert.deepEqual(t("공람공고일: 2024. 3. 15."), ["주민공람 공고일"]);
   assert.deepEqual(t("관리처분계획 공람 공고일 2023. 5. 1."), ["관리처분계획"]);
   assert.deepEqual(t("임대차계약서, 사업자등록증"), []);
+});
+
+test("단계 바로 가기: 빠진 답이 있으면 그 화면까지만", () => {
+  const open = (p: object, input: Partial<Input> = {}) => [1, 2, 3, 4, 5, 6, 7].filter((k) => canOpen({ ...initial, ...p, input: { ...base, ...input } }, k));
+  assert.deepEqual([1, 2, 7].filter((k) => canOpen(initial, k)), [1]);
+  assert.deepEqual(open({ approved: true }), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(open({}), [1, 2, 3, 4, 5]);
+  assert.deepEqual(open({ approved: true }, { startDate: "" }), [1, 2]);
+  assert.deepEqual(open({ approved: true }, { startDate: "", unknown: ["startDate"] }), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(open({ approved: true }, { startDate: "2999-01-01" }), [1, 2]);
+  assert.deepEqual(open({}, { projectType: "재건축" }), [1, 7]);
 });
 
 test("규칙 버전이 바뀌어도 예전 결과를 남긴다", () => {

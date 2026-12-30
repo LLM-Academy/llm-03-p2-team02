@@ -4,7 +4,7 @@ import industries from "@/data/industries.json";
 import sample from "@/data/sample_doc.json";
 import { stopReasons, type Input } from "@/lib/rules";
 import type { Extraction, FieldKey } from "@/lib/extract";
-import { badDate, clear, HOME_ZONE, initial, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
+import { canOpen, DATES, required, badDate, clear, HOME_ZONE, initial, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
 import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
@@ -42,9 +42,26 @@ export default function App() {
   const [finding, setFinding] = useState<"" | "검색" | "직접" | "실패">("");
   const head = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
+  const uploading = useRef(false);
 
   // 저장된 기록은 브라우저에만 있어서 첫 화면을 그린 뒤에 읽습니다.
-  useEffect(() => setS(load() ?? initial), []);
+  useEffect(() => {
+    const first = load() ?? initial;
+    setS(first);
+    // 휴대폰의 뒤로 가기가 앱을 나가지 않고 앞 화면으로 가게 합니다.
+    window.history.replaceState({ step: first.step }, "");
+    const onPop = (e: PopStateEvent) => {
+      const step = e.state?.step;
+      if (typeof step !== "number") return;
+      if (uploading.current) return window.history.pushState({ step: 5 }, "");
+      moved.current = true;
+      setErrors({});
+      setDocError("");
+      setS((x) => x && { ...x, step: canOpen(x, step) ? step : 1 });
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
   useEffect(() => { if (s) save(s); }, [s]);
   useEffect(() => {
     if (!moved.current) return;
@@ -59,7 +76,7 @@ export default function App() {
     setErrors((e) => Object.fromEntries(Object.entries(e).filter(([k]) => !(k in p))));
     put({ input: { ...i, ...p } });
   };
-  const go = (step: number, p: Partial<Saved> = {}) => { moved.current = true; setErrors({}); setDocError(""); put({ ...p, step }); };
+  const go = (step: number, p: Partial<Saved> = {}) => { moved.current = true; setErrors({}); setDocError(""); if (step !== s.step) window.history.pushState({ step }, ""); put({ ...p, step }); };
 
   /** 도로명으로 먼저 찾고, 없으면 지번으로 찾습니다. */
   function locate(...names: string[]) {
@@ -71,7 +88,6 @@ export default function App() {
     else if (where?.side === "in") set({ projectType: "" });
   }
 
-  const DATES: Record<number, (keyof Input)[]> = { 2: ["startDate", "regDate"], 3: ["permitDate"], 4: ["moveInDate", "liveStart"] };
   const dontKnow = (k: keyof Input, label = "날짜를 모릅니다") => ({ label, on: !!i.unknown?.includes(k), set: (on: boolean) => set({ [k]: "", unknown: [...(i.unknown ?? []).filter((x) => x !== k), ...(on ? [k] : [])] }) });
 
   function need(keys: (keyof Input)[], text: Partial<Record<keyof Input, string>> = {}): boolean {
@@ -85,15 +101,17 @@ export default function App() {
   }
 
   function next() {
-    if (s!.step === 1 && need(["projectType", "tenure"])) go(stopReasons(i).length ? 7 : 2);
-    if (s!.step === 2 && need(["industry", "startDate", "registered", ...(i.registered === "예" ? (["regDate"] as const) : []), "operating"], { industry: "업종을 골라 주세요.", startDate: "영업을 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요.", regDate: "사업자등록일을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(3);
-    if (s!.step === 3 && need(["permit", "buildingUse", "unlicensed", ...(i.unlicensed === "예" ? (["old1989"] as const) : [])])) go(4);
-    if (s!.step === 4 && need(["livesIn", ...(i.livesIn === "예" ? ([...(i.buildingUse === "상가와 주거 함께" ? (["liveUse"] as const) : []), "moveInDate", "converted", "liveStart", "moveTo"] as const) : [])], { moveInDate: "전입신고일을 적거나 아래 칸을 골라 주세요.", liveStart: "살기 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(5);
+    if (s!.step === 1 && need(required(1, i))) go(stopReasons(i).length ? 7 : 2);
+    if (s!.step === 2 && need(required(2, i), { industry: "업종을 골라 주세요.", startDate: "영업을 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요.", regDate: "사업자등록일을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(3);
+    if (s!.step === 3 && need(required(3, i))) go(4);
+    if (s!.step === 4 && need(required(4, i), { moveInDate: "전입신고일을 적거나 아래 칸을 골라 주세요.", liveStart: "살기 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(5);
+    if (s!.step === 5) go(6);
   }
 
   async function upload(file: File) {
     setDocError("");
     setBusy(true);
+    uploading.current = true;
     try {
       const f = await shrink(file).catch(() => file);
       if (f.size > MAX) return setDocError("파일이 4MB보다 큽니다. 날짜가 적힌 쪽만 사진으로 찍어 올려 주세요.");
@@ -110,6 +128,7 @@ export default function App() {
       setDocError("인터넷 연결을 확인하고 다시 해 주세요.");
     } finally {
       setBusy(false);
+      uploading.current = false;
     }
   }
 
@@ -131,7 +150,7 @@ export default function App() {
         </div>
         <ol className="stripes" aria-label="진행 단계">
           {STEPS.map((t, k) => (
-            <li key={t} data-on={k < s.step ? "" : undefined} aria-current={k + 1 === s.step ? "step" : undefined}><span>{t}</span></li>
+            <li key={t} data-on={k < s.step && canOpen(s, k + 1) ? "" : undefined}><button aria-current={k + 1 === s.step ? "step" : undefined} disabled={busy || !canOpen(s, k + 1)} onClick={() => go(k + 1)}>{t}</button></li>
           ))}
         </ol>
       </header>
@@ -270,7 +289,7 @@ export default function App() {
         {s.step >= 1 && s.step <= 6 && (
           <nav className="nav">
             <button className="plain" disabled={busy} onClick={() => go(s.step - 1)}>이전</button>
-            {s.step <= 4 && <button className="primary" onClick={next}>다음</button>}
+            {(s.step <= 4 || (s.step === 5 && canOpen(s, 6))) && <button className="primary" disabled={busy} onClick={next}>다음</button>}
           </nav>
         )}
         <footer className="small">이 서비스는 재개발 보상을 준비할 때 확인할 것을 안내합니다. 보상 여부와 금액은 판정하지 않으며, 법률 상담이나 감정평가를 대신하지 않습니다.</footer>
@@ -296,7 +315,7 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
   const isSample = s.docs.some((d) => d.source === "예시");
 
   // 이전 화면에 다녀와도 적은 값이 남도록 바로 저장합니다.
-  const pickDate = (v: string) => { setDate(v); setErr(""); put({ input: { ...s.input, noticeDate: v } }); };
+  const pickDate = (v: string) => { setDate(v); setErr(""); put({ approved: false, input: { ...s.input, noticeDate: v } }); };
 
   const dates = found("noticeDate");
   const changed = (k: FieldKey, v: string) => { const f = found(k); return f.length > 0 && !f.some((x) => (k === "stage" ? stageOf(x.value) : x.value) === v); };
@@ -344,7 +363,7 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
         {dates.length > 1 && <Choice legend="문서마다 날짜가 다릅니다. 어느 것이 맞나요?" value={date} onChange={(v) => { setNoDate(false); pickDate(v); }} options={dates.map((d) => ({ value: d.value, label: d.value, note: d.doc }))} />}
         <label className="label sr" htmlFor="nd">공람 공고일</label>
         <input id="nd" type="date" value={noDate ? "" : date} disabled={noDate} aria-invalid={!!err} aria-describedby={err ? "nd-e" : undefined} onChange={(e) => pickDate(e.target.value)} />
-        <label className="check"><input type="checkbox" checked={noDate} onChange={(e) => { setNoDate(e.target.checked); setErr(""); }} /><span>모르겠습니다</span></label>
+        <label className="check"><input type="checkbox" checked={noDate} onChange={(e) => { setNoDate(e.target.checked); setErr(""); put({ approved: false }); }} /><span>모르겠습니다</span></label>
         <p className="error" id="nd-e">{err}</p>
       </section>
 
@@ -352,13 +371,13 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
         <h2><label htmlFor="zn">구역 이름</label></h2>
         {found("zoneName").length > 1 && <p className="hint">문서마다 이름이 다릅니다. 같은 구역의 문서인지 확인해 주세요.</p>}
         {source("zoneName")}
-        <input id="zn" type="text" maxLength={50} value={zone} onChange={(e) => { setZone(e.target.value); put({ zoneName: e.target.value }); }} placeholder="예: 중동5구역" />
+        <input id="zn" type="text" maxLength={50} value={zone} onChange={(e) => { setZone(e.target.value); put({ approved: false, zoneName: e.target.value }); }} placeholder="예: 중동5구역" />
       </section>
 
       <section className="field">
         <h2><label htmlFor="st">사업 단계</label></h2>
         {source("stage")}
-        <select id="st" value={stage} onChange={(e) => { setStage(e.target.value); put({ stage: e.target.value }); }}>
+        <select id="st" value={stage} onChange={(e) => { setStage(e.target.value); put({ approved: false, stage: e.target.value }); }}>
           <option value="">모름</option>
           {STAGES.map((x) => <option key={x}>{x}</option>)}
         </select>

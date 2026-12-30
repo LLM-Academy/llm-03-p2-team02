@@ -1,6 +1,6 @@
 import { FIELDS, type Extraction, type FieldKey, type Paper } from "./extract.ts";
 import industries from "../data/industries.json" with { type: "json" };
-import type { Input } from "./rules";
+import { stopReasons, type Input } from "./rules.ts";
 
 export type Doc = { name: string; source: "AI" | "예시"; model: string | null; extraction: Extraction; papers?: Paper[] };
 export type Edit = { field: FieldKey; from: string; to: string; reason: string };
@@ -36,6 +36,27 @@ export const permitNeedOf = (industry: string) => (industries.items.find((x) => 
 
 export const today = () => new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
 export const badDate = (d: string) => d < "1950-01-01" || d > today();
+
+/** 화면마다 꼭 답해야 하는 칸 */
+export function required(step: number, i: Input): (keyof Input)[] {
+  if (step === 1) return ["projectType", "tenure"];
+  if (step === 2) return ["industry", "startDate", "registered", ...(i.registered === "예" ? (["regDate"] as const) : []), "operating"];
+  if (step === 3) return ["permit", "buildingUse", "unlicensed", ...(i.unlicensed === "예" ? (["old1989"] as const) : [])];
+  if (step === 4) return ["livesIn", ...(i.livesIn === "예" ? ([...(i.buildingUse === "상가와 주거 함께" ? (["liveUse"] as const) : []), "moveInDate", "converted", "liveStart", "moveTo"] as const) : [])];
+  return [];
+}
+export const DATES: Record<number, (keyof Input)[]> = { 2: ["startDate", "regDate"], 3: ["permitDate"], 4: ["moveInDate", "liveStart"] };
+
+/** 위쪽 단계 이름이나 뒤로 가기로 바로 열 수 있는 화면인지. 빠진 답이 있으면 그 화면까지만 열립니다. */
+export function canOpen(s: Saved, step: number): boolean {
+  const i = s.input;
+  if (step <= 1) return true;
+  const gap = (k: number) => required(k, i).some((x) => !i[x] && !i.unknown?.includes(x)) || (DATES[k] ?? []).some((x) => i[x] && badDate(i[x] as string));
+  if (gap(1)) return false;
+  if (stopReasons(i).length) return step === 7;
+  if ([2, 3, 4].some((k) => k < step && gap(k))) return false;
+  return step <= 5 || s.approved || (step === 6 && (s.docs.length > 0 || s.step === 6));
+}
 
 /** 거리 자료가 중동5구역 기준이라, 문서의 구역이 중동5인지 봅니다. */
 export const HOME_ZONE = "중동5구역";

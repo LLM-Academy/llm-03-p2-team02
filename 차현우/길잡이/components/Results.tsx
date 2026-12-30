@@ -364,7 +364,8 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
         </div>
       )}
 
-      <nav className="nav no-print"><button className="plain" onClick={() => back(stopReasons(i).length ? 1 : 6)}>답 고치기</button><button className="plain" onClick={print}>점검 결과와 서류 목록 인쇄하기</button></nav>
+      <nav className="nav no-print"><button className="plain" onClick={() => back(1)}>답 고치기</button><button className="plain" onClick={print}>점검 결과와 서류 목록 인쇄하기</button></nav>
+      <p className="small no-print">맨 위의 단계 이름을 누르면 그 화면으로 바로 갑니다.</p>
       <p className="small">규칙 버전 {RULES_VERSION}. <button className="link no-print" onClick={download}>시험용 결과 파일 받기</button></p>
     </div>
   );
