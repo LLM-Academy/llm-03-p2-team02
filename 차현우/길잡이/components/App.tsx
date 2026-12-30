@@ -10,7 +10,7 @@ import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
 import { readOnDevice } from "@/lib/deviceRead";
-import { Choice, DateField, Links, Living, Tulip } from "./ui";
+import { Choice, DateField, Living, Tulip } from "./ui";
 import AddressSearch from "./AddressSearch";
 import Mixups from "./Mixups";
 import Reading from "./Reading";
@@ -246,10 +246,10 @@ export default function App() {
               <li>이주할 때 챙길 서류 목록</li>
               <li>고른 조건에 가까운 동네 세 곳 비교</li>
             </ul>
-            <p className="notice">보상을 받을 수 있는지, 얼마인지는 알려 드리지 않습니다. 결정은 조합과 구청이 합니다.</p>
+            <p className="notice">보상을 받을 수 있는지, 얼마인지는 알려 드리지 않습니다. 먼저 조합과 협의하고, 협의가 안 되면 토지수용위원회가 정합니다. 그 결정도 다툴 수 있습니다.</p>
             <section>
               <h2>자주 하는 오해</h2>
-              {help.myths.map((m) => <details key={m.wrong}><summary>&ldquo;{m.wrong}&rdquo;</summary><p>{m.right}</p><p className="small">근거: {m.law}. 사람이 원문과 다시 맞춰 보기 전입니다.<Links list={m.links} /></p></details>)}
+              {help.myths.map((m) => <details key={m.wrong}><summary>&ldquo;{m.wrong}&rdquo;</summary><p>{m.right}</p><p className="small">근거: {m.law}. 사람이 원문과 다시 맞춰 보기 전입니다.</p></details>)}
             </section>
           </>
         )}
@@ -282,7 +282,7 @@ export default function App() {
               )}</div>
             </form>
             <Choice legend="우리 동네에서 하는 사업" hint="조합에서 받은 문서 제목에 적혀 있습니다." value={i.projectType} onChange={(v) => set({ projectType: v })} error={errors.projectType}
-              options={[{ value: "재개발", label: "재개발" }, { value: "재건축", label: "재건축" }, { value: "재정비촉진지구", label: "재정비촉진지구(뉴타운)" }, { value: "모름", label: "잘 모르겠어요" }]} />
+              options={[{ value: "재개발", label: "재개발" }, { value: "재정비촉진지구", label: "재정비촉진지구(뉴타운)" }, { value: "기타", label: "그 밖의 사업" }, { value: "모름", label: "잘 모르겠어요" }]} />
             <Choice legend="가게는 빌린 건가요, 내 것인가요?" value={i.tenure} onChange={(v) => set({ tenure: v })} error={errors.tenure}
               options={[{ value: "임차", label: "빌려서 장사합니다" }, { value: "소유", label: "내 가게입니다" }]} />
             <div role="status">{i.tenure === "소유" && <p className="notice owner">가게 주인의 보상은 이 서비스에서 점검하지 않습니다. <strong>다음</strong>을 누르면 이유와 동네 비교로 넘어갑니다.</p>}</div>
@@ -304,7 +304,8 @@ export default function App() {
               </select>
               {errors.industry && <p className="error" id="ind-e">{errors.industry}</p>}
             </div>
-            <DateField label="이 자리에서 영업을 시작한 날" hint="정확히 모르면 임대차계약서의 시작일을 참고하세요." value={i.startDate} onChange={(v) => set({ startDate: v })} error={errors.startDate} unknown={dontKnow("startDate")} />
+            <DateField label="이 자리에서 내 이름으로 영업을 시작한 날" hint="정확히 모르면 임대차계약서의 시작일을 참고하세요." value={i.startDate} onChange={(v) => set({ startDate: v })} error={errors.startDate} unknown={dontKnow("startDate")} />
+            <Choice legend="가게를 인수하거나 상속받았나요?" value={i.takeover} onChange={(v) => set({ takeover: v })} error={errors.takeover} options={[{ value: "아니오", label: "아닙니다" }, { value: "예", label: "그렇습니다" }, { value: "모름", label: "잘 모르겠어요" }]} />
             <Choice legend="사업자등록을 했나요?" value={i.registered} onChange={(v) => set({ registered: v, ...(v === "아니오" ? { regDate: "" } : {}) })} error={errors.registered} options={[{ value: "예", label: "했습니다" }, { value: "아니오", label: "안 했습니다" }]} />
             {i.registered === "예" && <DateField label="사업자등록일" hint="사업자등록증에 적혀 있습니다." value={i.regDate} onChange={(v) => set({ regDate: v })} error={errors.regDate} unknown={dontKnow("regDate")} />}
             <Choice legend="지금 영업하고 있나요?" value={i.operating} onChange={(v) => set({ operating: v })} error={errors.operating} options={[{ value: "영업 중", label: "영업 중" }, { value: "휴업 중", label: "쉬고 있음" }, { value: "폐업", label: "문을 닫음" }]} />

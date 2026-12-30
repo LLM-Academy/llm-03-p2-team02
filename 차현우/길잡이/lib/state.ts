@@ -40,7 +40,7 @@ export const badDate = (d: string) => d < "1950-01-01" || d > today();
 /** 화면마다 꼭 답해야 하는 칸 */
 export function required(step: number, i: Input): (keyof Input)[] {
   if (step === 1) return ["projectType", "tenure"];
-  if (step === 2) return ["industry", "startDate", "registered", ...(i.registered === "예" ? (["regDate"] as const) : []), "operating"];
+  if (step === 2) return ["industry", "startDate", "takeover", "registered", ...(i.registered === "예" ? (["regDate"] as const) : []), "operating"];
   if (step === 3) return ["permit", "buildingUse", "unlicensed", ...(i.unlicensed === "예" ? (["old1989"] as const) : [])];
   return [];
 }
@@ -65,7 +65,7 @@ export const isHomeZone = (name: string) => /중동제?5(?!\d)/.test(name.replac
 
 export const initial: Saved = {
   step: 0,
-  input: { projectType: "", tenure: "", industry: "", permitNeed: "모름", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", noticeDate: "", unknown: [] },
+  input: { projectType: "", tenure: "", industry: "", permitNeed: "모름", startDate: "", takeover: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", noticeDate: "", unknown: [] },
   zoneName: "", stage: "", docType: "", docs: [], edits: [], approved: false, checked: [], past: [],
 };
 
@@ -75,7 +75,7 @@ export function gather(s: Saved): [string, string][] {
   const join = (...x: (string | false | undefined)[]) => x.filter(Boolean).join(", ");
   const rows: [string, string][] = [
     ["사업", join(i.projectType === "모름" ? "사업 종류 모름" : i.projectType, s.zoneName, s.stage)],
-    ["가게", join(i.industry, i.startDate && `${i.startDate} 영업 시작`, i.regDate && `${i.regDate} 사업자등록`, i.operating)],
+    ["가게", join(i.industry, i.startDate && `${i.startDate} 영업 시작`, i.takeover === "예" && "인수·상속받은 가게", i.regDate && `${i.regDate} 사업자등록`, i.operating)],
     ["건물", join(i.permit && `신고증·허가증 ${i.permit}`, i.buildingUse && (i.buildingUse === "모름" ? "건물 용도 모름" : `건물 용도 ${i.buildingUse}`), i.unlicensed === "예" && "무허가이거나 허가 없이 용도 변경")],
     ["문서", s.docs.map((d) => d.name).join(", ") || (s.approved ? "직접 적음" : "")],
     ["공람 공고일", i.noticeDate ? i.noticeDate + (s.docs.some((d) => d.source === "예시") ? " (시연용 가상 날짜)" : "") : s.approved ? "모름" : ""],
@@ -87,7 +87,7 @@ const KEY = "giljabi:v1";
 
 /** 발표용 주소(/?demo)입니다. 가상 가게의 답을 채워 첫 화면부터 열고, 이 브라우저에 저장된 기록은 읽지도 바꾸지도 않습니다. */
 export const isDemo = () => typeof location !== "undefined" && new URLSearchParams(location.search).has("demo");
-export const demo: Saved = { ...initial, input: { ...initial.input, projectType: "재개발", tenure: "임차", industry: "카페", permitNeed: permitNeedOf("카페"), startDate: "2015-03-02", registered: "예", regDate: "2015-03-02", operating: "영업 중", permit: "있음", permitDate: "2015-03-02", buildingUse: "상가용", unlicensed: "아니오" } };
+export const demo: Saved = { ...initial, input: { ...initial.input, projectType: "재개발", tenure: "임차", industry: "카페", permitNeed: permitNeedOf("카페"), startDate: "2015-03-02", takeover: "아니오", registered: "예", regDate: "2015-03-02", operating: "영업 중", permit: "있음", permitDate: "2015-03-02", buildingUse: "상가용", unlicensed: "아니오" } };
 
 /** 거주 화면(4번)을 빼기 전에 저장한 기록을 새 화면 번호로 옮깁니다. 거주 답은 지워서 한 번만 옮겨집니다. */
 export function dropHome(s: Saved): Saved {
@@ -102,7 +102,7 @@ export function load(): Saved | null {
     const old = JSON.parse(localStorage.getItem(KEY) ?? "null");
     const s = old?.input ? dropHome(old) : old;
     const ok = (d: Doc) => d?.extraction && FIELDS.every((k) => d.extraction[k]);
-    return s && typeof s.step === "number" && s.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked) ? { ...initial, ...s, past: Array.isArray(s.past) ? s.past : [], input: { ...initial.input, ...s.input, permitNeed: permitNeedOf(s.input.industry) } } : null;
+    return s && typeof s.step === "number" && s.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked) ? { ...initial, ...s, past: Array.isArray(s.past) ? s.past : [], input: { ...initial.input, ...s.input, ...(s.input.projectType === "재건축" ? { projectType: "기타" } : {}), permitNeed: permitNeedOf(s.input.industry) } } : null;
   } catch {
     return null;
   }

@@ -14,7 +14,7 @@ import stages from "../data/stages.json" with { type: "json" };
 import industries from "../data/industries.json" with { type: "json" };
 import table from "../data/dong_table.json" with { type: "json" };
 
-const base: Input = { projectType: "재개발", tenure: "임차", industry: "백반/한정식", permitNeed: "필요", startDate: "2019-03-02", registered: "예", regDate: "2019-03-02", permit: "있음", permitDate: "2019-02-20", buildingUse: "상가용", unlicensed: "아니오", old1989: "아니오", operating: "영업 중", noticeDate: "2021-06-01" };
+const base: Input = { projectType: "재개발", tenure: "임차", industry: "백반/한정식", permitNeed: "필요", startDate: "2019-03-02", takeover: "아니오", registered: "예", regDate: "2019-03-02", permit: "있음", permitDate: "2019-02-20", buildingUse: "상가용", unlicensed: "아니오", old1989: "아니오", operating: "영업 중", noticeDate: "2021-06-01" };
 const v = (i: Input, id: string) => check(i, true).find((r) => r.id === id)?.verdict;
 
 test("달력 기준 개월 더하기", () => {
@@ -27,6 +27,7 @@ test("영업보상 요건", () => {
   assert.equal(v(base, "B01"), "맞을 수 있음");
   assert.equal(v({ ...base, startDate: "2021-06-01" }, "B01"), "맞지 않을 수 있음");
   assert.equal(v({ ...base, noticeDate: "" }, "B01"), "확인 불가");
+  for (const takeover of ["예", "모름", ""] as const) assert.equal(v({ ...base, takeover }, "B01"), "확인 필요", `인수·상속 ${takeover}`);
   assert.equal(v({ ...base, regDate: "2020-01-01" }, "B02"), "확인 필요");
   assert.equal(v({ ...base, permit: "없음" }, "B03"), "확인 필요");
   assert.equal(v({ ...base, permitNeed: "모름" }, "B03"), "확인 필요");
@@ -35,8 +36,16 @@ test("영업보상 요건", () => {
   assert.deepEqual(check(base, true).map((r) => r.id), ["B01", "B02", "B03", "B04", "B05"]);
 });
 
+test("2012년 8월 2일 전에 공람한 구역은 결론 내지 않는다", () => {
+  const old = { ...base, startDate: "2008-01-01", regDate: "2008-01-01", permitDate: "2008-01-01" };
+  for (const id of ["B01", "B03", "B04"]) {
+    assert.equal(v({ ...old, noticeDate: "2012-08-01" }, id), "확인 필요", id);
+    assert.equal(v({ ...old, noticeDate: "2012-08-02" }, id), "맞을 수 있음", id);
+  }
+});
+
 test("빈 답을 답한 것처럼 쓰지 않는다", () => {
-  const none: Input = { projectType: "재개발", tenure: "임차", industry: "", permitNeed: "필요", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", noticeDate: "" };
+  const none: Input = { projectType: "재개발", tenure: "임차", industry: "", permitNeed: "필요", startDate: "", takeover: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", noticeDate: "" };
   const all = check(none, true);
   assert.equal(all.length, 5);
   for (const r of all) assert.equal(r.verdict, "확인 필요", r.id);
@@ -131,7 +140,7 @@ test("단계 바로 가기: 빠진 답이 있으면 그 화면까지만", () => 
   assert.deepEqual(open({ approved: true }, { startDate: "" }), [1, 2]);
   assert.deepEqual(open({ approved: true }, { startDate: "", unknown: ["startDate"] }), [1, 2, 3, 4, 5, 6]);
   assert.deepEqual(open({ approved: true }, { startDate: "2999-01-01" }), [1, 2]);
-  assert.deepEqual(open({}, { projectType: "재건축" }), [1, 6]);
+  assert.deepEqual(open({}, { projectType: "기타" }), [1, 6]);
 });
 
 test("거주 화면을 빼기 전의 기록은 한 번만 옮긴다", () => {
@@ -165,10 +174,17 @@ test("원문 확인이 아닌 규칙은 결론을 숨긴다", () => {
 
 test("멈추는 경우와 금지 표현", () => {
   assert.equal(stopReasons(base).length, 0);
-  for (const p of ["재건축", "재정비촉진지구", "모름"] as const) assert.equal(stopReasons({ ...base, projectType: p }).length, 1);
+  for (const p of ["기타", "재정비촉진지구", "모름"] as const) assert.equal(stopReasons({ ...base, projectType: p }).length, 1);
   assert.equal(stopReasons({ ...base, tenure: "소유" }).length, 1);
   assert.equal(stopReasons(base, "주택재건축정비사업").length, 1);
-  assert.match(stopReasons(base, "주택재건축정비사업")[0], /재개발과 기준이 다를 수 있습니다/);
+  for (const [name, want] of [["소규모재개발사업", /소규모 정비사업/], ["가로주택정비사업", /공공인지 조합인지/]] as const) {
+    const kind = fromText(`중동 ${name} 조합설립인가 고시`).extraction.projectType.value;
+    assert.equal(kind, name);
+    assert.match(stopReasons(base, kind!)[0], want);
+  }
+  const short = cleanExtraction({ projectType: { value: "재개발사업", quote: "중동 소규모재개발사업 고시" } });
+  assert.equal(short.projectType.value, "소규모재개발사업");
+  assert.match(stopReasons(base, "주택재건축정비사업")[0], /재개발 사업만 점검합니다/);
   assert.match(stopReasons(base, "재개발사업", "가상3 재정비촉진지구")[0], /재개발과 기준이 다를 수 있고, 기준이 되는 공람도/);
   assert.equal(stopReasons(base, "주택재개발정비사업").length, 0);
   assert.equal(stopReasons(base, "재개발사업", "시민공원주변 재정비촉진지구").length, 1);
@@ -177,7 +193,7 @@ test("멈추는 경우와 금지 표현", () => {
   assert.equal(holdReasons({ ...base, noticeDate: "" }).length, 1);
   for (const q of ["보상금이 얼마나 나오나요?", "주거이전비는 얼마 받나요?", "소송하면 이길까요?", "조합이 위법한가요?", "새 상가 분양 순위가 궁금해요"]) assert.equal(answerQuestion(q).state, "HOLD", q);
   assert.match(answerQuestion("세 동네 중 어디가 제일 좋아요?").text, /한 곳을 정해 드리지는/);
-  const text = JSON.stringify([check({ ...base, buildingUse: "주거용" }, true), check(base), answerQuestion("얼마"), stopReasons({ ...base, projectType: "재건축" })]);
+  const text = JSON.stringify([check({ ...base, buildingUse: "주거용" }, true), check(base), answerQuestion("얼마"), stopReasons({ ...base, projectType: "기타" })]);
   for (const bad of ["충족", "대상 확정", "가장 좋은"]) assert.equal(text.includes(bad), false, bad);
   assert.doesNotMatch(text, /\d[\d,]*\s*만?\s*원/);
 });

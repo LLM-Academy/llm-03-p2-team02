@@ -3,11 +3,13 @@ import data from "../data/rules.json" with { type: "json" };
 export type Verdict = "맞을 수 있음" | "맞지 않을 수 있음" | "확인 필요" | "확인 불가";
 
 export type Input = {
-  projectType: "재개발" | "재건축" | "재정비촉진지구" | "모름" | "";
+  projectType: "재개발" | "기타" | "재정비촉진지구" | "모름" | "";
   tenure: "임차" | "소유" | "";
   industry: string;
   permitNeed: "필요" | "불필요" | "모름";
   startDate: string;
+  /** 가게를 인수하거나 상속받았는지 */
+  takeover: "예" | "아니오" | "모름" | "";
   registered: "예" | "아니오" | "";
   regDate: string;
   permit: "있음" | "없음" | "모름" | "";
@@ -38,12 +40,12 @@ export function addMonths(iso: string, n: number): string {
 /** 점검 자체를 하지 않는 이유. docType과 zoneName은 문서에서 읽은 사업 유형과 구역 이름입니다. */
 export function stopReasons(i: Input, docType = "", zoneName = ""): string[] {
   const r: string[] = [];
-  if (i.projectType === "재건축") r.push("재건축 사업입니다. 재개발과 보상 기준이 달라 보상 점검을 하지 않습니다.");
+  if (i.projectType === "기타") r.push("이 서비스는 재개발 사업만 점검합니다.");
   if (i.projectType === "재정비촉진지구") r.push("재정비촉진지구는 기준이 되는 공람이 다를 수 있어 점검하지 않습니다.");
-  if (i.projectType === "모름") r.push("재개발인지 재건축인지 먼저 확인해야 합니다.");
+  if (i.projectType === "모름") r.push("재개발 사업이 맞는지 먼저 확인해야 합니다.");
   if (i.tenure === "소유") r.push("가게를 소유한 사장님의 보상과 상가 분양은 이 서비스에서 다루지 않습니다.");
-  const other = [docType, zoneName].find((x) => /재건축|촉진/.test(x));
-  if (i.projectType === "재개발" && other) r.push(`재개발이라고 답하셨는데 문서에는 "${other}"(으)로 적혀 있습니다. ${/촉진/.test(other) ? "재정비촉진지구는 재개발과 기준이 다를 수 있고, 기준이 되는 공람도 다를 수 있습니다." : "재건축은 재개발과 기준이 다를 수 있습니다."} 어느 쪽인지 먼저 확인해야 합니다.`);
+  const other = [docType, zoneName].find((x) => /재건축|촉진|소규모|가로\s*주택/.test(x));
+  if (i.projectType === "재개발" && other) r.push(`재개발이라고 답하셨는데 문서에는 "${other}"(으)로 적혀 있습니다. ${/촉진/.test(other) ? "재정비촉진지구는 재개발과 기준이 다를 수 있고, 기준이 되는 공람도 다를 수 있습니다." : /가로\s*주택/.test(other) ? "가로주택정비는 재개발과 다른 사업이고, 시행자가 구청·LH 같은 공공인지 조합인지에 따라 보상이 다릅니다. 시행자를 확인하세요." : /소규모/.test(other) ? "소규모 정비사업은 재개발과 근거 법과 기준이 다릅니다." : "이 서비스는 재개발 사업만 점검합니다."} 어느 쪽인지 먼저 확인해야 합니다.`);
   return r;
 }
 
@@ -62,9 +64,13 @@ const blank: Out = ["확인 필요", "아직 답하지 않았거나 모르는 �
 const late = (i: Input, why: string): Out => i.old1989 === "아니오" ? ["맞지 않을 수 있음", why] : ["확인 필요", why + " 다만 1989년 1월 24일에 이미 무허가 건물이었다면 기준이 달라질 수 있으니, 언제부터 그랬는지 구청에 확인하세요."];
 
 function evalRule(id: string, i: Input): Out | null {
+  // 이보다 앞서 공람한 구역은 기준일을 어느 날로 볼지 팀이 확정하지 못해 결론을 내지 않습니다(수정 요청 3-3).
+  if (["B01", "B03", "B04"].includes(id) && i.noticeDate && i.noticeDate < "2012-08-02")
+    return ["확인 필요", `공람 공고일(${i.noticeDate})이 2012년 8월 2일보다 앞입니다. 기준일이 다를 수 있으니 조합이나 구청에 확인하세요.`];
   switch (id) {
     case "B01":
-      if (!i.startDate) return blank;
+      if (i.takeover === "예" || i.takeover === "모름") return ["확인 필요", "가게를 인수하거나 상속받았다면 영업을 시작한 때를 어떻게 볼지 확인이 필요합니다. 인수·상속 서류를 챙겨 조합에 확인하세요."];
+      if (!i.startDate || !i.takeover) return blank;
       if (!i.noticeDate) return noNotice;
       return i.startDate < i.noticeDate
         ? ["맞을 수 있음", `영업 시작일(${i.startDate})이 공람 공고일(${i.noticeDate})보다 앞입니다.`]

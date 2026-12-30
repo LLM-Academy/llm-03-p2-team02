@@ -200,7 +200,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                 </ul>
               </section>
               <Living />
-              <p className="notice">요건을 하나씩 살펴본 것이고, 보상을 받을 수 있다는 뜻이 아닙니다. 결정은 조합과 구청이 합니다.</p>
+              <p className="notice">요건을 하나씩 살펴본 것이고, 보상을 받을 수 있다는 뜻이 아닙니다. 먼저 조합과 협의하고, 협의가 안 되면 토지수용위원회가 정합니다. 그 결정도 다툴 수 있습니다.</p>
               {asks.length > 0 && (
                 <section>
                   <h2>조합과 구청에 물어볼 말</h2>

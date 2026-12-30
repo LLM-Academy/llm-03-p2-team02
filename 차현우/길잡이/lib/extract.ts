@@ -40,6 +40,8 @@ export function cleanExtraction(raw: unknown): Extraction {
     const quote = typeof f?.quote === "string" ? f.quote.trim().slice(0, 300) : "";
     const backed = k === "noticeDate" || k === "designationDate" ? datesIn(quote).includes(value) : k !== "zoneName" || squeeze(quote).includes(squeeze(value));
     out[k] = value && quote && backed ? { value, quote, page: Number.isInteger(f?.page) ? (f!.page as number) : null } : empty;
+    // AI가 "소규모재개발사업"을 "재개발사업"으로 줄여 내면 점검이 멈추지 않으므로, 인용에 적힌 이름을 씁니다.
+    if (k === "projectType" && out[k].value && !SMALL.test(out[k].value!) && SMALL.test(quote)) out[k] = { ...out[k], value: quote.match(SMALL)![0] };
   }
   const n = out.noticeDate;
   if (n.value && (n.value === out.designationDate.value || !isNoticeQuote(n.value, n.quote!, out.stage.quote ?? ""))) out.noticeDate = empty;
@@ -60,7 +62,8 @@ export function cleanPapers(raw: unknown): Paper[] {
 }
 
 const PAPERS = ["임대차계약서", "사업자등록증명", "사업자등록증", "영업신고증", "허가증", "보상금 청구서", "신분증", "통장 사본", "인감증명서", "주민등록 초본", "주민등록초본", "납세증명서", "건축물대장", "소유물건 확인서", "부가가치세 신고"];
-const KIND = /재정비촉진(?:지구|사업)|(?:주택)?재(?:개발|건축)(?:정비)?사업|재개발|재건축/;
+const SMALL = /소규모\s*(?:주택\s*)?재(?:개발|건축)(?:\s*정비)?(?:\s*사업)?|가로\s*주택\s*정비(?:\s*사업)?/;
+const KIND = /재정비촉진(?:지구|사업)|소규모\s*(?:주택\s*)?재(?:개발|건축)(?:\s*정비)?(?:\s*사업)?|가로\s*주택\s*정비(?:\s*사업)?|(?:주택)?재(?:개발|건축)(?:정비)?사업|재개발|재건축/;
 
 /** 기기에서 읽은 글(한 줄에 한 문장)에서 규칙으로 값을 찾습니다. AI의 답과 같은 검사(cleanExtraction, cleanPapers)를 거칩니다. */
 export function fromText(text: string): { extraction: Extraction; papers: Paper[] } {
