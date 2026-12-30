@@ -1,0 +1,631 @@
+{
+  "meta": {
+    "source": "한국교육학술정보원 학교알리미",
+    "year": 2026,
+    "radius_km": 1,
+    "method": "동 중심(그 동 점포 좌표의 평균)에서 직선거리",
+    "generated_at": "2026-12-30"
+  },
+  "dongs": {
+    "26350530": {
+      "elem_count": 2,
+      "elem_students": 1681,
+      "mid_count": 2,
+      "mid_students": 1172,
+      "high_count": 2,
+      "high_students": 1213,
+      "total_count": 6,
+      "total_students": 4066
+    },
+    "26350540": {
+      "elem_count": 3,
+      "elem_students": 1637,
+      "mid_count": 2,
+      "mid_students": 1227,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 5,
+      "total_students": 2864
+    },
+    "26350552": {
+      "elem_count": 6,
+      "elem_students": 3147,
+      "mid_count": 3,
+      "mid_students": 1807,
+      "high_count": 1,
+      "high_students": 784,
+      "total_count": 10,
+      "total_students": 5738
+    },
+    "26350551": {
+      "elem_count": 8,
+      "elem_students": 4023,
+      "mid_count": 6,
+      "mid_students": 3452,
+      "high_count": 3,
+      "high_students": 2322,
+      "total_count": 17,
+      "total_students": 9797
+    },
+    "26350553": {
+      "elem_count": 4,
+      "elem_students": 2318,
+      "mid_count": 4,
+      "mid_students": 2472,
+      "high_count": 3,
+      "high_students": 1985,
+      "total_count": 11,
+      "total_students": 6775
+    },
+    "26350510": {
+      "elem_count": 2,
+      "elem_students": 1451,
+      "mid_count": 1,
+      "mid_students": 693,
+      "high_count": 3,
+      "high_students": 1612,
+      "total_count": 6,
+      "total_students": 3756
+    },
+    "26350554": {
+      "elem_count": 4,
+      "elem_students": 2231,
+      "mid_count": 3,
+      "mid_students": 1657,
+      "high_count": 2,
+      "high_students": 1556,
+      "total_count": 9,
+      "total_students": 5444
+    },
+    "26350525": {
+      "elem_count": 3,
+      "elem_students": 2679,
+      "mid_count": 0,
+      "mid_students": 0,
+      "high_count": 2,
+      "high_students": 958,
+      "total_count": 5,
+      "total_students": 3637
+    },
+    "26350560": {
+      "elem_count": 1,
+      "elem_students": 185,
+      "mid_count": 0,
+      "mid_students": 0,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 1,
+      "total_students": 185
+    },
+    "26350520": {
+      "elem_count": 1,
+      "elem_students": 743,
+      "mid_count": 2,
+      "mid_students": 2349,
+      "high_count": 2,
+      "high_students": 1314,
+      "total_count": 5,
+      "total_students": 4406
+    },
+    "26500800": {
+      "elem_count": 3,
+      "elem_students": 1555,
+      "mid_count": 1,
+      "mid_students": 595,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 4,
+      "total_students": 2150
+    },
+    "26350650": {
+      "elem_count": 2,
+      "elem_students": 1711,
+      "mid_count": 1,
+      "mid_students": 1173,
+      "high_count": 1,
+      "high_students": 565,
+      "total_count": 4,
+      "total_students": 3449
+    },
+    "26500730": {
+      "elem_count": 3,
+      "elem_students": 1338,
+      "mid_count": 1,
+      "mid_students": 1173,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 4,
+      "total_students": 2511
+    },
+    "26350660": {
+      "elem_count": 5,
+      "elem_students": 2104,
+      "mid_count": 2,
+      "mid_students": 588,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 7,
+      "total_students": 2692
+    },
+    "26350580": {
+      "elem_count": 5,
+      "elem_students": 1640,
+      "mid_count": 4,
+      "mid_students": 1240,
+      "high_count": 1,
+      "high_students": 557,
+      "total_count": 10,
+      "total_students": 3437
+    },
+    "26500770": {
+      "elem_count": 3,
+      "elem_students": 1626,
+      "mid_count": 3,
+      "mid_students": 1723,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 6,
+      "total_students": 3349
+    },
+    "26500760": {
+      "elem_count": 4,
+      "elem_students": 2059,
+      "mid_count": 4,
+      "mid_students": 2218,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 8,
+      "total_students": 4277
+    },
+    "26500780": {
+      "elem_count": 4,
+      "elem_students": 1695,
+      "mid_count": 2,
+      "mid_students": 844,
+      "high_count": 1,
+      "high_students": 596,
+      "total_count": 7,
+      "total_students": 3135
+    },
+    "26350590": {
+      "elem_count": 4,
+      "elem_students": 1360,
+      "mid_count": 3,
+      "mid_students": 967,
+      "high_count": 1,
+      "high_students": 557,
+      "total_count": 8,
+      "total_students": 2884
+    },
+    "26500750": {
+      "elem_count": 2,
+      "elem_students": 570,
+      "mid_count": 2,
+      "mid_students": 1477,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 4,
+      "total_students": 2047
+    },
+    "26500790": {
+      "elem_count": 2,
+      "elem_students": 1082,
+      "mid_count": 3,
+      "mid_students": 1723,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 5,
+      "total_students": 2805
+    },
+    "26500670": {
+      "elem_count": 2,
+      "elem_students": 1498,
+      "mid_count": 0,
+      "mid_students": 0,
+      "high_count": 1,
+      "high_students": 530,
+      "total_count": 3,
+      "total_students": 2028
+    },
+    "26500660": {
+      "elem_count": 3,
+      "elem_students": 2507,
+      "mid_count": 1,
+      "mid_students": 865,
+      "high_count": 1,
+      "high_students": 530,
+      "total_count": 5,
+      "total_students": 3902
+    },
+    "26500740": {
+      "elem_count": 3,
+      "elem_students": 1190,
+      "mid_count": 2,
+      "mid_students": 604,
+      "high_count": 3,
+      "high_students": 1664,
+      "total_count": 8,
+      "total_students": 3458
+    },
+    "26350570": {
+      "elem_count": 9,
+      "elem_students": 2907,
+      "mid_count": 4,
+      "mid_students": 2070,
+      "high_count": 2,
+      "high_students": 1093,
+      "total_count": 15,
+      "total_students": 6070
+    },
+    "26260750": {
+      "elem_count": 7,
+      "elem_students": 2484,
+      "mid_count": 4,
+      "mid_students": 1747,
+      "high_count": 2,
+      "high_students": 1113,
+      "total_count": 13,
+      "total_students": 5344
+    },
+    "26350595": {
+      "elem_count": 9,
+      "elem_students": 2769,
+      "mid_count": 5,
+      "mid_students": 2245,
+      "high_count": 4,
+      "high_students": 2259,
+      "total_count": 18,
+      "total_students": 7273
+    },
+    "26350610": {
+      "elem_count": 2,
+      "elem_students": 165,
+      "mid_count": 1,
+      "mid_students": 167,
+      "high_count": 1,
+      "high_students": 482,
+      "total_count": 4,
+      "total_students": 814
+    },
+    "26350620": {
+      "elem_count": 3,
+      "elem_students": 438,
+      "mid_count": 1,
+      "mid_students": 217,
+      "high_count": 1,
+      "high_students": 482,
+      "total_count": 5,
+      "total_students": 1137
+    },
+    "26260761": {
+      "elem_count": 8,
+      "elem_students": 1988,
+      "mid_count": 5,
+      "mid_students": 1306,
+      "high_count": 4,
+      "high_students": 2335,
+      "total_count": 17,
+      "total_students": 5629
+    },
+    "26260740": {
+      "elem_count": 4,
+      "elem_students": 1684,
+      "mid_count": 3,
+      "mid_students": 629,
+      "high_count": 2,
+      "high_students": 1309,
+      "total_count": 9,
+      "total_students": 3622
+    },
+    "26260762": {
+      "elem_count": 6,
+      "elem_students": 1130,
+      "mid_count": 4,
+      "mid_students": 825,
+      "high_count": 5,
+      "high_students": 3017,
+      "total_count": 15,
+      "total_students": 4972
+    },
+    "26410555": {
+      "elem_count": 1,
+      "elem_students": 242,
+      "mid_count": 1,
+      "mid_students": 159,
+      "high_count": 1,
+      "high_students": 379,
+      "total_count": 3,
+      "total_students": 780
+    },
+    "26710250": {
+      "elem_count": 1,
+      "elem_students": 454,
+      "mid_count": 1,
+      "mid_students": 443,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 2,
+      "total_students": 897
+    },
+    "26410520": {
+      "elem_count": 7,
+      "elem_students": 1273,
+      "mid_count": 1,
+      "mid_students": 159,
+      "high_count": 5,
+      "high_students": 2506,
+      "total_count": 13,
+      "total_students": 3938
+    },
+    "26410530": {
+      "elem_count": 6,
+      "elem_students": 933,
+      "mid_count": 1,
+      "mid_students": 159,
+      "high_count": 5,
+      "high_students": 2506,
+      "total_count": 12,
+      "total_students": 3598
+    },
+    "26260510": {
+      "elem_count": 6,
+      "elem_students": 2919,
+      "mid_count": 3,
+      "mid_students": 1372,
+      "high_count": 1,
+      "high_students": 676,
+      "total_count": 10,
+      "total_students": 4967
+    },
+    "26260520": {
+      "elem_count": 5,
+      "elem_students": 2185,
+      "mid_count": 4,
+      "mid_students": 1694,
+      "high_count": 3,
+      "high_students": 2048,
+      "total_count": 12,
+      "total_students": 5927
+    },
+    "26410510": {
+      "elem_count": 5,
+      "elem_students": 1216,
+      "mid_count": 4,
+      "mid_students": 1609,
+      "high_count": 5,
+      "high_students": 2617,
+      "total_count": 14,
+      "total_students": 5442
+    },
+    "26260545": {
+      "elem_count": 6,
+      "elem_students": 2783,
+      "mid_count": 3,
+      "mid_students": 2069,
+      "high_count": 1,
+      "high_students": 739,
+      "total_count": 10,
+      "total_students": 5591
+    },
+    "26410591": {
+      "elem_count": 5,
+      "elem_students": 2457,
+      "mid_count": 3,
+      "mid_students": 1450,
+      "high_count": 3,
+      "high_students": 1680,
+      "total_count": 11,
+      "total_students": 5587
+    },
+    "26410570": {
+      "elem_count": 5,
+      "elem_students": 2508,
+      "mid_count": 4,
+      "mid_students": 2090,
+      "high_count": 4,
+      "high_students": 2093,
+      "total_count": 13,
+      "total_students": 6691
+    },
+    "26260600": {
+      "elem_count": 8,
+      "elem_students": 5711,
+      "mid_count": 3,
+      "mid_students": 2012,
+      "high_count": 1,
+      "high_students": 693,
+      "total_count": 12,
+      "total_students": 8416
+    },
+    "26260550": {
+      "elem_count": 1,
+      "elem_students": 1069,
+      "mid_count": 3,
+      "mid_students": 1623,
+      "high_count": 2,
+      "high_students": 1066,
+      "total_count": 6,
+      "total_students": 3758
+    },
+    "26260560": {
+      "elem_count": 5,
+      "elem_students": 3971,
+      "mid_count": 3,
+      "mid_students": 2069,
+      "high_count": 3,
+      "high_students": 1805,
+      "total_count": 11,
+      "total_students": 7845
+    },
+    "26410580": {
+      "elem_count": 4,
+      "elem_students": 2081,
+      "mid_count": 3,
+      "mid_students": 1907,
+      "high_count": 3,
+      "high_students": 1773,
+      "total_count": 10,
+      "total_students": 5761
+    },
+    "26260570": {
+      "elem_count": 7,
+      "elem_students": 5082,
+      "mid_count": 3,
+      "mid_students": 2151,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 10,
+      "total_students": 7233
+    },
+    "26260580": {
+      "elem_count": 7,
+      "elem_students": 6600,
+      "mid_count": 3,
+      "mid_students": 2331,
+      "high_count": 1,
+      "high_students": 732,
+      "total_count": 11,
+      "total_students": 9663
+    },
+    "26410610": {
+      "elem_count": 3,
+      "elem_students": 2398,
+      "mid_count": 2,
+      "mid_students": 1176,
+      "high_count": 2,
+      "high_students": 1192,
+      "total_count": 7,
+      "total_students": 4766
+    },
+    "26260590": {
+      "elem_count": 6,
+      "elem_students": 5595,
+      "mid_count": 3,
+      "mid_students": 2283,
+      "high_count": 3,
+      "high_students": 1949,
+      "total_count": 12,
+      "total_students": 9827
+    },
+    "26410590": {
+      "elem_count": 4,
+      "elem_students": 2004,
+      "mid_count": 3,
+      "mid_students": 1392,
+      "high_count": 4,
+      "high_students": 2401,
+      "total_count": 11,
+      "total_students": 5797
+    },
+    "26410600": {
+      "elem_count": 3,
+      "elem_students": 1387,
+      "mid_count": 1,
+      "mid_students": 611,
+      "high_count": 2,
+      "high_students": 1291,
+      "total_count": 6,
+      "total_students": 3289
+    },
+    "26410680": {
+      "elem_count": 6,
+      "elem_students": 3247,
+      "mid_count": 3,
+      "mid_students": 1286,
+      "high_count": 4,
+      "high_students": 2304,
+      "total_count": 13,
+      "total_students": 6837
+    },
+    "26710330": {
+      "elem_count": 1,
+      "elem_students": 81,
+      "mid_count": 0,
+      "mid_students": 0,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 1,
+      "total_students": 81
+    },
+    "26410690": {
+      "elem_count": 3,
+      "elem_students": 1432,
+      "mid_count": 2,
+      "mid_students": 951,
+      "high_count": 1,
+      "high_students": 246,
+      "total_count": 6,
+      "total_students": 2629
+    },
+    "26710259": {
+      "elem_count": 0,
+      "elem_students": 0,
+      "mid_count": 0,
+      "mid_students": 0,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 0,
+      "total_students": 0
+    },
+    "26410670": {
+      "elem_count": 4,
+      "elem_students": 1143,
+      "mid_count": 2,
+      "mid_students": 706,
+      "high_count": 2,
+      "high_students": 668,
+      "total_count": 8,
+      "total_students": 2517
+    },
+    "26410700": {
+      "elem_count": 1,
+      "elem_students": 48,
+      "mid_count": 0,
+      "mid_students": 0,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 1,
+      "total_students": 48
+    },
+    "26410665": {
+      "elem_count": 2,
+      "elem_students": 686,
+      "mid_count": 1,
+      "mid_students": 260,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 3,
+      "total_students": 946
+    },
+    "26410635": {
+      "elem_count": 1,
+      "elem_students": 40,
+      "mid_count": 0,
+      "mid_students": 0,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 1,
+      "total_students": 40
+    },
+    "26710256": {
+      "elem_count": 4,
+      "elem_students": 3465,
+      "mid_count": 3,
+      "mid_students": 2947,
+      "high_count": 1,
+      "high_students": 1395,
+      "total_count": 8,
+      "total_students": 7807
+    },
+    "26710253": {
+      "elem_count": 0,
+      "elem_students": 0,
+      "mid_count": 0,
+      "mid_students": 0,
+      "high_count": 0,
+      "high_students": 0,
+      "total_count": 0,
+      "total_students": 0
+    }
+  }
+}
