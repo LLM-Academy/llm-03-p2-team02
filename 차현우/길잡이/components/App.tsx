@@ -159,7 +159,7 @@ export default function App() {
             <h1 ref={head} tabIndex={-1}>우리 가게가 구역 안인가요?</h1>
             <form className="field" onSubmit={(e) => { e.preventDefault(); locate(addr.trim()); }}>
               <h2 className="label">가게 주소</h2>
-              <p className="hint" id="ad-h">건너뛰어도 됩니다. 검색하는 말은 카카오 주소 서비스로 전송됩니다. 이 서비스는 주소를 저장하지 않습니다.</p>
+              <p className="hint" id="ad-h">건너뛰어도 됩니다. 검색하는 말은 카카오 주소 서비스로 전송됩니다. 챙김터는 주소를 저장하지 않습니다.</p>
               <button type="button" className="primary" aria-expanded={finding === "검색"} onClick={() => setFinding(finding === "검색" ? "" : "검색")}>{finding === "검색" ? "주소 검색 닫기" : addr ? "주소 다시 검색하기" : "주소 검색하기"}</button>
               {finding === "검색" && <AddressSearch onFail={() => setFinding("실패")} onPick={(road, lot) => { setFinding(""); setAddr(road || lot); locate(road, lot); }} />}
               {finding === "실패" && <p className="error" role="alert">주소 검색을 열지 못했습니다. 아래에 직접 적어 주세요.</p>}

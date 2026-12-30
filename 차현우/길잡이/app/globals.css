@@ -121,7 +121,7 @@ dd { margin: 0; }
 .facts div { min-width: 0; }
 .facts dt { color: var(--muted); font-size: 1rem; line-height: 1.35; }
 .facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-/* 둥근 모서리나 overflow: hidden을 주면 크롬에서 안쪽 주소가 눌리지 않습니다. */
+/* 둥근 모서리와 overflow: hidden을 주었을 때 자동 시험에서 안쪽 주소가 눌리지 않아 뺐습니다. */
 .postcode { border: 1.5px solid var(--muted); margin: .75rem 0; height: 29rem; }
 .postcode:empty { display: none; }
 .picked { margin: 1rem 0 0; }

@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-type Picked = { roadAddress: string; jibunAddress: string };
+type Picked = { roadAddress: string; jibunAddress: string; autoJibunAddress: string };
 type Postcode = new (o: { oncomplete: (d: Picked) => void; onresize: (s: { height: number }) => void; width: string; height: string }) => { embed: (el: HTMLElement) => void };
 const SRC = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
 
-// 스크립트를 두 번 불러오면 고른 주소가 돌아오지 않으므로 한 번만 부릅니다. 실패하면 다음에 다시 부릅니다.
+// 스크립트는 한 번만 부릅니다. 실패하면 다음에 다시 부릅니다.
 let script: Promise<Postcode> | null = null;
 const loadPostcode = () => (script ??= new Promise<Postcode>((ok, no) => {
   const tag = document.createElement("script");
@@ -28,7 +28,7 @@ export default function AddressSearch({ onPick, onFail }: { onPick: (road: strin
     loadPostcode().then((Postcode) => {
       if (off || !box.current) return;
       new Postcode({
-        oncomplete: (d) => done.current.onPick(d.roadAddress, d.jibunAddress),
+        oncomplete: (d) => done.current.onPick(d.roadAddress, d.jibunAddress || d.autoJibunAddress),
         onresize: (s) => { if (box.current) box.current.style.height = s.height + "px"; },
         width: "100%", height: "100%",
       }).embed(box.current);
@@ -39,7 +39,6 @@ export default function AddressSearch({ onPick, onFail }: { onPick: (road: strin
 
   return (
     <>
-      {/* 안내 문구를 창 위에 두면, 문구가 사라질 때 창이 움직여 누른 자리가 어긋납니다. */}
       <div ref={box} className="postcode" />
       {!ready && <p className="notice">주소 검색을 여는 중입니다.</p>}
     </>
