@@ -4,7 +4,7 @@ import industries from "@/data/industries.json";
 import sample from "@/data/sample_doc.json";
 import { stopReasons, type Input } from "@/lib/rules";
 import { FIELDS, fromText, type Extraction, type FieldKey } from "@/lib/extract";
-import { canOpen, DATES, required, badDate, clear, HOME_ZONE, initial, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
+import { canOpen, DATES, gather, required, badDate, clear, HOME_ZONE, initial, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
 import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
@@ -15,6 +15,7 @@ import Mixups from "./Mixups";
 import Results from "./Results";
 import Terms from "./Terms";
 
+const SAMPLE = "가상 고시문을 넣고 있습니다.";
 const STEPS = ["사업", "가게", "건물", "문서", "확인", "결과"];
 
 /** 휴대폰 사진은 4MB를 자주 넘으므로 긴 쪽 2400px로 줄여 보냅니다. */
@@ -59,6 +60,8 @@ export default function App() {
   const head = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
   const uploading = useRef(false);
+  const [merging, setMerging] = useState<Saved | null>(null);
+  const timer = useRef(0);
 
   // 저장된 기록은 브라우저에만 있어서 첫 화면을 그린 뒤에 읽습니다.
   useEffect(() => {
@@ -70,6 +73,10 @@ export default function App() {
       const step = e.state?.step;
       if (typeof step !== "number") return;
       if (uploading.current) return window.history.pushState({ step: 4 }, "");
+      // 가상 문서를 넣거나 결과를 모으는 도중에 뒤로 가면 멈춥니다.
+      window.clearTimeout(timer.current);
+      setMerging(null);
+      setBusy(false);
       moved.current = true;
       setErrors({});
       setDocError("");
@@ -167,11 +174,31 @@ export default function App() {
     go(5, withDocs(docs));
   }
 
+  // 움직임 줄이기를 켠 기기에서는 기다리지 않고 바로 넘어갑니다.
+  const later = (ms: number, then: () => void) => { timer.current = window.setTimeout(then, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ms); };
+
+  function addSample() {
+    setDocError("");
+    setReading(SAMPLE);
+    setBusy(true);
+    later(1800, () => { setBusy(false); addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers }); });
+  }
+
+  /** 확인이 끝난 값을 먼저 저장하고, 답한 것을 한 장으로 모으는 모습을 보여 준 뒤 결과를 엽니다. */
+  function finish(p: Partial<Saved>) {
+    const all = { ...s!, ...p, approved: true };
+    setS(all);
+    setMerging(all);
+    setBusy(true);
+    window.scrollTo(0, 0);
+    later(2600, () => { setMerging(null); setBusy(false); go(6, all); });
+  }
+
   return (
     <>
       <header className="top">
         <div className="top-in">
-          <p className="brand"><Tulip />분홍튤립</p>
+          <button className="brand" title="새로 고침" onClick={() => window.location.reload()}><Tulip />분홍튤립</button>
           {s.step > 0 && <button className="wipe" disabled={busy} onClick={() => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); setAddr(""); setWhere(null); setFinding(""); go(0, initial); }}>기록 지우기</button>}
         </div>
         {s.step > 0 && <ol className="steps" aria-label="진행 단계">
@@ -291,18 +318,24 @@ export default function App() {
                 <label className="file"><input type="file" accept={consent ? "application/pdf,image/*" : "image/*"} onChange={pick} /><span>{consent ? "사진이나 PDF 고르기" : "사진 고르기"}</span></label>
               </div>
             )}
-            <div aria-live="polite">{busy && <div className="scan"><div aria-hidden="true"><s /><s /><s /></div><p>{reading} 화면을 닫지 마세요.</p></div>}{docError && <p className="error">{docError}</p>}</div>
+            <div aria-live="polite">{busy && reading === SAMPLE ? <div className="insert"><p className="paper">{sample.pages[0]}</p><p>{SAMPLE}</p></div> : busy && <div className="scan"><div aria-hidden="true"><s /><s /><s /></div><p>{reading} 화면을 닫지 마세요.</p></div>}{docError && <p className="error">{docError}</p>}</div>
             <div className="or">
               <button className="plain" disabled={busy} onClick={() => go(5, s.docs.some((d) => d.source === "예시") ? withDocs([]) : { approved: false })}>문서를 보며 직접 적기</button>
-              {!s.docs.some((d) => d.source !== "예시") && <button className="plain" disabled={busy} onClick={() => addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers })}>가상 문서로 연습해 보기</button>}
+              {!s.docs.some((d) => d.source !== "예시") && <button className="plain" disabled={busy} onClick={addSample}>가상 문서로 연습해 보기</button>}
             </div>
           </>
         )}
 
-        {s.step === 5 && <Confirm key={s.docs.length} zoneHint={where?.side === "out" || where?.side === "unknown" ? "" : HOME_ZONE} s={s} head={head} preview={preview} put={put} onRemove={(d) => put(withDocs(s.docs.filter((x) => x !== d)))} onMore={() => go(4)} onDone={(p) => go(6, { ...p, approved: true })} />}
+        {merging && (
+          <div className="merge" role="status">
+            <h1>답한 내용을 <i>모으고 있습니다</i></h1>
+            <ol>{gather(merging).map(([k, v], n, all) => <li key={k} style={{ "--k": (all.length - 1) / 2 - n, "--n": n } as React.CSSProperties}><strong>{k}</strong><span>{v}</span></li>)}</ol>
+          </div>
+        )}
+        {s.step === 5 && !merging && <Confirm key={s.docs.length} zoneHint={where?.side === "out" || where?.side === "unknown" ? "" : HOME_ZONE} s={s} head={head} preview={preview} put={put} onRemove={(d) => put(withDocs(s.docs.filter((x) => x !== d)))} onMore={() => go(4)} onDone={finish} />}
         {s.step === 6 && <Results s={s} head={head} put={put} back={(n) => go(n)} />}
 
-        {s.step >= 1 && s.step <= 5 && (
+        {s.step >= 1 && s.step <= 5 && !merging && (
           <nav className="nav">
             <button className="plain" disabled={busy} onClick={() => go(s.step - 1)}>이전</button>
             {(s.step <= 3 || (s.step === 4 && canOpen(s, 5))) && <button className="primary" disabled={busy} onClick={next}>다음</button>}
@@ -365,7 +398,7 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
       <h1 ref={head} tabIndex={-1}>{s.docs.length ? <>문서와 맞는지 <i>확인해 주세요</i></> : <>문서를 보며 <i>적어 주세요</i></>}</h1>
       {isSample && (
         <div className="banner"><strong>시연용 가상 날짜와 문서입니다.</strong> 실제 구역이 아니고, AI가 읽은 것이 아니라 미리 적어 둔 값입니다.
-          <details><summary>문서 보기</summary>{sample.pages.map((p, k) => <div key={k}><p className="paper">{p}<small>{k + 1}쪽</small></p><Terms text={p} /></div>)}</details>
+          <details open><summary>넣은 가상 고시문 보기</summary>{sample.pages.map((p, k) => <div key={k}><p className="paper">{p}<small>{k + 1}쪽</small></p><Terms text={p} /></div>)}</details>
         </div>
       )}
       {s.docs.length > 0 && !isSample && <p className="lead">{onDevice ? "사진에서" : "AI가"} 찾은 값입니다. 밑줄 친 문장이 읽은 원문입니다. 틀리면 고쳐 주세요.</p>}
@@ -395,10 +428,12 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
       <section className="field">
         <h2><label htmlFor="st">사업 단계</label></h2>
         {source("stage")}
-        <select id="st" value={stage} onChange={(e) => { setStage(e.target.value); put({ approved: false, stage: e.target.value }); }}>
+        <p className="hint" id="st-h">{found("stage").length ? "우리 구역의 지금 단계입니다. 문서에서 찾은 단계를 골라 두었습니다. 틀리면 눌러서 바꿔 주세요." : "우리 구역이 지금 어느 단계인지 눌러서 골라 주세요."}</p>
+        <select id="st" aria-describedby="st-h" value={stage} onChange={(e) => { setStage(e.target.value); put({ approved: false, stage: e.target.value }); }}>
           <option value="">모름</option>
           {STAGES.map((x) => <option key={x}>{x}</option>)}
         </select>
+        {changed("stage", stage) && stageOf(first("stage")) && <p className="notice" role="status">문서에는 <strong>{stageOf(first("stage"))}</strong>(으)로 적혀 있는데 다른 단계를 골랐습니다. <button className="link" onClick={() => { const v = stageOf(first("stage")); setStage(v); put({ approved: false, stage: v }); }}>문서대로 되돌리기</button></p>}
       </section>
 
       <Mixups where="6. 문서 확인" input={s.input} />

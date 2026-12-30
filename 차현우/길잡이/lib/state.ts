@@ -67,6 +67,20 @@ export const initial: Saved = {
   zoneName: "", stage: "", docType: "", docs: [], edits: [], approved: false, checked: [], past: [],
 };
 
+/** 단계마다 답한 것을 한 장으로 모읍니다. 답하지 않은 것은 넣지 않습니다. */
+export function gather(s: Saved): [string, string][] {
+  const i = s.input;
+  const join = (...x: (string | false | undefined)[]) => x.filter(Boolean).join(", ");
+  const rows: [string, string][] = [
+    ["사업", join(i.projectType === "모름" ? "사업 종류 모름" : i.projectType, s.zoneName, s.stage)],
+    ["가게", join(i.industry, i.startDate && `${i.startDate} 영업 시작`, i.regDate && `${i.regDate} 사업자등록`, i.operating)],
+    ["건물", join(i.permit && `신고증·허가증 ${i.permit}`, i.buildingUse && (i.buildingUse === "모름" ? "건물 용도 모름" : `건물 용도 ${i.buildingUse}`), i.unlicensed === "예" && "무허가이거나 허가 없이 용도 변경")],
+    ["문서", s.docs.map((d) => d.name).join(", ") || (s.approved ? "직접 적음" : "")],
+    ["공람 공고일", i.noticeDate ? i.noticeDate + (s.docs.some((d) => d.source === "예시") ? " (시연용 가상 날짜)" : "") : s.approved ? "모름" : ""],
+  ];
+  return rows.filter(([, v]) => v);
+}
+
 const KEY = "giljabi:v1";
 
 /** 거주 화면(4번)을 빼기 전에 저장한 기록을 새 화면 번호로 옮깁니다. 거주 답은 지워서 한 번만 옮겨집니다. */

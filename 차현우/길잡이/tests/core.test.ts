@@ -6,7 +6,7 @@ import { canUseVisitors, recommend, type Dong, type Priority, type Table } from 
 import { cleanExtraction, cleanPapers, fromText } from "../lib/extract.ts";
 import { termsIn } from "../lib/terms.ts";
 import { mixupsFor } from "../lib/mixups.ts";
-import { canOpen, dropHome, initial, badDate, keepPast, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
+import { canOpen, dropHome, initial, badDate, keepPast, isHomeZone, stageOf, STAGES, gather } from "../lib/state.ts";
 import { landUrl } from "../lib/land.ts";
 import { findZone } from "../lib/zone.ts";
 import rulesJson from "../data/rules.json" with { type: "json" };
@@ -299,4 +299,13 @@ test("기기에서 읽은 글: 가상 문서의 글에서 규칙으로 찾는다
   assert.deepEqual(body.papers.map((x) => x.name), ["임대차계약서", "신분증"]);
   assert.deepEqual(fromText("임대차계약서를 미리 챙겨 두세요").papers, []);
   assert.deepEqual(fromText("").papers, []);
+});
+
+test("가상 고시문의 인용은 모두 문서에 그대로 있고, 답은 한 장으로 모인다", () => {
+  const doc = JSON.parse(readFileSync(new URL("../data/sample_doc.json", import.meta.url), "utf8"));
+  for (const f of [...Object.values(doc.extraction), ...doc.papers] as { page: number; quote: string }[]) assert.ok(doc.pages[f.page - 1].includes(f.quote), f.quote);
+  assert.deepEqual(gather(initial), []);
+  const s = { ...initial, approved: true, zoneName: "가상1구역", stage: "이주", docs: [{ name: "가", source: "예시" as const, model: null, extraction: doc.extraction }], input: { ...initial.input, projectType: "재개발" as const, industry: "카페", noticeDate: "2021-06-01" } };
+  assert.deepEqual(gather(s), [["사업", "재개발, 가상1구역, 이주"], ["가게", "카페"], ["문서", "가"], ["공람 공고일", "2021-06-01 (시연용 가상 날짜)"]]);
+  assert.deepEqual(gather({ ...s, docs: [], input: { ...s.input, noticeDate: "" } }).slice(2), [["문서", "직접 적음"], ["공람 공고일", "모름"]]);
 });

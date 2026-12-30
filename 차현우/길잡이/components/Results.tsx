@@ -8,7 +8,7 @@ import pkg from "@/package.json";
 import { answerQuestion, check, holdReasons, RULES_VERSION, stopReasons, type State, type Verdict } from "@/lib/rules";
 import { canUseVisitors, recommend, type Priority, type Table } from "@/lib/recommend";
 import { landUrl } from "@/lib/land";
-import { isHomeZone, keepPast, STAGES, today, type Saved } from "@/lib/state";
+import { gather, isHomeZone, keepPast, STAGES, today, type Saved } from "@/lib/state";
 import { ZONE_STAGE } from "@/lib/zone";
 import industries from "@/data/industries.json";
 import notice from "@/data/notice_p8.json";
@@ -100,9 +100,6 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const spot = cols.slice(1).find((d) => d.dong_code === pick) ?? cols[1];
   const budget = [deposit && `보증금 ${Number(deposit).toLocaleString()}만 원 이하`, rent && `월세 ${Number(rent).toLocaleString()}만 원 이하`].filter(Boolean).join(", ");
 
-  const from = s.docs.map((d) => ({ name: d.name, f: d.extraction.noticeDate })).find((x) => x.f.value === i.noticeDate);
-  const noticePage = isSample ? " (시연용 가상 날짜)" : from?.f.page ? ` (${from.name}, ${from.f.page}쪽)` : "";
-  const known = [["사업", i.projectType], ["구역", s.zoneName], ["사업 단계", s.stage], ["공람 공고일", i.noticeDate && i.noticeDate + noticePage], ["업종", i.industry], ["영업 시작일", i.startDate], ["사업자등록일", i.regDate]].filter(([, v]) => v);
   const unknown = [!i.noticeDate && !stop.length && "공람 공고일", !stage && !stop.length && "사업 단계", i.projectType === "모름" && "사업 종류"].filter(Boolean) as string[];
   const items = [...papers.map((name) => "문서:" + name), ...checklist.groups.flatMap((g) => g.items.map((it) => g.when + "|" + it))];
   const packed = items.filter((id) => s.checked.includes(id)).length;
@@ -164,6 +161,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
       </div>
 
       <div className="on-print" hidden={tab !== "점검"}>
+          <section className="sheet" aria-labelledby="all-h"><h2 id="all-h">한 장으로 모은 내 답</h2><dl>{gather(s).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
           {moving && now}
           {hold.length > 0 && (
             <section className="hold" aria-labelledby="hold-h">
@@ -175,7 +173,6 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
               {stop.length > 0 && <button className="plain" onClick={() => { setTab("동네"); window.scrollTo(0, 0); head.current?.focus(); }}>옮길 동네는 비교해 볼 수 있습니다</button>}
             </section>
           )}
-          {known.length > 0 && <section><h2>확인된 값</h2><dl>{known.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>}
 
           {!stop.length && (
             <>
