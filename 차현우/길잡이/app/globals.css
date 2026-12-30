@@ -120,6 +120,11 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
 mark { color: inherit; background: linear-gradient(var(--gold), var(--gold)) 0 94% / 100% 3px no-repeat; animation: underline 1s .4s ease-out backwards; }
 .source small, .paper small { display: block; margin-top: .5rem; color: var(--muted); font: 400 1rem/1.5 var(--sans), sans-serif; }
 .paper { white-space: pre-line; padding: 1.25rem; }
+.paper.form { white-space: normal; font-size: 1rem; line-height: 1.55; }
+.form span { display: block; }
+.form .gap { height: .8em; }
+.form .mid, .form small { text-align: center; }
+.form .title { font-size: 1.15rem; font-weight: 700; }
 .orig img { max-width: 100%; }
 details { border-bottom: 1px solid var(--line); }
 summary { cursor: pointer; padding: .75rem 0; font-weight: 600; color: var(--green); }

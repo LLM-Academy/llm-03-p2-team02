@@ -318,7 +318,7 @@ export default function App() {
                 <label className="file"><input type="file" accept={consent ? "application/pdf,image/*" : "image/*"} onChange={pick} /><span>{consent ? "사진이나 PDF 고르기" : "사진 고르기"}</span></label>
               </div>
             )}
-            <div aria-live="polite">{busy && reading === SAMPLE ? <div className="insert"><p className="paper">{sample.pages[0]}</p><p>{SAMPLE}</p></div> : busy && <div className="scan"><div aria-hidden="true"><s /><s /><s /></div><p>{reading} 화면을 닫지 마세요.</p></div>}{docError && <p className="error">{docError}</p>}</div>
+            <div aria-live="polite">{busy && reading === SAMPLE ? <div className="insert"><Paper text={sample.pages[0]} /><p>{SAMPLE}</p></div> : busy && <div className="scan"><div aria-hidden="true"><s /><s /><s /></div><p>{reading} 화면을 닫지 마세요.</p></div>}{docError && <p className="error">{docError}</p>}</div>
             <div className="or">
               <button className="plain" disabled={busy} onClick={() => go(5, s.docs.some((d) => d.source === "예시") ? withDocs([]) : { approved: false })}>문서를 보며 직접 적기</button>
               {!s.docs.some((d) => d.source !== "예시") && <button className="plain" disabled={busy} onClick={addSample}>가상 문서로 연습해 보기</button>}
@@ -347,6 +347,16 @@ export default function App() {
   );
 }
 
+
+/** 가상 문서를 고시문처럼 보여 줍니다. 번호나 쌍점이 없는 짧은 줄(제목, 고시 번호, 날짜, 보낸 사람)은 가운데로 모읍니다. */
+function Paper({ text, page }: { text: string; page?: number }) {
+  return (
+    <p className="paper form">
+      {text.split("\n").map((line, k) => <span key={k} className={!line ? "gap" : /(고시|안내)$/.test(line) ? "mid title" : /^(?!\d+\. |[가-하]\. )[^:]{1,39}$/.test(line) ? "mid" : undefined}>{line}</span>)}
+      {page && <small>{page}쪽</small>}
+    </p>
+  );
+}
 
 function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: { s: Saved; zoneHint: string; head: React.RefObject<HTMLHeadingElement | null>; preview: { url: string; image: boolean } | null; put: (p: Partial<Saved>) => void; onRemove: (d: Doc) => void; onMore: () => void; onDone: (p: Partial<Saved>) => void }) {
   const found = (k: FieldKey) => {
@@ -398,7 +408,7 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
       <h1 ref={head} tabIndex={-1}>{s.docs.length ? <>문서와 맞는지 <i>확인해 주세요</i></> : <>문서를 보며 <i>적어 주세요</i></>}</h1>
       {isSample && (
         <div className="banner"><strong>시연용 가상 날짜와 문서입니다.</strong> 실제 구역이 아니고, AI가 읽은 것이 아니라 미리 적어 둔 값입니다.
-          <details open><summary>넣은 가상 고시문 보기</summary>{sample.pages.map((p, k) => <div key={k}><p className="paper">{p}<small>{k + 1}쪽</small></p><Terms text={p} /></div>)}</details>
+          <details open><summary>넣은 가상 고시문 보기</summary>{sample.pages.map((p, k) => <div key={k}><Paper text={p} page={k + 1} /><Terms text={p} /></div>)}</details>
         </div>
       )}
       {s.docs.length > 0 && !isSample && <p className="lead">{onDevice ? "사진에서" : "AI가"} 찾은 값입니다. 밑줄 친 문장이 읽은 원문입니다. 틀리면 고쳐 주세요.</p>}
