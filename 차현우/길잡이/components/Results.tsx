@@ -104,6 +104,9 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const noticePage = isSample ? " (시연용 가상 날짜)" : from?.f.page ? ` (${from.name}, ${from.f.page}쪽)` : "";
   const known = [["사업", i.projectType], ["구역", s.zoneName], ["사업 단계", s.stage], ["공람 공고일", i.noticeDate && i.noticeDate + noticePage], ["업종", i.industry], ["영업 시작일", i.startDate], ["사업자등록일", i.regDate]].filter(([, v]) => v);
   const unknown = [!i.noticeDate && !stop.length && "공람 공고일", !stage && !stop.length && "사업 단계", i.projectType === "모름" && "사업 종류", i.livesIn === "예" && !homeUse(i) && "살고 있는 곳이 주거로 인정되는지"].filter(Boolean) as string[];
+  const groups = checklist.groups.filter((g) => !g.livesOnly || i.livesIn === "예");
+  const items = [...papers.map((name) => "문서:" + name), ...groups.flatMap((g) => g.items.map((it) => g.when + "|" + it))];
+  const packed = items.filter((id) => s.checked.includes(id)).length;
   const asks = results.filter((r) => r.verdict !== "맞을 수 있음").map((r) => r.ask);
 
   async function copy(text: string) {
@@ -154,7 +157,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
 
   return (
     <div ref={body}>
-      <h1 ref={head} tabIndex={-1}>{stop.length ? "보상 점검은 여기서 멈춥니다" : "확인할 것을 정리했습니다"}</h1>
+      <h1 ref={head} tabIndex={-1}>{stop.length ? <>보상 점검은 <i>여기서 멈춥니다</i></> : <>확인할 것을 <i>정리했습니다</i></>}</h1>
       {isSample && <p className="banner"><strong>시연용 가상 날짜로 연습한 결과입니다.</strong> 실제 구역의 날짜가 아니고, 중동5구역의 점검 결과도 아닙니다.</p>}
 
       <div className="tabs no-print" role="group" aria-label="볼 내용">
@@ -251,7 +254,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
       </div>
 
       {!stop.length && (
-        <div className="on-print" hidden={tab !== "서류"}>
+        <div className="on-print pack" hidden={tab !== "서류"}>
           {papers.length > 0 && (
             <section>
               <h2>올린 문서에 적힌 서류{isSample && " (가상 문서)"}</h2>
@@ -260,7 +263,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
             </section>
           )}
           <p className="banner"><strong>{papers.length ? "아래는 일반 목록의 초안입니다." : "초안입니다."}</strong> {checklist.note}</p>
-          {checklist.groups.filter((g) => !g.livesOnly || i.livesIn === "예").map((g) => (
+          {groups.map((g) => (
             <section key={g.when}>
               <h2>{g.when}</h2>
               <p className="hint">쓰이는 곳: {g.use}</p>
@@ -279,6 +282,10 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
             <p className="small" aria-live="polite">{copied}</p>
           </section>
           <p className="small">이 서비스는 서류를 대신 쓰거나 내지 않습니다.</p>
+          <div className="folder no-print">
+            {Array.from({ length: Math.min(packed, 6) }, (_, k) => <s key={k} aria-hidden="true" style={{ left: `${8 + k * 13}%`, rotate: `${((k * 7) % 11) - 5}deg` }} />)}
+            <p role="status">나의 준비 파일 <strong>{packed}</strong> / {items.length}{packed === items.length && <em>모두 챙겼습니다</em>}</p>
+          </div>
         </div>
       )}
 

@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Gothic_A1 } from "next/font/google";
+import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 
-const font = Gothic_A1({ weight: ["400", "600", "800"], preload: false, display: "swap", variable: "--font" });
+const sans = Noto_Sans_KR({ weight: ["400", "600"], preload: false, display: "swap", variable: "--sans" });
+const serif = Noto_Serif_KR({ weight: ["400", "600"], preload: false, display: "swap", variable: "--serif" });
 
 export const metadata: Metadata = {
   title: "분홍튤립: 재개발 상가 이전 준비",
   description: "재개발 구역에서 가게를 빌려 장사하는 사장님이 확인할 요건과 준비할 서류를 정리해 드립니다.",
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b5d46" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f4f1e7" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={font.variable}>
+    <html lang="ko" className={`${sans.variable} ${serif.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -8,7 +8,7 @@ import { canOpen, DATES, required, badDate, clear, HOME_ZONE, initial, isHomeZon
 import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
-import { Choice, DateField } from "./ui";
+import { Choice, DateField, Tulip } from "./ui";
 import AddressSearch from "./AddressSearch";
 import Mixups from "./Mixups";
 import Results from "./Results";
@@ -143,31 +143,37 @@ export default function App() {
 
   return (
     <>
-      <header className="awning">
-        <div className="awning-in">
-          <p className="brand">분홍튤립</p>
+      <header className="top">
+        <div className="top-in">
+          <p className="brand"><Tulip />분홍튤립</p>
           {s.step > 0 && <button className="wipe" disabled={busy} onClick={() => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); setAddr(""); setWhere(null); setFinding(""); go(0, initial); }}>기록 지우기</button>}
         </div>
-        <ol className="stripes" aria-label="진행 단계">
+        {s.step > 0 && <ol className="steps" aria-label="진행 단계">
           {STEPS.map((t, k) => (
             <li key={t} data-on={k < s.step && canOpen(s, k + 1) ? "" : undefined}><button aria-current={k + 1 === s.step ? "step" : undefined} disabled={busy || !canOpen(s, k + 1)} onClick={() => go(k + 1)}>{t}</button></li>
           ))}
-        </ol>
+        </ol>}
       </header>
 
       <main className="page">
         {s.step === 0 && (
           <>
-            <h1 ref={head} tabIndex={-1}>가게를 비우기 전에 확인할 것을 챙겨 드립니다</h1>
-            <p className="lead">해운대구 중동5구역에서 가게를 빌려 장사하는 소매점·음식점 사장님을 위한 도구입니다.</p>
+            <div className="hero">
+              <img src="/shop.webp" alt="" width={1672} height={941} />
+              <div className="hero-copy">
+                <h1 ref={head} tabIndex={-1}>가게는 옮겨도,<br />장사는 이어지도록<b aria-hidden="true">.</b></h1>
+                <p className="lead">가게를 비우기 전에 확인할 것을 챙겨 드립니다. 해운대구 중동5구역에서 가게를 빌려 장사하는 소매점·음식점 사장님을 위한 도구입니다.</p>
+                <button className="primary" onClick={() => go(1)}>시작하기</button>
+                <p className="small">답한 내용은 이 휴대폰(브라우저)에만 저장됩니다.</p>
+              </div>
+            </div>
+            <h2>이런 것을 챙겨 드립니다</h2>
             <ul className="gets">
               <li>영업보상을 받을 때 따지는 요건과 준비 자료</li>
               <li>이주할 때 챙길 서류 목록</li>
               <li>고른 조건에 가까운 동네 세 곳 비교</li>
             </ul>
             <p className="notice">보상을 받을 수 있는지, 얼마인지는 알려 드리지 않습니다. 결정은 조합과 구청이 합니다.</p>
-            <button className="primary" onClick={() => go(1)}>시작하기</button>
-            <p className="small">답한 내용은 이 휴대폰(브라우저)에만 저장됩니다.</p>
             <section>
               <h2>자주 하는 오해</h2>
               {help.myths.map((m) => <details key={m.wrong}><summary>&ldquo;{m.wrong}&rdquo;</summary><p>{m.right}</p><p className="small">근거: {m.law}. 사람이 원문과 다시 맞춰 보기 전입니다.</p></details>)}
@@ -177,7 +183,7 @@ export default function App() {
 
         {s.step === 1 && (
           <>
-            <h1 ref={head} tabIndex={-1}>우리 가게가 구역 안인가요?</h1>
+            <h1 ref={head} tabIndex={-1}>우리 가게가 <i>구역 안인가요?</i></h1>
             <form className="field" onSubmit={(e) => { e.preventDefault(); locate(addr.trim()); }}>
               <h2 className="label">가게 주소</h2>
               <p className="hint" id="ad-h">건너뛰어도 됩니다. 검색하는 말은 카카오 주소 서비스로 전송됩니다. 분홍튤립은 주소를 저장하지 않습니다.</p>
@@ -211,7 +217,7 @@ export default function App() {
 
         {s.step === 2 && (
           <>
-            <h1 ref={head} tabIndex={-1}>가게에 대해 알려 주세요</h1>
+            <h1 ref={head} tabIndex={-1}>가게에 대해 <i>알려 주세요</i></h1>
             <div className="field" data-error={errors.industry ? "" : undefined}>
               <label className="label" htmlFor="ind">업종</label>
               <p className="hint" id="ind-h">가장 가까운 것을 고르세요.</p>
@@ -232,7 +238,7 @@ export default function App() {
 
         {s.step === 3 && (
           <>
-            <h1 ref={head} tabIndex={-1}>신고와 건물을 확인합니다</h1>
+            <h1 ref={head} tabIndex={-1}>신고와 건물을 <i>확인합니다</i></h1>
             <Choice legend="영업신고증이나 허가증이 있나요?" hint="담배 가게는 담배소매인 지정서를 말합니다." value={i.permit} onChange={(v) => set({ permit: v, ...(v === "있음" ? {} : { permitDate: "" }) })} error={errors.permit} options={[{ value: "있음", label: "있습니다" }, { value: "없음", label: "없습니다" }, { value: "모름", label: "잘 모르겠어요" }]} />
             {i.permit === "있음" && <DateField label="신고(허가)를 받은 날" hint="신고증이나 허가증에 적혀 있습니다. 모르면 비워 두세요." value={i.permitDate} onChange={(v) => set({ permitDate: v })} error={errors.permitDate} />}
             <Choice legend="건축물대장에 적힌 건물 용도" hint="건축물대장은 정부24(gov.kr)에서 볼 수 있습니다." value={i.buildingUse} onChange={(v) => set({ buildingUse: v })} error={errors.buildingUse}
@@ -245,7 +251,7 @@ export default function App() {
 
         {s.step === 4 && (
           <>
-            <h1 ref={head} tabIndex={-1}>이 가게에서 살고 계신가요?</h1>
+            <h1 ref={head} tabIndex={-1}>이 가게에서 <i>살고 계신가요?</i></h1>
             <Choice legend="가게에 딸린 방에서 지내는 경우도 포함합니다" value={i.livesIn} onChange={(v) => set({ livesIn: v, ...(v === "아니오" ? { converted: "", moveInDate: "", liveStart: "", moveTo: "" } : {}) })} error={errors.livesIn} options={[{ value: "예", label: "네, 여기서 삽니다" }, { value: "아니오", label: "아니요, 집은 따로 있습니다" }]} />
             {i.livesIn === "예" && (
               <>
@@ -262,7 +268,7 @@ export default function App() {
 
         {s.step === 5 && (
           <>
-            <h1 ref={head} tabIndex={-1}>공개된 고시문을 올려 주세요</h1>
+            <h1 ref={head} tabIndex={-1}>공개된 고시문을 <i>올려 주세요</i></h1>
             <p className="lead">AI가 구역 이름, 공람 공고일, 사업 단계를 찾아 드립니다. 맞는지는 다음 화면에서 직접 확인합니다.</p>
             {/* shortcut: Gemini 무료 등급이라 개인에게 온 문서는 받지 않습니다. 유료 키로 바꾸면 이 안내를 뺍니다. */}
             <p className="banner"><strong>지금은 시연용입니다.</strong> 누구나 볼 수 있는 고시문이나 가상 문서만 올려 주세요. AI 무료 등급에서는 올린 내용을 구글이 서비스 개선에 쓸 수 있습니다. 조합이 사장님께 보낸 안내문은 올리지 말고, 보면서 직접 적어 주세요.</p>
@@ -275,7 +281,7 @@ export default function App() {
               <span>{busy ? "문서를 읽는 중입니다" : "사진이나 PDF 고르기"}</span>
             </label>
             {!consent && <p className="small">동의하면 파일을 고를 수 있습니다.</p>}
-            <div aria-live="polite">{busy && <p className="notice">길면 1분쯤 걸립니다. 화면을 닫지 마세요.</p>}{docError && <p className="error">{docError}</p>}</div>
+            <div aria-live="polite">{busy && <div className="scan"><div aria-hidden="true"><s /><s /><s /></div><p>문서를 읽고 있습니다. 길면 1분쯤 걸립니다. 화면을 닫지 마세요.</p></div>}{docError && <p className="error">{docError}</p>}</div>
             <div className="or">
               <button className="plain" disabled={busy} onClick={() => go(6, s.docs.some((d) => d.source === "예시") ? withDocs([]) : { approved: false })}>문서를 보며 직접 적기</button>
               {!s.docs.some((d) => d.source === "AI") && <button className="plain" disabled={busy} onClick={() => addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers })}>가상 문서로 연습해 보기</button>}
@@ -345,13 +351,13 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
 
   return (
     <>
-      <h1 ref={head} tabIndex={-1}>{s.docs.length ? "문서와 맞는지 확인해 주세요" : "문서를 보며 적어 주세요"}</h1>
+      <h1 ref={head} tabIndex={-1}>{s.docs.length ? <>문서와 맞는지 <i>확인해 주세요</i></> : <>문서를 보며 <i>적어 주세요</i></>}</h1>
       {isSample && (
         <div className="banner"><strong>시연용 가상 날짜와 문서입니다.</strong> 실제 구역이 아니고, AI가 읽은 것이 아니라 미리 적어 둔 값입니다.
           <details><summary>문서 보기</summary>{sample.pages.map((p, k) => <div key={k}><p className="paper">{p}<small>{k + 1}쪽</small></p><Terms text={p} /></div>)}</details>
         </div>
       )}
-      {s.docs.length > 0 && !isSample && <p className="lead">AI가 찾은 값입니다. 형광펜 표시가 원문입니다. 틀리면 고쳐 주세요.</p>}
+      {s.docs.length > 0 && !isSample && <p className="lead">AI가 찾은 값입니다. 밑줄 친 문장이 원문입니다. 틀리면 고쳐 주세요.</p>}
       {preview && !isSample && (preview.image ? <details className="orig"><summary>올린 사진 보기</summary><img src={preview.url} alt="올린 문서 사진" /></details> : <p><a href={preview.url} target="_blank" rel="noreferrer">올린 PDF 열기</a></p>)}
 
       <section className="field" data-error={err ? "" : undefined}>
