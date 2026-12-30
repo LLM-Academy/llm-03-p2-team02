@@ -59,7 +59,7 @@ test("추출 형식: null, 빈칸, 없음은 모두 빈칸", () => {
 });
 test("추출 형식: 앱의 예시 파일을 그대로 읽음", () => {
   const r = readExtraction(readJson(path.join(TOOLS, "../../../차현우/길잡이/data/sample_doc.json")), "예시");
-  assert.deepEqual([r["구역명"].value, r["기준일"].value, r["기준일"].page, r["사업 단계"].value], ["예시1구역", "2021-06-01", 2, "관리처분계획인가"]);
+  assert.deepEqual([r["구역명"].value, r["기준일"].value, r["기준일"].page, r["사업 단계"].value], ["가상1구역", "2021-06-01", 2, "관리처분계획인가"]);
 });
 test("추출 형식: 결과 화면에서 받은 파일은 AI가 읽은 문서 한 건일 때만 읽음", () => {
   const doc = { source: "AI", extraction: { ...cells(), stage: { value: "이주", page: 1, quote: "이주 안내" } } };
