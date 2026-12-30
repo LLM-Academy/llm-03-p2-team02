@@ -20,6 +20,8 @@ export type Input = {
   livesIn: "예" | "아니오" | "";
   /** 상가와 주거가 함께 적힌 건물에서, 사는 부분이 주거용인지 */
   liveUse: "예" | "아니오" | "모름" | "";
+  /** 들어오기 전부터 집으로 쓰던 곳인지 */
+  converted: "전부터 집" | "직접 바꿈" | "모름" | "";
   moveInDate: string;
   liveStart: string;
   moveTo: "구역 밖" | "구역 안" | "모름" | "";
@@ -41,8 +43,8 @@ export function addMonths(iso: string, n: number): string {
   return first.toISOString().slice(0, 10);
 }
 
-/** 사는 곳이 건축물대장에 주거용으로 적혀 있는지. 상가주택은 사는 부분만 따로 봅니다. */
-export const homeUse = (i: Input) => i.buildingUse === "주거용" || (i.buildingUse === "상가와 주거 함께" && i.liveUse === "예");
+/** 사는 곳이 건축물대장에 주거용으로 적혀 있고, 들어오기 전부터 집이었는지. 상가주택은 사는 부분만 따로 봅니다. */
+export const homeUse = (i: Input) => i.converted === "전부터 집" && (i.buildingUse === "주거용" || (i.buildingUse === "상가와 주거 함께" && i.liveUse === "예"));
 
 /** 점검 자체를 하지 않는 이유. docType과 zoneName은 문서에서 읽은 사업 유형과 구역 이름입니다. */
 export function stopReasons(i: Input, docType = "", zoneName = ""): string[] {
@@ -60,12 +62,13 @@ export function stopReasons(i: Input, docType = "", zoneName = ""): string[] {
 export function holdReasons(i: Input): string[] {
   const r: string[] = [];
   if (!i.noticeDate) r.push("공람 공고일을 모릅니다. 정비구역 지정일로 대신하지 않습니다.");
-  if (i.livesIn === "예" && !homeUse(i)) r.push("주거용으로 확인되지 않은 곳에 살고 계십니다. 주거로 인정되는지는 이 서비스가 판단하지 않습니다.");
+  if (i.livesIn === "예" && !homeUse(i)) r.push(i.converted === "직접 바꿈" ? "살고 있는 곳을 직접 집으로 바꾸셨습니다. 주거로 인정되는지는 이 서비스가 판단하지 않습니다." : "주거용으로 확인되지 않은 곳에 살고 계십니다. 주거로 인정되는지는 이 서비스가 판단하지 않습니다.");
   return r;
 }
 
 type Out = [Verdict, string];
 const noNotice: Out = ["확인 불가", "공람 공고일을 알아야 따져 볼 수 있습니다."];
+const NO_PERMIT = " 신고나 허가 없이 하던 영업에는 따로 정한 기준(시행규칙 제52조)이 있습니다. 조합에 확인하세요.";
 const blank: Out = ["확인 필요", "아직 답하지 않았거나 모르는 칸이 있습니다."];
 // 시행규칙 부칙: 1989년 1월 24일 당시의 무허가 건물은 적법한 건축물로 봅니다. 그 뒤에 생겼다고 답한 경우에만 1년 조건으로 결론 냅니다.
 const late = (i: Input, why: string): Out => i.old1989 === "아니오" ? ["맞지 않을 수 있음", why] : ["확인 필요", why + " 다만 1989년 1월 24일에 이미 무허가 건물이었다면 기준이 달라질 수 있으니, 언제부터 그랬는지 구청에 확인하세요."];
@@ -91,12 +94,12 @@ function evalRule(id: string, i: Input): Out | null {
       if (i.permitNeed === "모름") return ["확인 필요", "이 업종에 영업신고나 허가가 필요한지 확인하지 못했습니다."];
       if (!i.permit) return blank;
       if (i.permit === "모름") return ["확인 필요", "영업신고증이나 허가증이 있는지 먼저 확인해 주세요."];
-      if (i.permit === "없음") return ["맞지 않을 수 있음", "영업신고(허가)가 필요한 업종인데 없다고 답하셨습니다."];
+      if (i.permit === "없음") return ["확인 필요", "영업신고(허가)가 필요한 업종인데 없다고 답하셨습니다." + NO_PERMIT];
       if (!i.permitDate) return ["확인 필요", "신고(허가)를 받은 날짜를 알아야 따져 볼 수 있습니다."];
       if (!i.noticeDate) return ["확인 필요", "신고(허가)를 공람 공고일보다 먼저 받았는지 봐야 하는데, 공람 공고일을 모릅니다."];
       return i.permitDate < i.noticeDate
         ? ["맞을 수 있음", `신고(허가)일(${i.permitDate})이 공람 공고일(${i.noticeDate})보다 앞입니다. 신고한 내용대로 영업하고 있는지도 확인하세요.`]
-        : ["맞지 않을 수 있음", `신고(허가)일(${i.permitDate})이 공람 공고일(${i.noticeDate})과 같거나 뒤입니다.`];
+        : ["확인 필요", `신고(허가)일(${i.permitDate})이 공람 공고일(${i.noticeDate})과 같거나 뒤입니다.` + NO_PERMIT];
     case "B04":
       if (i.unlicensed === "예") {
         if (!i.registered) return blank;
@@ -121,7 +124,7 @@ function evalRule(id: string, i: Input): Out | null {
       if (!i.liveStart) return blank;
       if (!i.noticeDate) return noNotice;
       // 허가 없이 용도를 바꾼 건물이면 3개월이 아니라 1년 요건(H02)이 걸릴 수 있어 여기서 결론 내지 않습니다.
-      if (i.unlicensed !== "아니오" || !homeUse(i)) return ["확인 필요", "주거용으로 확인된 건물이 아니어서 3개월 기준을 그대로 쓸 수 있는지 알 수 없습니다."];
+      if (i.unlicensed !== "아니오" || !homeUse(i)) return ["확인 필요", "들어오기 전부터 집이던 주거용 건물로 확인되지 않아 3개월 기준을 그대로 쓸 수 있는지 알 수 없습니다."];
       if (!i.moveInDate || i.moveInDate !== i.liveStart) return ["확인 필요", "전입신고일과 실제로 살기 시작한 날이 다르거나 비어 있습니다. 어느 날짜로 보는지 확인이 필요합니다."];
       return addMonths(i.liveStart, 3) <= i.noticeDate
         ? ["맞을 수 있음", "공람 공고일 기준으로 3개월 이상 살았습니다."]
@@ -137,14 +140,14 @@ function evalRule(id: string, i: Input): Out | null {
         ? ["맞을 수 있음", "공람 공고일 기준으로 1년 이상 살았습니다."]
         : late(i, "공람 공고일 기준으로 산 기간이 1년이 안 됩니다.");
     case "H03":
-      if (!homeUse(i)) return ["확인 필요", "사는 곳의 용도가 주거용이 아니거나 확인되지 않았습니다."];
+      if (!homeUse(i)) return ["확인 필요", "사는 곳이 주거용이 아니거나, 직접 집으로 바꿨거나, 아직 확인되지 않았습니다."];
       if (!i.moveTo) return blank;
       if (i.moveTo === "모름") return ["확인 필요", "이사할 곳이 아직 정해지지 않았습니다."];
       return i.moveTo === "구역 밖" ? ["맞을 수 있음", "주거용 건물에 살다가 구역 밖으로 이사한다고 답하셨습니다."] : ["확인 필요", "구역 안의 다른 곳으로 이사하면 이사비 안내가 달라질 수 있습니다."];
     case "H04":
       return homeUse(i)
         ? ["맞을 수 있음", "사는 곳이 건축물대장에 주거용으로 적혀 있다고 답하셨습니다."]
-        : ["확인 필요", "주거용이 아닌 건물에 사는 경우는 인정 여부가 갈릴 수 있어 이 서비스가 판단하지 않습니다."];
+        : ["확인 필요", "주거용이 아닌 곳이나 직접 집으로 바꾼 곳에 사는 경우는 인정 여부가 갈릴 수 있어 이 서비스가 판단하지 않습니다."];
   }
   return null;
 }

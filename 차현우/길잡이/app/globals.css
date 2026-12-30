@@ -72,6 +72,7 @@ button:disabled { opacity: .55; cursor: default; }
 .nav .plain { margin: 0; flex: 1; }
 .nav .primary { flex: 2; }
 .or { margin-top: 2rem; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 
 .file { display: grid; place-items: center; min-height: 6rem; border: 2px solid var(--awning); border-radius: var(--radius); font-weight: 600; font-size: 1.25rem; color: var(--awning); cursor: pointer; position: relative; }
 .file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: inherit; }

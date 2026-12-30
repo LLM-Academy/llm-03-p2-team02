@@ -1,0 +1,18 @@
+{
+  "name": "gil-recommend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "build:table": "tsx src/build_dong_table.ts",
+    "fill:visit": "tsx src/fill_visit_pop.ts",
+    "check:table": "tsx src/check_dong_table.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

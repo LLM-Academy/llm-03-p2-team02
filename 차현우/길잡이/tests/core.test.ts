@@ -2,14 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { addMonths, answerQuestion, check, holdReasons, stopReasons, type Input } from "../lib/rules.ts";
 import { canUseVisitors, recommend, type Dong, type Priority, type Table } from "../lib/recommend.ts";
-import { cleanExtraction } from "../lib/extract.ts";
+import { cleanExtraction, cleanPapers } from "../lib/extract.ts";
 import { badDate, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
 import { landUrl } from "../lib/land.ts";
+import { findZone } from "../lib/zone.ts";
 import stages from "../data/stages.json" with { type: "json" };
 import industries from "../data/industries.json" with { type: "json" };
 import table from "../data/dong_table.json" with { type: "json" };
 
-const base: Input = { projectType: "재개발", tenure: "임차", industry: "백반/한정식", permitNeed: "필요", startDate: "2019-03-02", registered: "예", regDate: "2019-03-02", permit: "있음", permitDate: "2019-02-20", buildingUse: "상가용", unlicensed: "아니오", old1989: "아니오", operating: "영업 중", livesIn: "아니오", liveUse: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "2021-06-01" };
+const base: Input = { projectType: "재개발", tenure: "임차", industry: "백반/한정식", permitNeed: "필요", startDate: "2019-03-02", registered: "예", regDate: "2019-03-02", permit: "있음", permitDate: "2019-02-20", buildingUse: "상가용", unlicensed: "아니오", old1989: "아니오", operating: "영업 중", livesIn: "아니오", liveUse: "", converted: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "2021-06-01" };
 const v = (i: Input, id: string) => check(i, true).find((r) => r.id === id)?.verdict;
 
 test("달력 기준 개월 더하기", () => {
@@ -23,7 +24,7 @@ test("영업보상 요건", () => {
   assert.equal(v({ ...base, startDate: "2021-06-01" }, "B01"), "맞지 않을 수 있음");
   assert.equal(v({ ...base, noticeDate: "" }, "B01"), "확인 불가");
   assert.equal(v({ ...base, regDate: "2020-01-01" }, "B02"), "확인 필요");
-  assert.equal(v({ ...base, permit: "없음" }, "B03"), "맞지 않을 수 있음");
+  assert.equal(v({ ...base, permit: "없음" }, "B03"), "확인 필요");
   assert.equal(v({ ...base, permitNeed: "모름" }, "B03"), "확인 필요");
   assert.equal(v({ ...base, buildingUse: "주거용" }, "B04"), "확인 필요");
   assert.equal(v({ ...base, operating: "휴업 중" }, "B05"), "확인 필요");
@@ -31,7 +32,7 @@ test("영업보상 요건", () => {
 });
 
 test("빈 답을 답한 것처럼 쓰지 않는다", () => {
-  const none: Input = { projectType: "재개발", tenure: "임차", industry: "", permitNeed: "필요", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", livesIn: "예", liveUse: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "" };
+  const none: Input = { projectType: "재개발", tenure: "임차", industry: "", permitNeed: "필요", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", livesIn: "예", liveUse: "", converted: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "" };
   const all = check(none, true);
   assert.equal(all.length, 9);
   for (const r of all) assert.equal(r.verdict, "확인 필요", r.id);
@@ -41,7 +42,7 @@ test("규칙표 v0.1: 등록, 신고일, 무허가 건물", () => {
   const no = { registered: "아니오", regDate: "" } as const;
   assert.equal(v({ ...base, ...no }, "B02"), "확인 필요");
   assert.equal(v({ ...base, permitDate: "2021-05-31" }, "B03"), "맞을 수 있음");
-  assert.equal(v({ ...base, permitDate: "2021-06-01" }, "B03"), "맞지 않을 수 있음");
+  assert.equal(v({ ...base, permitDate: "2021-06-01" }, "B03"), "확인 필요");
   assert.equal(v({ ...base, permitDate: "" }, "B03"), "확인 필요");
   assert.equal(v({ ...base, noticeDate: "" }, "B03"), "확인 필요");
   // 전태환 시험 N04
@@ -56,7 +57,7 @@ test("규칙표 v0.1: 등록, 신고일, 무허가 건물", () => {
   assert.equal(v(bad, "B02"), undefined);
 });
 
-const live: Input = { ...base, livesIn: "예", liveStart: "2021-03-01", moveInDate: "2021-03-01", moveTo: "구역 밖", buildingUse: "주거용" };
+const live: Input = { ...base, livesIn: "예", converted: "전부터 집", liveStart: "2021-03-01", moveInDate: "2021-03-01", moveTo: "구역 밖", buildingUse: "주거용" };
 test("주거 이전 요건", () => {
   assert.equal(v(live, "H01"), "맞을 수 있음");
   assert.equal(v({ ...live, liveStart: "2021-03-02", moveInDate: "2021-03-02" }, "H01"), "맞지 않을 수 있음");
@@ -99,6 +100,46 @@ test("상가주택은 사는 부분의 용도를 따로 본다 (시험 R01)", ()
   assert.equal(v({ ...yes, buildingUse: "상가용" }, "H04"), "확인 필요");
 });
 
+test("문서에 적힌 서류: 원문에 이름이 있는 것만 한 번씩", () => {
+  const p = (name: unknown, quote: unknown) => ({ name, quote, page: 1 });
+  assert.deepEqual(cleanPapers({ papers: [p("임대차 계약서", "낼 서류: 임대차계약서"), p("임대차계약서", "임대차계약서"), p("인감증명서", "신분증"), p(1, null), null] }).map((x) => x.name), ["임대차 계약서"]);
+  for (const raw of [null, "x", {}, { papers: "x" }]) assert.deepEqual(cleanPapers(raw), []);
+});
+
+test("직접 집으로 바꿔 산 경우는 결론 내지 않는다", () => {
+  for (const converted of ["직접 바꿈", "모름", ""] as const) {
+    assert.equal(holdReasons({ ...live, converted }).length, 1);
+    for (const id of ["H01", "H02", "H03", "H04"]) assert.equal(v({ ...live, converted }, id), "확인 필요", id);
+    assert.equal(v({ ...live, converted, unlicensed: "예" }, "H02"), "확인 필요");
+  }
+});
+
+test("구역 확인: 아는 주소만 말한다", () => {
+  for (const a of ["해운대구 중동 785-8", "부산광역시 해운대구 중동 785-8번지", "중1동 785-8", "부산 해운대구 좌동순환로468번길 71-12 1층", "좌동순환로 468번길 71-12", "해운대구중동727-1"]) assert.equal(findZone(a).side, "in", a);
+  assert.equal(findZone("부산 해운대구 중동 1516-5").side, "out");
+  assert.deepEqual(findZone("중동 1516-5").nearby, ["중동6"]);
+  assert.equal(findZone("중동 797-5").side, "edge");
+  // 건물 번호 없이 길 이름만 적으면 큰길의 다른 건물로 읽지 않습니다.
+  for (const a of ["좌동순환로468번길", "좌동순환로 468번길 지하1층", "해운대구 달맞이길 65번길"]) assert.equal(findZone(a).side, "unknown", a);
+  for (const a of ["경기 부천시 중동 785-8", "부천시중동785-8", "중동 785", "중동", "중동 9999", "수영구 광안동 539-1", ""]) assert.equal(findZone(a).side, "unknown", a);
+  assert.ok(findZone("부산 수영구 광안동 539-1").nearby.includes("광안3"));
+  assert.ok(findZone("해운대구 우1동 100").nearby.includes("우동3"));
+  assert.deepEqual(findZone("경기 부천시 중동 785-8").nearby, []);
+});
+
+test("동네 추천: 학생이 많은 곳", () => {
+  assert.equal(go(four, "students").find((r) => r.dong_name === "A")!.z_priority < 0, true);
+  const r = recommend(table as unknown as Table, { industry: "김밥/만두/분식", maxKm: 5, priority: "students" });
+  assert.equal(r.results.length, 3);
+  assert.equal(table.dongs.find((x) => x.dong_name === "중1동")!.schools.students, 4066);
+});
+
+test("동네 추천: 방문인구는 자료가 있는 거리에서만", () => {
+  const cafe = (maxKm: number) => recommend(table as unknown as Table, { industry: "카페", maxKm, priority: "visitors" });
+  assert.equal(cafe(5).results.length, 3);
+  assert.throws(() => cafe(8), /VISIT_POP_UNAVAILABLE/);
+});
+
 test("네이버부동산 주소", () => {
   assert.match(landUrl(35.169, 129.178), /center=3ALYlO-2z9rZS&zoom=15&tradeTypes=B2&realEstateTypes=D02$/);
 });
@@ -126,7 +167,7 @@ test("멈추는 경우와 금지 표현", () => {
   assert.doesNotMatch(text, /\d[\d,]*\s*만?\s*원/);
 });
 
-const d = (n: string, dist: number, same: number, visit: number | null = null, total = 100): Dong => ({ dong_code: n, dong_name: n, gu: "구", lat: 0, lng: 0, dist_km: dist, total_stores: total, sub_counts: { 가: same }, mid_counts: { 나: same * 2 }, visit_pop: visit, redev_overlap: false, redev_names: [] });
+const d = (n: string, dist: number, same: number, visit: number | null = null, total = 100): Dong => ({ dong_code: n, dong_name: n, gu: "구", lat: 0, lng: 0, dist_km: dist, total_stores: total, sub_counts: { 가: same }, mid_counts: { 나: same * 2 }, visit_pop: visit, schools: { count: 1, students: same * 100 }, redev_overlap: false, redev_names: [] });
 const T = (...dongs: Dong[]): Table => ({ meta: { store_data_asof: "2026-09-30", visit_pop_asof: null, origin: { dong_code: "O" }, categories: [{ sub_name: "가", mid_name: "나" }] }, dongs: [d("O", 0, 9), ...dongs] });
 const four = T(d("A", 1, 10), d("B", 2, 20), d("C", 3, 30), d("D", 4, 40));
 const go = (t: Table, priority: Priority, maxKm = 5) => recommend(t, { industry: "가", maxKm, priority }).results;
@@ -190,7 +231,7 @@ test("송성민 검수 기록 2장의 경계 날짜 (공람 공고일 2024-03-15
     [{ ...shop, startDate: "2024-03-14" }, "B01", "맞을 수 있음"],
     [{ ...shop, startDate: "2024-03-15" }, "B01", "맞지 않을 수 있음"],
     [{ ...shop, permitDate: "2024-03-14" }, "B03", "맞을 수 있음"],
-    [{ ...shop, permitDate: "2024-03-15" }, "B03", "맞지 않을 수 있음"],
+    [{ ...shop, permitDate: "2024-03-15" }, "B03", "확인 필요"],
     [{ ...shop, unlicensed: "예", regDate: "2023-03-15" }, "B04", "맞을 수 있음"],
     [{ ...shop, unlicensed: "예", regDate: "2023-03-16" }, "B04", "맞지 않을 수 있음"],
     [{ ...shop, operating: "폐업" }, "B05", "확인 필요"],

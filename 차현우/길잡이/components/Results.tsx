@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import tableJson from "@/data/dong_table.json";
 import checklist from "@/data/checklist.json";
+import help from "@/data/help.json";
 import stages from "@/data/stages.json";
 import pkg from "@/package.json";
 import { answerQuestion, check, holdReasons, homeUse, RULES_VERSION, stopReasons, type State, type Verdict } from "@/lib/rules";
@@ -10,21 +11,25 @@ import { landUrl } from "@/lib/land";
 import { isHomeZone, STAGES, type Saved } from "@/lib/state";
 
 const SHOW = process.env.NEXT_PUBLIC_SHOW_UNVERIFIED === "1";
-const table = tableJson as unknown as Table & { meta: { sample?: boolean } };
+const table = tableJson as unknown as Table & { meta: { sample?: boolean; school_year: number; school_radius_km: number } };
 const MARK: Record<Verdict, string> = { "맞을 수 있음": "○", "맞지 않을 수 있음": "△", "확인 필요": "?", "확인 불가": "–" };
 const PRIORITY: { value: Priority; label: string }[] = [
   { value: "few_competitors", label: "경쟁 점포가 적은 곳" },
   { value: "clustered", label: "같은 업종이 모여 있는 곳" },
   { value: "near", label: "단골이 따라올 수 있게 가까운 곳" },
+  { value: "students", label: "주변에 학생이 많은 곳" },
   { value: "visitors", label: "오가는 사람이 많은 곳" },
 ];
 const RECO_ERROR: Record<string, string> = {
   TOO_FEW_CANDIDATES: "이 거리 안에는 비교할 동네가 세 곳이 안 됩니다. 거리를 넓혀 보세요.",
   ZERO_STDDEV: "이 조건으로는 동네끼리 차이가 없습니다. 다른 조건을 골라 보세요.",
   ZERO_TOTAL_STORES: "점포 자료가 비어 있는 동네가 있어 계산하지 못했습니다.",
-  VISIT_POP_UNAVAILABLE: "오가는 사람 수 자료를 아직 받지 못했습니다. 다른 조건을 골라 보세요.",
+  VISIT_POP_UNAVAILABLE: "이 거리 안에는 오가는 사람 수를 모르는 동네가 있습니다. 거리를 5km 안으로 줄이거나 다른 조건을 골라 보세요.",
   UNKNOWN_INDUSTRY: "이 업종은 동네 자료에 없습니다. 다른 업종을 골라 보세요.",
 };
+// 업종마다 먼저 볼 조건은 합본 기획안 7장의 가설입니다. 인터뷰로 확인되지 않았습니다.
+const suggest = (industry: string): Priority => (industry === "김밥/만두/분식" ? "students" : industry === "카페" ? "visitors" : "few_competitors");
+const REQUEST = "안녕하세요. 구역 안에서 가게를 빌려 영업하고 있습니다. 이주와 보상 때 내야 하는 서류 목록과 제출 기한이 적힌 안내문을 받을 수 있을까요? 정비구역을 처음 지정할 때의 주민공람 공고일과 감정평가 일정도 알려 주시면 고맙겠습니다.";
 type Tab = "점검" | "서류" | "동네";
 const pct = (x: number) => (x * 100).toFixed(1) + "%";
 
@@ -34,7 +39,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const [tab, setTab] = useState<Tab>("점검");
   const [industry, setIndustry] = useState(i.industry || "백반/한정식");
   const [maxKm, setMaxKm] = useState(5);
-  const [priority, setPriority] = useState<Priority>("few_competitors");
+  const [priority, setPriority] = useState<Priority>(suggest(i.industry));
   const [extra, setExtra] = useState<string[]>([]);
   const [pick, setPick] = useState("");
   const [deposit, setDeposit] = useState("");
@@ -50,6 +55,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const state: State = hold.length ? "HOLD" : "RESULT";
   const stageAt = STAGES.indexOf(s.stage);
   const guide = stages.guides.find((g) => g.stages.includes(s.stage));
+  const papers = [...new Set(s.docs.flatMap((d) => (d.papers ?? []).map((p) => p.name)))];
   const isSample = s.docs.some((d) => d.source === "예시");
 
   let reco: ReturnType<typeof recommend> | null = null;
@@ -68,14 +74,14 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const budget = [deposit && `보증금 ${Number(deposit).toLocaleString()}만 원 이하`, rent && `월세 ${Number(rent).toLocaleString()}만 원 이하`].filter(Boolean).join(", ");
 
   const from = s.docs.map((d) => ({ name: d.name, f: d.extraction.noticeDate })).find((x) => x.f.value === i.noticeDate);
-  const noticePage = from?.f.page ? ` (${from.name}, ${from.f.page}쪽)` : "";
+  const noticePage = isSample ? " (시연용 가상 날짜)" : from?.f.page ? ` (${from.name}, ${from.f.page}쪽)` : "";
   const known = [["사업", i.projectType], ["구역", s.zoneName], ["사업 단계", s.stage], ["공람 공고일", i.noticeDate && i.noticeDate + noticePage], ["업종", i.industry], ["영업 시작일", i.startDate], ["사업자등록일", i.regDate]].filter(([, v]) => v);
   const unknown = [!i.noticeDate && !stop.length && "공람 공고일", !s.stage && !stop.length && "사업 단계", i.projectType === "모름" && "사업 종류", i.livesIn === "예" && !homeUse(i) && "살고 있는 곳이 주거로 인정되는지"].filter(Boolean) as string[];
   const asks = results.filter((r) => r.verdict !== "맞을 수 있음").map((r) => r.ask);
 
-  async function copy() {
+  async function copy(text: string) {
     try {
-      await navigator.clipboard.writeText(asks.map((a, k) => `${k + 1}. ${a}`).join("\n"));
+      await navigator.clipboard.writeText(text);
       setCopied("복사했습니다. 문자나 카카오톡에 붙여 넣으세요.");
     } catch {
       setCopied("복사하지 못했습니다. 글을 길게 눌러 복사해 주세요.");
@@ -105,7 +111,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   return (
     <div ref={body}>
       <h1 ref={head} tabIndex={-1}>{stop.length ? "보상 점검은 여기서 멈춥니다" : "확인할 것을 정리했습니다"}</h1>
-      {isSample && <p className="banner"><strong>가상 문서로 연습한 결과입니다.</strong> 실제 구역의 날짜가 아닙니다.</p>}
+      {isSample && <p className="banner"><strong>시연용 가상 날짜로 연습한 결과입니다.</strong> 실제 구역의 날짜가 아니고, 중동5구역의 점검 결과도 아닙니다.</p>}
 
       <div className="tabs no-print" role="group" aria-label="볼 내용">
         {((stop.length ? ["점검", "동네"] : ["점검", "서류", "동네"]) as Tab[]).map((t) => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{{ 점검: "보상 점검", 서류: "챙길 서류", 동네: "옮길 동네" }[t]}</button>)}
@@ -164,13 +170,18 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                 <section>
                   <h2>조합과 구청에 물어볼 말</h2>
                   <ol className="asks">{asks.map((a) => <li key={a}>{a}</li>)}</ol>
-                  <button className="plain no-print" onClick={copy}>질문 모두 복사하기</button>
+                  <button className="plain no-print" onClick={() => copy(asks.map((a, k) => `${k + 1}. ${a}`).join("\n"))}>질문 모두 복사하기</button>
                   <p className="small" aria-live="polite">{copied}</p>
                 </section>
               )}
               {s.edits.length > 0 && <details><summary>내가 고친 값 {s.edits.length}개</summary><ul>{s.edits.map((e) => <li key={e.field}>{e.from} 에서 {e.to || "모름"}(으)로{e.reason && `. 이유: ${e.reason}`}</li>)}</ul></details>}
             </>
           )}
+
+          <section>
+            <h2>상담할 수 있는 곳</h2>
+            <ul>{help.contacts.map((c) => <li key={c.name}><a href={c.url} target="_blank" rel="noreferrer">{c.name}</a>: {c.what}{c.tel && <>, 전화 <a href={`tel:${c.tel}`}>{c.tel}</a> ({c.fee})</>}</li>)}</ul>
+          </section>
 
           <section className="no-print">
             <h2>궁금한 점이 있나요?</h2>
@@ -185,7 +196,14 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
 
       {!stop.length && (
         <div className="on-print" hidden={tab !== "서류"}>
-          <p className="banner"><strong>초안입니다.</strong> {checklist.note}</p>
+          {papers.length > 0 && (
+            <section>
+              <h2>올린 문서에 적힌 서류{isSample && " (가상 문서)"}</h2>
+              <p className="small">이 목록이 아래 일반 목록보다 먼저입니다.</p>
+              {papers.map((name) => { const id = "문서:" + name; return <label key={id} className="check"><input type="checkbox" checked={s.checked.includes(id)} onChange={(e) => put({ checked: e.target.checked ? [...s.checked, id] : s.checked.filter((x) => x !== id) })} /><span>{name}</span></label>; })}
+            </section>
+          )}
+          <p className="banner"><strong>{papers.length ? "아래는 일반 목록의 초안입니다." : "초안입니다."}</strong> {checklist.note}</p>
           {checklist.groups.filter((g) => !g.livesOnly || i.livesIn === "예").map((g) => (
             <section key={g.when}>
               <h2>{g.when}</h2>
@@ -196,6 +214,13 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
               })}
             </section>
           ))}
+          <section>
+            <h2>조합에 안내문 요청하기</h2>
+            <p>안내문을 못 받았다면 이 글을 조합에 보내세요. 받은 안내문의 목록이 위 목록보다 먼저입니다.</p>
+            <p className="notice">{REQUEST}</p>
+            <button className="plain no-print" onClick={() => copy(REQUEST)}>요청하는 글 복사하기</button>
+            <p className="small" aria-live="polite">{copied}</p>
+          </section>
           <p className="small">이 서비스는 서류를 대신 쓰거나 내지 않습니다.</p>
         </div>
       )}
@@ -205,11 +230,13 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
           {s.zoneName && !isSample && !isHomeZone(s.zoneName) && <p className="banner"><strong>거리는 중동5구역에서 잰 값입니다.</strong> {s.zoneName}에 있는 가게라면 거리와 순서가 맞지 않습니다.</p>}
           {table.meta.sample && <p className="banner"><strong>동네 이름과 숫자는 모두 가상입니다.</strong> 실제 점포 자료를 넣기 전에 화면을 확인하는 용도입니다.</p>}
           <div className="field"><label className="label" htmlFor="ri">업종</label>
-            <select id="ri" value={industry} onChange={(e) => setIndustry(e.target.value)}>{table.meta.categories.map((c) => <option key={c.sub_name}>{c.sub_name}</option>)}</select></div>
+            <select id="ri" value={industry} onChange={(e) => { setIndustry(e.target.value); setPriority(suggest(e.target.value)); }}>{table.meta.categories.map((c) => <option key={c.sub_name}>{c.sub_name}</option>)}</select></div>
           <div className="field"><label className="label" htmlFor="rk">지금 가게에서 거리</label>
             <select id="rk" value={maxKm} onChange={(e) => setMaxKm(Number(e.target.value))}>{[2, 3, 5, 8].map((k) => <option key={k} value={k}>{k}km 안</option>)}</select></div>
           <div className="field"><label className="label" htmlFor="rp">가장 중요한 것</label>
-            <select id="rp" value={priority} onChange={(e) => setPriority(e.target.value as Priority)}>{PRIORITY.map((p) => <option key={p.value} value={p.value} disabled={p.value === "visitors" && !canUseVisitors(table, maxKm)}>{p.label}{p.value === "visitors" && !canUseVisitors(table, maxKm) ? " (자료 준비 중)" : ""}</option>)}</select></div>
+            <select id="rp" value={priority} onChange={(e) => setPriority(e.target.value as Priority)}>{PRIORITY.map((p) => <option key={p.value} value={p.value} disabled={p.value === "visitors" && !canUseVisitors(table, maxKm)}>{p.label}{p.value === "visitors" && !canUseVisitors(table, maxKm) ? " (이 거리에는 자료 없음)" : ""}</option>)}</select>
+            {suggest(industry) === "students" && <p className="small">분식은 학생 손님이 중요할 수 있어 학교 조건을 먼저 제안합니다. 팀의 짐작이니 바꿔도 됩니다.</p>}
+            {suggest(industry) === "visitors" && <p className="small">카페는 오가는 사람이 중요할 수 있어 이 조건을 먼저 제안합니다. 팀의 짐작이니 바꿔도 됩니다.</p>}</div>
 
           <div aria-live="polite">{recoErr && <p className="error">{recoErr}</p>}{reco && <p className="sr">고른 순서: {reco.results.map((r) => r.dong_name).join(", ")}</p>}</div>
           {reco && (
@@ -220,8 +247,10 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                   <li key={r.dong_code}>
                     <h3>{r.gu} {r.dong_name}</h3>
                     <p>
-                      지금 가게에서 {r.metrics.dist_km}km입니다. {industry} 점포가 {r.metrics.same_count}곳으로 전체 점포의 {pct(r.metrics.same_share)}입니다
+                      중동5구역 가운데에서 {r.metrics.dist_km}km입니다. {industry} 점포가 {r.metrics.same_count}곳으로 전체 점포의 {pct(r.metrics.same_share)}입니다
                       {priority === "few_competitors" || priority === "clustered" ? ` (비교한 동네 평균 ${pct(r.reason.candidates_mean)}).` : "."}
+                      {priority === "visitors" && ` 하루 평균 방문인구는 ${Math.round(r.reason.priority_value).toLocaleString()}명입니다(비교한 동네 평균 ${Math.round(r.reason.candidates_mean).toLocaleString()}명, ${table.meta.visit_pop_asof} 기준).`}
+                      {priority === "students" && ` 동네 가운데에서 ${table.meta.school_radius_km}km 안에 초·중·고 ${r.metrics.schools.count}곳, 학생 ${r.metrics.schools.students.toLocaleString()}명이 있습니다(비교한 동네 평균 ${Math.round(r.reason.candidates_mean).toLocaleString()}명, ${table.meta.school_year}년 공시).`}
                       {r.widened_to_mid && ` 같은 업종이 5곳이 안 되어 ${r.mid_name} 전체로 넓히면 ${r.mid_count}곳입니다.`}
                     </p>
                     {r.redev_overlap && <p className="error">이 동네에도 재개발 구역이 있습니다: {r.redev_names.join(", ")}</p>}
@@ -239,10 +268,14 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                     <tr><th scope="row">같은 업종 비중</th>{cols.map((d) => <td key={d.dong_code}>{pct((d.sub_counts[industry] ?? 0) / d.total_stores)}</td>)}</tr>
                     <tr><th scope="row">{mid} 전체</th>{cols.map((d) => <td key={d.dong_code}>{d.mid_counts[mid] ?? 0}곳</td>)}</tr>
                     <tr><th scope="row">전체 점포</th>{cols.map((d) => <td key={d.dong_code}>{d.total_stores.toLocaleString()}곳</td>)}</tr>
+                    <tr><th scope="row">{table.meta.school_radius_km}km 안 학교</th>{cols.map((d) => <td key={d.dong_code}>{d.schools.count}곳</td>)}</tr>
+                    <tr><th scope="row">{table.meta.school_radius_km}km 안 학생</th>{cols.map((d) => <td key={d.dong_code}>{d.schools.students.toLocaleString()}명</td>)}</tr>
+                    <tr><th scope="row">하루 방문인구</th>{cols.map((d) => <td key={d.dong_code}>{d.visit_pop === null ? "모름" : Math.round(d.visit_pop).toLocaleString() + "명"}</td>)}</tr>
                     <tr><th scope="row">재개발 구역</th>{cols.map((d) => <td key={d.dong_code}>{d.redev_overlap === null ? "미확인" : d.redev_overlap ? "있음" : "없음"}</td>)}</tr>
                   </tbody>
                 </table>
               </div>
+              <p className="small">학교와 가까운 곳에는 열 수 없는 업종이 있을 수 있습니다. 계약하기 전에 교육지원청에 확인하세요.</p>
               <div className="field"><label className="label" htmlFor="ex">생각해 둔 동네 넣어 보기 (세 곳까지)</label>
                 <select id="ex" value="" disabled={extra.length >= 3} onChange={(e) => setExtra([...extra, e.target.value])}><option value="">고르기</option>{table.dongs.filter((d) => d.dong_code !== home.dong_code && !cols.includes(d)).map((d) => <option key={d.dong_code} value={d.dong_code}>{d.gu} {d.dong_name}</option>)}</select>
                 <p className="small" aria-live="polite">{extra.length > 0 && `위 비교표 오른쪽에 ${extra.length}곳을 넣었습니다.`}</p>
@@ -262,7 +295,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
               </section>
             </>
           )}
-          <p className="notice">이 순서는 고른 조건에 가까운 정도일 뿐이고 매출이나 성공을 뜻하지 않습니다. 임대료와 매출은 순위에 들어 있지 않습니다. 꼭 직접 가 보고 정하세요. 자료: 소상공인시장진흥공단 상가(상권)정보, {table.meta.store_data_asof} 기준. 거리는 중동5구역 가운데에서 그 동네 점포들의 가운데까지 직선으로 쟀습니다. 재개발 구역은 대표 번지가 있는 동네 기준이라 실제 경계와 다를 수 있습니다.</p>
+          <p className="notice">이 순서는 고른 조건에 가까운 정도일 뿐이고 매출이나 성공을 뜻하지 않습니다. 임대료와 매출은 순위에 들어 있지 않습니다. 꼭 직접 가 보고 정하세요. 자료: 소상공인시장진흥공단 상가(상권)정보, {table.meta.store_data_asof} 기준. 거리는 중동5구역 가운데에서 그 동네 점포들의 가운데까지 직선으로 쟀습니다. 방문인구: 부산광역시 일평균 생활인구수(통신사 자료), {table.meta.visit_pop_asof} 기준. 해운대구와 수영구만 있습니다. 학교 자료: 한국교육학술정보원 학교알리미, {table.meta.school_year}년 공시. 동네 가운데에서 직선 {table.meta.school_radius_km}km 안을 센 값이라 같은 학교가 여러 동네에 들어갈 수 있습니다. 재개발 구역은 대표 번지가 있는 동네 기준이라 실제 경계와 다를 수 있습니다.</p>
         </div>
       )}
 
