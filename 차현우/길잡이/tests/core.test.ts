@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { addMonths, answerQuestion, check, holdReasons, stopReasons, type Input } from "../lib/rules.ts";
 import { canUseVisitors, recommend, type Dong, type Priority, type Table } from "../lib/recommend.ts";
 import { cleanExtraction, cleanPapers } from "../lib/extract.ts";
+import { termsIn } from "../lib/terms.ts";
 import { mixupsFor } from "../lib/mixups.ts";
 import { badDate, keepPast, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
 import { landUrl } from "../lib/land.ts";
@@ -155,6 +156,15 @@ test("헷갈리는 절차는 맞는 사람에게만", () => {
   assert.deepEqual(at("7. 결과: 가게를 비울 때"), [3]);
   assert.deepEqual(at("7. 결과: 이전한 뒤"), [4]);
   assert.deepEqual(at("7. 결과: 관리처분계획인가·이주"), [5, 6, 7, 8, 11, 12, 13, 14]);
+});
+
+test("어려운 말 풀이: 원문에 나온 말만", () => {
+  const t = (s: string) => termsIn(s).map((x) => x.term);
+  assert.deepEqual(t("중동5 재개발 정비계획 결정 및 정비구역 지정고시"), ["정비구역", "정비계획", "지정 고시"]);
+  assert.deepEqual(t("사업시행인가일부터 4년 이내"), ["사업시행계획인가"]);
+  assert.deepEqual(t("공람공고일: 2024. 3. 15."), ["주민공람 공고일"]);
+  assert.deepEqual(t("관리처분계획 공람 공고일 2023. 5. 1."), ["관리처분계획"]);
+  assert.deepEqual(t("임대차계약서, 사업자등록증"), []);
 });
 
 test("규칙 버전이 바뀌어도 예전 결과를 남긴다", () => {

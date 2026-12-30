@@ -12,6 +12,7 @@ import { Choice, DateField } from "./ui";
 import AddressSearch from "./AddressSearch";
 import Mixups from "./Mixups";
 import Results from "./Results";
+import Terms from "./Terms";
 
 const STEPS = ["사업", "가게", "건물", "거주", "문서", "확인", "결과"];
 
@@ -313,10 +314,13 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
   }
 
   const source = (k: FieldKey) => found(k).map((f) => (
-    <p className="source" key={f.value}>
-      <span className="sr">문서 원문: </span><mark>{f.quote}</mark>
-      <small>{f.doc}{f.page ? `, ${f.page}쪽` : ""}</small>
-    </p>
+    <div key={f.value}>
+      <p className="source">
+        <span className="sr">문서 원문: </span><mark>{f.quote}</mark>
+        <small>{f.doc}{f.page ? `, ${f.page}쪽` : ""}</small>
+      </p>
+      <Terms text={f.quote ?? ""} />
+    </div>
   ));
   const none = s.docs.length > 0 ? <p className="small">문서에서 찾지 못했습니다. 알고 있으면 적어 주세요.</p> : null;
 
@@ -325,7 +329,7 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
       <h1 ref={head} tabIndex={-1}>{s.docs.length ? "문서와 맞는지 확인해 주세요" : "문서를 보며 적어 주세요"}</h1>
       {isSample && (
         <div className="banner"><strong>시연용 가상 날짜와 문서입니다.</strong> 실제 구역이 아니고, AI가 읽은 것이 아니라 미리 적어 둔 값입니다.
-          <details><summary>문서 보기</summary>{sample.pages.map((p, k) => <p key={k} className="paper">{p}<small>{k + 1}쪽</small></p>)}</details>
+          <details><summary>문서 보기</summary>{sample.pages.map((p, k) => <div key={k}><p className="paper">{p}<small>{k + 1}쪽</small></p><Terms text={p} /></div>)}</details>
         </div>
       )}
       {s.docs.length > 0 && !isSample && <p className="lead">AI가 찾은 값입니다. 형광펜 표시가 원문입니다. 틀리면 고쳐 주세요.</p>}
@@ -370,6 +374,7 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
             <div key={n + p.name}>
               <p><strong>{p.name}</strong> <button className="link" aria-label={`${p.name} 빼기`} onClick={() => put({ docs: s.docs.map((x) => (x === d ? { ...x, papers: x.papers!.filter((y) => y !== p) } : x)) })}>빼기</button></p>
               <p className="source"><span className="sr">문서 원문: </span><mark>{p.quote}</mark><small>{d.name}{p.page ? `, ${p.page}쪽` : ""}</small></p>
+              <Terms text={p.quote} />
             </div>
           )))}
         </section>
