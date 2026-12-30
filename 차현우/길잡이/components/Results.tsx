@@ -13,6 +13,7 @@ import { ZONE_STAGE } from "@/lib/zone";
 import industries from "@/data/industries.json";
 import notice from "@/data/notice_p8.json";
 import Mixups from "./Mixups";
+import { Links } from "./ui";
 import Terms from "./Terms";
 
 const SHOW = process.env.NEXT_PUBLIC_SHOW_UNVERIFIED === "1";
@@ -140,10 +141,11 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
         <p className="stage">{reported ? "고시문에 따르면 지금" : "지금"} 단계는 <strong>{stage}</strong>입니다.{STAGES[stageAt + 1] && <> 보통 다음은 {STAGES[stageAt + 1]}입니다.</>} 일정은 조합에 확인하세요.</p>
       )}
       {isHome && <p className="notice">중동5구역 관리처분계획인가 고시일: <strong>2026년 12월 23일</strong> (<a href={ZONE_STAGE.source} target="_blank" rel="noreferrer">{ZONE_STAGE.notice} 원문 보기, 새 창</a>). 보상 요건의 기준 날짜인 공람 공고일과는 다른 날짜입니다.</p>}
+      {isHome && <p className="notice"><strong>조합은 2026년 10월에 보상계획을 두 차례 공개했습니다</strong>(조합 공고 제2026-11호 10월 7일~22일, 제2026-12호 10월 21일~11월 5일). 영업권도 대상에 들어 있습니다. 내 가게가 들어 있는지 조합에 물어보세요. 협의와 지급이 끝났는지는 확인하지 못했습니다.</p>}
       {guide && (
         <section>
           <h2>이 단계에서 챙길 것</h2>
-          <ul>{guide.items.map((g) => <li key={g.text}>{g.text} <small className="small">근거: {g.law}</small></li>)}</ul>
+          <ul>{guide.items.map((g) => <li key={g.text}>{g.text} <small className="small">근거: {g.law}<Links list={g.links} /></small></li>)}</ul>
           <p className="small">{stages.checked}에 국가법령정보센터의 조문을 보고 쉽게 줄여 쓴 안내입니다. 법률 상담이 아니니 실제로 하기 전에 조합이나 상담 창구에 확인하세요.</p>
           {moving && <Mixups where="7. 결과: 관리처분계획인가·이주" input={i} />}
         </section>

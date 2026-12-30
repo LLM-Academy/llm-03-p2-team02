@@ -101,12 +101,12 @@ function evalRule(id: string, i: Input): Out | null {
       if (!i.unlicensed || !i.buildingUse) return blank;
       if (i.unlicensed === "모름" || i.buildingUse === "모름") return ["확인 필요", "건축물대장에서 건물 용도와 허가 여부를 확인해 주세요."];
       if (i.buildingUse === "주거용") return ["확인 필요", "주거용 건물에서 영업하고 계십니다. 용도에 맞게 쓰는 것인지 확인이 필요합니다."];
-      return ["맞을 수 있음", "상가로 쓸 수 있는 건물이라고 답하셨습니다."];
+      return ["맞을 수 있음", "상가로 쓸 수 있는 건물이라고 답하셨습니다. 허가 없이 땅의 모양이나 쓰임을 바꾼 곳이거나 물건을 쌓아 두면 안 되는 곳이면 달라질 수 있으니, 모르면 구청에 확인하세요."];
     case "B05":
       if (!i.operating) return blank;
       if (i.operating === "폐업") return ["확인 필요", "문을 닫았다고 답하셨습니다. 문을 닫은 때와 이유에 따라 달라질 수 있으니 조합에 확인하세요."];
       if (i.operating === "휴업 중") return ["확인 필요", "쉬는 기간이 있으면 계속 영업으로 볼지 확인이 필요합니다."];
-      return ["맞을 수 있음", "지금 영업 중이라고 답하셨습니다."];
+      return ["맞을 수 있음", "지금 영업 중이라고 답하셨습니다. 공람 공고일 뒤에 오래 문을 닫은 적이 있으면 조합에 확인하세요."];
   }
   return null;
 }

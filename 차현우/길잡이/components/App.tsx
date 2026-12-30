@@ -10,7 +10,7 @@ import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
 import { readOnDevice } from "@/lib/deviceRead";
-import { Choice, DateField, Tulip } from "./ui";
+import { Choice, DateField, Links, Tulip } from "./ui";
 import AddressSearch from "./AddressSearch";
 import Mixups from "./Mixups";
 import Results from "./Results";
@@ -236,7 +236,7 @@ export default function App() {
             <p className="notice">보상을 받을 수 있는지, 얼마인지는 알려 드리지 않습니다. 결정은 조합과 구청이 합니다.</p>
             <section>
               <h2>자주 하는 오해</h2>
-              {help.myths.map((m) => <details key={m.wrong}><summary>&ldquo;{m.wrong}&rdquo;</summary><p>{m.right}</p><p className="small">근거: {m.law}. 사람이 원문과 다시 맞춰 보기 전입니다.</p></details>)}
+              {help.myths.map((m) => <details key={m.wrong}><summary>&ldquo;{m.wrong}&rdquo;</summary><p>{m.right}</p><p className="small">근거: {m.law}. 사람이 원문과 다시 맞춰 보기 전입니다.<Links list={m.links} /></p></details>)}
             </section>
           </>
         )}
