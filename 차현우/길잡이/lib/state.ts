@@ -37,7 +37,7 @@ export const isHomeZone = (name: string) => /중동제?5(?!\d)/.test(name.replac
 
 export const initial: Saved = {
   step: 0,
-  input: { projectType: "", tenure: "", industry: "", permitNeed: "모름", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", livesIn: "", liveUse: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "", unknown: [] },
+  input: { projectType: "", tenure: "", industry: "", permitNeed: "모름", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", livesIn: "", liveUse: "", converted: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "", unknown: [] },
   zoneName: "", stage: "", docType: "", docs: [], edits: [], approved: false, checked: [],
 };
 
