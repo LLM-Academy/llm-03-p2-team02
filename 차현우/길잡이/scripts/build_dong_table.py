@@ -51,6 +51,10 @@ for r in stores:
     by_dong[r["행정동코드"]].append(r)
 
 # 출발점: 구역 안 점포 좌표의 평균. 행정동은 같은 점포들이 상가정보에서 속한 동.
+schools = json.loads((ROOT.parents[1] / "정효림/길잡이/학교자료/dong_schools.json").read_text(encoding="utf-8"))
+# 방문인구(부산시 생활인구)는 이성한이 해운대구와 수영구만 받아 두었습니다. 없는 동은 비워 둡니다.
+visits = json.loads((ROOT.parents[1] / "이성한/길잡이/out/dong_table.json").read_text(encoding="utf-8"))
+visit_of = {d["dong_code"]: d["visit_pop"] for d in visits["dongs"]}
 zone_csv = ROOT.parents[1] / "정효림/중동5구역_자료/중동5_구역안_점포목록_2026-09.csv"
 zone = rows(zone_csv)
 origin = center(zone)
@@ -89,7 +93,8 @@ for code, rs in by_dong.items():
         "total_stores": len(rs),
         "sub_counts": {s: sub[s] for s in sorted(subs)},
         "mid_counts": {m: mid[m] for m in sorted(set(mid_of.values()))},
-        "visit_pop": None,
+        "visit_pop": visit_of.get(code),
+        "schools": {"count": schools["dongs"][code]["total_count"], "students": schools["dongs"][code]["total_students"]},
         # 위치를 못 찾은 구역이 그 구에 있으면 "없음"이라고 말하지 않습니다.
         "redev_overlap": True if redev[code] else (None if unknown[gu] else False),
         "redev_names": redev[code],
@@ -98,7 +103,7 @@ dongs.sort(key=lambda d: d["dist_km"])
 
 table = {
     "meta": {
-        "store_data_asof": STORES_ASOF, "visit_pop_asof": None, "target_gus": GUS,
+        "store_data_asof": STORES_ASOF, "visit_pop_asof": visits["meta"]["visit_pop_asof"], "school_year": schools["meta"]["year"], "school_radius_km": schools["meta"]["radius_km"], "target_gus": GUS,
         "origin": {"name": "중동5구역", "address": "부산 해운대구 중동 785-8 일원", "dong_code": home_code,
                    "dong_name": by_dong[home_code][0]["행정동명"], "lat": round(origin[0], 6), "lng": round(origin[1], 6),
                    "coord_source": f"{zone_csv.name} 점포 {len(zone)}곳 좌표의 평균"},
@@ -112,6 +117,7 @@ table = {
 }
 
 for d in dongs:
+    assert d["schools"]["students"] is not None, d["dong_name"]
     assert sum(d["sub_counts"].values()) <= d["total_stores"]
     for m, n in d["mid_counts"].items():
         assert n >= sum(c for s, c in d["sub_counts"].items() if mid_of[s] == m)

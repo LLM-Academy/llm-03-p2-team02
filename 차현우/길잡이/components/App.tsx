@@ -5,6 +5,8 @@ import sample from "@/data/sample_doc.json";
 import { stopReasons, type Input } from "@/lib/rules";
 import type { Extraction, FieldKey } from "@/lib/extract";
 import { badDate, clear, HOME_ZONE, initial, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
+import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
+import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
 import { Choice, DateField } from "./ui";
 import Results from "./Results";
@@ -32,6 +34,8 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [docError, setDocError] = useState("");
   const [preview, setPreview] = useState<{ url: string; image: boolean } | null>(null);
+  const [addr, setAddr] = useState("");
+  const [where, setWhere] = useState<Where | null>(null);
   const head = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
 
@@ -69,8 +73,8 @@ export default function App() {
   function next() {
     if (s!.step === 1 && need(["projectType", "tenure"])) go(stopReasons(i).length ? 7 : 2);
     if (s!.step === 2 && need(["industry", "startDate", "registered", ...(i.registered === "예" ? (["regDate"] as const) : []), "operating"], { industry: "업종을 골라 주세요.", startDate: "영업을 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요.", regDate: "사업자등록일을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(3);
-    if (s!.step === 3 && need(["permit", "buildingUse", "unlicensed"])) go(4);
-    if (s!.step === 4 && need(["livesIn", ...(i.livesIn === "예" ? (["moveInDate", "liveStart", "moveTo"] as const) : [])], { moveInDate: "전입신고일을 적거나 아래 칸을 골라 주세요.", liveStart: "살기 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(5);
+    if (s!.step === 3 && need(["permit", "buildingUse", "unlicensed", ...(i.unlicensed === "예" ? (["old1989"] as const) : [])])) go(4);
+    if (s!.step === 4 && need(["livesIn", ...(i.livesIn === "예" ? ([...(i.buildingUse === "상가와 주거 함께" ? (["liveUse"] as const) : []), "moveInDate", "converted", "liveStart", "moveTo"] as const) : [])], { moveInDate: "전입신고일을 적거나 아래 칸을 골라 주세요.", liveStart: "살기 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(5);
   }
 
   async function upload(file: File) {
@@ -87,7 +91,7 @@ export default function App() {
       if (!res.ok || body?.state !== "CONFIRM") return setDocError(body?.message ?? "문서를 읽지 못했습니다. 다시 하거나 직접 적어 주세요.");
       if (preview) URL.revokeObjectURL(preview.url);
       setPreview({ url: URL.createObjectURL(f), image: f.type.startsWith("image/") });
-      addDoc({ name: f.name, source: "AI", model: body.model, extraction: body.extraction });
+      addDoc({ name: f.name, source: "AI", model: body.model, extraction: body.extraction, papers: body.papers });
     } catch {
       setDocError("인터넷 연결을 확인하고 다시 해 주세요.");
     } finally {
@@ -108,8 +112,8 @@ export default function App() {
     <>
       <header className="awning">
         <div className="awning-in">
-          <p className="brand">재개발 상가 이전 길잡이</p>
-          {s.step > 0 && <button className="wipe" disabled={busy} onClick={() => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); go(0, initial); }}>기록 지우기</button>}
+          <p className="brand">챙김터</p>
+          {s.step > 0 && <button className="wipe" disabled={busy} onClick={() => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); setAddr(""); setWhere(null); go(0, initial); }}>기록 지우기</button>}
         </div>
         <ol className="stripes" aria-label="진행 단계">
           {STEPS.map((t, k) => (
@@ -131,12 +135,33 @@ export default function App() {
             <p className="notice">보상을 받을 수 있는지, 얼마인지는 알려 드리지 않습니다. 결정은 조합과 구청이 합니다.</p>
             <button className="primary" onClick={() => go(1)}>시작하기</button>
             <p className="small">답한 내용은 이 휴대폰(브라우저)에만 저장됩니다.</p>
+            <section>
+              <h2>자주 하는 오해</h2>
+              {help.myths.map((m) => <details key={m.wrong}><summary>&ldquo;{m.wrong}&rdquo;</summary><p>{m.right}</p><p className="small">근거: {m.law}. 사람이 원문과 다시 맞춰 보기 전입니다.</p></details>)}
+            </section>
           </>
         )}
 
         {s.step === 1 && (
           <>
-            <h1 ref={head} tabIndex={-1}>어떤 사업인가요?</h1>
+            <h1 ref={head} tabIndex={-1}>우리 가게가 구역 안인가요?</h1>
+            <form className="field" onSubmit={(e) => { e.preventDefault(); if (!addr.trim()) return; const w = findZone(addr); setWhere(w); if (w.side === "in") set({ projectType: "재개발" }); }}>
+              <label className="label" htmlFor="ad">가게 주소</label>
+              <p className="hint" id="ad-h">건너뛰어도 됩니다. 주소는 이 휴대폰 안에서만 찾아보고 저장하지 않습니다.</p>
+              <input id="ad" type="text" maxLength={100} autoComplete="off" aria-describedby="ad-h" value={addr} onChange={(e) => { setAddr(e.target.value); if (where?.side === "in") set({ projectType: "" }); setWhere(null); }} placeholder="예: 해운대구 중동 785-8" />
+              <button className="plain">구역 확인하기</button>
+              <div aria-live="polite">{where && (
+                <div className="notice">
+                  {where.side === "in" && <><p><strong>고시 도면으로 보면 중동5구역 안입니다.</strong> 아래 사업은 재개발로 골라 두었습니다.</p><p>보도에 따르면 {ZONE_STAGE.date}에 {ZONE_STAGE.name}를 받았습니다. 지금 단계는 조합에 확인하세요. <a href={ZONE_STAGE.source} target="_blank" rel="noreferrer">보도 보기</a></p></>}
+                  {where.side === "edge" && <p><strong>중동5구역 경계에 붙어 있는 주소입니다.</strong> 안인지 밖인지 정하지 않았습니다. 조합이나 구청에 확인하세요.</p>}
+                  {where.side === "out" && <p><strong>고시 도면으로 보면 중동5구역 밖입니다.</strong></p>}
+                  {where.side === "unknown" && <p><strong>이 주소가 구역 안인지 확인하지 못했습니다.</strong> 구역 밖이라는 뜻이 아닙니다. 지번 주소나 도로명 주소로 다시 적어 보세요.</p>}
+                  {where.side !== "in" && where.nearby.length > 0 && <p>같은 동네에 있는 재개발 구역: {where.nearby.join(", ")}. 이 구역들은 경계 자료가 없어 안인지 말씀드릴 수 없습니다.</p>}
+                  {where.side !== "in" && <p>이 서비스의 동네 추천은 중동5구역에서 잰 거리로 순서를 정합니다. 다른 곳의 가게라면 순서가 맞지 않습니다.</p>}
+                  {where.side !== "in" && <p><a href="https://www.eum.go.kr" target="_blank" rel="noreferrer">토지이음에서 주소로 찾아보기</a>. 구청 정비사업 담당 부서에서도 확인할 수 있습니다.</p>}
+                </div>
+              )}</div>
+            </form>
             <Choice legend="우리 동네에서 하는 사업" hint="조합에서 받은 문서 제목에 적혀 있습니다." value={i.projectType} onChange={(v) => set({ projectType: v })} error={errors.projectType}
               options={[{ value: "재개발", label: "재개발" }, { value: "재건축", label: "재건축" }, { value: "재정비촉진지구", label: "재정비촉진지구(뉴타운)" }, { value: "모름", label: "잘 모르겠어요" }]} />
             <Choice legend="가게는 빌린 건가요, 내 것인가요?" value={i.tenure} onChange={(v) => set({ tenure: v })} error={errors.tenure}
@@ -173,15 +198,18 @@ export default function App() {
             <Choice legend="건축물대장에 적힌 건물 용도" hint="건축물대장은 정부24(gov.kr)에서 볼 수 있습니다." value={i.buildingUse} onChange={(v) => set({ buildingUse: v })} error={errors.buildingUse}
               options={[{ value: "상가용", label: "상가용", note: "근린생활시설, 판매시설 등" }, { value: "주거용", label: "주거용", note: "단독주택, 공동주택 등" }, { value: "상가와 주거 함께", label: "상가와 주거가 함께 적혀 있음" }, { value: "모름", label: "아직 확인 못 했어요" }]} />
             <Choice legend="무허가 건물이거나, 허가 없이 용도를 바꾼 건물인가요?" value={i.unlicensed} onChange={(v) => set({ unlicensed: v })} error={errors.unlicensed} options={[{ value: "아니오", label: "아닙니다" }, { value: "예", label: "그렇습니다" }, { value: "모름", label: "잘 모르겠어요" }]} />
+            {i.unlicensed === "예" && <Choice legend="1989년 1월 24일에도 이미 무허가 건물이었거나 허가 없이 용도를 바꾼 상태였나요?" hint="이때 이미 있던 건물은 기준이 달라질 수 있습니다." value={i.old1989} onChange={(v) => set({ old1989: v })} error={errors.old1989} options={[{ value: "예", label: "네" }, { value: "아니오", label: "아니요, 그 뒤입니다" }, { value: "모름", label: "잘 모르겠어요" }]} />}
           </>
         )}
 
         {s.step === 4 && (
           <>
             <h1 ref={head} tabIndex={-1}>이 가게에서 살고 계신가요?</h1>
-            <Choice legend="가게에 딸린 방에서 지내는 경우도 포함합니다" value={i.livesIn} onChange={(v) => set({ livesIn: v, ...(v === "아니오" ? { moveInDate: "", liveStart: "", moveTo: "" } : {}) })} error={errors.livesIn} options={[{ value: "예", label: "네, 여기서 삽니다" }, { value: "아니오", label: "아니요, 집은 따로 있습니다" }]} />
+            <Choice legend="가게에 딸린 방에서 지내는 경우도 포함합니다" value={i.livesIn} onChange={(v) => set({ livesIn: v, ...(v === "아니오" ? { converted: "", moveInDate: "", liveStart: "", moveTo: "" } : {}) })} error={errors.livesIn} options={[{ value: "예", label: "네, 여기서 삽니다" }, { value: "아니오", label: "아니요, 집은 따로 있습니다" }]} />
             {i.livesIn === "예" && (
               <>
+                {i.buildingUse === "상가와 주거 함께" && <Choice legend="살고 있는 부분은 건축물대장에 주거용으로 적혀 있나요?" hint="건축물대장은 층마다 용도가 따로 적혀 있습니다." value={i.liveUse} onChange={(v) => set({ liveUse: v })} error={errors.liveUse} options={[{ value: "예", label: "네, 주거용입니다" }, { value: "아니오", label: "아니요, 상가용입니다" }, { value: "모름", label: "아직 확인 못 했어요" }]} />}
+                <Choice legend="들어오기 전부터 집으로 쓰던 곳인가요?" value={i.converted} onChange={(v) => set({ converted: v })} error={errors.converted} options={[{ value: "전부터 집", label: "네, 전부터 집이었습니다" }, { value: "직접 바꿈", label: "아니요, 제가 집으로 바꿨습니다" }, { value: "모름", label: "잘 모르겠어요" }]} />
                 <DateField label="전입신고일" hint="주민등록 초본에 적혀 있습니다." value={i.moveInDate} onChange={(v) => set({ moveInDate: v })} error={errors.moveInDate} unknown={dontKnow("moveInDate", "전입신고를 안 했거나 날짜를 모릅니다")} />
                 <DateField label="실제로 살기 시작한 날" value={i.liveStart} onChange={(v) => set({ liveStart: v })} error={errors.liveStart} unknown={dontKnow("liveStart")} />
                 <Choice legend="이사할 예정인가요?" value={i.moveTo} onChange={(v) => set({ moveTo: v })} error={errors.moveTo} options={[{ value: "구역 밖", label: "재개발 구역 밖으로 이사합니다" }, { value: "구역 안", label: "구역 안의 다른 곳으로 이사합니다" }, { value: "모름", label: "아직 정하지 못했습니다" }]} />
@@ -196,7 +224,7 @@ export default function App() {
             <p className="lead">AI가 구역 이름, 공람 공고일, 사업 단계를 찾아 드립니다. 맞는지는 다음 화면에서 직접 확인합니다.</p>
             <label className="consent">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-              <span>문서가 외부 AI(구글 Gemini)로 보내지는 데 동의합니다. 이 서비스는 문서를 저장하지 않습니다. 이름, 전화번호, 계좌번호는 가리고 올려 주세요.</span>
+              <span>문서가 외부 AI(구글 Gemini)로 보내지는 데 동의합니다. 이 서비스는 문서를 저장하지 않습니다. 이름, 주소, 전화번호, 계좌번호는 가리고 올려 주세요. 주민등록번호가 있는 서류는 올리지 마세요.</span>
             </label>
             <label className="file" data-off={!consent || busy ? "" : undefined}>
               <input type="file" accept="application/pdf,image/*" disabled={!consent || busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) upload(f); }} />
@@ -206,7 +234,7 @@ export default function App() {
             <div aria-live="polite">{busy && <p className="notice">길면 1분쯤 걸립니다. 화면을 닫지 마세요.</p>}{docError && <p className="error">{docError}</p>}</div>
             <div className="or">
               <button className="plain" disabled={busy} onClick={() => go(6, s.docs.some((d) => d.source === "예시") ? withDocs([]) : { approved: false })}>문서를 보며 직접 적기</button>
-              {!s.docs.some((d) => d.source === "AI") && <button className="plain" disabled={busy} onClick={() => addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction })}>가상 문서로 연습해 보기</button>}
+              {!s.docs.some((d) => d.source === "AI") && <button className="plain" disabled={busy} onClick={() => addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers })}>가상 문서로 연습해 보기</button>}
             </div>
           </>
         )}
@@ -220,6 +248,7 @@ export default function App() {
             {s.step <= 4 && <button className="primary" onClick={next}>다음</button>}
           </nav>
         )}
+        <footer className="small">이 서비스는 재개발 보상을 준비할 때 확인할 것을 안내합니다. 보상 여부와 금액은 판정하지 않으며, 법률 상담이나 감정평가를 대신하지 않습니다.</footer>
       </main>
     </>
   );
@@ -271,7 +300,7 @@ function Confirm({ s, head, preview, put, onRemove, onMore, onDone }: { s: Saved
     <>
       <h1 ref={head} tabIndex={-1}>{s.docs.length ? "문서와 맞는지 확인해 주세요" : "문서를 보며 적어 주세요"}</h1>
       {isSample && (
-        <div className="banner"><strong>가상 문서입니다.</strong> 실제 구역이 아니고, AI가 읽은 것이 아니라 미리 적어 둔 값입니다.
+        <div className="banner"><strong>시연용 가상 날짜와 문서입니다.</strong> 실제 구역이 아니고, AI가 읽은 것이 아니라 미리 적어 둔 값입니다.
           <details><summary>문서 보기</summary>{sample.pages.map((p, k) => <p key={k} className="paper">{p}<small>{k + 1}쪽</small></p>)}</details>
         </div>
       )}
@@ -279,7 +308,7 @@ function Confirm({ s, head, preview, put, onRemove, onMore, onDone }: { s: Saved
       {preview && !isSample && (preview.image ? <details className="orig"><summary>올린 사진 보기</summary><img src={preview.url} alt="올린 문서 사진" /></details> : <p><a href={preview.url} target="_blank" rel="noreferrer">올린 PDF 열기</a></p>)}
 
       <section className="field" data-error={err ? "" : undefined}>
-        <h2>공람 공고일</h2>
+        <h2>공람 공고일{isSample && " (시연용 가상 날짜)"}</h2>
         <p className="hint">정비구역으로 지정하려고 주민에게 처음 알린 날입니다. 보상 요건을 따지는 기준 날짜로 쓰입니다. <strong>정비구역 지정일과 다릅니다.</strong></p>
         {source("noticeDate")}
         {!dates.length && none}
@@ -306,6 +335,19 @@ function Confirm({ s, head, preview, put, onRemove, onMore, onDone }: { s: Saved
           {STAGES.map((x) => <option key={x}>{x}</option>)}
         </select>
       </section>
+
+      {s.docs.some((d) => d.papers?.length) && (
+        <section className="field">
+          <h2>문서에 적힌 서류</h2>
+          <p className="hint">서류 목록 맨 위에 보여 드립니다. 원문과 다르면 빼 주세요.</p>
+          {s.docs.flatMap((d, n) => (d.papers ?? []).map((p) => (
+            <div key={n + p.name}>
+              <p><strong>{p.name}</strong> <button className="link" aria-label={`${p.name} 빼기`} onClick={() => put({ docs: s.docs.map((x) => (x === d ? { ...x, papers: x.papers!.filter((y) => y !== p) } : x)) })}>빼기</button></p>
+              <p className="source"><span className="sr">문서 원문: </span><mark>{p.quote}</mark><small>{d.name}{p.page ? `, ${p.page}쪽` : ""}</small></p>
+            </div>
+          )))}
+        </section>
+      )}
 
       {edited && (
         <div className="field">

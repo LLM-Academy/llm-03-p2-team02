@@ -63,6 +63,7 @@ input:disabled, select:disabled { background: #eef1ef; }
 .primary, .plain { display: block; width: 100%; min-height: 3.6rem; padding: .6rem 1.25rem; font: inherit; font-weight: 600; font-size: 1.25rem; border-radius: var(--radius); cursor: pointer; border: 2px solid var(--awning); }
 .primary { background: var(--awning); color: #fff; }
 .primary:hover { background: #084835; }
+a.primary { text-align: center; text-decoration: none; }
 .plain { background: #fff; color: var(--awning); font-size: 1.1875rem; margin: .75rem 0; }
 .plain:hover { background: var(--awning-soft); }
 button:disabled { opacity: .55; cursor: default; }
@@ -71,6 +72,7 @@ button:disabled { opacity: .55; cursor: default; }
 .nav .plain { margin: 0; flex: 1; }
 .nav .primary { flex: 2; }
 .or { margin-top: 2rem; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 
 .file { display: grid; place-items: center; min-height: 6rem; border: 2px solid var(--awning); border-radius: var(--radius); font-weight: 600; font-size: 1.25rem; color: var(--awning); cursor: pointer; position: relative; }
 .file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: inherit; }

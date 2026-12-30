@@ -1,4 +1,4 @@
-import { cleanExtraction, FIELDS } from "@/lib/extract";
+import { cleanExtraction, cleanPapers, FIELDS } from "@/lib/extract";
 
 export const maxDuration = 90;
 
@@ -22,6 +22,7 @@ const PROMPT = `첨부한 문서는 부산의 정비사업 고시문이나 조�
 - designationDate: 정비구역 지정 고시일. 공람 공고문이면 아직 지정 전이므로 null입니다.
 - stage: 이 문서가 알리는 사업 단계. 다음 중 하나로만 적습니다: 주민공람, 정비구역 지정, 정비구역 변경지정, 재정비촉진계획 변경, 조합설립인가, 사업시행계획인가, 관리처분계획인가, 이주, 철거, 착공, 준공. quote에는 그렇게 본 문서 제목이나 문장을 적습니다.
 - projectType: 문서에 적힌 사업 종류(예: 재개발사업, 재건축사업, 재정비촉진지구)
+그리고 papers에는 문서가 세입자에게 내라고 한 서류를 모두 적습니다. name은 문서에 적힌 서류 이름 그대로, quote는 그 이름이 들어 있는 원문입니다. 그런 서류가 없으면 빈 목록 []입니다. 흔히 필요한 서류를 짐작해 넣지 않습니다.
 규칙:
 1. 값마다 page(첫 쪽이 1)와 quote(그 값이 적힌 원문 한 줄을 글자 그대로)를 함께 냅니다.
 2. 문서에 없거나 읽을 수 없으면 value, page, quote를 모두 null로 둡니다. 짐작하거나 계산하지 않습니다.
@@ -30,7 +31,8 @@ const PROMPT = `첨부한 문서는 부산의 정비사업 고시문이나 조�
 
 const nullable = (type: string) => ({ type: [type, "null"] });
 const field = { type: "object", properties: { value: nullable("string"), page: nullable("integer"), quote: nullable("string") }, required: ["value", "page", "quote"] };
-const schema = { type: "object", properties: Object.fromEntries(FIELDS.map((k) => [k, field])), required: [...FIELDS] };
+const paper = { type: "object", properties: { name: { type: "string" }, page: nullable("integer"), quote: { type: "string" } }, required: ["name", "page", "quote"] };
+const schema = { type: "object", properties: { ...Object.fromEntries(FIELDS.map((k) => [k, field])), papers: { type: "array", items: paper } }, required: [...FIELDS, "papers"] };
 
 export async function POST(req: Request) {
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BYTES + 100_000) return fail("TOO_LARGE", "파일이 4MB보다 큽니다. 날짜가 적힌 쪽만 사진으로 찍어 올려 주세요.", 413);
@@ -71,9 +73,11 @@ export async function POST(req: Request) {
     }
     const body = await res.json();
     const text = (body?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("");
-    const extraction = cleanExtraction(JSON.parse(text));
-    if (FIELDS.every((k) => extraction[k].value === null)) return fail("NOTHING_FOUND", "문서에서 필요한 내용을 찾지 못했습니다. 더 밝은 곳에서 다시 찍거나 직접 적어 주세요.", 422);
-    return Response.json({ state: "CONFIRM", model, extraction });
+    const raw = JSON.parse(text);
+    const extraction = cleanExtraction(raw);
+    const papers = cleanPapers(raw);
+    if (!papers.length && FIELDS.every((k) => extraction[k].value === null)) return fail("NOTHING_FOUND", "문서에서 필요한 내용을 찾지 못했습니다. 더 밝은 곳에서 다시 찍거나 직접 적어 주세요.", 422);
+    return Response.json({ state: "CONFIRM", model, extraction, papers });
   } catch (e) {
     console.error("gemini", e instanceof Error ? e.name : "unknown");
     return fail("AI_FAILED", "AI의 답을 받지 못했습니다. 잠시 뒤 다시 하거나, 사진을 다시 찍어 올리거나, 직접 적어 주세요.", 502);
