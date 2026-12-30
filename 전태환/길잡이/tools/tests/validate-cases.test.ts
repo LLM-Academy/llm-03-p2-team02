@@ -32,6 +32,8 @@ test("정해진 값 밖의 값", () => {
   assert.match(broken((_, by) => (by("N01").input.operating = "장사 중")), /operating 값이 잘못됨/);
   assert.match(broken((_, by) => (by("R01").input.moving_planned = true)), /moving_planned 값이 잘못됨/);
   assert.match(broken((_, by) => delete by("R01").input.moving_planned), /필수 키 moving_planned 없음/);
+  assert.match(broken((_, by) => (by("R01").input.living_part_use = "예")), /living_part_use 값이 잘못됨/);
+  assert.match(broken((_, by) => delete by("R01").input.home_before), /필수 키 home_before 없음/);
   assert.match(broken((_, by) => (by("R05").input.recommend.priority = "싼 곳")), /priority 값이 잘못됨/);
 });
 test("필수 통과와 필수 확인 항목", () => {
