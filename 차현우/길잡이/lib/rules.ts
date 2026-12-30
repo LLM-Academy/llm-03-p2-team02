@@ -54,7 +54,7 @@ export function stopReasons(i: Input, docType = "", zoneName = ""): string[] {
   if (i.projectType === "모름") r.push("재개발인지 재건축인지 먼저 확인해야 합니다.");
   if (i.tenure === "소유") r.push("가게를 소유한 사장님의 보상과 상가 분양은 이 서비스에서 다루지 않습니다.");
   const other = [docType, zoneName].find((x) => /재건축|촉진/.test(x));
-  if (i.projectType === "재개발" && other) r.push(`재개발이라고 답하셨는데 문서에는 "${other}"(으)로 적혀 있습니다. 어느 쪽인지 먼저 확인해야 합니다.`);
+  if (i.projectType === "재개발" && other) r.push(`재개발이라고 답하셨는데 문서에는 "${other}"(으)로 적혀 있습니다. ${/촉진/.test(other) ? "재정비촉진지구는 재개발과 기준이 다를 수 있고, 기준이 되는 공람도 다를 수 있습니다." : "재건축은 재개발과 기준이 다를 수 있습니다."} 어느 쪽인지 먼저 확인해야 합니다.`);
   return r;
 }
 

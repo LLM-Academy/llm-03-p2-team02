@@ -8,7 +8,11 @@ import pkg from "@/package.json";
 import { answerQuestion, check, holdReasons, homeUse, RULES_VERSION, stopReasons, type State, type Verdict } from "@/lib/rules";
 import { canUseVisitors, recommend, type Priority, type Table } from "@/lib/recommend";
 import { landUrl } from "@/lib/land";
-import { isHomeZone, STAGES, type Saved } from "@/lib/state";
+import { isHomeZone, keepPast, STAGES, today, type Saved } from "@/lib/state";
+import { ZONE_STAGE } from "@/lib/zone";
+import industries from "@/data/industries.json";
+import notice from "@/data/notice_p8.json";
+import Mixups from "./Mixups";
 
 const SHOW = process.env.NEXT_PUBLIC_SHOW_UNVERIFIED === "1";
 const table = tableJson as unknown as Table & { meta: { sample?: boolean; school_year: number; school_radius_km: number } };
@@ -61,10 +65,24 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const results = stop.length ? [] : check(i, SHOW);
   const hold = stop.length ? stop : holdReasons(i);
   const state: State = hold.length ? "HOLD" : "RESULT";
-  const stageAt = STAGES.indexOf(s.stage);
-  const guide = stages.guides.find((g) => g.stages.includes(s.stage));
   const papers = [...new Set(s.docs.flatMap((d) => (d.papers ?? []).map((p) => p.name)))];
   const isSample = s.docs.some((d) => d.source === "예시");
+  // 중동5는 관리처분계획인가가 보도됐으므로, 문서에 더 앞 단계가 적혀 있어도 지금 단계로 안내합니다. 보상 요건에는 쓰지 않습니다.
+  const isHome = !isSample && isHomeZone(s.zoneName);
+  const reported = isHome && STAGES.indexOf(s.stage) <= STAGES.indexOf(ZONE_STAGE.name);
+  const stage = reported ? ZONE_STAGE.name : s.stage;
+  const stageAt = STAGES.indexOf(stage);
+  const guide = stages.guides.find((g) => g.stages.includes(stage));
+  const moving = !!guide?.stages.includes("관리처분계획인가");
+  const tip = industries.items.find((x) => x.small === i.industry)?.tip;
+  const older = s.past.filter((x) => x.rules !== RULES_VERSION);
+
+  // 규칙이 바뀐 뒤 다시 열어도 예전 결과를 볼 수 있게 버전과 함께 남깁니다.
+  useEffect(() => {
+    if (!results.length) return;
+    const past = keepPast(s.past, { rules: RULES_VERSION, date: today(), noticeDate: i.noticeDate, sample: isSample, results: results.map((r) => ({ title: r.title, verdict: r.verdict ?? "조문 대조 전" })) });
+    if (JSON.stringify(past) !== JSON.stringify(s.past)) put({ past });
+  });
 
   let reco: ReturnType<typeof recommend> | null = null;
   let recoErr = "";
@@ -84,7 +102,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const from = s.docs.map((d) => ({ name: d.name, f: d.extraction.noticeDate })).find((x) => x.f.value === i.noticeDate);
   const noticePage = isSample ? " (시연용 가상 날짜)" : from?.f.page ? ` (${from.name}, ${from.f.page}쪽)` : "";
   const known = [["사업", i.projectType], ["구역", s.zoneName], ["사업 단계", s.stage], ["공람 공고일", i.noticeDate && i.noticeDate + noticePage], ["업종", i.industry], ["영업 시작일", i.startDate], ["사업자등록일", i.regDate]].filter(([, v]) => v);
-  const unknown = [!i.noticeDate && !stop.length && "공람 공고일", !s.stage && !stop.length && "사업 단계", i.projectType === "모름" && "사업 종류", i.livesIn === "예" && !homeUse(i) && "살고 있는 곳이 주거로 인정되는지"].filter(Boolean) as string[];
+  const unknown = [!i.noticeDate && !stop.length && "공람 공고일", !stage && !stop.length && "사업 단계", i.projectType === "모름" && "사업 종류", i.livesIn === "예" && !homeUse(i) && "살고 있는 곳이 주거로 인정되는지"].filter(Boolean) as string[];
   const asks = results.filter((r) => r.verdict !== "맞을 수 있음").map((r) => r.ask);
 
   async function copy(text: string) {
@@ -107,7 +125,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
       versions: { app: pkg.version, rules: RULES_VERSION, model: s.docs.find((d) => d.model)?.model ?? null },
       showUnverified: SHOW, input: i, zoneName: s.zoneName, stage: s.stage, docs: s.docs, edits: s.edits, reasons: hold,
       results: results.map(({ id, verdict, why, status }) => ({ id, verdict, why, status })), question: answer, recommendationState: reco ? "RESULT" : "ERROR", recommendation: reco ?? { error: recoErr },
-      screenText: body.current?.innerText ?? "",
+      past: s.past, screenText: body.current?.innerText ?? "",
     };
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }));
@@ -116,16 +134,34 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  const now = !stop.length && (
+    <>
+      {stageAt >= 0 && (
+        <p className="stage">{reported ? "보도에 따르면 지금" : "지금"} 단계는 <strong>{stage}</strong>입니다.{STAGES[stageAt + 1] && <> 보통 다음은 {STAGES[stageAt + 1]}입니다.</>} 일정은 조합에 확인하세요.</p>
+      )}
+      {isHome && <p className="notice">중동5구역 관리처분계획인가 고시일: <strong>2026년 12월 23일</strong> (보도 기준, 구청에 확인하세요). 보상 요건의 기준 날짜인 공람 공고일과는 다른 날짜입니다. <a href={ZONE_STAGE.source} target="_blank" rel="noreferrer">보도 보기</a></p>}
+      {guide && (
+        <section>
+          <h2>이 단계에서 챙길 것</h2>
+          <ul>{guide.items.map((g) => <li key={g.text}>{g.text} <small className="small">근거: {g.law}</small></li>)}</ul>
+          <p className="small">{stages.checked}에 국가법령정보센터의 조문을 보고 쉽게 줄여 쓴 안내입니다. 법률 상담이 아니니 실제로 하기 전에 조합이나 상담 창구에 확인하세요.</p>
+          {moving && <Mixups where="7. 결과: 관리처분계획인가·이주" input={i} />}
+        </section>
+      )}
+    </>
+  );
+
   return (
     <div ref={body}>
       <h1 ref={head} tabIndex={-1}>{stop.length ? "보상 점검은 여기서 멈춥니다" : "확인할 것을 정리했습니다"}</h1>
       {isSample && <p className="banner"><strong>시연용 가상 날짜로 연습한 결과입니다.</strong> 실제 구역의 날짜가 아니고, 중동5구역의 점검 결과도 아닙니다.</p>}
 
       <div className="tabs no-print" role="group" aria-label="볼 내용">
-        {((stop.length ? ["점검", "동네"] : ["점검", "서류", "동네"]) as Tab[]).map((t) => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{{ 점검: "보상 점검", 서류: "챙길 서류", 동네: "옮길 동네" }[t]}</button>)}
+        {((stop.length ? ["점검", "동네"] : ["점검", "서류", "동네"]) as Tab[]).map((t) => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{{ 점검: "지금 할 일", 서류: "챙길 서류", 동네: "옮길 동네" }[t]}</button>)}
       </div>
 
       <div className="on-print" hidden={tab !== "점검"}>
+          {moving && now}
           {hold.length > 0 && (
             <section className="hold" aria-labelledby="hold-h">
               <h2 id="hold-h">먼저 확인할 것이 있습니다</h2>
@@ -140,16 +176,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
 
           {!stop.length && (
             <>
-              {stageAt >= 0 && (
-                <p className="stage">지금 단계는 <strong>{s.stage}</strong>입니다.{STAGES[stageAt + 1] && <> 보통 다음은 {STAGES[stageAt + 1]}입니다.</>} 일정은 조합에 확인하세요.</p>
-              )}
-              {guide && (
-                <section>
-                  <h2>이 단계에서 챙길 것</h2>
-                  <ul>{guide.items.map((g) => <li key={g.text}>{g.text} <small className="small">근거: {g.law}</small></li>)}</ul>
-                  <p className="small">{stages.checked}에 국가법령정보센터의 조문을 보고 쉽게 줄여 쓴 안내입니다. 법률 상담이 아니니 실제로 하기 전에 조합이나 상담 창구에 확인하세요.</p>
-                </section>
-              )}
+              {!moving && now}
               {SHOW && results.some((r) => !r.verified) && <p className="banner"><strong>개발용 화면입니다.</strong> 법 조문 대조가 끝나지 않은 항목의 결과도 보입니다. 사장님에게 보여 주지 마세요.</p>}
               {results.some((r) => !r.verdict) && <p className="notice">"조문 대조 전" 항목은 담당자가 근거 법 조문을 원문과 직접 맞춰 보기 전이라 결과를 보여 드리지 않습니다. 준비 자료와 물어볼 말만 참고하세요.</p>}
               {["영업", "주거"].map((g) => {
@@ -162,6 +189,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                         <li key={r.id}>
                           <div className="check-h"><h3>{r.title}</h3>{r.verdict ? <span className="verdict"><i aria-hidden="true">{MARK[r.verdict]}</i>{r.verdict}</span> : <span className="verdict">조문 대조 전</span>}</div>
                           {r.why && <p>{r.why}</p>}
+                          {r.id === "B03" && r.verdict === "확인 필요" && tip && <p>{tip}</p>}
                           <details open={!r.verdict}><summary>준비 자료와 물어볼 말</summary>
                             <p>준비 자료: {r.prep.join(", ")}</p><p>물어볼 말: “{r.ask}”</p>
                             <p className="small">{r.law && <>근거: {r.law}. </>}확인 상태: {r.status}</p>
@@ -184,6 +212,24 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
               )}
               {s.edits.length > 0 && <details><summary>내가 고친 값 {s.edits.length}개</summary><ul>{s.edits.map((e) => <li key={e.field}>{e.from} 에서 {e.to || "모름"}(으)로{e.reason && `. 이유: ${e.reason}`}</li>)}</ul></details>}
             </>
+          )}
+
+          {isHome && !stop.length && (
+            <section>
+              <h2>중동5 고시문 8쪽 쉬운 설명</h2>
+              <p>{notice.easy} <small className="small">근거: {notice.law}</small></p>
+              <p className="source"><span className="sr">문서 원문: </span><mark>{notice.quote}</mark><small>중동5 정비구역 지정 고시문(2022-05-25), 8쪽</small></p>
+              {notice.rows.filter((x) => !x.lives || i.livesIn === "예").map((x) => <details key={x.who}><summary>{x.who}</summary><p>{x.text}</p><p>물어볼 말: &ldquo;{x.ask}&rdquo;</p><p className="small">근거: {x.law}</p></details>)}
+              <p className="small">팀이 미리 만든 설명이고, AI가 방금 읽은 결과가 아닙니다. 사람 확인 전입니다. 조례는 2025-10-01 시행본을 보았습니다. 쉬운 설명은 참고용이며, 원문이 기준입니다.</p>
+            </section>
+          )}
+
+          {older.length > 0 && (
+            <section>
+              <h2>예전 규칙으로 점검한 결과</h2>
+              <p className="small">위의 결과는 지금 규칙({RULES_VERSION})으로 다시 점검한 것입니다. 아래는 예전 결과이니 참고만 하세요.</p>
+              {older.map((x) => <details key={x.rules}><summary>규칙 버전 {x.rules}, {x.date} 점검</summary><p>공람 공고일: {x.noticeDate || "모름"}{x.sample && " (시연용 가상 날짜)"}</p><ul>{x.results.map((y) => <li key={y.title}>{y.title}: {y.verdict}</li>)}</ul></details>)}
+            </section>
           )}
 
           <section>
@@ -220,6 +266,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                 const id = g.when + "|" + it;
                 return <label key={id} className="check"><input type="checkbox" checked={s.checked.includes(id)} onChange={(e) => put({ checked: e.target.checked ? [...s.checked, id] : s.checked.filter((x) => x !== id) })} /><span>{it}</span></label>;
               })}
+              <Mixups where={"7. 결과: " + g.when} input={i} />
             </section>
           ))}
           <section>

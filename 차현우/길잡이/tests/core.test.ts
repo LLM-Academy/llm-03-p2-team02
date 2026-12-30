@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { addMonths, answerQuestion, check, holdReasons, stopReasons, type Input } from "../lib/rules.ts";
 import { canUseVisitors, recommend, type Dong, type Priority, type Table } from "../lib/recommend.ts";
 import { cleanExtraction, cleanPapers } from "../lib/extract.ts";
-import { badDate, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
+import { mixupsFor } from "../lib/mixups.ts";
+import { badDate, keepPast, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
 import { landUrl } from "../lib/land.ts";
 import { findZone } from "../lib/zone.ts";
 import rulesJson from "../data/rules.json" with { type: "json" };
@@ -141,6 +142,28 @@ test("동네 추천: 방문인구는 자료가 있는 거리에서만", () => {
   assert.throws(() => cafe(8), /VISIT_POP_UNAVAILABLE/);
 });
 
+test("헷갈리는 절차는 맞는 사람에게만", () => {
+  const at = (where: string, p: Partial<Input> = {}) => mixupsFor(where, { ...base, ...p }).map((m) => m.n);
+  const permit = "4. 신고와 건물 확인";
+  assert.deepEqual(at(permit), [1, 2]);
+  const smoke = industries.items.find((x) => x.big === "소매" && x.permit === "필요")!.small;
+  assert.deepEqual(at(permit, { industry: smoke }), [2]);
+  assert.deepEqual(at(permit, { industry: "슈퍼마켓", permitNeed: "모름" }), []);
+  assert.deepEqual(at("5. 가게에 사는 사장님"), []);
+  assert.deepEqual(at("5. 가게에 사는 사장님", { livesIn: "예" }), [10]);
+  assert.deepEqual(at("6. 문서 확인"), [9]);
+  assert.deepEqual(at("7. 결과: 가게를 비울 때"), [3]);
+  assert.deepEqual(at("7. 결과: 이전한 뒤"), [4]);
+  assert.deepEqual(at("7. 결과: 관리처분계획인가·이주"), [5, 6, 7, 8, 11, 12, 13, 14]);
+});
+
+test("규칙 버전이 바뀌어도 예전 결과를 남긴다", () => {
+  const p = (rules: string, verdict: string) => ({ rules, date: "2026-12-30", noticeDate: "", sample: false, results: [{ title: "가", verdict }] });
+  const one = keepPast([], p("v1.0", "확인 필요"));
+  assert.deepEqual(keepPast(one, p("v1.0", "맞을 수 있음")).map((x) => x.results[0].verdict), ["맞을 수 있음"]);
+  assert.deepEqual(keepPast(one, p("v1.1", "맞을 수 있음")).map((x) => [x.rules, x.results[0].verdict]), [["v1.0", "확인 필요"], ["v1.1", "맞을 수 있음"]]);
+});
+
 test("네이버부동산 주소", () => {
   assert.match(landUrl(35.169, 129.178), /center=3ALYlO-2z9rZS&zoom=15&tradeTypes=B2&realEstateTypes=D02$/);
 });
@@ -160,6 +183,8 @@ test("멈추는 경우와 금지 표현", () => {
   for (const p of ["재건축", "재정비촉진지구", "모름"] as const) assert.equal(stopReasons({ ...base, projectType: p }).length, 1);
   assert.equal(stopReasons({ ...base, tenure: "소유" }).length, 1);
   assert.equal(stopReasons(base, "주택재건축정비사업").length, 1);
+  assert.match(stopReasons(base, "주택재건축정비사업")[0], /재개발과 기준이 다를 수 있습니다/);
+  assert.match(stopReasons(base, "재개발사업", "가상3 재정비촉진지구")[0], /재개발과 기준이 다를 수 있고, 기준이 되는 공람도/);
   assert.equal(stopReasons(base, "주택재개발정비사업").length, 0);
   assert.equal(stopReasons(base, "재개발사업", "시민공원주변 재정비촉진지구").length, 1);
   assert.doesNotMatch(answerQuestion("주거이전비는 얼마 받나요?").text, /영업보상|감정평가/);

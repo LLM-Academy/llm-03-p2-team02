@@ -4,6 +4,8 @@ import type { Input } from "./rules";
 
 export type Doc = { name: string; source: "AI" | "예시"; model: string | null; extraction: Extraction; papers?: Paper[] };
 export type Edit = { field: FieldKey; from: string; to: string; reason: string };
+/** 어느 규칙 버전으로 나온 결과인지 남기는 기록 */
+export type Past = { rules: string; date: string; noticeDate: string; sample: boolean; results: { title: string; verdict: string }[] };
 export type Saved = {
   step: number;
   input: Input;
@@ -14,7 +16,11 @@ export type Saved = {
   edits: Edit[];
   approved: boolean;
   checked: string[];
+  past: Past[];
 };
+
+/** 같은 규칙 버전의 결과는 새 것으로 바꾸고, 다른 버전의 결과는 지우지 않고 남깁니다. */
+export const keepPast = (past: Past[], now: Past) => [...past.filter((x) => x.rules !== now.rules), now];
 
 export const STAGES = ["주민공람", "정비구역 지정", "조합설립인가", "사업시행계획인가", "관리처분계획인가", "이주", "철거·착공", "준공"];
 
@@ -38,7 +44,7 @@ export const isHomeZone = (name: string) => /중동제?5(?!\d)/.test(name.replac
 export const initial: Saved = {
   step: 0,
   input: { projectType: "", tenure: "", industry: "", permitNeed: "모름", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", livesIn: "", liveUse: "", converted: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "", unknown: [] },
-  zoneName: "", stage: "", docType: "", docs: [], edits: [], approved: false, checked: [],
+  zoneName: "", stage: "", docType: "", docs: [], edits: [], approved: false, checked: [], past: [],
 };
 
 const KEY = "giljabi:v1";
@@ -47,7 +53,7 @@ export function load(): Saved | null {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? "null");
     const ok = (d: Doc) => d?.extraction && FIELDS.every((k) => d.extraction[k]);
-    return s && typeof s.step === "number" && s.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked) ? { ...initial, ...s, step: s.input.livesIn === "예" && !s.input.converted ? Math.min(s.step, 4) : s.step, input: { ...initial.input, ...s.input, permitNeed: permitNeedOf(s.input.industry) } } : null;
+    return s && typeof s.step === "number" && s.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked) ? { ...initial, ...s, past: Array.isArray(s.past) ? s.past : [], step: s.input.livesIn === "예" && !s.input.converted ? Math.min(s.step, 4) : s.step, input: { ...initial.input, ...s.input, permitNeed: permitNeedOf(s.input.industry) } } : null;
   } catch {
     return null;
   }

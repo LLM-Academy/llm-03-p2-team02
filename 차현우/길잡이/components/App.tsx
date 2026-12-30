@@ -10,6 +10,7 @@ import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
 import { Choice, DateField } from "./ui";
 import AddressSearch from "./AddressSearch";
+import Mixups from "./Mixups";
 import Results from "./Results";
 
 const STEPS = ["사업", "가게", "건물", "거주", "문서", "확인", "결과"];
@@ -218,6 +219,7 @@ export default function App() {
               options={[{ value: "상가용", label: "상가용", note: "근린생활시설, 판매시설 등" }, { value: "주거용", label: "주거용", note: "단독주택, 공동주택 등" }, { value: "상가와 주거 함께", label: "상가와 주거가 함께 적혀 있음" }, { value: "모름", label: "아직 확인 못 했어요" }]} />
             <Choice legend="무허가 건물이거나, 허가 없이 용도를 바꾼 건물인가요?" value={i.unlicensed} onChange={(v) => set({ unlicensed: v })} error={errors.unlicensed} options={[{ value: "아니오", label: "아닙니다" }, { value: "예", label: "그렇습니다" }, { value: "모름", label: "잘 모르겠어요" }]} />
             {i.unlicensed === "예" && <Choice legend="1989년 1월 24일에도 이미 무허가 건물이었거나 허가 없이 용도를 바꾼 상태였나요?" hint="이때 이미 있던 건물은 기준이 달라질 수 있습니다." value={i.old1989} onChange={(v) => set({ old1989: v })} error={errors.old1989} options={[{ value: "예", label: "네" }, { value: "아니오", label: "아니요, 그 뒤입니다" }, { value: "모름", label: "잘 모르겠어요" }]} />}
+            <Mixups where="4. 신고와 건물 확인" input={i} />
           </>
         )}
 
@@ -232,6 +234,7 @@ export default function App() {
                 <DateField label="전입신고일" hint="주민등록 초본에 적혀 있습니다." value={i.moveInDate} onChange={(v) => set({ moveInDate: v })} error={errors.moveInDate} unknown={dontKnow("moveInDate", "전입신고를 안 했거나 날짜를 모릅니다")} />
                 <DateField label="실제로 살기 시작한 날" value={i.liveStart} onChange={(v) => set({ liveStart: v })} error={errors.liveStart} unknown={dontKnow("liveStart")} />
                 <Choice legend="이사할 예정인가요?" value={i.moveTo} onChange={(v) => set({ moveTo: v })} error={errors.moveTo} options={[{ value: "구역 밖", label: "재개발 구역 밖으로 이사합니다" }, { value: "구역 안", label: "구역 안의 다른 곳으로 이사합니다" }, { value: "모름", label: "아직 정하지 못했습니다" }]} />
+                <Mixups where="5. 가게에 사는 사장님" input={i} />
               </>
             )}
           </>
@@ -239,8 +242,10 @@ export default function App() {
 
         {s.step === 5 && (
           <>
-            <h1 ref={head} tabIndex={-1}>고시문이나 조합 안내문을 올려 주세요</h1>
+            <h1 ref={head} tabIndex={-1}>공개된 고시문을 올려 주세요</h1>
             <p className="lead">AI가 구역 이름, 공람 공고일, 사업 단계를 찾아 드립니다. 맞는지는 다음 화면에서 직접 확인합니다.</p>
+            {/* shortcut: Gemini 무료 등급이라 개인에게 온 문서는 받지 않습니다. 유료 키로 바꾸면 이 안내를 뺍니다. */}
+            <p className="banner"><strong>지금은 시연용입니다.</strong> 누구나 볼 수 있는 고시문이나 가상 문서만 올려 주세요. AI 무료 등급에서는 올린 내용을 구글이 서비스 개선에 쓸 수 있습니다. 조합이 사장님께 보낸 안내문은 올리지 말고, 보면서 직접 적어 주세요.</p>
             <label className="consent">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
               <span>문서가 외부 AI(구글 Gemini)로 보내지는 데 동의합니다. 이 서비스는 문서를 저장하지 않습니다. 이름, 주소, 전화번호, 계좌번호는 가리고 올려 주세요. 주민등록번호가 있는 서류는 올리지 마세요.</span>
@@ -258,7 +263,7 @@ export default function App() {
           </>
         )}
 
-        {s.step === 6 && <Confirm key={s.docs.length} s={s} head={head} preview={preview} put={put} onRemove={(d) => put(withDocs(s.docs.filter((x) => x !== d)))} onMore={() => go(5)} onDone={(p) => go(7, { ...p, approved: true })} />}
+        {s.step === 6 && <Confirm key={s.docs.length} zoneHint={where?.side === "out" || where?.side === "unknown" ? "" : HOME_ZONE} s={s} head={head} preview={preview} put={put} onRemove={(d) => put(withDocs(s.docs.filter((x) => x !== d)))} onMore={() => go(5)} onDone={(p) => go(7, { ...p, approved: true })} />}
         {s.step === 7 && <Results s={s} head={head} put={put} back={(n) => go(n)} />}
 
         {s.step >= 1 && s.step <= 6 && (
@@ -274,14 +279,14 @@ export default function App() {
 }
 
 
-function Confirm({ s, head, preview, put, onRemove, onMore, onDone }: { s: Saved; head: React.RefObject<HTMLHeadingElement | null>; preview: { url: string; image: boolean } | null; put: (p: Partial<Saved>) => void; onRemove: (d: Doc) => void; onMore: () => void; onDone: (p: Partial<Saved>) => void }) {
+function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: { s: Saved; zoneHint: string; head: React.RefObject<HTMLHeadingElement | null>; preview: { url: string; image: boolean } | null; put: (p: Partial<Saved>) => void; onRemove: (d: Doc) => void; onMore: () => void; onDone: (p: Partial<Saved>) => void }) {
   const found = (k: FieldKey) => {
     const seen = new Set<string>();
     return s.docs.flatMap((d) => { const f = d.extraction[k]; if (!f.value || seen.has(f.value)) return []; seen.add(f.value); return [{ ...f, value: f.value, doc: d.name }]; });
   };
   // 문서끼리 값이 다르면 미리 채우지 않고 사용자가 고르게 합니다.
   const first = (k: FieldKey) => { const f = found(k); return f.length === 1 ? f[0].value : ""; };
-  const [zone, setZone] = useState(s.zoneName || first("zoneName") || (found("zoneName").every((f) => isHomeZone(f.value)) ? HOME_ZONE : ""));
+  const [zone, setZone] = useState(s.zoneName || first("zoneName") || (found("zoneName").every((f) => isHomeZone(f.value)) ? zoneHint : ""));
   const [date, setDate] = useState(s.input.noticeDate || first("noticeDate"));
   const [noDate, setNoDate] = useState(s.approved && !s.input.noticeDate);
   const [stage, setStage] = useState(s.stage || stageOf(first("stage")));
@@ -354,6 +359,8 @@ function Confirm({ s, head, preview, put, onRemove, onMore, onDone }: { s: Saved
           {STAGES.map((x) => <option key={x}>{x}</option>)}
         </select>
       </section>
+
+      <Mixups where="6. 문서 확인" input={s.input} />
 
       {s.docs.some((d) => d.papers?.length) && (
         <section className="field">
