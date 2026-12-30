@@ -2,10 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import tableJson from "@/data/dong_table.json";
 import checklist from "@/data/checklist.json";
+import stages from "@/data/stages.json";
 import pkg from "@/package.json";
 import { answerQuestion, check, holdReasons, RULES_VERSION, stopReasons, type State, type Verdict } from "@/lib/rules";
 import { canUseVisitors, recommend, type Priority, type Table } from "@/lib/recommend";
-import { STAGES, type Saved } from "@/lib/state";
+import { isHomeZone, STAGES, type Saved } from "@/lib/state";
 
 const SHOW = process.env.NEXT_PUBLIC_SHOW_UNVERIFIED === "1";
 const table = tableJson as unknown as Table & { meta: { sample?: boolean } };
@@ -28,22 +29,24 @@ const pct = (x: number) => (x * 100).toFixed(1) + "%";
 
 export default function Results({ s, head, put, back }: { s: Saved; head: React.RefObject<HTMLHeadingElement | null>; put: (p: Partial<Saved>) => void; back: (step: number) => void }) {
   const i = s.input;
-  const stop = stopReasons(i, s.docType);
+  const stop = stopReasons(i, s.docType, s.zoneName);
   const [tab, setTab] = useState<Tab>("점검");
   const [industry, setIndustry] = useState(i.industry || "백반/한정식");
   const [maxKm, setMaxKm] = useState(5);
   const [priority, setPriority] = useState<Priority>("few_competitors");
-  const [extra, setExtra] = useState("");
+  const [extra, setExtra] = useState<string[]>([]);
   const [q, setQ] = useState("");
   const [answer, setAnswer] = useState<{ q: string; state: State; text: string } | null>(null);
   const [copied, setCopied] = useState("");
   const body = useRef<HTMLDivElement>(null);
-  useEffect(() => setExtra(""), [maxKm, priority, industry]);
+  useEffect(() => setExtra([]), [maxKm, priority, industry]);
 
   const results = stop.length ? [] : check(i, SHOW);
   const hold = stop.length ? stop : holdReasons(i);
   const state: State = hold.length ? "HOLD" : "RESULT";
   const stageAt = STAGES.indexOf(s.stage);
+  const guide = stages.guides.find((g) => g.stages.includes(s.stage));
+  const isSample = s.docs.some((d) => d.source === "예시");
 
   let reco: ReturnType<typeof recommend> | null = null;
   let recoErr = "";
@@ -54,7 +57,8 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   }
   const mid = table.meta.categories.find((c) => c.sub_name === industry)?.mid_name ?? "";
   const home = table.dongs.find((d) => d.dong_code === table.meta.origin.dong_code)!;
-  const cols = reco ? [home, ...reco.results.map((r) => table.dongs.find((d) => d.dong_code === r.dong_code)!), ...table.dongs.filter((d) => d.dong_code === extra)] : [];
+  const ranked = reco ? [home, ...reco.results.map((r) => table.dongs.find((d) => d.dong_code === r.dong_code)!)] : [];
+  const cols = [...ranked, ...table.dongs.filter((d) => extra.includes(d.dong_code) && !ranked.includes(d))];
 
   const known = [["사업", i.projectType], ["구역", s.zoneName], ["사업 단계", s.stage], ["공람 공고일", i.noticeDate], ["업종", i.industry], ["영업 시작일", i.startDate]].filter(([, v]) => v);
   const unknown = [!i.noticeDate && !stop.length && "공람 공고일", !s.stage && !stop.length && "사업 단계", i.projectType === "모름" && "사업 종류", i.livesIn === "예" && i.buildingUse !== "주거용" && "살고 있는 건물이 주거로 인정되는지"].filter(Boolean) as string[];
@@ -69,12 +73,17 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
     }
   }
 
+  function print() {
+    body.current?.querySelectorAll("details").forEach((d) => { d.open = true; });
+    window.print();
+  }
+
   function download() {
     const out = {
       state: answer?.state === "HOLD" ? "HOLD" : state,
       versions: { app: pkg.version, rules: RULES_VERSION, model: s.docs.find((d) => d.model)?.model ?? null },
       showUnverified: SHOW, input: i, zoneName: s.zoneName, stage: s.stage, docs: s.docs, edits: s.edits, reasons: hold,
-      results: results.map(({ id, verdict, why, status }) => ({ id, verdict, why, status })), question: answer, recommendation: reco ?? { error: recoErr },
+      results: results.map(({ id, verdict, why, status }) => ({ id, verdict, why, status })), question: answer, recommendationState: reco ? "RESULT" : "ERROR", recommendation: reco ?? { error: recoErr },
       screenText: body.current?.innerText ?? "",
     };
     const a = document.createElement("a");
@@ -87,14 +96,13 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   return (
     <div ref={body}>
       <h1 ref={head} tabIndex={-1}>{stop.length ? "보상 점검은 여기서 멈춥니다" : "확인할 것을 정리했습니다"}</h1>
-      {s.docs.some((d) => d.source === "예시") && <p className="banner"><strong>가상 문서로 연습한 결과입니다.</strong> 실제 구역의 날짜가 아닙니다.</p>}
+      {isSample && <p className="banner"><strong>가상 문서로 연습한 결과입니다.</strong> 실제 구역의 날짜가 아닙니다.</p>}
 
-      <div className="tabs" role="group" aria-label="볼 내용">
+      <div className="tabs no-print" role="group" aria-label="볼 내용">
         {((stop.length ? ["점검", "동네"] : ["점검", "서류", "동네"]) as Tab[]).map((t) => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{{ 점검: "보상 점검", 서류: "챙길 서류", 동네: "옮길 동네" }[t]}</button>)}
       </div>
 
-      {tab === "점검" && (
-        <>
+      <div className="on-print" hidden={tab !== "점검"}>
           {hold.length > 0 && (
             <section className="hold" aria-labelledby="hold-h">
               <h2 id="hold-h">먼저 확인할 것이 있습니다</h2>
@@ -103,7 +111,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
               {unknown.length > 0 && <><h3>아직 모르는 것</h3><p>{unknown.join(", ")}</p></>}
               <h3>물어볼 곳</h3>
               <p>우리 구역 조합 사무실, 구청의 정비사업 담당 부서</p>
-              {stop.length > 0 && <button className="plain" onClick={() => setTab("동네")}>옮길 동네는 비교해 볼 수 있습니다</button>}
+              {stop.length > 0 && <button className="plain" onClick={() => { setTab("동네"); window.scrollTo(0, 0); head.current?.focus(); }}>옮길 동네는 비교해 볼 수 있습니다</button>}
             </section>
           )}
 
@@ -111,6 +119,13 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
             <>
               {stageAt >= 0 && (
                 <p className="stage">지금 단계는 <strong>{s.stage}</strong>입니다.{STAGES[stageAt + 1] && <> 보통 다음은 {STAGES[stageAt + 1]}입니다.</>} 일정은 조합에 확인하세요.</p>
+              )}
+              {guide && (
+                <section>
+                  <h2>이 단계에서 챙길 것</h2>
+                  <ul>{guide.items.map((g) => <li key={g.text}>{g.text} <small className="small">근거: {g.law}</small></li>)}</ul>
+                  <p className="small">{stages.checked}에 국가법령정보센터의 조문을 보고 쉽게 줄여 쓴 안내입니다. 법률 상담이 아니니 실제로 하기 전에 조합이나 상담 창구에 확인하세요.</p>
+                </section>
               )}
               {SHOW && <p className="banner"><strong>개발용 화면입니다.</strong> 법 조문 대조가 끝나지 않은 항목의 결과도 보입니다. 사장님에게 보여 주지 마세요.</p>}
               {results.some((r) => !r.verdict) && <p className="notice">"조문 대조 전" 항목은 담당자가 근거 법 조문을 원문과 직접 맞춰 보기 전이라 결과를 보여 드리지 않습니다. 준비 자료와 물어볼 말만 참고하세요.</p>}
@@ -139,7 +154,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                 <section>
                   <h2>조합과 구청에 물어볼 말</h2>
                   <ol className="asks">{asks.map((a) => <li key={a}>{a}</li>)}</ol>
-                  <button className="plain" onClick={copy}>질문 모두 복사하기</button>
+                  <button className="plain no-print" onClick={copy}>질문 모두 복사하기</button>
                   <p className="small" aria-live="polite">{copied}</p>
                 </section>
               )}
@@ -147,7 +162,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
             </>
           )}
 
-          <section>
+          <section className="no-print">
             <h2>궁금한 점이 있나요?</h2>
             <form onSubmit={(e) => { e.preventDefault(); if (q.trim()) setAnswer({ q: q.trim(), ...answerQuestion(q) }); }}>
               <label className="sr" htmlFor="q">궁금한 점</label>
@@ -156,11 +171,10 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
             </form>
             <div aria-live="polite">{answer && <p className="notice">{answer.text}</p>}</div>
           </section>
-        </>
-      )}
+      </div>
 
-      {tab === "서류" && (
-        <>
+      {!stop.length && (
+        <div className="on-print" hidden={tab !== "서류"}>
           <p className="banner"><strong>초안입니다.</strong> {checklist.note}</p>
           {checklist.groups.filter((g) => !g.livesOnly || i.livesIn === "예").map((g) => (
             <section key={g.when}>
@@ -173,11 +187,12 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
             </section>
           ))}
           <p className="small">이 서비스는 서류를 대신 쓰거나 내지 않습니다.</p>
-        </>
+        </div>
       )}
 
       {tab === "동네" && (
-        <>
+        <div className="no-print">
+          {s.zoneName && !isSample && !isHomeZone(s.zoneName) && <p className="banner"><strong>거리는 중동5구역에서 잰 값입니다.</strong> {s.zoneName}에 있는 가게라면 거리와 순서가 맞지 않습니다.</p>}
           {table.meta.sample && <p className="banner"><strong>동네 이름과 숫자는 모두 가상입니다.</strong> 실제 점포 자료를 넣기 전에 화면을 확인하는 용도입니다.</p>}
           <div className="field"><label className="label" htmlFor="ri">업종</label>
             <select id="ri" value={industry} onChange={(e) => setIndustry(e.target.value)}>{table.meta.categories.map((c) => <option key={c.sub_name}>{c.sub_name}</option>)}</select></div>
@@ -186,7 +201,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
           <div className="field"><label className="label" htmlFor="rp">가장 중요한 것</label>
             <select id="rp" value={priority} onChange={(e) => setPriority(e.target.value as Priority)}>{PRIORITY.map((p) => <option key={p.value} value={p.value} disabled={p.value === "visitors" && !canUseVisitors(table, maxKm)}>{p.label}{p.value === "visitors" && !canUseVisitors(table, maxKm) ? " (자료 준비 중)" : ""}</option>)}</select></div>
 
-          <div aria-live="polite">{recoErr && <p className="error">{recoErr}</p>}</div>
+          <div aria-live="polite">{recoErr && <p className="error">{recoErr}</p>}{reco && <p className="sr">고른 순서: {reco.results.map((r) => r.dong_name).join(", ")}</p>}</div>
           {reco && (
             <>
               <h2>고른 조건에 가까운 순서</h2>
@@ -218,16 +233,18 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                   </tbody>
                 </table>
               </div>
-              <div className="field"><label className="label" htmlFor="ex">생각해 둔 동네 넣어 보기</label>
-                <select id="ex" value={extra} onChange={(e) => setExtra(e.target.value)}><option value="">고르기</option>{table.dongs.filter((d) => d.dong_code !== home.dong_code && !reco!.results.some((r) => r.dong_code === d.dong_code)).map((d) => <option key={d.dong_code} value={d.dong_code}>{d.gu} {d.dong_name}</option>)}</select></div>
+              <div className="field"><label className="label" htmlFor="ex">생각해 둔 동네 넣어 보기 (세 곳까지)</label>
+                <select id="ex" value="" disabled={extra.length >= 3} onChange={(e) => setExtra([...extra, e.target.value])}><option value="">고르기</option>{table.dongs.filter((d) => d.dong_code !== home.dong_code && !cols.includes(d)).map((d) => <option key={d.dong_code} value={d.dong_code}>{d.gu} {d.dong_name}</option>)}</select>
+                <p className="small" aria-live="polite">{extra.length > 0 && `위 비교표 오른쪽에 ${extra.length}곳을 넣었습니다.`}</p>
+                {extra.length > 0 && <button className="plain" onClick={() => setExtra([])}>넣은 동네 빼기</button>}</div>
             </>
           )}
-          <p className="notice">이 순서는 고른 조건에 가까운 정도일 뿐이고 매출이나 성공을 뜻하지 않습니다. 임대료와 매출은 순위에 들어 있지 않습니다. 꼭 직접 가 보고 정하세요. 자료 기준: {table.meta.store_data_asof}.</p>
-        </>
+          <p className="notice">이 순서는 고른 조건에 가까운 정도일 뿐이고 매출이나 성공을 뜻하지 않습니다. 임대료와 매출은 순위에 들어 있지 않습니다. 꼭 직접 가 보고 정하세요. 자료: 소상공인시장진흥공단 상가(상권)정보, {table.meta.store_data_asof} 기준. 거리는 중동5구역 가운데에서 그 동네 점포들의 가운데까지 직선으로 쟀습니다. 재개발 구역은 대표 번지가 있는 동네 기준이라 실제 경계와 다를 수 있습니다.</p>
+        </div>
       )}
 
-      <nav className="nav"><button className="plain" onClick={() => back(stop.length && !s.docs.length ? 1 : 6)}>답 고치기</button></nav>
-      <p className="small">규칙 버전 {RULES_VERSION}. <button className="link" onClick={download}>시험용 결과 파일 받기</button></p>
+      <nav className="nav no-print"><button className="plain" onClick={() => back(stopReasons(i).length ? 1 : 6)}>답 고치기</button><button className="plain" onClick={print}>점검 결과와 서류 목록 인쇄하기</button></nav>
+      <p className="small">규칙 버전 {RULES_VERSION}. <button className="link no-print" onClick={download}>시험용 결과 파일 받기</button></p>
     </div>
   );
 }

@@ -4,15 +4,31 @@ export type FieldKey = (typeof FIELDS)[number];
 export type Extraction = Record<FieldKey, Field>;
 
 const empty: Field = { value: null, page: null, quote: null };
+const squeeze = (s: string) => s.replace(/\s/g, "");
 
-function dateInQuote(iso: string, quote: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
-  const [y, m, d] = iso.split("-").map(Number);
-  const nums = (quote.match(/\d+/g) ?? []).map(Number);
-  return (nums.includes(y) || nums.includes(y % 100)) && nums.includes(m) && nums.includes(d);
+/** 글에 연·월·일이 붙어 적힌 날짜만 뽑습니다. 달력에 없는 날짜는 버립니다. */
+export function datesIn(text: string): string[] {
+  return [...text.matchAll(/(?<!\d)(\d{4}|\d{2})\s*[년.\-/]\s*(\d{1,2})\s*[월.\-/]\s*(\d{1,2})(?!\d)/g)].flatMap(([, y, m, d]) => {
+    const iso = `${y.length === 2 ? "20" + y : y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+    const t = new Date(iso + "T00:00:00Z");
+    return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 10) === iso ? [iso] : [];
+  });
 }
 
-/** AI가 낸 값을 그대로 믿지 않습니다. 인용이 없거나, 인용에 그 날짜가 없거나, 지정일을 공람 공고일로 낸 값은 버립니다. */
+/** 정비구역을 처음 지정하려고 낸 주민공람의 공고일로 볼 수 있는 인용인지 봅니다. */
+function isNoticeQuote(value: string, quote: string, stageQuote: string): boolean {
+  const other = /사업시행|관리처분|촉진계획|변경/;
+  const dates = datesIn(quote);
+  if (other.test(quote)) return false;
+  if (/공람/.test(quote)) {
+    if (dates.length === 1) return !/공람\s*기간/.test(quote);
+    return datesIn(quote.split(/공람\s*공고일?/)[1] ?? "")[0] === value;
+  }
+  // 실제 공람 공고문은 맨 아래에 "2025년 11월 12일"처럼 날짜만 적혀 있습니다(전태환 정답표 D04, D05, D10).
+  return dates.length === 1 && /공람/.test(stageQuote) && !other.test(stageQuote) && !/지정|고시|인가|기간|~/.test(quote);
+}
+
+/** AI가 낸 값을 그대로 믿지 않습니다. 인용으로 뒷받침되지 않는 값은 버립니다. */
 export function cleanExtraction(raw: unknown): Extraction {
   const src = (raw && typeof raw === "object" ? raw : {}) as Record<string, Partial<Field> | undefined>;
   const out = {} as Extraction;
@@ -20,10 +36,10 @@ export function cleanExtraction(raw: unknown): Extraction {
     const f = src[k];
     const value = typeof f?.value === "string" ? f.value.trim().slice(0, 100) : "";
     const quote = typeof f?.quote === "string" ? f.quote.trim().slice(0, 300) : "";
-    const isDate = k === "noticeDate" || k === "designationDate";
-    out[k] = !value || !quote || (isDate && !dateInQuote(value, quote)) ? empty : { value, quote, page: Number.isInteger(f?.page) ? (f!.page as number) : null };
+    const backed = k === "noticeDate" || k === "designationDate" ? datesIn(quote).includes(value) : k !== "zoneName" || squeeze(quote).includes(squeeze(value));
+    out[k] = value && quote && backed ? { value, quote, page: Number.isInteger(f?.page) ? (f!.page as number) : null } : empty;
   }
   const n = out.noticeDate;
-  if (n.value && (!/공람/.test(n.quote ?? "") || n.value === out.designationDate.value)) out.noticeDate = empty;
+  if (n.value && (n.value === out.designationDate.value || !isNoticeQuote(n.value, n.quote!, out.stage.quote ?? ""))) out.noticeDate = empty;
   return out;
 }

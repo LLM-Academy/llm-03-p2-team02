@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import { addMonths, answerQuestion, check, holdReasons, stopReasons, type Input } from "../lib/rules.ts";
 import { canUseVisitors, recommend, type Dong, type Priority, type Table } from "../lib/recommend.ts";
 import { cleanExtraction } from "../lib/extract.ts";
+import { badDate, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
+import stages from "../data/stages.json" with { type: "json" };
+import industries from "../data/industries.json" with { type: "json" };
 import table from "../data/dong_table.json" with { type: "json" };
 
 const base: Input = { projectType: "재개발", tenure: "임차", industry: "백반/한정식", permitNeed: "필요", startDate: "2019-03-02", registered: "예", regDate: "2019-03-02", permit: "있음", permitDate: "2019-02-20", buildingUse: "상가용", unlicensed: "아니오", operating: "영업 중", livesIn: "아니오", moveInDate: "", liveStart: "", noticeDate: "2021-06-01" };
@@ -81,6 +84,8 @@ test("멈추는 경우와 금지 표현", () => {
   assert.equal(stopReasons({ ...base, tenure: "소유" }).length, 1);
   assert.equal(stopReasons(base, "주택재건축정비사업").length, 1);
   assert.equal(stopReasons(base, "주택재개발정비사업").length, 0);
+  assert.equal(stopReasons(base, "재개발사업", "시민공원주변 재정비촉진지구").length, 1);
+  assert.doesNotMatch(answerQuestion("주거이전비는 얼마 받나요?").text, /영업보상|감정평가/);
   assert.equal(holdReasons(base).length, 0);
   assert.equal(holdReasons({ ...base, noticeDate: "" }).length, 1);
   assert.equal(holdReasons({ ...live, buildingUse: "상가용" }).length, 1);
@@ -117,7 +122,21 @@ test("동네 추천: 세부 규칙", () => {
   assert.equal(go(many, "clustered").find((r) => r.dong_name === "d13")!.z_priority, 3);
 });
 
-test("예시 동네 표가 형식에 맞는다", () => {
+test("문서의 단계 이름과 구역 이름", () => {
+  for (const [from, to] of [["주민공람", "주민공람"], ["정비계획 수립 단계 (주민공람)", "주민공람"], ["정비구역 지정", "정비구역 지정"], ["정비구역 변경지정", ""], ["재정비촉진계획 변경", ""], ["사업시행인가", "사업시행계획인가"], ["사업시행계획인가", "사업시행계획인가"], ["관리처분인가", "관리처분계획인가"], ["관리처분계획인가 신청", ""], ["사업시행계획 공람", ""], ["", ""]]) assert.equal(stageOf(from), to, from);
+  for (const x of STAGES) assert.equal(stageOf(x), x);
+  for (const g of stages.guides) for (const x of g.stages) assert.ok(STAGES.includes(x), x);
+  for (const z of ["중동5 재개발 정비구역", "중동5구역 재개발사업", "중동제5구역"]) assert.ok(isHomeZone(z), z);
+  for (const z of ["중동6구역", "중동51구역", "광안6재개발 정비구역"]) assert.ok(!isHomeZone(z), z);
+  assert.ok(badDate("0201-04-01") && badDate("2098-01-01") && !badDate("2021-06-01"));
+});
+
+test("실제 동네 표: 기획안의 숫자와 형식", () => {
+  const sum = table.dongs.filter((x) => x.gu === "해운대구").reduce((a, x) => a + x.sub_counts["백반/한정식"], 0);
+  assert.equal(sum, 1049);
+  assert.equal(table.dongs.length, 62);
+  assert.deepEqual(table.meta.categories.map((c) => c.sub_name).sort(), industries.items.map((x) => x.small).sort());
+  assert.ok(table.dongs.some((x) => x.dong_code === table.meta.origin.dong_code));
   for (const x of table.dongs) assert.ok(Object.values(x.sub_counts).reduce((a, b) => a + b, 0) <= x.total_stores, x.dong_name);
   assert.equal(recommend(table as unknown as Table, { industry: "백반/한정식", maxKm: 5, priority: "few_competitors" }).results.length, 3);
 });
@@ -131,4 +150,49 @@ test("추출값 정리", () => {
   assert.equal(n({ noticeDate: f("2021-06-02", "공람 공고일: 2021. 6. 1.") }), null, "인용에 없는 날짜");
   assert.equal(n({ noticeDate: f("2022-05-25", "일반인에게 공람합니다. 2022년 5월 25일"), designationDate: f("2022-05-25", "지정 고시 2022. 5. 25.") }), null, "지정일을 공람 공고일로 낸 경우");
   assert.equal(cleanExtraction("엉뚱한 값").zoneName.value, null);
+});
+
+test("송성민 검수 기록 2장의 경계 날짜 (공람 공고일 2024-03-15)", () => {
+  const shop = { ...base, noticeDate: "2024-03-15" };
+  const home = { ...live, noticeDate: "2024-03-15" };
+  const lived = (day: string) => ({ liveStart: day, moveInDate: day });
+  const cases: [Input, string, string][] = [
+    [{ ...shop, startDate: "2024-03-14" }, "B01", "맞을 수 있음"],
+    [{ ...shop, startDate: "2024-03-15" }, "B01", "맞지 않을 수 있음"],
+    [{ ...shop, permitDate: "2024-03-14" }, "B03", "맞을 수 있음"],
+    [{ ...shop, permitDate: "2024-03-15" }, "B03", "맞지 않을 수 있음"],
+    [{ ...shop, unlicensed: "예", regDate: "2023-03-15" }, "B04", "맞을 수 있음"],
+    [{ ...shop, unlicensed: "예", regDate: "2023-03-16" }, "B04", "맞지 않을 수 있음"],
+    [{ ...shop, operating: "폐업" }, "B05", "맞지 않을 수 있음"],
+    [{ ...shop, operating: "휴업 중" }, "B05", "확인 필요"],
+    [{ ...home, ...lived("2023-12-15") }, "H01", "맞을 수 있음"],
+    [{ ...home, ...lived("2023-12-16") }, "H01", "맞지 않을 수 있음"],
+    [{ ...home, ...lived("2023-03-15"), unlicensed: "예" }, "H02", "맞을 수 있음"],
+    [{ ...home, ...lived("2023-03-16"), unlicensed: "예" }, "H02", "맞지 않을 수 있음"],
+  ];
+  for (const [i, id, want] of cases) assert.equal(v(i, id), want, id);
+});
+
+test("추출값 정리: 실제 문서의 날짜 적는 방식과 헷갈리는 날짜", () => {
+  const f = (value: string, quote: string) => ({ value, page: 1, quote });
+  const n = (value: string, quote: string, stage = "", designation = "") => cleanExtraction({ noticeDate: f(value, quote), stage: f("단계", stage), designationDate: f(designation, designation) }).noticeDate.value;
+  // 전태환 정답표 D04, D05, D10: 날짜 인용에 "공람"이 없습니다
+  assert.equal(n("2025-11-12", "2025년 11월 12일", "주민공람 및 주민설명회 개최 공고"), "2025-11-12");
+  assert.equal(n("2026-04-01", "2026년 4월 1일", "하단4 재개발사업 정비계획 결정 및 정비구역 지정(안) 공람 공고"), "2026-04-01");
+  assert.equal(n("2026-03-11", "2026년 3월 11일", "주례2-2 재개발사업 정비구역 지정 및 정비계획 결정(안) 주민설명회 개최 및 주민공람·공고"), "2026-03-11");
+  // D01, D06: 지정·인가 고시문의 날짜는 공람 공고일이 아닙니다
+  assert.equal(n("2022-05-25", "2022년 5월 25일", "중동5 재개발 정비계획 결정 및 정비구역 지정 고시"), null);
+  assert.equal(n("2025-08-22", "사업시행계획인가일 2025. 8. 22.", "중동5구역 재개발사업 사업시행계획인가 고시"), null);
+  assert.equal(n("2025-11-14", "공람기간: 2025. 11. 14.(금) ~ 2025. 12. 15.(월)", "주민공람 공고"), null);
+  assert.equal(n("2023-05-01", "관리처분계획 공람 공고일 2023. 5. 1."), null);
+  assert.equal(n("2023-05-01", "2023. 5. 1.", "관리처분계획 공람 공고"), null);
+  assert.equal(n("2023-05-01", "2023. 5. 1.", "정비구역 변경지정(안) 주민공람 공고"), null);
+  const both = "주민공람 공고일(2026년 3월 16일)은 정비구역 지정고시일(2025년 11월 20일)과 서로 다른 날짜입니다.";
+  assert.equal(n("2026-03-16", both), "2026-03-16");
+  assert.equal(n("2025-11-20", both), null);
+  assert.equal(n("2026-11-16", both), null, "여러 날짜를 섞은 값");
+  assert.equal(n("2021-02-31", "공람 공고일 2021. 2. 31."), null, "달력에 없는 날짜");
+  const zone = (value: string, quote: string) => cleanExtraction({ zoneName: f(value, quote) }).zoneName.value;
+  assert.equal(zone("중동5구역 재개발사업", "나. 명 칭 : 중동5구역 재개발사업"), "중동5구역 재개발사업");
+  assert.equal(zone("보상금 지급 대상", "중동5 재개발 정비구역"), null);
 });

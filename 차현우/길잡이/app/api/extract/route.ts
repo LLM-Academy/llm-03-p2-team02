@@ -17,10 +17,10 @@ function sniff(b: Uint8Array): string | null {
 }
 
 const PROMPT = `첨부한 문서는 부산의 정비사업 고시문이나 조합 안내문입니다. 아래 다섯 값을 문서에 적힌 그대로 찾으세요.
-- zoneName: 정비구역 이름
-- noticeDate: "정비구역 지정을 위한 주민공람"을 공고한 날. 정비구역 지정 고시일, 변경 고시일, 사업시행계획이나 관리처분계획의 공람일은 여기에 넣지 않습니다.
-- designationDate: 정비구역 지정 고시일
-- stage: 문서에 적힌 현재 사업 단계
+- zoneName: 정비구역 지정조서의 "구역의 명칭" 칸에 적힌 이름 그대로. 그 칸이 없으면 "정비사업의 명칭"에 적힌 이름. 본문 문장과 다르면 표에 적힌 이름을 따릅니다.
+- noticeDate: "정비구역을 처음 지정하기 위한 주민공람"을 공고한 날. 이 문서가 바로 그 공람 공고문이면, 문서 끝의 구청장 이름 위에 적힌 공고 날짜입니다. 공람 기간이 시작하는 날이 아닙니다. 정비구역 지정 고시일, 변경 고시일, 사업시행계획이나 관리처분계획의 공람일은 여기에 넣지 않습니다.
+- designationDate: 정비구역 지정 고시일. 공람 공고문이면 아직 지정 전이므로 null입니다.
+- stage: 이 문서가 알리는 사업 단계. 다음 중 하나로만 적습니다: 주민공람, 정비구역 지정, 정비구역 변경지정, 재정비촉진계획 변경, 조합설립인가, 사업시행계획인가, 관리처분계획인가, 이주, 철거, 착공, 준공. quote에는 그렇게 본 문서 제목이나 문장을 적습니다.
 - projectType: 문서에 적힌 사업 종류(예: 재개발사업, 재건축사업, 재정비촉진지구)
 규칙:
 1. 값마다 page(첫 쪽이 1)와 quote(그 값이 적힌 원문 한 줄을 글자 그대로)를 함께 냅니다.
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
       // 문서 내용은 기록하지 않습니다. 상태 코드와 오류 이름만 남깁니다.
       const e = await res.json().catch(() => null);
       console.error("gemini", res.status, e?.error?.status);
-      return fail("AI_FAILED", "AI가 문서를 읽지 못했습니다. 잠시 뒤 다시 하거나 직접 적어 주세요.", 502);
+      return fail("AI_FAILED", "AI가 문서를 읽지 못했습니다. 잠시 뒤 다시 하거나, 사진을 다시 찍어 올리거나, 직접 적어 주세요.", 502);
     }
     const body = await res.json();
     const text = (body?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("");
@@ -76,6 +76,6 @@ export async function POST(req: Request) {
     return Response.json({ state: "CONFIRM", model, extraction });
   } catch (e) {
     console.error("gemini", e instanceof Error ? e.name : "unknown");
-    return fail("AI_FAILED", "AI의 답을 받지 못했습니다. 잠시 뒤 다시 하거나 직접 적어 주세요.", 502);
+    return fail("AI_FAILED", "AI의 답을 받지 못했습니다. 잠시 뒤 다시 하거나, 사진을 다시 찍어 올리거나, 직접 적어 주세요.", 502);
   }
 }

@@ -19,6 +19,8 @@ export type Input = {
   moveInDate: string;
   liveStart: string;
   noticeDate: string;
+  /** "날짜를 모릅니다"를 고른 칸 */
+  unknown?: string[];
 };
 
 export type Result = { id: string; group: string; title: string; law: string; status: string; verified: boolean; verdict: Verdict | null; why: string; prep: string[]; ask: string };
@@ -34,14 +36,15 @@ export function addMonths(iso: string, n: number): string {
   return first.toISOString().slice(0, 10);
 }
 
-/** 점검 자체를 하지 않는 이유. docType은 문서에서 읽은 사업 유형입니다. */
-export function stopReasons(i: Input, docType = ""): string[] {
+/** 점검 자체를 하지 않는 이유. docType과 zoneName은 문서에서 읽은 사업 유형과 구역 이름입니다. */
+export function stopReasons(i: Input, docType = "", zoneName = ""): string[] {
   const r: string[] = [];
   if (i.projectType === "재건축") r.push("재건축 사업입니다. 재개발과 보상 기준이 달라 보상 점검을 하지 않습니다.");
   if (i.projectType === "재정비촉진지구") r.push("재정비촉진지구는 기준이 되는 공람이 다를 수 있어 점검하지 않습니다.");
   if (i.projectType === "모름") r.push("재개발인지 재건축인지 먼저 확인해야 합니다.");
   if (i.tenure === "소유") r.push("가게를 소유한 사장님의 보상과 상가 분양은 이 서비스에서 다루지 않습니다.");
-  if (i.projectType === "재개발" && /재건축|촉진/.test(docType)) r.push(`재개발이라고 답하셨는데 문서에는 "${docType}"(으)로 적혀 있습니다. 어느 쪽인지 먼저 확인해야 합니다.`);
+  const other = [docType, zoneName].find((x) => /재건축|촉진/.test(x));
+  if (i.projectType === "재개발" && other) r.push(`재개발이라고 답하셨는데 문서에는 "${other}"(으)로 적혀 있습니다. 어느 쪽인지 먼저 확인해야 합니다.`);
   return r;
 }
 
@@ -55,7 +58,7 @@ export function holdReasons(i: Input): string[] {
 
 type Out = [Verdict, string];
 const noNotice: Out = ["확인 불가", "공람 공고일을 알아야 따져 볼 수 있습니다."];
-const blank: Out = ["확인 필요", "아직 답하지 않은 칸이 있습니다."];
+const blank: Out = ["확인 필요", "아직 답하지 않았거나 모르는 칸이 있습니다."];
 const OLD = " 아주 오래된 건물이면 달라질 수 있으니 언제 지은 건물인지도 확인하세요.";
 
 function evalRule(id: string, i: Input): Out | null {
@@ -70,10 +73,10 @@ function evalRule(id: string, i: Input): Out | null {
       if (!i.registered) return blank;
       if (i.unlicensed === "예") return null; // 무허가 건물의 사업자등록은 B04에서 봅니다.
       if (i.registered === "아니오") return ["확인 필요", "사업자등록을 하지 않았다고 답하셨습니다. 어떤 자료로 영업 사실을 확인하는지 조합에 물어보세요."];
-      // shortcut: "크게 다르면"의 기준을 3개월로 잡았습니다. 규칙표가 확정되면 그 값으로 바꿉니다.
+      // 3개월은 법이 아니라 팀이 정한 기준입니다(규칙표 v1.0).
       if (i.regDate && i.startDate && (i.regDate > addMonths(i.startDate, 3) || i.startDate > addMonths(i.regDate, 3)))
-        return ["확인 필요", "사업자등록일과 영업 시작일이 3개월 넘게 다릅니다."];
-      return ["맞을 수 있음", "사업자등록을 했다고 답하셨습니다."];
+        return ["확인 필요", `사업자등록일(${i.regDate})과 영업 시작일(${i.startDate})이 3개월 넘게 다릅니다. 영업 사실을 보여 줄 자료를 준비하세요.`];
+      return ["맞을 수 있음", `사업자등록을 했다고 답하셨습니다${i.regDate ? `(등록일 ${i.regDate})` : ""}.`];
     case "B03":
       if (i.permitNeed === "불필요") return ["맞을 수 있음", "신고가 필요 없는 업종으로 분류되어 있습니다."];
       if (i.permitNeed === "모름") return ["확인 필요", "이 업종에 영업신고나 허가가 필요한지 확인하지 못했습니다."];
@@ -152,6 +155,7 @@ export type State = "NEED_INFO" | "CONFIRM" | "RESULT" | "HOLD" | "ERROR";
 export function answerQuestion(q: string): { state: State; text: string } {
   if (/소송|승소|이길|위법|불법|고소|고발/.test(q)) return { state: "HOLD", text: "법률 판단은 이 서비스가 하지 않습니다. 변호사나 대한법률구조공단 같은 상담 창구에 물어보세요." };
   if (/분양/.test(q)) return { state: "HOLD", text: "상가 분양 순위는 이 서비스에서 다루지 않습니다. 조합에 확인하세요." };
+  if (/주거\s*이전비|이사비/.test(q)) return { state: "HOLD", text: "금액은 이 서비스가 계산하거나 짐작하지 않습니다. 주거이전비와 이사비는 법령의 기준에 따라 조합이 산정합니다. 조합에 산정 기준과 지급 시기를 서면으로 물어보고, 답이 분명하지 않으면 구청 정비사업 담당 부서에 확인하세요." };
   if (/얼마|금액|보상금|보상액|몇\s*만|원\s*(정도|나오|받)/.test(q)) return { state: "HOLD", text: "금액은 이 서비스가 계산하거나 짐작하지 않습니다. 영업보상은 감정평가를 거쳐 정해집니다. 산정 방법과 일정을 조합에 물어보고, 금액이 걱정되면 전문가 상담을 받아 보세요." };
   if (/(어디|어느).*(좋|나아|낫)/.test(q)) return { state: "RESULT", text: "한 곳을 정해 드리지는 않습니다. '옮길 동네'에서 고른 조건에 가까운 순서와 이유를 보고, 직접 가 본 뒤 정하세요." };
   return { state: "HOLD", text: "이 질문에는 확인된 근거로 답할 수 없습니다. 조합이나 구청 정비사업 담당 부서에 물어보세요." };

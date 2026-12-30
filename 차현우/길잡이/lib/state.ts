@@ -1,4 +1,5 @@
-import type { Extraction, FieldKey } from "./extract";
+import { FIELDS, type Extraction, type FieldKey } from "./extract.ts";
+import industries from "../data/industries.json" with { type: "json" };
 import type { Input } from "./rules";
 
 export type Doc = { name: string; source: "AI" | "예시"; model: string | null; extraction: Extraction };
@@ -15,11 +16,28 @@ export type Saved = {
   checked: string[];
 };
 
-export const STAGES = ["정비구역 지정", "조합설립인가", "사업시행계획인가", "관리처분계획인가", "이주", "철거·착공", "준공"];
+export const STAGES = ["주민공람", "정비구역 지정", "조합설립인가", "사업시행계획인가", "관리처분계획인가", "이주", "철거·착공", "준공"];
+
+/** 문서에 적힌 단계 이름을 STAGES 가운데 하나로 바꿉니다. 아직 신청·준비 중이거나 모르는 이름이면 빈칸입니다. */
+export function stageOf(v: string): string {
+  const x = v.replace(/\s/g, "");
+  if (/신청|준비|예정|총회|변경/.test(x)) return "";
+  const names: [RegExp, string][] = [[/준공|이전고시/, "준공"], [/철거|착공/, "철거·착공"], [/이주/, "이주"], [/관리처분(계획)?인가/, "관리처분계획인가"], [/사업시행(계획)?인가/, "사업시행계획인가"], [/조합설립인가/, "조합설립인가"], [/사업시행|관리처분/, ""], [/공람/, "주민공람"], [/구역지정/, "정비구역 지정"]];
+  return names.find(([re]) => re.test(x))?.[1] ?? "";
+}
+
+export const permitNeedOf = (industry: string) => (industries.items.find((x) => x.small === industry)?.permit ?? "모름") as Input["permitNeed"];
+
+export const today = () => new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+export const badDate = (d: string) => d < "1950-01-01" || d > today();
+
+/** 거리 자료가 중동5구역 기준이라, 문서의 구역이 중동5인지 봅니다. */
+export const HOME_ZONE = "중동5구역";
+export const isHomeZone = (name: string) => /중동제?5(?!\d)/.test(name.replace(/\s/g, ""));
 
 export const initial: Saved = {
   step: 0,
-  input: { projectType: "", tenure: "", industry: "", permitNeed: "모름", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", operating: "", livesIn: "", moveInDate: "", liveStart: "", noticeDate: "" },
+  input: { projectType: "", tenure: "", industry: "", permitNeed: "모름", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", operating: "", livesIn: "", moveInDate: "", liveStart: "", noticeDate: "", unknown: [] },
   zoneName: "", stage: "", docType: "", docs: [], edits: [], approved: false, checked: [],
 };
 
@@ -28,7 +46,8 @@ const KEY = "giljabi:v1";
 export function load(): Saved | null {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    return s && typeof s.step === "number" && s.input && Array.isArray(s.docs) && Array.isArray(s.edits) && Array.isArray(s.checked) ? { ...initial, ...s, input: { ...initial.input, ...s.input } } : null;
+    const ok = (d: Doc) => d?.extraction && FIELDS.every((k) => d.extraction[k]);
+    return s && typeof s.step === "number" && s.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked) ? { ...initial, ...s, input: { ...initial.input, ...s.input, permitNeed: permitNeedOf(s.input.industry) } } : null;
   } catch {
     return null;
   }
