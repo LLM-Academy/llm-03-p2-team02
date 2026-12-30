@@ -10,7 +10,7 @@ import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
 import { readOnDevice } from "@/lib/deviceRead";
-import { Choice, DateField, Links, Tulip } from "./ui";
+import { Choice, DateField, Links, Living, Tulip } from "./ui";
 import AddressSearch from "./AddressSearch";
 import Mixups from "./Mixups";
 import Results from "./Results";
@@ -273,6 +273,7 @@ export default function App() {
             <Choice legend="가게는 빌린 건가요, 내 것인가요?" value={i.tenure} onChange={(v) => set({ tenure: v })} error={errors.tenure}
               options={[{ value: "임차", label: "빌려서 장사합니다" }, { value: "소유", label: "내 가게입니다" }]} />
             <div role="status">{i.tenure === "소유" && <p className="notice owner">가게 주인의 보상은 이 서비스에서 점검하지 않습니다. <strong>다음</strong>을 누르면 이유와 동네 비교로 넘어갑니다.</p>}</div>
+            <Living />
           </>
         )}
 

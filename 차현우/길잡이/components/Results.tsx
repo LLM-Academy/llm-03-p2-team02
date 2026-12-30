@@ -13,7 +13,7 @@ import { ZONE_STAGE } from "@/lib/zone";
 import industries from "@/data/industries.json";
 import notice from "@/data/notice_p8.json";
 import Mixups from "./Mixups";
-import { Links } from "./ui";
+import { Links, Living } from "./ui";
 import Terms from "./Terms";
 
 const SHOW = process.env.NEXT_PUBLIC_SHOW_UNVERIFIED === "1";
@@ -199,7 +199,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                   ))}
                 </ul>
               </section>
-              <p className="notice"><strong>가게에서 살기도 하시나요?</strong> 주거이전비와 이사비는 이 서비스에서 확인하지 않습니다. 조합이나 구청에 따로 확인하세요.</p>
+              <Living />
               <p className="notice">요건을 하나씩 살펴본 것이고, 보상을 받을 수 있다는 뜻이 아닙니다. 결정은 조합과 구청이 합니다.</p>
               {asks.length > 0 && (
                 <section>
