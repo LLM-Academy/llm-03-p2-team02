@@ -1,7 +1,7 @@
 {
  "meta": {
   "store_data_asof": "2026-09-30",
-  "visit_pop_asof": null,
+  "visit_pop_asof": "2026-09",
   "school_year": 2026,
   "school_radius_km": 1,
   "target_gus": [
@@ -21,7 +21,7 @@
    "coord_source": "중동5_구역안_점포목록_2026-09.csv 점포 92곳 좌표의 평균"
   },
   "center_method": "그 동 점포 좌표의 평균",
-  "redev_overlap_method": "구역의 대표 지번이 속한 행정동 수준의 어림입니다. 준공·이전고시·해제된 구역은 뺐습니다. 행정동을 못 찾은 구역 5곳: 서금사재정비촉진6, 명안A, 온천7, 민락3, 센텀1",
+  "redev_overlap_method": "구역의 대표 지번이 속한 행정동 수준의 어림입니다. 준공·이전고시·해제된 구역은 뺐습니다. 행정동을 못 찾은 구역 3곳: 서금사재정비촉진6, 명안A, 온천7",
   "categories": [
    {
     "sub_name": "백반/한정식",
@@ -204,7 +204,7 @@
     "중식": 17,
     "한식": 379
    },
-   "visit_pop": null,
+   "visit_pop": 12799,
    "schools": {
     "count": 6,
     "students": 4066
@@ -266,7 +266,7 @@
     "중식": 4,
     "한식": 77
    },
-   "visit_pop": null,
+   "visit_pop": 4027,
    "schools": {
     "count": 5,
     "students": 2864
@@ -328,12 +328,12 @@
     "중식": 13,
     "한식": 84
    },
-   "visit_pop": null,
+   "visit_pop": 4291,
    "schools": {
     "count": 10,
     "students": 5738
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -388,12 +388,12 @@
     "중식": 20,
     "한식": 227
    },
-   "visit_pop": null,
+   "visit_pop": 4658,
    "schools": {
     "count": 17,
     "students": 9797
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -448,12 +448,12 @@
     "중식": 3,
     "한식": 23
    },
-   "visit_pop": null,
+   "visit_pop": 2511,
    "schools": {
     "count": 11,
     "students": 6775
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -508,7 +508,7 @@
     "중식": 13,
     "한식": 204
    },
-   "visit_pop": null,
+   "visit_pop": 12833,
    "schools": {
     "count": 6,
     "students": 3756
@@ -570,12 +570,12 @@
     "중식": 1,
     "한식": 31
    },
-   "visit_pop": null,
+   "visit_pop": 5397,
    "schools": {
     "count": 9,
     "students": 5444
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -630,12 +630,12 @@
     "중식": 6,
     "한식": 82
    },
-   "visit_pop": null,
+   "visit_pop": 4393,
    "schools": {
     "count": 5,
     "students": 3637
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -690,12 +690,12 @@
     "중식": 6,
     "한식": 135
    },
-   "visit_pop": null,
+   "visit_pop": 6618,
    "schools": {
     "count": 1,
     "students": 185
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -750,7 +750,7 @@
     "중식": 17,
     "한식": 117
    },
-   "visit_pop": null,
+   "visit_pop": 13120,
    "schools": {
     "count": 5,
     "students": 4406
@@ -812,14 +812,15 @@
     "중식": 23,
     "한식": 374
    },
-   "visit_pop": null,
+   "visit_pop": 8370,
    "schools": {
     "count": 4,
     "students": 2150
    },
    "redev_overlap": true,
    "redev_names": [
-    "민락2"
+    "민락2",
+    "민락3"
    ]
   },
   {
@@ -874,12 +875,12 @@
     "중식": 10,
     "한식": 175
    },
-   "visit_pop": null,
+   "visit_pop": 5454,
    "schools": {
     "count": 4,
     "students": 3449
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -934,7 +935,7 @@
     "중식": 10,
     "한식": 162
    },
-   "visit_pop": null,
+   "visit_pop": 3374,
    "schools": {
     "count": 4,
     "students": 2511
@@ -997,13 +998,15 @@
     "중식": 10,
     "한식": 95
    },
-   "visit_pop": null,
+   "visit_pop": 2877,
    "schools": {
     "count": 7,
     "students": 2692
    },
-   "redev_overlap": null,
-   "redev_names": []
+   "redev_overlap": true,
+   "redev_names": [
+    "센텀1"
+   ]
   },
   {
    "dong_code": "26350580",
@@ -1057,12 +1060,12 @@
     "중식": 9,
     "한식": 68
    },
-   "visit_pop": null,
+   "visit_pop": 2103,
    "schools": {
     "count": 10,
     "students": 3437
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -1117,7 +1120,7 @@
     "중식": 9,
     "한식": 146
    },
-   "visit_pop": null,
+   "visit_pop": 6346,
    "schools": {
     "count": 6,
     "students": 3349
@@ -1180,7 +1183,7 @@
     "중식": 12,
     "한식": 135
    },
-   "visit_pop": null,
+   "visit_pop": 3120,
    "schools": {
     "count": 8,
     "students": 4277
@@ -1242,7 +1245,7 @@
     "중식": 22,
     "한식": 138
    },
-   "visit_pop": null,
+   "visit_pop": 4324,
    "schools": {
     "count": 7,
     "students": 3135
@@ -1304,12 +1307,12 @@
     "중식": 2,
     "한식": 46
    },
-   "visit_pop": null,
+   "visit_pop": 634,
    "schools": {
     "count": 8,
     "students": 2884
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -1364,7 +1367,7 @@
     "중식": 7,
     "한식": 45
    },
-   "visit_pop": null,
+   "visit_pop": 3185,
    "schools": {
     "count": 4,
     "students": 2047
@@ -1426,7 +1429,7 @@
     "중식": 3,
     "한식": 41
    },
-   "visit_pop": null,
+   "visit_pop": 5169,
    "schools": {
     "count": 5,
     "students": 2805
@@ -1488,12 +1491,12 @@
     "중식": 6,
     "한식": 44
    },
-   "visit_pop": null,
+   "visit_pop": 3048,
    "schools": {
     "count": 3,
     "students": 2028
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -1548,12 +1551,12 @@
     "중식": 11,
     "한식": 221
    },
-   "visit_pop": null,
+   "visit_pop": 6223,
    "schools": {
     "count": 5,
     "students": 3902
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -1608,7 +1611,7 @@
     "중식": 6,
     "한식": 82
    },
-   "visit_pop": null,
+   "visit_pop": 3736,
    "schools": {
     "count": 8,
     "students": 3458
@@ -1673,12 +1676,12 @@
     "중식": 17,
     "한식": 140
    },
-   "visit_pop": null,
+   "visit_pop": 4961,
    "schools": {
     "count": 15,
     "students": 6070
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -1793,12 +1796,12 @@
     "중식": 1,
     "한식": 12
    },
-   "visit_pop": null,
+   "visit_pop": 2470,
    "schools": {
     "count": 18,
     "students": 7273
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -1853,12 +1856,12 @@
     "중식": 9,
     "한식": 88
    },
-   "visit_pop": null,
+   "visit_pop": 2018,
    "schools": {
     "count": 4,
     "students": 814
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {
@@ -1913,12 +1916,12 @@
     "중식": 7,
     "한식": 97
    },
-   "visit_pop": null,
+   "visit_pop": 1662,
    "schools": {
     "count": 5,
     "students": 1137
    },
-   "redev_overlap": null,
+   "redev_overlap": false,
    "redev_names": []
   },
   {

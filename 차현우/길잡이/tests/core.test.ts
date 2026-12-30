@@ -134,6 +134,12 @@ test("동네 추천: 학생이 많은 곳", () => {
   assert.equal(table.dongs.find((x) => x.dong_name === "중1동")!.schools.students, 4066);
 });
 
+test("동네 추천: 방문인구는 자료가 있는 거리에서만", () => {
+  const cafe = (maxKm: number) => recommend(table as unknown as Table, { industry: "카페", maxKm, priority: "visitors" });
+  assert.equal(cafe(5).results.length, 3);
+  assert.throws(() => cafe(8), /VISIT_POP_UNAVAILABLE/);
+});
+
 test("네이버부동산 주소", () => {
   assert.match(landUrl(35.169, 129.178), /center=3ALYlO-2z9rZS&zoom=15&tradeTypes=B2&realEstateTypes=D02$/);
 });
