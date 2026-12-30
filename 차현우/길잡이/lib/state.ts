@@ -2,7 +2,7 @@ import { FIELDS, type Extraction, type FieldKey, type Paper } from "./extract.ts
 import industries from "../data/industries.json" with { type: "json" };
 import { stopReasons, type Input } from "./rules.ts";
 
-export type Doc = { name: string; source: "AI" | "예시"; model: string | null; extraction: Extraction; papers?: Paper[] };
+export type Doc = { name: string; source: "AI" | "기기" | "예시"; model: string | null; extraction: Extraction; papers?: Paper[] };
 export type Edit = { field: FieldKey; from: string; to: string; reason: string };
 /** 어느 규칙 버전으로 나온 결과인지 남기는 기록 */
 export type Past = { rules: string; date: string; noticeDate: string; sample: boolean; results: { title: string; verdict: string }[] };

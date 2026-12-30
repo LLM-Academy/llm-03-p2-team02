@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { addMonths, answerQuestion, check, holdReasons, stopReasons, type Input } from "../lib/rules.ts";
 import { canUseVisitors, recommend, type Dong, type Priority, type Table } from "../lib/recommend.ts";
-import { cleanExtraction, cleanPapers } from "../lib/extract.ts";
+import { cleanExtraction, cleanPapers, fromText } from "../lib/extract.ts";
 import { termsIn } from "../lib/terms.ts";
 import { mixupsFor } from "../lib/mixups.ts";
 import { canOpen, dropHome, initial, badDate, keepPast, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
@@ -274,4 +275,28 @@ test("추출값 정리: 실제 문서의 날짜 적는 방식과 헷갈리는 �
   const zone = (value: string, quote: string) => cleanExtraction({ zoneName: f(value, quote) }).zoneName.value;
   assert.equal(zone("중동5구역 재개발사업", "나. 명 칭 : 중동5구역 재개발사업"), "중동5구역 재개발사업");
   assert.equal(zone("보상금 지급 대상", "중동5 재개발 정비구역"), null);
+});
+
+test("기기에서 읽은 글: 가상 문서의 글에서 규칙으로 찾는다", () => {
+  const read = (id: string) => fromText(JSON.parse(readFileSync(new URL(`../../../전태환/길잡이/시험/문서/쪽별글/${id}.json`, import.meta.url), "utf8")).쪽.map((x: { 글: string }) => x.글).join("\n")).extraction;
+  const v1 = read("V01");
+  assert.deepEqual([v1.zoneName.value, v1.noticeDate.value, v1.designationDate.value, stageOf(v1.stage.value!), v1.projectType.value], ["가상1구역", "2024-03-15", "2024-09-12", "조합설립인가", "재개발사업"]);
+  assert.equal(read("V03").noticeDate.value, null, "지정일만 있는 문서");
+  assert.match(read("V05").projectType.value!, /재건축/);
+  assert.match(read("V06").projectType.value!, /촉진/);
+  const n = (t: string) => fromText(t).extraction.noticeDate.value;
+  assert.equal(n("주민공람 공고일:\n2024. 3. 15."), "2024-03-15");
+  assert.equal(n("공람 공고일 2024. 3. 15.\n공람 공고일 2024. 3. 16."), null, "서로 다른 날짜");
+  // 전태환의 샘플 1을 PaddleOCR로 읽은 글
+  const s1 = "정비계획 수립을 위한 주민공람 공고\n구역명  푸른시 중앙동 제3구역 주택재개발정비사업\n주민공람 공고일(기준일): 2026년 3월 16일\n공람 기간  2026년 3월 16일 ~2026년 4월 15일 (30일간)\n정비구역 지정고시일  2025년 11월 20일 (주민공람 공고일과 다른 날짜임에 유의)\n2026년3월16일";
+  assert.equal(n(s1), "2026-03-16");
+  assert.equal(fromText(s1).extraction.zoneName.value, "푸른시 중앙동 제3구역 주택재개발정비사업");
+  assert.equal(n("관리처분계획 공람 공고일 2024. 3. 15."), null);
+  assert.equal(n("하단4 재개발사업 정비구역 지정(안) 공람 공고\n2026년 4월 1일"), "2026-04-01");
+  assert.equal(n("공람기간 2024. 3. 15. ~ 2024. 4. 15."), null);
+  const body = fromText("가상1구역 재개발사업 안내문\n재건축사업에는 이 규정을 적용하지 않습니다.\n제출 서류\n1. 임대차 계약서 2. 신분증");
+  assert.equal(body.extraction.projectType.value, "재개발사업");
+  assert.deepEqual(body.papers.map((x) => x.name), ["임대차계약서", "신분증"]);
+  assert.deepEqual(fromText("임대차계약서를 미리 챙겨 두세요").papers, []);
+  assert.deepEqual(fromText("").papers, []);
 });

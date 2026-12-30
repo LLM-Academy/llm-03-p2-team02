@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import industries from "@/data/industries.json";
 import sample from "@/data/sample_doc.json";
 import { stopReasons, type Input } from "@/lib/rules";
-import type { Extraction, FieldKey } from "@/lib/extract";
+import { FIELDS, fromText, type Extraction, type FieldKey } from "@/lib/extract";
 import { canOpen, DATES, required, badDate, clear, HOME_ZONE, initial, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
 import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
+import { readOnDevice } from "@/lib/deviceRead";
 import { Choice, DateField, Tulip } from "./ui";
 import AddressSearch from "./AddressSearch";
 import Mixups from "./Mixups";
@@ -30,11 +31,26 @@ async function shrink(file: File): Promise<File> {
   return blob ? new File([blob], file.name, { type: "image/jpeg" }) : file;
 }
 
+async function askAI(f: File): Promise<Pick<Doc, "model" | "extraction" | "papers"> | { message: string }> {
+  try {
+    const form = new FormData();
+    form.set("file", f);
+    form.set("consent", "yes");
+    const res = await fetch("/api/extract", { method: "POST", body: form });
+    const body = await res.json().catch(() => null);
+    if (res.ok && body?.state === "CONFIRM") return { model: body.model, extraction: body.extraction, papers: body.papers };
+    return { message: body?.message ?? "문서를 읽지 못했습니다. 다시 하거나 직접 적어 주세요." };
+  } catch {
+    return { message: "인터넷 연결을 확인하고 다시 해 주세요." };
+  }
+}
+
 export default function App() {
   const [s, setS] = useState<Saved | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [reading, setReading] = useState("");
   const [docError, setDocError] = useState("");
   const [preview, setPreview] = useState<{ url: string; image: boolean } | null>(null);
   const [addr, setAddr] = useState("");
@@ -111,32 +127,43 @@ export default function App() {
     setDocError("");
     setBusy(true);
     uploading.current = true;
-    try {
-      const f = await shrink(file).catch(() => file);
-      if (f.size > MAX) return setDocError("파일이 4MB보다 큽니다. 날짜가 적힌 쪽만 사진으로 찍어 올려 주세요.");
-      const form = new FormData();
-      form.set("file", f);
-      form.set("consent", "yes");
-      const res = await fetch("/api/extract", { method: "POST", body: form });
-      const body = await res.json().catch(() => null);
-      if (!res.ok || body?.state !== "CONFIRM") return setDocError(body?.message ?? "문서를 읽지 못했습니다. 다시 하거나 직접 적어 주세요.");
+    const photo = !/pdf/.test(file.type) && !/\.pdf$/i.test(file.name);
+    let f = file, message = "";
+    const done = (doc: Omit<Doc, "name">) => {
       if (preview) URL.revokeObjectURL(preview.url);
-      setPreview({ url: URL.createObjectURL(f), image: f.type.startsWith("image/") });
-      addDoc({ name: f.name, source: "AI", model: body.model, extraction: body.extraction, papers: body.papers });
+      setPreview({ url: URL.createObjectURL(f), image: photo });
+      addDoc({ name: f.name, ...doc });
+    };
+    try {
+      // 동의하지 않은 문서는 어떤 경우에도 밖으로 보내지 않습니다.
+      if (consent) {
+        setReading("AI가 문서를 읽고 있습니다. 길면 1분쯤 걸립니다.");
+        f = await shrink(file).catch(() => file);
+        const sent = f.size > MAX ? { message: "파일이 4MB보다 큽니다. 날짜가 적힌 쪽만 사진으로 찍어 올려 주세요." } : await askAI(f);
+        if ("extraction" in sent) return done({ source: "AI", ...sent });
+        message = sent.message;
+      }
+      if (!photo) return setDocError(message || "PDF는 AI로만 읽을 수 있어 위의 동의가 필요합니다. 동의하지 않으려면 날짜가 적힌 쪽을 사진으로 찍어 올려 주세요.");
+      const { text, model } = await readOnDevice(file, setReading);
+      const { extraction, papers } = fromText(text);
+      if (!papers.length && FIELDS.every((k) => !extraction[k].value)) return setDocError("사진에서 구역 이름이나 날짜를 찾지 못했습니다. 밝은 곳에서 글자가 크게 나오게 다시 찍거나, 문서를 보며 직접 적어 주세요.");
+      done({ source: "기기", model, extraction, papers });
     } catch {
-      setDocError("인터넷 연결을 확인하고 다시 해 주세요.");
+      setDocError("사진을 읽지 못했습니다. JPG나 PNG 사진으로 다시 올리거나, 문서를 보며 직접 적어 주세요.");
     } finally {
       setBusy(false);
       uploading.current = false;
     }
   }
 
+  const pick = (e: React.ChangeEvent<HTMLInputElement>) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) upload(f); };
+
   // 문서가 바뀌면 그 문서에서 가져온 값도 비웁니다.
   const withDocs = (docs: Doc[]): Partial<Saved> => ({ docs, edits: [], approved: false, zoneName: "", stage: "", docType: "", input: { ...i, noticeDate: "" } });
 
   function addDoc(doc: Doc) {
     // 예시와 실제 문서가 섞이지 않게, 예시는 항상 혼자 씁니다.
-    const docs = doc.source === "예시" ? [doc] : [...s!.docs.filter((d) => d.source === "AI"), doc];
+    const docs = doc.source === "예시" ? [doc] : [...s!.docs.filter((d) => d.source !== "예시"), doc];
     go(5, withDocs(docs));
   }
 
@@ -250,23 +277,24 @@ export default function App() {
 
         {s.step === 4 && (
           <>
-            <h1 ref={head} tabIndex={-1}>공개된 고시문을 <i>올려 주세요</i></h1>
-            <p className="lead">AI가 구역 이름, 공람 공고일, 사업 단계를 찾아 드립니다. 맞는지는 다음 화면에서 직접 확인합니다.</p>
-            {/* shortcut: Gemini 무료 등급이라 개인에게 온 문서는 받지 않습니다. 유료 키로 바꾸면 이 안내를 뺍니다. */}
-            <p className="banner"><strong>지금은 시연용입니다.</strong> 누구나 볼 수 있는 고시문이나 가상 문서만 올려 주세요. AI 무료 등급에서는 올린 내용을 구글이 서비스 개선에 쓸 수 있습니다. 조합이 사장님께 보낸 안내문은 올리지 말고, 보면서 직접 적어 주세요.</p>
+            <h1 ref={head} tabIndex={-1}>문서를 찍어 <i>올려 주세요</i></h1>
+            <p className="lead">구역 이름, 공람 공고일, 사업 단계를 찾아 드립니다. 맞는지는 다음 화면에서 직접 확인합니다.</p>
+            <p className="notice">아래 칸을 켜지 않으면 사진은 <strong>이 휴대폰 안에서만</strong> 읽고 밖으로 보내지 않습니다. 처음 한 번은 약 30MB를 내려받으니 와이파이에서 쓰는 것이 좋습니다.</p>
+            {/* shortcut: Gemini 무료 등급이라 개인에게 온 문서는 AI로 보내지 않게 안내합니다. 유료 키로 바꾸면 이 안내를 고칩니다. */}
             <label className="consent">
-              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-              <span>문서가 외부 AI(구글 Gemini)로 보내지는 데 동의합니다. 이 서비스는 문서를 저장하지 않습니다. 이름, 주소, 전화번호, 계좌번호는 가리고 올려 주세요. 주민등록번호가 있는 서류는 올리지 마세요.</span>
+              <input type="checkbox" checked={consent} disabled={busy} onChange={(e) => setConsent(e.target.checked)} />
+              <span><strong>공개된 고시문이나 가상 문서라면 AI로 읽기 (선택)</strong> 문서가 외부 AI(구글 Gemini)로 보내지는 데 동의합니다. 무료 등급이라 구글이 서비스 개선에 쓸 수 있습니다. <strong>조합이 사장님께 보낸 안내문이나 개인정보가 있는 문서에는 켜지 마세요.</strong> PDF는 이 칸을 켜야 읽을 수 있습니다.</span>
             </label>
-            <label className="file" data-off={!consent || busy ? "" : undefined}>
-              <input type="file" accept="application/pdf,image/*" disabled={!consent || busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) upload(f); }} />
-              <span>{busy ? "문서를 읽는 중입니다" : "사진이나 PDF 고르기"}</span>
-            </label>
-            {!consent && <p className="small">동의하면 파일을 고를 수 있습니다.</p>}
-            <div aria-live="polite">{busy && <div className="scan"><div aria-hidden="true"><s /><s /><s /></div><p>문서를 읽고 있습니다. 길면 1분쯤 걸립니다. 화면을 닫지 마세요.</p></div>}{docError && <p className="error">{docError}</p>}</div>
+            {busy ? <p className="sr">문서를 읽는 중입니다</p> : (
+              <div className="files">
+                <label className="file"><input type="file" accept="image/*" capture="environment" onChange={pick} /><span>문서 촬영하기</span></label>
+                <label className="file"><input type="file" accept={consent ? "application/pdf,image/*" : "image/*"} onChange={pick} /><span>{consent ? "사진이나 PDF 고르기" : "사진 고르기"}</span></label>
+              </div>
+            )}
+            <div aria-live="polite">{busy && <div className="scan"><div aria-hidden="true"><s /><s /><s /></div><p>{reading} 화면을 닫지 마세요.</p></div>}{docError && <p className="error">{docError}</p>}</div>
             <div className="or">
               <button className="plain" disabled={busy} onClick={() => go(5, s.docs.some((d) => d.source === "예시") ? withDocs([]) : { approved: false })}>문서를 보며 직접 적기</button>
-              {!s.docs.some((d) => d.source === "AI") && <button className="plain" disabled={busy} onClick={() => addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers })}>가상 문서로 연습해 보기</button>}
+              {!s.docs.some((d) => d.source !== "예시") && <button className="plain" disabled={busy} onClick={() => addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers })}>가상 문서로 연습해 보기</button>}
             </div>
           </>
         )}
@@ -301,6 +329,7 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
   const [reason, setReason] = useState(s.edits[0]?.reason ?? "");
   const [err, setErr] = useState("");
   const isSample = s.docs.some((d) => d.source === "예시");
+  const onDevice = s.docs.some((d) => d.source === "기기");
 
   // 이전 화면에 다녀와도 적은 값이 남도록 바로 저장합니다.
   const pickDate = (v: string) => { setDate(v); setErr(""); put({ approved: false, input: { ...s.input, noticeDate: v } }); };
@@ -339,8 +368,9 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
           <details><summary>문서 보기</summary>{sample.pages.map((p, k) => <div key={k}><p className="paper">{p}<small>{k + 1}쪽</small></p><Terms text={p} /></div>)}</details>
         </div>
       )}
-      {s.docs.length > 0 && !isSample && <p className="lead">AI가 찾은 값입니다. 밑줄 친 문장이 원문입니다. 틀리면 고쳐 주세요.</p>}
-      {preview && !isSample && (preview.image ? <details className="orig"><summary>올린 사진 보기</summary><img src={preview.url} alt="올린 문서 사진" /></details> : <p><a href={preview.url} target="_blank" rel="noreferrer">올린 PDF 열기</a></p>)}
+      {s.docs.length > 0 && !isSample && <p className="lead">{onDevice ? "사진에서" : "AI가"} 찾은 값입니다. 밑줄 친 문장이 읽은 원문입니다. 틀리면 고쳐 주세요.</p>}
+      {onDevice && <p className="banner"><strong>휴대폰이 읽은 글자는 틀릴 수 있습니다.</strong> 밑줄 친 문장도 잘못 읽었을 수 있으니, 사진 속 날짜와 숫자를 직접 맞춰 보세요.</p>}
+      {preview && !isSample && (preview.image ? <details className="orig" open={onDevice}><summary>올린 사진 보기</summary><img src={preview.url} alt="올린 문서 사진" /></details> : <p><a href={preview.url} target="_blank" rel="noreferrer">올린 PDF 열기</a></p>)}
 
       <section className="field" data-error={err ? "" : undefined}>
         <h2>공람 공고일{isSample && " (시연용 가상 날짜)"}</h2>
