@@ -13,10 +13,11 @@ import { readOnDevice } from "@/lib/deviceRead";
 import { Choice, DateField, Links, Living, Tulip } from "./ui";
 import AddressSearch from "./AddressSearch";
 import Mixups from "./Mixups";
+import Reading from "./Reading";
 import Results from "./Results";
 import Terms from "./Terms";
 
-const SAMPLE = "가상 고시문을 넣고 있습니다.";
+const SAMPLE = "가상 고시문에서 구역 이름과 날짜를 찾고 있습니다.";
 const STEPS = ["사업", "가게", "건물", "문서", "확인", "결과"];
 
 /** 휴대폰 사진은 4MB를 자주 넘으므로 긴 쪽 2400px로 줄여 보냅니다. */
@@ -53,6 +54,8 @@ export default function App() {
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState("");
+  const [shot, setShot] = useState("");
+  const [found, setFound] = useState<Extraction | null>(null);
   const [docError, setDocError] = useState("");
   const [preview, setPreview] = useState<{ url: string; image: boolean } | null>(null);
   const [addr, setAddr] = useState("");
@@ -69,7 +72,8 @@ export default function App() {
     const first = load() ?? initial;
     setS(first);
     // 휴대폰의 뒤로 가기가 앱을 나가지 않고 앞 화면으로 가게 합니다.
-    window.history.replaceState({ step: first.step }, "");
+    // Next.js가 넣어 둔 값을 지우면 뒤로 갈 때마다 페이지가 새로 고쳐집니다.
+    window.history.replaceState({ ...window.history.state, step: first.step }, "");
     const onPop = (e: PopStateEvent) => {
       const step = e.state?.step;
       if (typeof step !== "number") return;
@@ -143,7 +147,13 @@ export default function App() {
     uploading.current = true;
     const photo = !/pdf/.test(file.type) && !/\.pdf$/i.test(file.name);
     let f = file, message = "";
-    const done = (doc: Omit<Doc, "name">) => {
+    const seen = photo ? URL.createObjectURL(file) : "";
+    setShot(seen);
+    setFound(null);
+    setReading("문서에서 글자가 있는 곳을 찾고 있습니다.");
+    const done = async (doc: Omit<Doc, "name">) => {
+      setFound(doc.extraction);
+      await new Promise<void>((ok) => later(2400, ok));
       if (preview) URL.revokeObjectURL(preview.url);
       setPreview({ url: URL.createObjectURL(f), image: photo });
       addDoc({ name: f.name, ...doc });
@@ -154,17 +164,19 @@ export default function App() {
         setReading("AI가 문서를 읽고 있습니다. 길면 1분쯤 걸립니다.");
         f = await shrink(file).catch(() => file);
         const sent = f.size > MAX ? { message: "파일이 4MB보다 큽니다. 날짜가 적힌 쪽만 사진으로 찍어 올려 주세요." } : await askAI(f);
-        if ("extraction" in sent) return done({ source: "AI", ...sent });
+        if ("extraction" in sent) return await done({ source: "AI", ...sent });
         message = sent.message;
       }
       if (!photo) return setDocError(message || "PDF는 AI로만 읽을 수 있어 위의 동의가 필요합니다. 동의하지 않으려면 날짜가 적힌 쪽을 사진으로 찍어 올려 주세요.");
       const { text, model } = await readOnDevice(file, setReading);
       const { extraction, papers } = fromText(text);
       if (!papers.length && FIELDS.every((k) => !extraction[k].value)) return setDocError("사진에서 구역 이름이나 날짜를 찾지 못했습니다. 밝은 곳에서 글자가 크게 나오게 다시 찍거나, 문서를 보며 직접 적어 주세요.");
-      done({ source: "기기", model, extraction, papers });
+      await done({ source: "기기", model, extraction, papers });
     } catch {
       setDocError("사진을 읽지 못했습니다. JPG나 PNG 사진으로 다시 올리거나, 문서를 보며 직접 적어 주세요.");
     } finally {
+      if (seen) URL.revokeObjectURL(seen);
+      setShot("");
       setBusy(false);
       uploading.current = false;
     }
@@ -187,8 +199,9 @@ export default function App() {
   function addSample() {
     setDocError("");
     setReading(SAMPLE);
+    setFound(null);
     setBusy(true);
-    later(1800, () => { setBusy(false); addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers }); });
+    later(3200, () => { setFound(sample.extraction as Extraction); later(2400, () => { setBusy(false); addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers }); }); });
   }
 
   /** 확인이 끝난 값을 먼저 저장하고, 답한 것을 한 장으로 모으는 모습을 보여 준 뒤 결과를 엽니다. */
@@ -327,7 +340,9 @@ export default function App() {
                 <label className="file"><input type="file" accept={consent ? "application/pdf,image/*" : "image/*"} onChange={pick} /><span>{consent ? "사진이나 PDF 고르기" : "사진 고르기"}</span></label>
               </div>
             )}
-            <div aria-live="polite">{busy && reading === SAMPLE ? <div className="insert"><Paper text={sample.pages[0]} /><p>{SAMPLE}</p></div> : busy && <div className="scan"><div aria-hidden="true"><s /><s /><s /></div><p>{reading} 화면을 닫지 마세요.</p></div>}{docError && <p className="error">{docError}</p>}</div>
+            <div aria-live="polite">{busy && (reading === SAMPLE
+              ? <Reading message={SAMPLE} found={found} note="연습용 가상 문서입니다. AI로 읽는 것이 아니라 미리 적어 둔 값을 보여 드립니다."><Paper text={sample.pages[0]} /></Reading>
+              : <Reading url={shot} onBroken={() => setShot("")} message={reading} found={found} note="화면을 닫지 마세요. 읽은 값이 맞는지는 다음 화면에서 확인합니다." />)}{docError && <p className="error">{docError}</p>}</div>
             <div className="or">
               <button className="plain" disabled={busy} onClick={() => go(5, s.docs.some((d) => d.source === "예시") ? withDocs([]) : { approved: false })}>문서를 보며 직접 적기</button>
               {!s.docs.some((d) => d.source !== "예시") && <button className="plain" disabled={busy} onClick={addSample}>가상 문서로 연습해 보기</button>}

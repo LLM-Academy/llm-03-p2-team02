@@ -120,10 +120,22 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
 .file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: inherit; }
 .file:focus-within { outline: 3px solid var(--rose); outline-offset: 3px; }
 .file[data-off] { background: none; border-color: var(--line); color: var(--muted); cursor: default; box-shadow: none; }
-.scan { background: var(--dark); color: var(--paper); margin: 1.5rem 0; padding: 1.75rem 1.25rem 1rem; text-align: center; border-radius: var(--radius); }
-.scan div { position: relative; width: 11rem; margin: 0 auto 1.25rem; padding: 1.4rem 1.25rem; background: linear-gradient(135deg, #ebeadb, #cad3bb); rotate: -4deg; overflow: hidden; }
-.scan s { display: block; height: 1px; margin: .9rem 0; background: var(--edge); }
-.scan div::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: #efd9a1; box-shadow: 0 0 16px #f7db9d; animation: scan 3.2s linear infinite; }
+/* 올린 문서 위로 빛줄기가 지나갑니다. 판독 중에도 끊기지 않게 transform만 움직입니다. */
+.read { background: var(--dark); color: var(--paper); margin: 1.5rem 0; padding: 1.5rem 1.25rem 1rem; text-align: center; border-radius: var(--radius); }
+.read .small { color: inherit; opacity: .85; }
+.read-view { position: relative; width: fit-content; max-width: 100%; max-height: 21rem; margin: 0 auto 1.25rem; overflow: hidden; color: var(--ink); }
+.read-view img { display: block; max-width: 100%; max-height: 21rem; }
+.read-view .paper { margin: 0; text-align: left; animation: insert 1s cubic-bezier(.19, 1, .22, 1) both; }
+.read-view::before { content: ""; position: absolute; inset: 0; z-index: 1; border-bottom: 3px solid #efd9a1; background: linear-gradient(transparent 60%, #efd9a166); animation: scan 1.8s ease-in-out infinite alternate; }
+.read-view[data-done]::before { display: none; }
+.read-blank { width: 11rem; padding: 1.4rem 1.25rem; background: linear-gradient(135deg, #ebeadb, #cad3bb); }
+.read-blank s { display: block; height: 1px; margin: .9rem 0; background: var(--edge); }
+.read-bar { height: 6px; margin: 1rem 0; background: #ffffff33; border-radius: 3px; overflow: hidden; }
+.read-bar i { display: block; height: 100%; background: #efd9a1; transform-origin: left; transition: transform .3s; }
+.read dl { margin: 1rem 0; text-align: left; }
+.read dl div { padding: .5rem 0; border-top: 1px solid #ffffff33; animation: rise .4s calc(var(--n) * .45s) backwards; }
+.read dt { color: inherit; opacity: .85; }
+.read dd { font-weight: 600; }
 
 /* 원문은 종이 위에 두고, 찾은 문장에 밑줄을 긋습니다. */
 .source, .paper { position: relative; background: linear-gradient(110deg, var(--sheet), #f1eee1); border: 1px solid #dddfcf; box-shadow: 1px 10px 24px #50604418; font-family: var(--serif), "Batang", serif; }
@@ -162,9 +174,7 @@ dd { margin: 0; }
 .verdict i { font-style: normal; display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border: 1.5px solid var(--ink); border-radius: 50%; margin-right: .4em; line-height: 1; }
 .asks li { margin: .75rem 0; font-family: var(--serif), "Batang", serif; }
 
-/* 가상 고시문을 넣는 모습과, 답한 카드가 한 장으로 겹치는 모습 */
-.insert { margin: 1.5rem 0; overflow: hidden; text-align: center; font-weight: 600; }
-.insert .paper { text-align: left; font-weight: 400; font-size: 1rem; animation: insert 1.3s cubic-bezier(.19, 1, .22, 1) both; }
+/* 답한 카드가 한 장으로 겹치는 모습 */
 .doing { list-style: none; margin: 1rem 0 1.75rem; padding: 0; }
 .doing li { position: relative; padding: .3rem 0 .3rem 2.4rem; animation: wake .3s calc(var(--n) * 1s + .1s) backwards; }
 .doing li::before, .doing li::after { content: ""; position: absolute; left: 0; top: .5rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; }
@@ -218,7 +228,7 @@ tbody th { font-weight: 400; color: var(--muted); }
 @keyframes rise { from { opacity: 0; transform: translateY(15px); } }
 @keyframes breathe { to { scale: 1.03; } }
 @keyframes underline { from { background-size: 0 3px; } }
-@keyframes scan { from { top: 0; } to { top: 100%; } }
+@keyframes scan { from { transform: translateY(-100%); } }
 @keyframes insert { from { opacity: 0; transform: translateY(-60%) rotate(-4deg); } }
 @keyframes gather { to { transform: translateY(calc(var(--n) * -5.3rem + var(--n) * 4px)) rotate(calc((var(--n) - 2) * .8deg)); } }
 @keyframes wake { from { opacity: .35; } }
