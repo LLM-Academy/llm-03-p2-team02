@@ -14,7 +14,7 @@ import Mixups from "./Mixups";
 import Results from "./Results";
 import Terms from "./Terms";
 
-const STEPS = ["사업", "가게", "건물", "거주", "문서", "확인", "결과"];
+const STEPS = ["사업", "가게", "건물", "문서", "확인", "결과"];
 
 /** 휴대폰 사진은 4MB를 자주 넘으므로 긴 쪽 2400px로 줄여 보냅니다. */
 async function shrink(file: File): Promise<File> {
@@ -53,7 +53,7 @@ export default function App() {
     const onPop = (e: PopStateEvent) => {
       const step = e.state?.step;
       if (typeof step !== "number") return;
-      if (uploading.current) return window.history.pushState({ step: 5 }, "");
+      if (uploading.current) return window.history.pushState({ step: 4 }, "");
       moved.current = true;
       setErrors({});
       setDocError("");
@@ -101,11 +101,10 @@ export default function App() {
   }
 
   function next() {
-    if (s!.step === 1 && need(required(1, i))) go(stopReasons(i).length ? 7 : 2);
+    if (s!.step === 1 && need(required(1, i))) go(stopReasons(i).length ? 6 : 2);
     if (s!.step === 2 && need(required(2, i), { industry: "업종을 골라 주세요.", startDate: "영업을 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요.", regDate: "사업자등록일을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(3);
     if (s!.step === 3 && need(required(3, i))) go(4);
-    if (s!.step === 4 && need(required(4, i), { moveInDate: "전입신고일을 적거나 아래 칸을 골라 주세요.", liveStart: "살기 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(5);
-    if (s!.step === 5) go(6);
+    if (s!.step === 4) go(5);
   }
 
   async function upload(file: File) {
@@ -138,7 +137,7 @@ export default function App() {
   function addDoc(doc: Doc) {
     // 예시와 실제 문서가 섞이지 않게, 예시는 항상 혼자 씁니다.
     const docs = doc.source === "예시" ? [doc] : [...s!.docs.filter((d) => d.source === "AI"), doc];
-    go(6, withDocs(docs));
+    go(5, withDocs(docs));
   }
 
   return (
@@ -198,7 +197,7 @@ export default function App() {
               <button className="plain">구역 확인하기</button></>}
               <div aria-live="polite">{where && (
                 <div className="notice">
-                  {where.side === "in" && <><p><strong>고시 도면으로 보면 중동5구역 안입니다.</strong> 아래 사업은 재개발로 골라 두었습니다.</p><p>보도에 따르면 {ZONE_STAGE.date}에 {ZONE_STAGE.name}를 받았습니다. 지금 단계는 조합에 확인하세요. <a href={ZONE_STAGE.source} target="_blank" rel="noreferrer">보도 보기</a></p></>}
+                  {where.side === "in" && <><p><strong>고시 도면으로 보면 중동5구역 안입니다.</strong> 아래 사업은 재개발로 골라 두었습니다.</p><p>{ZONE_STAGE.noticed}에 {ZONE_STAGE.name}가 고시됐습니다. 지금 단계는 조합에 확인하세요. <a href={ZONE_STAGE.source} target="_blank" rel="noreferrer">{ZONE_STAGE.notice} 원문 보기 (새 창)</a></p></>}
                   {where.side === "edge" && <p><strong>중동5구역 경계에 붙어 있는 주소입니다.</strong> 안인지 밖인지 정하지 않았습니다. 조합이나 구청에 확인하세요.</p>}
                   {where.side === "out" && <p><strong>고시 도면으로 보면 중동5구역 밖입니다.</strong></p>}
                   {where.side === "unknown" && <p><strong>이 주소가 구역 안인지 확인하지 못했습니다.</strong> 구역 밖이라는 뜻이 아닙니다. 지번 주소나 도로명 주소로 다시 적어 보세요.</p>}
@@ -251,23 +250,6 @@ export default function App() {
 
         {s.step === 4 && (
           <>
-            <h1 ref={head} tabIndex={-1}>이 가게에서 <i>살고 계신가요?</i></h1>
-            <Choice legend="가게에 딸린 방에서 지내는 경우도 포함합니다" value={i.livesIn} onChange={(v) => set({ livesIn: v, ...(v === "아니오" ? { converted: "", moveInDate: "", liveStart: "", moveTo: "" } : {}) })} error={errors.livesIn} options={[{ value: "예", label: "네, 여기서 삽니다" }, { value: "아니오", label: "아니요, 집은 따로 있습니다" }]} />
-            {i.livesIn === "예" && (
-              <>
-                {i.buildingUse === "상가와 주거 함께" && <Choice legend="살고 있는 부분은 건축물대장에 주거용으로 적혀 있나요?" hint="건축물대장은 층마다 용도가 따로 적혀 있습니다." value={i.liveUse} onChange={(v) => set({ liveUse: v })} error={errors.liveUse} options={[{ value: "예", label: "네, 주거용입니다" }, { value: "아니오", label: "아니요, 상가용입니다" }, { value: "모름", label: "아직 확인 못 했어요" }]} />}
-                <Choice legend="들어오기 전부터 집으로 쓰던 곳인가요?" value={i.converted} onChange={(v) => set({ converted: v })} error={errors.converted} options={[{ value: "전부터 집", label: "네, 전부터 집이었습니다" }, { value: "직접 바꿈", label: "아니요, 제가 집으로 바꿨습니다" }, { value: "모름", label: "잘 모르겠어요" }]} />
-                <DateField label="전입신고일" hint="주민등록 초본에 적혀 있습니다." value={i.moveInDate} onChange={(v) => set({ moveInDate: v })} error={errors.moveInDate} unknown={dontKnow("moveInDate", "전입신고를 안 했거나 날짜를 모릅니다")} />
-                <DateField label="실제로 살기 시작한 날" value={i.liveStart} onChange={(v) => set({ liveStart: v })} error={errors.liveStart} unknown={dontKnow("liveStart")} />
-                <Choice legend="이사할 예정인가요?" value={i.moveTo} onChange={(v) => set({ moveTo: v })} error={errors.moveTo} options={[{ value: "구역 밖", label: "재개발 구역 밖으로 이사합니다" }, { value: "구역 안", label: "구역 안의 다른 곳으로 이사합니다" }, { value: "모름", label: "아직 정하지 못했습니다" }]} />
-                <Mixups where="5. 가게에 사는 사장님" input={i} />
-              </>
-            )}
-          </>
-        )}
-
-        {s.step === 5 && (
-          <>
             <h1 ref={head} tabIndex={-1}>공개된 고시문을 <i>올려 주세요</i></h1>
             <p className="lead">AI가 구역 이름, 공람 공고일, 사업 단계를 찾아 드립니다. 맞는지는 다음 화면에서 직접 확인합니다.</p>
             {/* shortcut: Gemini 무료 등급이라 개인에게 온 문서는 받지 않습니다. 유료 키로 바꾸면 이 안내를 뺍니다. */}
@@ -283,19 +265,19 @@ export default function App() {
             {!consent && <p className="small">동의하면 파일을 고를 수 있습니다.</p>}
             <div aria-live="polite">{busy && <div className="scan"><div aria-hidden="true"><s /><s /><s /></div><p>문서를 읽고 있습니다. 길면 1분쯤 걸립니다. 화면을 닫지 마세요.</p></div>}{docError && <p className="error">{docError}</p>}</div>
             <div className="or">
-              <button className="plain" disabled={busy} onClick={() => go(6, s.docs.some((d) => d.source === "예시") ? withDocs([]) : { approved: false })}>문서를 보며 직접 적기</button>
+              <button className="plain" disabled={busy} onClick={() => go(5, s.docs.some((d) => d.source === "예시") ? withDocs([]) : { approved: false })}>문서를 보며 직접 적기</button>
               {!s.docs.some((d) => d.source === "AI") && <button className="plain" disabled={busy} onClick={() => addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers })}>가상 문서로 연습해 보기</button>}
             </div>
           </>
         )}
 
-        {s.step === 6 && <Confirm key={s.docs.length} zoneHint={where?.side === "out" || where?.side === "unknown" ? "" : HOME_ZONE} s={s} head={head} preview={preview} put={put} onRemove={(d) => put(withDocs(s.docs.filter((x) => x !== d)))} onMore={() => go(5)} onDone={(p) => go(7, { ...p, approved: true })} />}
-        {s.step === 7 && <Results s={s} head={head} put={put} back={(n) => go(n)} />}
+        {s.step === 5 && <Confirm key={s.docs.length} zoneHint={where?.side === "out" || where?.side === "unknown" ? "" : HOME_ZONE} s={s} head={head} preview={preview} put={put} onRemove={(d) => put(withDocs(s.docs.filter((x) => x !== d)))} onMore={() => go(4)} onDone={(p) => go(6, { ...p, approved: true })} />}
+        {s.step === 6 && <Results s={s} head={head} put={put} back={(n) => go(n)} />}
 
-        {s.step >= 1 && s.step <= 6 && (
+        {s.step >= 1 && s.step <= 5 && (
           <nav className="nav">
             <button className="plain" disabled={busy} onClick={() => go(s.step - 1)}>이전</button>
-            {(s.step <= 4 || (s.step === 5 && canOpen(s, 6))) && <button className="primary" disabled={busy} onClick={next}>다음</button>}
+            {(s.step <= 3 || (s.step === 4 && canOpen(s, 5))) && <button className="primary" disabled={busy} onClick={next}>다음</button>}
           </nav>
         )}
         <footer className="small">이 서비스는 재개발 보상을 준비할 때 확인할 것을 안내합니다. 보상 여부와 금액은 판정하지 않으며, 법률 상담이나 감정평가를 대신하지 않습니다.</footer>

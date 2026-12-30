@@ -36,7 +36,7 @@ a { color: var(--green); text-underline-offset: 4px; }
 .wipe { background: none; border: 0; color: inherit; font: inherit; font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; min-height: 2.75rem; padding: 0 .25rem; cursor: pointer; white-space: nowrap; }
 
 /* 지나온 단계는 채운 점, 지금 단계는 고리를 두른 점입니다. */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
 .steps li { position: relative; }
 .steps li + li::before { content: ""; position: absolute; top: .8rem; right: 50%; width: 100%; height: 1px; background: var(--line); }
 .steps li[data-on] + li::before { background: var(--green); }

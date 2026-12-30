@@ -42,10 +42,9 @@ export function required(step: number, i: Input): (keyof Input)[] {
   if (step === 1) return ["projectType", "tenure"];
   if (step === 2) return ["industry", "startDate", "registered", ...(i.registered === "예" ? (["regDate"] as const) : []), "operating"];
   if (step === 3) return ["permit", "buildingUse", "unlicensed", ...(i.unlicensed === "예" ? (["old1989"] as const) : [])];
-  if (step === 4) return ["livesIn", ...(i.livesIn === "예" ? ([...(i.buildingUse === "상가와 주거 함께" ? (["liveUse"] as const) : []), "moveInDate", "converted", "liveStart", "moveTo"] as const) : [])];
   return [];
 }
-export const DATES: Record<number, (keyof Input)[]> = { 2: ["startDate", "regDate"], 3: ["permitDate"], 4: ["moveInDate", "liveStart"] };
+export const DATES: Record<number, (keyof Input)[]> = { 2: ["startDate", "regDate"], 3: ["permitDate"] };
 
 /** 위쪽 단계 이름이나 뒤로 가기로 바로 열 수 있는 화면인지. 빠진 답이 있으면 그 화면까지만 열립니다. */
 export function canOpen(s: Saved, step: number): boolean {
@@ -53,9 +52,9 @@ export function canOpen(s: Saved, step: number): boolean {
   if (step <= 1) return true;
   const gap = (k: number) => required(k, i).some((x) => !i[x] && !i.unknown?.includes(x)) || (DATES[k] ?? []).some((x) => i[x] && badDate(i[x] as string));
   if (gap(1)) return false;
-  if (stopReasons(i).length) return step === 7;
-  if ([2, 3, 4].some((k) => k < step && gap(k))) return false;
-  return step <= 5 || s.approved || (step === 6 && (s.docs.length > 0 || s.step === 6));
+  if (stopReasons(i).length) return step === 6;
+  if ([2, 3].some((k) => k < step && gap(k))) return false;
+  return step <= 4 || s.approved || (step === 5 && (s.docs.length > 0 || s.step === 5));
 }
 
 /** 거리 자료가 중동5구역 기준이라, 문서의 구역이 중동5인지 봅니다. */
@@ -64,17 +63,25 @@ export const isHomeZone = (name: string) => /중동제?5(?!\d)/.test(name.replac
 
 export const initial: Saved = {
   step: 0,
-  input: { projectType: "", tenure: "", industry: "", permitNeed: "모름", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", livesIn: "", liveUse: "", converted: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "", unknown: [] },
+  input: { projectType: "", tenure: "", industry: "", permitNeed: "모름", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", noticeDate: "", unknown: [] },
   zoneName: "", stage: "", docType: "", docs: [], edits: [], approved: false, checked: [], past: [],
 };
 
 const KEY = "giljabi:v1";
 
+/** 거주 화면(4번)을 빼기 전에 저장한 기록을 새 화면 번호로 옮깁니다. 거주 답은 지워서 한 번만 옮겨집니다. */
+export function dropHome(s: Saved): Saved {
+  if (!("livesIn" in s.input)) return s;
+  const { livesIn, liveUse, converted, moveInDate, liveStart, moveTo, ...input } = s.input as Input & Record<string, unknown>;
+  return { ...s, step: s.step > 4 ? s.step - 1 : s.step, input: input as Input };
+}
+
 export function load(): Saved | null {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    const old = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    const s = old?.input ? dropHome(old) : old;
     const ok = (d: Doc) => d?.extraction && FIELDS.every((k) => d.extraction[k]);
-    return s && typeof s.step === "number" && s.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked) ? { ...initial, ...s, past: Array.isArray(s.past) ? s.past : [], step: s.input.livesIn === "예" && !s.input.converted ? Math.min(s.step, 4) : s.step, input: { ...initial.input, ...s.input, permitNeed: permitNeedOf(s.input.industry) } } : null;
+    return s && typeof s.step === "number" && s.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked) ? { ...initial, ...s, past: Array.isArray(s.past) ? s.past : [], input: { ...initial.input, ...s.input, permitNeed: permitNeedOf(s.input.industry) } } : null;
   } catch {
     return null;
   }

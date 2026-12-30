@@ -5,7 +5,7 @@ import { canUseVisitors, recommend, type Dong, type Priority, type Table } from 
 import { cleanExtraction, cleanPapers } from "../lib/extract.ts";
 import { termsIn } from "../lib/terms.ts";
 import { mixupsFor } from "../lib/mixups.ts";
-import { canOpen, initial, badDate, keepPast, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
+import { canOpen, dropHome, initial, badDate, keepPast, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
 import { landUrl } from "../lib/land.ts";
 import { findZone } from "../lib/zone.ts";
 import rulesJson from "../data/rules.json" with { type: "json" };
@@ -13,7 +13,7 @@ import stages from "../data/stages.json" with { type: "json" };
 import industries from "../data/industries.json" with { type: "json" };
 import table from "../data/dong_table.json" with { type: "json" };
 
-const base: Input = { projectType: "재개발", tenure: "임차", industry: "백반/한정식", permitNeed: "필요", startDate: "2019-03-02", registered: "예", regDate: "2019-03-02", permit: "있음", permitDate: "2019-02-20", buildingUse: "상가용", unlicensed: "아니오", old1989: "아니오", operating: "영업 중", livesIn: "아니오", liveUse: "", converted: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "2021-06-01" };
+const base: Input = { projectType: "재개발", tenure: "임차", industry: "백반/한정식", permitNeed: "필요", startDate: "2019-03-02", registered: "예", regDate: "2019-03-02", permit: "있음", permitDate: "2019-02-20", buildingUse: "상가용", unlicensed: "아니오", old1989: "아니오", operating: "영업 중", noticeDate: "2021-06-01" };
 const v = (i: Input, id: string) => check(i, true).find((r) => r.id === id)?.verdict;
 
 test("달력 기준 개월 더하기", () => {
@@ -31,13 +31,13 @@ test("영업보상 요건", () => {
   assert.equal(v({ ...base, permitNeed: "모름" }, "B03"), "확인 필요");
   assert.equal(v({ ...base, buildingUse: "주거용" }, "B04"), "확인 필요");
   assert.equal(v({ ...base, operating: "휴업 중" }, "B05"), "확인 필요");
-  assert.equal(check(base, true).some((r) => r.group === "주거"), false);
+  assert.deepEqual(check(base, true).map((r) => r.id), ["B01", "B02", "B03", "B04", "B05"]);
 });
 
 test("빈 답을 답한 것처럼 쓰지 않는다", () => {
-  const none: Input = { projectType: "재개발", tenure: "임차", industry: "", permitNeed: "필요", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", livesIn: "예", liveUse: "", converted: "", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "" };
+  const none: Input = { projectType: "재개발", tenure: "임차", industry: "", permitNeed: "필요", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", noticeDate: "" };
   const all = check(none, true);
-  assert.equal(all.length, 9);
+  assert.equal(all.length, 5);
   for (const r of all) assert.equal(r.verdict, "확인 필요", r.id);
 });
 
@@ -60,61 +60,18 @@ test("규칙표 v0.1: 등록, 신고일, 무허가 건물", () => {
   assert.equal(v(bad, "B02"), undefined);
 });
 
-const live: Input = { ...base, livesIn: "예", converted: "전부터 집", liveStart: "2021-03-01", moveInDate: "2021-03-01", moveTo: "구역 밖", buildingUse: "주거용" };
-test("주거 이전 요건", () => {
-  assert.equal(v(live, "H01"), "맞을 수 있음");
-  assert.equal(v({ ...live, liveStart: "2021-03-02", moveInDate: "2021-03-02" }, "H01"), "맞지 않을 수 있음");
-  assert.equal(v({ ...live, moveInDate: "2021-01-01" }, "H01"), "확인 필요");
-  assert.equal(v({ ...live, noticeDate: "" }, "H01"), "확인 불가");
-  assert.equal(v(live, "H02"), undefined);
-  assert.equal(v(live, "H03"), "맞을 수 있음");
-  for (const moveTo of ["구역 안", "모름", ""] as const) assert.equal(v({ ...live, moveTo }, "H03"), "확인 필요");
-  // 상가 건물에 사는 경우: 3개월로 결론 내지 않고 1년 요건도 함께 확인하게 한다
-  const shop = { ...live, buildingUse: "상가용" as const };
-  for (const id of ["H01", "H02", "H03", "H04"]) assert.equal(v(shop, id), "확인 필요", id);
-  const bad = { ...live, unlicensed: "예" as const };
-  assert.equal(v(bad, "H01"), undefined);
-  assert.equal(v(bad, "H02"), "맞지 않을 수 있음");
-  assert.equal(v({ ...bad, liveStart: "2020-06-01" }, "H02"), "맞을 수 있음");
-  assert.equal(v({ ...bad, liveStart: "2020-06-01", buildingUse: "상가용" }, "H02"), "확인 필요");
-});
-
 test("1989년 예외: 그 뒤에 생겼다고 답한 경우에만 맞지 않을 수 있음", () => {
   for (const [old1989, want] of [["아니오", "맞지 않을 수 있음"], ["예", "확인 필요"], ["모름", "확인 필요"], ["", "확인 필요"]] as const) {
     const shop = { ...base, unlicensed: "예" as const, old1989 };
     assert.equal(v({ ...shop, regDate: "2020-06-02" }, "B04"), want);
     assert.equal(v({ ...shop, registered: "아니오", regDate: "" }, "B04"), want);
-    assert.equal(v({ ...live, unlicensed: "예", old1989 }, "H02"), want);
   }
-});
-
-test("상가주택은 사는 부분의 용도를 따로 본다 (시험 R01)", () => {
-  const both = { ...live, buildingUse: "상가와 주거 함께" as const };
-  const yes = { ...both, liveUse: "예" as const };
-  assert.equal(holdReasons(yes).length, 0);
-  assert.equal(v(yes, "B04"), "맞을 수 있음");
-  for (const id of ["H01", "H03", "H04"]) assert.equal(v(yes, id), "맞을 수 있음", id);
-  assert.equal(v(yes, "H02"), undefined);
-  for (const liveUse of ["아니오", "모름", ""] as const) {
-    assert.equal(holdReasons({ ...both, liveUse }).length, 1);
-    for (const id of ["H01", "H02", "H03", "H04"]) assert.equal(v({ ...both, liveUse }, id), "확인 필요", id);
-  }
-  // 건물을 다시 고르면 예전 답은 쓰지 않는다
-  assert.equal(v({ ...yes, buildingUse: "상가용" }, "H04"), "확인 필요");
 });
 
 test("문서에 적힌 서류: 원문에 이름이 있는 것만 한 번씩", () => {
   const p = (name: unknown, quote: unknown) => ({ name, quote, page: 1 });
   assert.deepEqual(cleanPapers({ papers: [p("임대차 계약서", "낼 서류: 임대차계약서"), p("임대차계약서", "임대차계약서"), p("인감증명서", "신분증"), p(1, null), null] }).map((x) => x.name), ["임대차 계약서"]);
   for (const raw of [null, "x", {}, { papers: "x" }]) assert.deepEqual(cleanPapers(raw), []);
-});
-
-test("직접 집으로 바꿔 산 경우는 결론 내지 않는다", () => {
-  for (const converted of ["직접 바꿈", "모름", ""] as const) {
-    assert.equal(holdReasons({ ...live, converted }).length, 1);
-    for (const id of ["H01", "H02", "H03", "H04"]) assert.equal(v({ ...live, converted }, id), "확인 필요", id);
-    assert.equal(v({ ...live, converted, unlicensed: "예" }, "H02"), "확인 필요");
-  }
 });
 
 test("구역 확인: 아는 주소만 말한다", () => {
@@ -150,8 +107,6 @@ test("헷갈리는 절차는 맞는 사람에게만", () => {
   const smoke = industries.items.find((x) => x.big === "소매" && x.permit === "필요")!.small;
   assert.deepEqual(at(permit, { industry: smoke }), [2]);
   assert.deepEqual(at(permit, { industry: "슈퍼마켓", permitNeed: "모름" }), []);
-  assert.deepEqual(at("5. 가게에 사는 사장님"), []);
-  assert.deepEqual(at("5. 가게에 사는 사장님", { livesIn: "예" }), [10]);
   assert.deepEqual(at("6. 문서 확인"), [9]);
   assert.deepEqual(at("7. 결과: 가게를 비울 때"), [3]);
   assert.deepEqual(at("7. 결과: 이전한 뒤"), [4]);
@@ -168,14 +123,22 @@ test("어려운 말 풀이: 원문에 나온 말만", () => {
 });
 
 test("단계 바로 가기: 빠진 답이 있으면 그 화면까지만", () => {
-  const open = (p: object, input: Partial<Input> = {}) => [1, 2, 3, 4, 5, 6, 7].filter((k) => canOpen({ ...initial, ...p, input: { ...base, ...input } }, k));
-  assert.deepEqual([1, 2, 7].filter((k) => canOpen(initial, k)), [1]);
-  assert.deepEqual(open({ approved: true }), [1, 2, 3, 4, 5, 6, 7]);
-  assert.deepEqual(open({}), [1, 2, 3, 4, 5]);
+  const open = (p: object, input: Partial<Input> = {}) => [1, 2, 3, 4, 5, 6].filter((k) => canOpen({ ...initial, ...p, input: { ...base, ...input } }, k));
+  assert.deepEqual([1, 2, 6].filter((k) => canOpen(initial, k)), [1]);
+  assert.deepEqual(open({ approved: true }), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(open({}), [1, 2, 3, 4]);
   assert.deepEqual(open({ approved: true }, { startDate: "" }), [1, 2]);
-  assert.deepEqual(open({ approved: true }, { startDate: "", unknown: ["startDate"] }), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(open({ approved: true }, { startDate: "", unknown: ["startDate"] }), [1, 2, 3, 4, 5, 6]);
   assert.deepEqual(open({ approved: true }, { startDate: "2999-01-01" }), [1, 2]);
-  assert.deepEqual(open({}, { projectType: "재건축" }), [1, 7]);
+  assert.deepEqual(open({}, { projectType: "재건축" }), [1, 6]);
+});
+
+test("거주 화면을 빼기 전의 기록은 한 번만 옮긴다", () => {
+  const old = (step: number) => ({ ...initial, step, input: { ...base, livesIn: "예", moveTo: "구역 밖" } }) as typeof initial;
+  assert.deepEqual([0, 3, 4, 5, 6, 7].map((k) => dropHome(old(k)).step), [0, 3, 4, 4, 5, 6]);
+  const once = dropHome(old(7));
+  assert.deepEqual(once.input, base);
+  assert.deepEqual(dropHome(once), once);
 });
 
 test("규칙 버전이 바뀌어도 예전 결과를 남긴다", () => {
@@ -211,10 +174,9 @@ test("멈추는 경우와 금지 표현", () => {
   assert.doesNotMatch(answerQuestion("주거이전비는 얼마 받나요?").text, /영업보상|감정평가/);
   assert.equal(holdReasons(base).length, 0);
   assert.equal(holdReasons({ ...base, noticeDate: "" }).length, 1);
-  assert.equal(holdReasons({ ...live, buildingUse: "상가용" }).length, 1);
   for (const q of ["보상금이 얼마나 나오나요?", "주거이전비는 얼마 받나요?", "소송하면 이길까요?", "조합이 위법한가요?", "새 상가 분양 순위가 궁금해요"]) assert.equal(answerQuestion(q).state, "HOLD", q);
   assert.match(answerQuestion("세 동네 중 어디가 제일 좋아요?").text, /한 곳을 정해 드리지는/);
-  const text = JSON.stringify([check({ ...live, buildingUse: "상가용" }, true), check(live), answerQuestion("얼마"), stopReasons({ ...base, projectType: "재건축" })]);
+  const text = JSON.stringify([check({ ...base, buildingUse: "주거용" }, true), check(base), answerQuestion("얼마"), stopReasons({ ...base, projectType: "재건축" })]);
   for (const bad of ["충족", "대상 확정", "가장 좋은"]) assert.equal(text.includes(bad), false, bad);
   assert.doesNotMatch(text, /\d[\d,]*\s*만?\s*원/);
 });
@@ -277,8 +239,6 @@ test("추출값 정리", () => {
 
 test("송성민 검수 기록 2장의 경계 날짜 (공람 공고일 2024-03-15)", () => {
   const shop = { ...base, noticeDate: "2024-03-15" };
-  const home = { ...live, noticeDate: "2024-03-15" };
-  const lived = (day: string) => ({ liveStart: day, moveInDate: day });
   const cases: [Input, string, string][] = [
     [{ ...shop, startDate: "2024-03-14" }, "B01", "맞을 수 있음"],
     [{ ...shop, startDate: "2024-03-15" }, "B01", "맞지 않을 수 있음"],
@@ -288,10 +248,6 @@ test("송성민 검수 기록 2장의 경계 날짜 (공람 공고일 2024-03-15
     [{ ...shop, unlicensed: "예", regDate: "2023-03-16" }, "B04", "맞지 않을 수 있음"],
     [{ ...shop, operating: "폐업" }, "B05", "확인 필요"],
     [{ ...shop, operating: "휴업 중" }, "B05", "확인 필요"],
-    [{ ...home, ...lived("2023-12-15") }, "H01", "맞을 수 있음"],
-    [{ ...home, ...lived("2023-12-16") }, "H01", "맞지 않을 수 있음"],
-    [{ ...home, ...lived("2023-03-15"), unlicensed: "예" }, "H02", "맞을 수 있음"],
-    [{ ...home, ...lived("2023-03-16"), unlicensed: "예" }, "H02", "맞지 않을 수 있음"],
   ];
   for (const [i, id, want] of cases) assert.equal(v(i, id), want, id);
 });

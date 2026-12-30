@@ -55,7 +55,7 @@ out = {
     "note": "가게가 하나라도 등록된 주소만 있습니다. 여기에 없는 주소는 안팎을 말하지 않습니다.",
     "map": "부산광역시 고시 제2024-322호(2024-10-02) 지형도면",
     "stores_asof": "2026-09-30",
-    "stage": {"name": "관리처분계획인가", "date": "2026-12-18", "source": "http://www.areyou.co.kr/news/articleView.html?idxno=100433"},
+    "stage": {"name": "관리처분계획인가", "date": "2026-12-18", "notice": "해운대구 고시 제2026-164호", "noticed": "2026-12-23", "source": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=649912"},
     **sides,
     "nearby": dict(sorted(nearby.items())),
 }

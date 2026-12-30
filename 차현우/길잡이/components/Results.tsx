@@ -5,7 +5,7 @@ import checklist from "@/data/checklist.json";
 import help from "@/data/help.json";
 import stages from "@/data/stages.json";
 import pkg from "@/package.json";
-import { answerQuestion, check, holdReasons, homeUse, RULES_VERSION, stopReasons, type State, type Verdict } from "@/lib/rules";
+import { answerQuestion, check, holdReasons, RULES_VERSION, stopReasons, type State, type Verdict } from "@/lib/rules";
 import { canUseVisitors, recommend, type Priority, type Table } from "@/lib/recommend";
 import { landUrl } from "@/lib/land";
 import { isHomeZone, keepPast, STAGES, today, type Saved } from "@/lib/state";
@@ -68,7 +68,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const state: State = hold.length ? "HOLD" : "RESULT";
   const papers = [...new Set(s.docs.flatMap((d) => (d.papers ?? []).map((p) => p.name)))];
   const isSample = s.docs.some((d) => d.source === "예시");
-  // 중동5는 관리처분계획인가가 보도됐으므로, 문서에 더 앞 단계가 적혀 있어도 지금 단계로 안내합니다. 보상 요건에는 쓰지 않습니다.
+  // 중동5는 관리처분계획인가가 고시됐으므로, 문서에 더 앞 단계가 적혀 있어도 지금 단계로 안내합니다. 보상 요건에는 쓰지 않습니다.
   const isHome = !isSample && isHomeZone(s.zoneName);
   const reported = isHome && STAGES.indexOf(s.stage) <= STAGES.indexOf(ZONE_STAGE.name);
   const stage = reported ? ZONE_STAGE.name : s.stage;
@@ -103,9 +103,8 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const from = s.docs.map((d) => ({ name: d.name, f: d.extraction.noticeDate })).find((x) => x.f.value === i.noticeDate);
   const noticePage = isSample ? " (시연용 가상 날짜)" : from?.f.page ? ` (${from.name}, ${from.f.page}쪽)` : "";
   const known = [["사업", i.projectType], ["구역", s.zoneName], ["사업 단계", s.stage], ["공람 공고일", i.noticeDate && i.noticeDate + noticePage], ["업종", i.industry], ["영업 시작일", i.startDate], ["사업자등록일", i.regDate]].filter(([, v]) => v);
-  const unknown = [!i.noticeDate && !stop.length && "공람 공고일", !stage && !stop.length && "사업 단계", i.projectType === "모름" && "사업 종류", i.livesIn === "예" && !homeUse(i) && "살고 있는 곳이 주거로 인정되는지"].filter(Boolean) as string[];
-  const groups = checklist.groups.filter((g) => !g.livesOnly || i.livesIn === "예");
-  const items = [...papers.map((name) => "문서:" + name), ...groups.flatMap((g) => g.items.map((it) => g.when + "|" + it))];
+  const unknown = [!i.noticeDate && !stop.length && "공람 공고일", !stage && !stop.length && "사업 단계", i.projectType === "모름" && "사업 종류"].filter(Boolean) as string[];
+  const items = [...papers.map((name) => "문서:" + name), ...checklist.groups.flatMap((g) => g.items.map((it) => g.when + "|" + it))];
   const packed = items.filter((id) => s.checked.includes(id)).length;
   const asks = results.filter((r) => r.verdict !== "맞을 수 있음").map((r) => r.ask);
 
@@ -141,9 +140,9 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const now = !stop.length && (
     <>
       {stageAt >= 0 && (
-        <p className="stage">{reported ? "보도에 따르면 지금" : "지금"} 단계는 <strong>{stage}</strong>입니다.{STAGES[stageAt + 1] && <> 보통 다음은 {STAGES[stageAt + 1]}입니다.</>} 일정은 조합에 확인하세요.</p>
+        <p className="stage">{reported ? "고시문에 따르면 지금" : "지금"} 단계는 <strong>{stage}</strong>입니다.{STAGES[stageAt + 1] && <> 보통 다음은 {STAGES[stageAt + 1]}입니다.</>} 일정은 조합에 확인하세요.</p>
       )}
-      {isHome && <p className="notice">중동5구역 관리처분계획인가 고시일: <strong>2026년 12월 23일</strong> (보도 기준, 구청에 확인하세요). 보상 요건의 기준 날짜인 공람 공고일과는 다른 날짜입니다. <a href={ZONE_STAGE.source} target="_blank" rel="noreferrer">보도 보기</a></p>}
+      {isHome && <p className="notice">중동5구역 관리처분계획인가 고시일: <strong>2026년 12월 23일</strong> (<a href={ZONE_STAGE.source} target="_blank" rel="noreferrer">{ZONE_STAGE.notice} 원문 보기, 새 창</a>). 보상 요건의 기준 날짜인 공람 공고일과는 다른 날짜입니다.</p>}
       {guide && (
         <section>
           <h2>이 단계에서 챙길 것</h2>
@@ -183,28 +182,23 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
               {!moving && now}
               {SHOW && results.some((r) => !r.verified) && <p className="banner"><strong>개발용 화면입니다.</strong> 법 조문 대조가 끝나지 않은 항목의 결과도 보입니다. 사장님에게 보여 주지 마세요.</p>}
               {results.some((r) => !r.verdict) && <p className="notice">"조문 대조 전" 항목은 담당자가 근거 법 조문을 원문과 직접 맞춰 보기 전이라 결과를 보여 드리지 않습니다. 준비 자료와 물어볼 말만 참고하세요.</p>}
-              {["영업", "주거"].map((g) => {
-                const list = results.filter((r) => r.group === g);
-                return list.length > 0 && (
-                  <section key={g}>
-                    <h2>{g === "영업" ? "영업보상 요건" : "가게에서 사는 사장님의 주거 이전 요건"}</h2>
-                    <ul className="checks">
-                      {list.map((r) => (
-                        <li key={r.id}>
-                          <div className="check-h"><h3>{r.title}</h3>{r.verdict ? <span className="verdict"><i aria-hidden="true">{MARK[r.verdict]}</i>{r.verdict}</span> : <span className="verdict">조문 대조 전</span>}</div>
-                          {r.why && <p>{r.why}</p>}
-                          {r.id === "B03" && r.verdict === "확인 필요" && tip && <p>{tip}</p>}
-                          <details open={!r.verdict}><summary>준비 자료와 물어볼 말</summary>
-                            <p>준비 자료: {r.prep.join(", ")}</p><p>물어볼 말: “{r.ask}”</p>
-                            <p className="small">{r.law && <>근거: {r.law}. </>}확인 상태: {r.status}</p>
-                          </details>
-                        </li>
-                      ))}
-                    </ul>
-                    {g === "주거" && <p className="notice">영업보상과 주거이전비를 함께 받을 수 있는지는 조합에 확인하세요.</p>}
-                  </section>
-                );
-              })}
+              <section>
+                <h2>영업보상 요건</h2>
+                <ul className="checks">
+                  {results.map((r) => (
+                    <li key={r.id}>
+                      <div className="check-h"><h3>{r.title}</h3>{r.verdict ? <span className="verdict"><i aria-hidden="true">{MARK[r.verdict]}</i>{r.verdict}</span> : <span className="verdict">조문 대조 전</span>}</div>
+                      {r.why && <p>{r.why}</p>}
+                      {r.id === "B03" && r.verdict === "확인 필요" && tip && <p>{tip}</p>}
+                      <details open={!r.verdict}><summary>준비 자료와 물어볼 말</summary>
+                        <p>준비 자료: {r.prep.join(", ")}</p><p>물어볼 말: “{r.ask}”</p>
+                        <p className="small">{r.law && <>근거: {r.law}. </>}확인 상태: {r.status}</p>
+                      </details>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <p className="notice"><strong>가게에서 살기도 하시나요?</strong> 주거이전비와 이사비는 이 서비스에서 확인하지 않습니다. 조합이나 구청에 따로 확인하세요.</p>
               <p className="notice">요건을 하나씩 살펴본 것이고, 보상을 받을 수 있다는 뜻이 아닙니다. 결정은 조합과 구청이 합니다.</p>
               {asks.length > 0 && (
                 <section>
@@ -224,7 +218,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
               <p>{notice.easy} <small className="small">근거: {notice.law}</small></p>
               <p className="source"><span className="sr">문서 원문: </span><mark>{notice.quote}</mark><small>중동5 정비구역 지정 고시문(2022-05-25), 8쪽</small></p>
               <Terms text={notice.quote} />
-              {notice.rows.filter((x) => !x.lives || i.livesIn === "예").map((x) => <details key={x.who}><summary>{x.who}</summary><p>{x.text}</p><p>물어볼 말: &ldquo;{x.ask}&rdquo;</p><p className="small">근거: {x.law}</p></details>)}
+              {notice.rows.map((x) => <details key={x.who}><summary>{x.who}</summary><p>{x.text}</p><p>물어볼 말: &ldquo;{x.ask}&rdquo;</p><p className="small">근거: {x.law}</p></details>)}
               <p className="small">팀이 미리 만든 설명이고, AI가 방금 읽은 결과가 아닙니다. 사람 확인 전입니다. 조례는 2025-10-01 시행본을 보았습니다. 쉬운 설명은 참고용이며, 원문이 기준입니다.</p>
             </section>
           )}
@@ -263,7 +257,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
             </section>
           )}
           <p className="banner"><strong>{papers.length ? "아래는 일반 목록의 초안입니다." : "초안입니다."}</strong> {checklist.note}</p>
-          {groups.map((g) => (
+          {checklist.groups.map((g) => (
             <section key={g.when}>
               <h2>{g.when}</h2>
               <p className="hint">쓰이는 곳: {g.use}</p>
