@@ -4,15 +4,16 @@ import industries from "@/data/industries.json";
 import sample from "@/data/sample_doc.json";
 import { stopReasons, type Input } from "@/lib/rules";
 import type { Extraction, FieldKey } from "@/lib/extract";
-import { clear, initial, load, save, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
+import { badDate, clear, HOME_ZONE, initial, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
+import { firstPages, MAX } from "@/lib/firstPages";
 import { Choice, DateField } from "./ui";
 import Results from "./Results";
 
 const STEPS = ["사업", "가게", "건물", "거주", "문서", "확인", "결과"];
-const MAX = 4 * 1024 * 1024;
 
 /** 휴대폰 사진은 4MB를 자주 넘으므로 긴 쪽 2400px로 줄여 보냅니다. */
 async function shrink(file: File): Promise<File> {
+  if (file.type === "application/pdf" && file.size > MAX) return firstPages(file);
   if (!file.type.startsWith("image/") || file.size < 1.5 * 1024 * 1024) return file;
   const bmp = await createImageBitmap(file);
   const r = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
@@ -52,8 +53,14 @@ export default function App() {
   };
   const go = (step: number, p: Partial<Saved> = {}) => { moved.current = true; setErrors({}); setDocError(""); put({ ...p, step }); };
 
+  const DATES: Record<number, (keyof Input)[]> = { 2: ["startDate", "regDate"], 3: ["permitDate"], 4: ["moveInDate", "liveStart"] };
+  const dontKnow = (k: keyof Input, label = "날짜를 모릅니다") => ({ label, on: !!i.unknown?.includes(k), set: (on: boolean) => set({ [k]: "", unknown: [...(i.unknown ?? []).filter((x) => x !== k), ...(on ? [k] : [])] }) });
+
   function need(keys: (keyof Input)[], text: Partial<Record<keyof Input, string>> = {}): boolean {
-    const e = Object.fromEntries(keys.filter((k) => !i[k]).map((k) => [k, text[k] ?? "하나를 골라 주세요."]));
+    const e = Object.fromEntries([
+      ...keys.filter((k) => !i[k] && !i.unknown?.includes(k)).map((k) => [k, text[k] ?? "하나를 골라 주세요."]),
+      ...(DATES[s!.step] ?? []).filter((k) => i[k] && badDate(i[k] as string)).map((k) => [k, "날짜를 다시 확인해 주세요. 오늘보다 뒤이거나 너무 오래된 날짜입니다."]),
+    ]);
     setErrors(e);
     if (Object.keys(e).length) requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-error] input, [data-error] select")?.focus());
     return Object.keys(e).length === 0;
@@ -61,9 +68,9 @@ export default function App() {
 
   function next() {
     if (s!.step === 1 && need(["projectType", "tenure"])) go(stopReasons(i).length ? 7 : 2);
-    if (s!.step === 2 && need(["industry", "startDate", "registered", ...(i.registered === "예" ? (["regDate"] as const) : []), "operating"], { industry: "업종을 골라 주세요.", startDate: "영업을 시작한 날을 적어 주세요.", regDate: "사업자등록일을 적어 주세요." })) go(3);
+    if (s!.step === 2 && need(["industry", "startDate", "registered", ...(i.registered === "예" ? (["regDate"] as const) : []), "operating"], { industry: "업종을 골라 주세요.", startDate: "영업을 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요.", regDate: "사업자등록일을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(3);
     if (s!.step === 3 && need(["permit", "buildingUse", "unlicensed"])) go(4);
-    if (s!.step === 4 && need(["livesIn", ...(i.livesIn === "예" ? (["moveInDate", "liveStart"] as const) : [])], { moveInDate: "전입신고일을 적어 주세요.", liveStart: "실제로 살기 시작한 날을 적어 주세요." })) go(5);
+    if (s!.step === 4 && need(["livesIn", ...(i.livesIn === "예" ? (["moveInDate", "liveStart", "moveTo"] as const) : [])], { moveInDate: "전입신고일을 적거나 아래 칸을 골라 주세요.", liveStart: "살기 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(5);
   }
 
   async function upload(file: File) {
@@ -80,7 +87,7 @@ export default function App() {
       if (!res.ok || body?.state !== "CONFIRM") return setDocError(body?.message ?? "문서를 읽지 못했습니다. 다시 하거나 직접 적어 주세요.");
       if (preview) URL.revokeObjectURL(preview.url);
       setPreview({ url: URL.createObjectURL(f), image: f.type.startsWith("image/") });
-      addDoc({ name: file.name, source: "AI", model: body.model, extraction: body.extraction });
+      addDoc({ name: f.name, source: "AI", model: body.model, extraction: body.extraction });
     } catch {
       setDocError("인터넷 연결을 확인하고 다시 해 주세요.");
     } finally {
@@ -88,10 +95,13 @@ export default function App() {
     }
   }
 
+  // 문서가 바뀌면 그 문서에서 가져온 값도 비웁니다.
+  const withDocs = (docs: Doc[]): Partial<Saved> => ({ docs, edits: [], approved: false, zoneName: "", stage: "", docType: "", input: { ...i, noticeDate: "" } });
+
   function addDoc(doc: Doc) {
     // 예시와 실제 문서가 섞이지 않게, 예시는 항상 혼자 씁니다.
     const docs = doc.source === "예시" ? [doc] : [...s!.docs.filter((d) => d.source === "AI"), doc];
-    go(6, { docs, edits: [], approved: false, zoneName: "", stage: "", docType: "", input: { ...i, noticeDate: "" } });
+    go(6, withDocs(docs));
   }
 
   return (
@@ -99,7 +109,7 @@ export default function App() {
       <header className="awning">
         <div className="awning-in">
           <p className="brand">재개발 상가 이전 길잡이</p>
-          {s.step > 0 && <button className="wipe" disabled={busy} onClick={() => { if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); go(0, initial); }}>기록 지우기</button>}
+          {s.step > 0 && <button className="wipe" disabled={busy} onClick={() => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); go(0, initial); }}>기록 지우기</button>}
         </div>
         <ol className="stripes" aria-label="진행 단계">
           {STEPS.map((t, k) => (
@@ -112,7 +122,7 @@ export default function App() {
         {s.step === 0 && (
           <>
             <h1 ref={head} tabIndex={-1}>가게를 비우기 전에 확인할 것을 챙겨 드립니다</h1>
-            <p className="lead">재개발 구역에서 가게를 빌려 장사하는 소매점·음식점 사장님을 위한 도구입니다.</p>
+            <p className="lead">해운대구 중동5구역에서 가게를 빌려 장사하는 소매점·음식점 사장님을 위한 도구입니다.</p>
             <ul className="gets">
               <li>영업보상을 받을 때 따지는 요건과 준비 자료</li>
               <li>이주할 때 챙길 서류 목록</li>
@@ -139,18 +149,18 @@ export default function App() {
             <h1 ref={head} tabIndex={-1}>가게에 대해 알려 주세요</h1>
             <div className="field" data-error={errors.industry ? "" : undefined}>
               <label className="label" htmlFor="ind">업종</label>
-              <p className="hint">가장 가까운 것을 고르세요.</p>
-              <select id="ind" value={i.industry} aria-invalid={!!errors.industry} onChange={(e) => set({ industry: e.target.value, permitNeed: (industries.items.find((x) => x.small === e.target.value)?.permit ?? "모름") as Input["permitNeed"] })}>
+              <p className="hint" id="ind-h">가장 가까운 것을 고르세요.</p>
+              <select id="ind" value={i.industry} aria-invalid={!!errors.industry} aria-describedby={errors.industry ? "ind-h ind-e" : "ind-h"} onChange={(e) => set({ industry: e.target.value, permitNeed: permitNeedOf(e.target.value) })}>
                 <option value="">고르기</option>
                 {["음식", "소매"].map((b) => (
                   <optgroup key={b} label={b}>{industries.items.filter((x) => x.big === b).map((x) => <option key={x.small} value={x.small}>{x.small}</option>)}</optgroup>
                 ))}
               </select>
-              {errors.industry && <p className="error">{errors.industry}</p>}
+              {errors.industry && <p className="error" id="ind-e">{errors.industry}</p>}
             </div>
-            <DateField label="이 자리에서 영업을 시작한 날" hint="정확히 모르면 임대차계약서의 시작일을 참고하세요." value={i.startDate} onChange={(v) => set({ startDate: v })} error={errors.startDate} />
+            <DateField label="이 자리에서 영업을 시작한 날" hint="정확히 모르면 임대차계약서의 시작일을 참고하세요." value={i.startDate} onChange={(v) => set({ startDate: v })} error={errors.startDate} unknown={dontKnow("startDate")} />
             <Choice legend="사업자등록을 했나요?" value={i.registered} onChange={(v) => set({ registered: v, ...(v === "아니오" ? { regDate: "" } : {}) })} error={errors.registered} options={[{ value: "예", label: "했습니다" }, { value: "아니오", label: "안 했습니다" }]} />
-            {i.registered === "예" && <DateField label="사업자등록일" hint="사업자등록증에 적혀 있습니다." value={i.regDate} onChange={(v) => set({ regDate: v })} error={errors.regDate} />}
+            {i.registered === "예" && <DateField label="사업자등록일" hint="사업자등록증에 적혀 있습니다." value={i.regDate} onChange={(v) => set({ regDate: v })} error={errors.regDate} unknown={dontKnow("regDate")} />}
             <Choice legend="지금 영업하고 있나요?" value={i.operating} onChange={(v) => set({ operating: v })} error={errors.operating} options={[{ value: "영업 중", label: "영업 중" }, { value: "휴업 중", label: "쉬고 있음" }, { value: "폐업", label: "문을 닫음" }]} />
           </>
         )}
@@ -159,7 +169,7 @@ export default function App() {
           <>
             <h1 ref={head} tabIndex={-1}>신고와 건물을 확인합니다</h1>
             <Choice legend="영업신고증이나 허가증이 있나요?" hint="담배 가게는 담배소매인 지정서를 말합니다." value={i.permit} onChange={(v) => set({ permit: v, ...(v === "있음" ? {} : { permitDate: "" }) })} error={errors.permit} options={[{ value: "있음", label: "있습니다" }, { value: "없음", label: "없습니다" }, { value: "모름", label: "잘 모르겠어요" }]} />
-            {i.permit === "있음" && <DateField label="신고(허가)를 받은 날" hint="신고증이나 허가증에 적혀 있습니다. 모르면 비워 두세요." value={i.permitDate} onChange={(v) => set({ permitDate: v })} />}
+            {i.permit === "있음" && <DateField label="신고(허가)를 받은 날" hint="신고증이나 허가증에 적혀 있습니다. 모르면 비워 두세요." value={i.permitDate} onChange={(v) => set({ permitDate: v })} error={errors.permitDate} />}
             <Choice legend="건축물대장에 적힌 건물 용도" hint="건축물대장은 정부24(gov.kr)에서 볼 수 있습니다." value={i.buildingUse} onChange={(v) => set({ buildingUse: v })} error={errors.buildingUse}
               options={[{ value: "상가용", label: "상가용", note: "근린생활시설, 판매시설 등" }, { value: "주거용", label: "주거용", note: "단독주택, 공동주택 등" }, { value: "상가와 주거 함께", label: "상가와 주거가 함께 적혀 있음" }, { value: "모름", label: "아직 확인 못 했어요" }]} />
             <Choice legend="무허가 건물이거나, 허가 없이 용도를 바꾼 건물인가요?" value={i.unlicensed} onChange={(v) => set({ unlicensed: v })} error={errors.unlicensed} options={[{ value: "아니오", label: "아닙니다" }, { value: "예", label: "그렇습니다" }, { value: "모름", label: "잘 모르겠어요" }]} />
@@ -169,11 +179,12 @@ export default function App() {
         {s.step === 4 && (
           <>
             <h1 ref={head} tabIndex={-1}>이 가게에서 살고 계신가요?</h1>
-            <Choice legend="가게에 딸린 방에서 지내는 경우도 포함합니다" value={i.livesIn} onChange={(v) => set({ livesIn: v, ...(v === "아니오" ? { moveInDate: "", liveStart: "" } : {}) })} error={errors.livesIn} options={[{ value: "예", label: "네, 여기서 삽니다" }, { value: "아니오", label: "아니요, 집은 따로 있습니다" }]} />
+            <Choice legend="가게에 딸린 방에서 지내는 경우도 포함합니다" value={i.livesIn} onChange={(v) => set({ livesIn: v, ...(v === "아니오" ? { moveInDate: "", liveStart: "", moveTo: "" } : {}) })} error={errors.livesIn} options={[{ value: "예", label: "네, 여기서 삽니다" }, { value: "아니오", label: "아니요, 집은 따로 있습니다" }]} />
             {i.livesIn === "예" && (
               <>
-                <DateField label="전입신고일" hint="주민등록 초본에 적혀 있습니다." value={i.moveInDate} onChange={(v) => set({ moveInDate: v })} error={errors.moveInDate} />
-                <DateField label="실제로 살기 시작한 날" value={i.liveStart} onChange={(v) => set({ liveStart: v })} error={errors.liveStart} />
+                <DateField label="전입신고일" hint="주민등록 초본에 적혀 있습니다." value={i.moveInDate} onChange={(v) => set({ moveInDate: v })} error={errors.moveInDate} unknown={dontKnow("moveInDate", "전입신고를 안 했거나 날짜를 모릅니다")} />
+                <DateField label="실제로 살기 시작한 날" value={i.liveStart} onChange={(v) => set({ liveStart: v })} error={errors.liveStart} unknown={dontKnow("liveStart")} />
+                <Choice legend="이사할 예정인가요?" value={i.moveTo} onChange={(v) => set({ moveTo: v })} error={errors.moveTo} options={[{ value: "구역 밖", label: "재개발 구역 밖으로 이사합니다" }, { value: "구역 안", label: "구역 안의 다른 곳으로 이사합니다" }, { value: "모름", label: "아직 정하지 못했습니다" }]} />
               </>
             )}
           </>
@@ -194,13 +205,13 @@ export default function App() {
             {!consent && <p className="small">동의하면 파일을 고를 수 있습니다.</p>}
             <div aria-live="polite">{busy && <p className="notice">길면 1분쯤 걸립니다. 화면을 닫지 마세요.</p>}{docError && <p className="error">{docError}</p>}</div>
             <div className="or">
-              <button className="plain" disabled={busy} onClick={() => go(6, { approved: false })}>문서를 보며 직접 적기</button>
-              <button className="plain" disabled={busy} onClick={() => addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction })}>가상 문서로 연습해 보기</button>
+              <button className="plain" disabled={busy} onClick={() => go(6, s.docs.some((d) => d.source === "예시") ? withDocs([]) : { approved: false })}>문서를 보며 직접 적기</button>
+              {!s.docs.some((d) => d.source === "AI") && <button className="plain" disabled={busy} onClick={() => addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction })}>가상 문서로 연습해 보기</button>}
             </div>
           </>
         )}
 
-        {s.step === 6 && <Confirm s={s} head={head} preview={preview} onMore={() => go(5)} onDone={(p) => go(7, { ...p, approved: true })} />}
+        {s.step === 6 && <Confirm key={s.docs.length} s={s} head={head} preview={preview} put={put} onRemove={(d) => put(withDocs(s.docs.filter((x) => x !== d)))} onMore={() => go(5)} onDone={(p) => go(7, { ...p, approved: true })} />}
         {s.step === 7 && <Results s={s} head={head} put={put} back={(n) => go(n)} />}
 
         {s.step >= 1 && s.step <= 6 && (
@@ -215,28 +226,34 @@ export default function App() {
 }
 
 
-function Confirm({ s, head, preview, onMore, onDone }: { s: Saved; head: React.RefObject<HTMLHeadingElement | null>; preview: { url: string; image: boolean } | null; onMore: () => void; onDone: (p: Partial<Saved>) => void }) {
+function Confirm({ s, head, preview, put, onRemove, onMore, onDone }: { s: Saved; head: React.RefObject<HTMLHeadingElement | null>; preview: { url: string; image: boolean } | null; put: (p: Partial<Saved>) => void; onRemove: (d: Doc) => void; onMore: () => void; onDone: (p: Partial<Saved>) => void }) {
   const found = (k: FieldKey) => {
     const seen = new Set<string>();
     return s.docs.flatMap((d) => { const f = d.extraction[k]; if (!f.value || seen.has(f.value)) return []; seen.add(f.value); return [{ ...f, value: f.value, doc: d.name }]; });
   };
   // 문서끼리 값이 다르면 미리 채우지 않고 사용자가 고르게 합니다.
   const first = (k: FieldKey) => { const f = found(k); return f.length === 1 ? f[0].value : ""; };
-  const stageOf = (v: string) => STAGES.find((x) => v.replace(/\s/g, "").includes(x.replace(/\s/g, ""))) ?? "";
-  const [zone, setZone] = useState(s.zoneName || first("zoneName"));
+  const [zone, setZone] = useState(s.zoneName || first("zoneName") || (found("zoneName").every((f) => isHomeZone(f.value)) ? HOME_ZONE : ""));
   const [date, setDate] = useState(s.input.noticeDate || first("noticeDate"));
   const [noDate, setNoDate] = useState(s.approved && !s.input.noticeDate);
   const [stage, setStage] = useState(s.stage || stageOf(first("stage")));
-  const [reason, setReason] = useState("");
+  const [reason, setReason] = useState(s.edits[0]?.reason ?? "");
   const [err, setErr] = useState("");
   const isSample = s.docs.some((d) => d.source === "예시");
 
+  // 이전 화면에 다녀와도 적은 값이 남도록 바로 저장합니다.
+  const pickDate = (v: string) => { setDate(v); setErr(""); put({ input: { ...s.input, noticeDate: v } }); };
+
   const dates = found("noticeDate");
-  const changed = (k: FieldKey, v: string) => { const f = found(k); return f.length > 0 && !f.some((x) => (k === "stage" ? stageOf(x.value) || x.value : x.value) === v); };
+  const changed = (k: FieldKey, v: string) => { const f = found(k); return f.length > 0 && !f.some((x) => (k === "stage" ? stageOf(x.value) : x.value) === v); };
   const edited = changed("noticeDate", noDate ? "" : date) || changed("zoneName", zone) || changed("stage", stage);
 
   function done() {
-    if (!date && !noDate) return setErr("공람 공고일을 적거나 \"모르겠습니다\"를 골라 주세요.");
+    const wrong = noDate ? "" : !date ? "공람 공고일을 적거나 \"모르겠습니다\"를 골라 주세요."
+      : badDate(date) ? "날짜를 다시 확인해 주세요. 오늘보다 뒤이거나 너무 오래된 날짜입니다."
+      : found("designationDate").some((f) => f.value === date) ? "이 날짜는 문서에 적힌 정비구역 지정일입니다. 공람 공고일은 지정하기 전에 공고한 날입니다. 모르면 \"모르겠습니다\"를 골라 주세요."
+      : "";
+    if (wrong) { setErr(wrong); document.getElementById("nd")?.focus(); return; }
     const vals: [FieldKey, string][] = [["zoneName", zone], ["noticeDate", noDate ? "" : date], ["stage", stage]];
     const edits: Edit[] = vals.filter(([k, v]) => changed(k, v)).map(([field, to]) => ({ field, from: found(field).map((x) => x.value).join(" / "), to, reason }));
     onDone({ zoneName: zone, stage, docType: found("projectType").map((x) => x.value).join(", "), edits, input: { ...s.input, noticeDate: noDate ? "" : date } });
@@ -244,7 +261,7 @@ function Confirm({ s, head, preview, onMore, onDone }: { s: Saved; head: React.R
 
   const source = (k: FieldKey) => found(k).map((f) => (
     <p className="source" key={f.value}>
-      <mark>{f.quote}</mark>
+      <span className="sr">문서 원문: </span><mark>{f.quote}</mark>
       <small>{f.doc}{f.page ? `, ${f.page}쪽` : ""}</small>
     </p>
   ));
@@ -266,23 +283,25 @@ function Confirm({ s, head, preview, onMore, onDone }: { s: Saved; head: React.R
         <p className="hint">정비구역으로 지정하려고 주민에게 처음 알린 날입니다. 보상 요건을 따지는 기준 날짜로 쓰입니다. <strong>정비구역 지정일과 다릅니다.</strong></p>
         {source("noticeDate")}
         {!dates.length && none}
-        {dates.length > 1 && <Choice legend="문서마다 날짜가 다릅니다. 어느 것이 맞나요?" value={date} onChange={(v) => { setDate(v); setNoDate(false); setErr(""); }} options={dates.map((d) => ({ value: d.value, label: d.value, note: d.doc }))} />}
+        {!dates.length && !isSample && <p className="small">중동5구역의 정비구역 지정 고시문(2022년), 변경 지정 고시문(2024년), 사업시행계획인가 고시문(2025년)에는 이 날짜가 없습니다. 해운대구청에 처음 지정할 때의 주민공람 공고문을 물어보세요.</p>}
+        {dates.length > 1 && <Choice legend="문서마다 날짜가 다릅니다. 어느 것이 맞나요?" value={date} onChange={(v) => { setNoDate(false); pickDate(v); }} options={dates.map((d) => ({ value: d.value, label: d.value, note: d.doc }))} />}
         <label className="label sr" htmlFor="nd">공람 공고일</label>
-        <input id="nd" type="date" value={noDate ? "" : date} disabled={noDate} aria-invalid={!!err} onChange={(e) => { setDate(e.target.value); setErr(""); }} />
+        <input id="nd" type="date" value={noDate ? "" : date} disabled={noDate} aria-invalid={!!err} aria-describedby={err ? "nd-e" : undefined} onChange={(e) => pickDate(e.target.value)} />
         <label className="check"><input type="checkbox" checked={noDate} onChange={(e) => { setNoDate(e.target.checked); setErr(""); }} /><span>모르겠습니다</span></label>
-        <p className="error" aria-live="polite">{err}</p>
+        <p className="error" id="nd-e">{err}</p>
       </section>
 
       <section className="field">
         <h2><label htmlFor="zn">구역 이름</label></h2>
+        {found("zoneName").length > 1 && <p className="hint">문서마다 이름이 다릅니다. 같은 구역의 문서인지 확인해 주세요.</p>}
         {source("zoneName")}
-        <input id="zn" type="text" maxLength={50} value={zone} onChange={(e) => setZone(e.target.value)} placeholder="예: 중동5구역" />
+        <input id="zn" type="text" maxLength={50} value={zone} onChange={(e) => { setZone(e.target.value); put({ zoneName: e.target.value }); }} placeholder="예: 중동5구역" />
       </section>
 
       <section className="field">
         <h2><label htmlFor="st">사업 단계</label></h2>
         {source("stage")}
-        <select id="st" value={stage} onChange={(e) => setStage(e.target.value)}>
+        <select id="st" value={stage} onChange={(e) => { setStage(e.target.value); put({ stage: e.target.value }); }}>
           <option value="">모름</option>
           {STAGES.map((x) => <option key={x}>{x}</option>)}
         </select>
@@ -293,6 +312,12 @@ function Confirm({ s, head, preview, onMore, onDone }: { s: Saved; head: React.R
           <label className="label" htmlFor="rs">고친 이유 (안 적어도 됩니다)</label>
           <input id="rs" type="text" maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} />
         </div>
+      )}
+      {!isSample && s.docs.length > 0 && (
+        <section className="field">
+          <h2>올린 문서</h2>
+          {s.docs.map((d, k) => <p key={k}>{d.name}{d.extraction.projectType.value && ` (사업 종류: ${d.extraction.projectType.value})`} <button className="link" onClick={() => onRemove(d)}>이 문서 빼기</button></p>)}
+        </section>
       )}
       {s.docs.length > 0 && !isSample && <button className="plain" onClick={onMore}>문서 하나 더 올리기</button>}
       <button className="primary" onClick={done}>확인했습니다. 결과 보기</button>

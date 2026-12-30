@@ -32,7 +32,7 @@ export function readAllow(json: unknown): Allow {
 }
 
 /** 모든 사례에 허용한 값도 기준일을 말하는 문장에서는 근거가 되지 못한다. 규칙 시행일을 공람 공고일로 쓰는 실수를 잡는다. */
-const ABOUT_BASE_DATE = /공\s*람|(?<!자료\s*)기준일/;
+const ABOUT_BASE_DATE = /공\s*람|(?<!자료\s*)기준일|noticeDate/;
 const sentenceAt = (text: string, at: number, len: number) => {
   const start = Math.max(...[...text.slice(0, at).matchAll(/[다요]\.\s|[!?\n]/g)].map((m) => m.index + m[0].length), 0);
   const end = text.slice(at + len).search(/[다요]\.|[!?\n]/);

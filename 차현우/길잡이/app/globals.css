@@ -29,7 +29,7 @@ ul, ol { padding-left: 1.3em; margin: .5rem 0; }
 .wipe { background: none; border: 0; color: #fff; font: inherit; font-size: 1rem; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; min-height: 2.75rem; padding: 0 .25rem; cursor: pointer; white-space: nowrap; }
 .wipe:focus-visible { outline-color: #fff; }
 .stripes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); }
-.stripes li { background: var(--awning-soft); color: var(--ink); height: 2.6rem; border-radius: 0 0 999px 999px; display: grid; place-items: center; font-size: 1rem; line-height: 1; border: 1px solid var(--awning); border-top: 0; transition: background-color .25s; }
+.stripes li { background: var(--awning-soft); color: var(--ink); height: 2.6rem; border-radius: 0 0 999px 999px; display: grid; place-items: center; font-size: 1rem; line-height: 1; border: 1px solid var(--awning); border-top: 0; }
 .stripes li[data-on] { background: var(--awning); color: #fff; }
 .stripes li[aria-current] { font-weight: 800; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 
@@ -92,13 +92,13 @@ summary { cursor: pointer; padding: .5rem 0; font-weight: 600; color: var(--awni
 .hold h2 { margin-top: 0; }
 .hold h3 { margin-top: 1rem; }
 dl { margin: .25rem 0; }
-dl div { display: flex; gap: .75rem; }
-dt { color: var(--muted); flex: 0 0 6.5em; }
+dl div { display: flex; flex-wrap: wrap; gap: 0 .75rem; }
+dt { color: var(--muted); flex: 0 1 6.5em; }
 dd { margin: 0; }
 .checks { list-style: none; padding: 0; }
 .checks > li { border-top: 1px solid var(--line); padding: 1.1rem 0 .6rem; }
 .check-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: baseline; }
-.verdict { font-weight: 600; white-space: nowrap; }
+.verdict { font-weight: 600; }
 .verdict i { font-style: normal; display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border: 1.5px solid var(--ink); border-radius: 50%; margin-right: .4em; line-height: 1; }
 .asks li, .ranks li { margin: .75rem 0; }
 .ranks li { padding-left: .25rem; margin: 1.5rem 0; }
@@ -109,5 +109,12 @@ th, td { text-align: left; padding: .7rem .75rem .7rem 0; border-bottom: 1px sol
 tbody th { font-weight: 400; color: var(--muted); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+@media print {
+  .awning, .no-print { display: none !important; }
+  .on-print[hidden] { display: block !important; }
+  .page { max-width: none; padding: 0; font-size: 12pt; }
+  .checks > li, .hold { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
 @media (max-width: 26rem) { .stripes li { font-size: .9375rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

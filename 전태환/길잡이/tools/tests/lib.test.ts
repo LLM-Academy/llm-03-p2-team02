@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import path from "node:path";
 import { test } from "node:test";
 import { parseCsv, toCsv } from "../lib/csv.ts";
 import { readExtraction } from "../lib/extraction.ts";
+import { TOOLS, readJson } from "../lib/io.ts";
 import { checkQuote, readPages } from "../lib/pages.ts";
 import { findDates, hasQuote, squeeze } from "../lib/text.ts";
 
@@ -50,12 +52,24 @@ test("쪽별글 형식 오류를 거절함", () => {
   assert.throws(() => readPages({ 쪽: [{ 쪽수: 1, 글: "가" }, { 쪽수: 1, 글: "나" }] }, "t"), /두 번/);
 });
 
+const cell = (v: unknown) => ({ value: v, page: v, quote: v });
+const cells = (v: unknown = null) => ({ zoneName: cell(v), noticeDate: cell(v), stage: cell(v) });
 test("추출 형식: null, 빈칸, 없음은 모두 빈칸", () => {
-  const cell = (v: unknown) => ({ 값: v, 쪽수: v, "원문 인용": v });
-  const r = readExtraction({ 구역명: cell(null), 기준일: cell("없음"), 사업단계: cell("") }, "t");
-  for (const c of Object.values(r)) assert.deepEqual(c, { value: null, page: null, quote: null });
+  for (const v of [null, "", "없음"]) for (const c of Object.values(readExtraction({ extraction: cells(v) }, "t"))) assert.deepEqual(c, { value: null, page: null, quote: null });
 });
-test("추출 형식: 칸이 없으면 빈칸으로 세지 않고 멈춤", () => {
-  assert.throws(() => readExtraction({ zone: "가상1구역" }, "t"), /형식/);
-  assert.throws(() => readExtraction({ 구역명: { value: "가" }, 기준일: null, "사업 단계": null }, "t"), /"값"/);
+test("추출 형식: 앱의 예시 파일을 그대로 읽음", () => {
+  const r = readExtraction(readJson(path.join(TOOLS, "../../../차현우/길잡이/data/sample_doc.json")), "예시");
+  assert.deepEqual([r["구역명"].value, r["기준일"].value, r["기준일"].page, r["사업 단계"].value], ["예시1구역", "2021-06-01", 2, "관리처분계획인가"]);
+});
+test("추출 형식: 결과 화면에서 받은 파일은 AI가 읽은 문서 한 건일 때만 읽음", () => {
+  const doc = { source: "AI", extraction: { ...cells(), stage: { value: "이주", page: 1, quote: "이주 안내" } } };
+  assert.equal(readExtraction({ docs: [doc] }, "t")["사업 단계"].value, "이주");
+  assert.throws(() => readExtraction({ docs: [doc, doc] }, "t"), /여러 건/);
+  assert.throws(() => readExtraction({ docs: [{ ...doc, source: "예시" }] }, "t"), /AI가 읽은 결과가 아닙니다/);
+});
+test("추출 형식: 칸이 없거나 앱이 실패했으면 빈칸으로 세지 않고 멈춤", () => {
+  assert.throws(() => readExtraction({ 구역명: null }, "t"), /extraction/);
+  assert.throws(() => readExtraction({ extraction: { ...cells(), stage: undefined } }, "t"), /stage/);
+  assert.throws(() => readExtraction({ extraction: { ...cells(), stage: { value: "이주", page: 1 } } }, "t"), /quote/);
+  assert.throws(() => readExtraction({ state: "ERROR", code: "AI_FAILED" }, "t"), /AI_FAILED/);
 });
