@@ -59,6 +59,8 @@ export function canOpen(s: Saved, step: number): boolean {
 
 /** 거리 자료가 중동5구역 기준이라, 문서의 구역이 중동5인지 봅니다. */
 export const HOME_ZONE = "중동5구역";
+/** 중동5를 처음 지정하려고 낸 주민공람의 공고일. 근거: 이하은/길잡이/공람공고일_확보기록.md */
+export const HOME_NOTICE = { date: "2021-08-27", label: "2021년 8월 27일", no: "해운대구 공고 제2021-1162호" };
 export const isHomeZone = (name: string) => /중동제?5(?!\d)/.test(name.replace(/\s/g, ""));
 
 export const initial: Saved = {

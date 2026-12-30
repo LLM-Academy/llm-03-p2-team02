@@ -77,6 +77,17 @@ legend, .label { display: block; padding: 0; font-size: 1.375rem; line-height: 1
 .choice:has(input:focus-visible) { outline: 3px solid var(--rose); outline-offset: 2px; }
 .choice small, th small { display: block; color: var(--muted); font-size: 1rem; font-weight: 400; }
 .check { padding: .55rem 0; }
+/* 사업 단계: 지나온 단계는 채운 점과 초록 선, 지금 단계는 체크한 점입니다. */
+.stages { margin: 1rem 0 .5rem; background: var(--sheet); border: 1px solid var(--line); padding: .5rem 0; }
+.stages label { position: relative; display: flex; align-items: center; gap: .9rem; padding: .6rem 1rem; cursor: pointer; }
+.stages label + label::before { content: ""; position: absolute; left: calc(1.8rem - 1px); top: -50%; height: 100%; width: 2px; background: var(--line); }
+.stages label[data-past] + label::before { background: var(--green); }
+.stages input { position: relative; z-index: 1; margin: 0; }
+.stages [data-past] input { background-color: var(--green); border-color: var(--green); box-shadow: inset 0 0 0 .4rem var(--sheet); }
+.stages label:has(:checked) { background: var(--wash); font-weight: 600; }
+.stages label:has(:focus-visible) { outline: 3px solid var(--rose); outline-offset: -3px; }
+.stages small { color: var(--muted); font-size: 1rem; font-weight: 400; margin-right: .35rem; }
+.stages em { display: block; font-style: normal; font-size: 1rem; font-weight: 400; color: var(--rose); }
 .consent { margin: 1.5rem 0; }
 input[type="radio"], input[type="checkbox"] { appearance: none; width: 1.6rem; height: 1.6rem; margin: .2rem 0 0; flex: none; border: 1.5px solid var(--edge); border-radius: 4px; background: var(--sheet) center/80% no-repeat; cursor: inherit; transition: background-color .3s, rotate .3s; }
 input[type="radio"], .pack input[type="checkbox"] { border-radius: 50%; }

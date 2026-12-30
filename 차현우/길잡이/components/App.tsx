@@ -4,7 +4,7 @@ import industries from "@/data/industries.json";
 import sample from "@/data/sample_doc.json";
 import { stopReasons, type Input } from "@/lib/rules";
 import { FIELDS, fromText, type Extraction, type FieldKey } from "@/lib/extract";
-import { canOpen, DATES, gather, required, badDate, clear, HOME_ZONE, initial, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
+import { canOpen, DATES, gather, required, badDate, clear, HOME_NOTICE, HOME_ZONE, initial, isHomeZone, load, permitNeedOf, save, stageOf, STAGES, type Doc, type Edit, type Saved } from "@/lib/state";
 import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
@@ -310,7 +310,7 @@ export default function App() {
             {/* shortcut: Gemini 무료 등급이라 개인에게 온 문서는 AI로 보내지 않게 안내합니다. 유료 키로 바꾸면 이 안내를 고칩니다. */}
             <label className="consent">
               <input type="checkbox" checked={consent} disabled={busy} onChange={(e) => setConsent(e.target.checked)} />
-              <span><strong>공개된 고시문이나 가상 문서라면 AI로 읽기 (선택)</strong> 문서가 외부 AI(구글 Gemini)로 보내지는 데 동의합니다. 무료 등급이라 구글이 서비스 개선에 쓸 수 있습니다. <strong>조합이 사장님께 보낸 안내문이나 개인정보가 있는 문서에는 켜지 마세요.</strong> PDF는 이 칸을 켜야 읽을 수 있습니다.</span>
+              <span><strong>AI로 읽기 (선택)</strong> 공개된 고시문이나 가상 문서에만 쓰세요. 문서가 외부 AI(구글 Gemini)로 보내지는 데 동의합니다. 무료 등급이라 구글이 서비스 개선에 쓸 수 있습니다. <strong>조합이 사장님께 보낸 안내문이나 개인정보가 있는 문서에는 켜지 마세요.</strong> PDF는 이 칸을 켜야 읽을 수 있습니다.</span>
             </label>
             {busy ? <p className="sr">문서를 읽는 중입니다</p> : (
               <div className="files">
@@ -377,7 +377,22 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
   // 이전 화면에 다녀와도 적은 값이 남도록 바로 저장합니다.
   const pickDate = (v: string) => { setDate(v); setErr(""); put({ approved: false, input: { ...s.input, noticeDate: v } }); };
 
+  const pickStage = (v: string) => { setStage(v); put({ approved: false, stage: v }); };
+
   const dates = found("noticeDate");
+  // 날짜를 미리 채우지 않고, 출처를 본 사용자가 눌러야 채웁니다.
+  const isHome = !isSample && isHomeZone(zone);
+  const fillHomeNotice = () => {
+    setDate(HOME_NOTICE.date); setNoDate(false); setErr("");
+    put({ approved: false, zoneName: zone, input: { ...s.input, noticeDate: HOME_NOTICE.date } });
+  };
+  // 중동5 날짜를 채운 뒤 다른 구역으로 바꾸면 그 날짜를 지웁니다.
+  const pickZone = (v: string) => {
+    const drop = date === HOME_NOTICE.date && isHomeZone(zone) && !isHomeZone(v) && !dates.length;
+    setZone(v);
+    if (drop) setDate("");
+    put({ approved: false, zoneName: v, ...(drop && { input: { ...s.input, noticeDate: "" } }) });
+  };
   const changed = (k: FieldKey, v: string) => { const f = found(k); return f.length > 0 && !f.some((x) => (k === "stage" ? stageOf(x.value) : x.value) === v); };
   const edited = changed("noticeDate", noDate ? "" : date) || changed("zoneName", zone) || changed("stage", stage);
 
@@ -420,7 +435,13 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
         <p className="hint">정비구역으로 지정하려고 주민에게 처음 알린 날입니다. 보상 요건을 따지는 기준 날짜로 쓰입니다. <strong>정비구역 지정일과 다릅니다.</strong></p>
         {source("noticeDate")}
         {!dates.length && none}
-        {!dates.length && !isSample && <p className="small">중동5구역의 정비구역 지정 고시문(2022년), 변경 지정 고시문(2024년), 사업시행계획인가 고시문(2025년)에는 이 날짜가 없습니다. 해운대구청에 처음 지정할 때의 주민공람 공고문을 물어보세요.</p>}
+        {isHome && (
+          <div className="notice" role="status">
+            <strong>중동5구역의 공람 공고일은 {HOME_NOTICE.label}입니다.</strong> {HOME_NOTICE.no}에서 확인했습니다. 그 뒤에 다시 공람했는지는 확인하지 못했으니 해운대구청에 물어보세요.
+            {(noDate || date !== HOME_NOTICE.date) && <> <button className="link" onClick={fillHomeNotice}>이 날짜로 채우기</button></>}
+          </div>
+        )}
+        {!isHome && !dates.length && !isSample && <p className="small">구청에 정비구역을 처음 지정할 때의 주민공람 공고문을 물어보세요. 지정 고시문에는 이 날짜가 없을 수 있습니다.</p>}
         {dates.length > 1 && <Choice legend="문서마다 날짜가 다릅니다. 어느 것이 맞나요?" value={date} onChange={(v) => { setNoDate(false); pickDate(v); }} options={dates.map((d) => ({ value: d.value, label: d.value, note: d.doc }))} />}
         <label className="label sr" htmlFor="nd">공람 공고일</label>
         <input id="nd" type="date" value={noDate ? "" : date} disabled={noDate} aria-invalid={!!err} aria-describedby={err ? "nd-e" : undefined} onChange={(e) => pickDate(e.target.value)} />
@@ -432,18 +453,23 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
         <h2><label htmlFor="zn">구역 이름</label></h2>
         {found("zoneName").length > 1 && <p className="hint">문서마다 이름이 다릅니다. 같은 구역의 문서인지 확인해 주세요.</p>}
         {source("zoneName")}
-        <input id="zn" type="text" maxLength={50} value={zone} onChange={(e) => { setZone(e.target.value); put({ approved: false, zoneName: e.target.value }); }} placeholder="예: 중동5구역" />
+        <input id="zn" type="text" maxLength={50} value={zone} onChange={(e) => pickZone(e.target.value)} placeholder="예: 중동5구역" />
       </section>
 
       <section className="field">
-        <h2><label htmlFor="st">사업 단계</label></h2>
+        <h2 id="st-h">우리 구역은 지금 어느 단계인가요?</h2>
         {source("stage")}
-        <p className="hint" id="st-h">{found("stage").length ? "우리 구역의 지금 단계입니다. 문서에서 찾은 단계를 골라 두었습니다. 틀리면 눌러서 바꿔 주세요." : "우리 구역이 지금 어느 단계인지 눌러서 골라 주세요."}</p>
-        <select id="st" aria-describedby="st-h" value={stage} onChange={(e) => { setStage(e.target.value); put({ approved: false, stage: e.target.value }); }}>
-          <option value="">모름</option>
-          {STAGES.map((x) => <option key={x}>{x}</option>)}
-        </select>
-        {changed("stage", stage) && stageOf(first("stage")) && <p className="notice" role="status">문서에는 <strong>{stageOf(first("stage"))}</strong>(으)로 적혀 있는데 다른 단계를 골랐습니다. <button className="link" onClick={() => { const v = stageOf(first("stage")); setStage(v); put({ approved: false, stage: v }); }}>문서대로 되돌리기</button></p>}
+        <p className="hint" id="st-n">재개발은 아래 {STAGES.length}단계를 차례로 거칩니다. {stageOf(first("stage")) ? "문서에서 찾은 단계를 골라 두었습니다. 지금과 다르면 맞는 단계를 눌러 주세요." : "지금 단계를 눌러 주세요."}</p>
+        <div className="stages" role="radiogroup" aria-labelledby="st-h" aria-describedby="st-n">
+          {STAGES.map((x, k) => (
+            <label key={x} data-past={k < STAGES.indexOf(stage) ? "" : undefined}>
+              <input type="radio" name="stage" value={x} checked={stage === x} onChange={() => pickStage(x)} />
+              <span><small>{k + 1}단계</small> {x}{stageOf(first("stage")) === x && <em>문서에 적힌 단계</em>}</span>
+            </label>
+          ))}
+        </div>
+        <label className="check"><input type="radio" name="stage" value="" checked={!stage} onChange={() => pickStage("")} /><span>모르겠습니다</span></label>
+        {changed("stage", stage) && stageOf(first("stage")) && <p className="notice" role="status">문서에는 <strong>{stageOf(first("stage"))}</strong>(으)로 적혀 있는데 다른 단계를 골랐습니다. <button className="link" onClick={() => pickStage(stageOf(first("stage")))}>문서대로 되돌리기</button></p>}
       </section>
 
       <Mixups where="6. 문서 확인" input={s.input} />
@@ -464,8 +490,9 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
 
       {edited && (
         <div className="field">
-          <label className="label" htmlFor="rs">고친 이유 (안 적어도 됩니다)</label>
-          <input id="rs" type="text" maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} />
+          <label className="label" htmlFor="rs">값을 바꾼 이유 (안 적어도 됩니다)</label>
+          <p className="hint" id="rs-h">문서에서 찾은 값과 다르게 바꾸셨습니다. 나중에 알아볼 수 있게 메모를 남기면 결과 화면에 함께 나옵니다.</p>
+          <input id="rs" type="text" placeholder="예: 조합에 전화로 확인함" aria-describedby="rs-h" maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} />
         </div>
       )}
       {!isSample && s.docs.length > 0 && (
