@@ -102,9 +102,29 @@ dd { margin: 0; }
 .check-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: baseline; }
 .verdict { font-weight: 600; }
 .verdict i { font-style: normal; display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border: 1.5px solid var(--ink); border-radius: 50%; margin-right: .4em; line-height: 1; }
-.asks li, .ranks li { margin: .75rem 0; }
-.ranks li { padding-left: .25rem; margin: 1.5rem 0; }
-.ranks li::marker { font-weight: 800; font-size: 1.375rem; color: var(--awning); }
+.asks li { margin: .75rem 0; }
+/* 순위표. 1위만 차양 색으로 채워 먼저 눈에 들어오게 합니다. */
+.ranks { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1.25rem; }
+.ranks li { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 0 1rem .75rem; overflow: hidden; }
+.ranks li:first-child { border-color: var(--awning); }
+.rank-head { display: flex; align-items: center; gap: .75rem; margin: 0 -1rem; padding: .6rem 1rem; background: var(--awning-soft); }
+.ranks li:first-child .rank-head { background: var(--awning); color: #fff; }
+.rank-no { font-size: 1.875rem; font-weight: 800; line-height: 1; min-width: 1.2em; }
+.rank-head h3 { font-size: 1.375rem; }
+.rank-head small { font-size: 1rem; font-weight: 400; margin-left: .5rem; }
+.rank-main { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 .75rem; margin: .9rem 0 .4rem; }
+.rank-main strong { font-size: 1.625rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: .8rem; background: var(--awning-soft); border-radius: 999px; }
+.bar i { display: block; height: 100%; background: var(--awning); border-radius: 999px; }
+.bar b { position: absolute; top: -.25rem; bottom: -.25rem; width: 3px; margin-left: -3px; background: var(--ink); outline: 1.5px solid #fff; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 1rem 0 .5rem; }
+.facts div { min-width: 0; }
+.facts dt { color: var(--muted); font-size: 1rem; line-height: 1.35; }
+.facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* 둥근 모서리나 overflow: hidden을 주면 크롬에서 안쪽 주소가 눌리지 않습니다. */
+.postcode { border: 1.5px solid var(--muted); margin: .75rem 0; height: 29rem; }
+.postcode:empty { display: none; }
+.picked { margin: 1rem 0 0; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: .7rem .75rem .7rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: top; }

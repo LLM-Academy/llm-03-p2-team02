@@ -56,19 +56,28 @@ export async function POST(req: Request) {
   const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    const signal = AbortSignal.timeout(75_000);
+    const ask = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         contents: [{ parts: [{ inline_data: { mime_type: mime, data: Buffer.from(bytes).toString("base64") } }, { text: PROMPT }] }],
         generationConfig: { responseFormat: { text: { mimeType: "APPLICATION_JSON", schema } } },
       }),
-      signal: AbortSignal.timeout(75_000),
+      signal,
     });
+    let res = await ask();
+    // 503은 Google 서버가 붐빈다는 답입니다. 제한 시간 안에서 세 번까지 더 물어봅니다.
+    for (const wait of [2_000, 5_000, 10_000]) {
+      if (res.status !== 503) break;
+      await new Promise((ok) => setTimeout(ok, wait));
+      res = await ask();
+    }
     if (!res.ok) {
       // 문서 내용은 기록하지 않습니다. 상태 코드와 오류 이름만 남깁니다.
       const e = await res.json().catch(() => null);
       console.error("gemini", res.status, e?.error?.status);
+      if (res.status === 503) return fail("AI_FAILED", "지금 AI를 쓰는 사람이 많아 문서를 읽지 못했습니다. 몇 분 뒤 다시 하거나 직접 적어 주세요.", 502);
       return fail("AI_FAILED", "AI가 문서를 읽지 못했습니다. 잠시 뒤 다시 하거나, 사진을 다시 찍어 올리거나, 직접 적어 주세요.", 502);
     }
     const body = await res.json();
@@ -79,6 +88,7 @@ export async function POST(req: Request) {
     if (!papers.length && FIELDS.every((k) => extraction[k].value === null)) return fail("NOTHING_FOUND", "문서에서 필요한 내용을 찾지 못했습니다. 더 밝은 곳에서 다시 찍거나 직접 적어 주세요.", 422);
     return Response.json({ state: "CONFIRM", model, extraction, papers });
   } catch (e) {
+    if (e instanceof Error && e.name === "TimeoutError") return fail("AI_FAILED", "AI의 답이 너무 늦어 멈췄습니다. 몇 분 뒤 다시 하거나 직접 적어 주세요.", 502);
     console.error("gemini", e instanceof Error ? e.name : "unknown");
     return fail("AI_FAILED", "AI의 답을 받지 못했습니다. 잠시 뒤 다시 하거나, 사진을 다시 찍어 올리거나, 직접 적어 주세요.", 502);
   }

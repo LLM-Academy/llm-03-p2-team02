@@ -32,6 +32,14 @@ const suggest = (industry: string): Priority => (industry === "김밥/만두/분
 const REQUEST = "안녕하세요. 구역 안에서 가게를 빌려 영업하고 있습니다. 이주와 보상 때 내야 하는 서류 목록과 제출 기한이 적힌 안내문을 받을 수 있을까요? 정비구역을 처음 지정할 때의 주민공람 공고일과 감정평가 일정도 알려 주시면 고맙겠습니다.";
 type Tab = "점검" | "서류" | "동네";
 const pct = (x: number) => (x * 100).toFixed(1) + "%";
+const people = (x: number) => Math.round(x).toLocaleString() + "명";
+const METRIC: Record<Priority, { name: string; order: string; show: (x: number) => string }> = {
+  few_competitors: { name: "같은 업종 비중", order: "낮을수록", show: pct },
+  clustered: { name: "같은 업종 비중", order: "높을수록", show: pct },
+  near: { name: "중동5구역에서 거리", order: "가까울수록", show: (x) => x.toFixed(2) + "km" },
+  students: { name: `${table.meta.school_radius_km}km 안 초·중·고 학생`, order: "많을수록", show: people },
+  visitors: { name: "하루 평균 방문인구", order: "많을수록", show: people },
+};
 
 export default function Results({ s, head, put, back }: { s: Saved; head: React.RefObject<HTMLHeadingElement | null>; put: (p: Partial<Saved>) => void; back: (step: number) => void }) {
   const i = s.input;
@@ -142,7 +150,7 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
                   <p className="small">{stages.checked}에 국가법령정보센터의 조문을 보고 쉽게 줄여 쓴 안내입니다. 법률 상담이 아니니 실제로 하기 전에 조합이나 상담 창구에 확인하세요.</p>
                 </section>
               )}
-              {SHOW && <p className="banner"><strong>개발용 화면입니다.</strong> 법 조문 대조가 끝나지 않은 항목의 결과도 보입니다. 사장님에게 보여 주지 마세요.</p>}
+              {SHOW && results.some((r) => !r.verified) && <p className="banner"><strong>개발용 화면입니다.</strong> 법 조문 대조가 끝나지 않은 항목의 결과도 보입니다. 사장님에게 보여 주지 마세요.</p>}
               {results.some((r) => !r.verdict) && <p className="notice">"조문 대조 전" 항목은 담당자가 근거 법 조문을 원문과 직접 맞춰 보기 전이라 결과를 보여 드리지 않습니다. 준비 자료와 물어볼 말만 참고하세요.</p>}
               {["영업", "주거"].map((g) => {
                 const list = results.filter((r) => r.group === g);
@@ -242,21 +250,29 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
           {reco && (
             <>
               <h2>고른 조건에 가까운 순서</h2>
+              <p className="hint">{METRIC[priority].name}: {METRIC[priority].order} 앞에 나옵니다. 거리도 함께 봅니다.</p>
               <ol className="ranks">
-                {reco.results.map((r) => (
-                  <li key={r.dong_code}>
-                    <h3>{r.gu} {r.dong_name}</h3>
-                    <p>
-                      중동5구역 가운데에서 {r.metrics.dist_km}km입니다. {industry} 점포가 {r.metrics.same_count}곳으로 전체 점포의 {pct(r.metrics.same_share)}입니다
-                      {priority === "few_competitors" || priority === "clustered" ? ` (비교한 동네 평균 ${pct(r.reason.candidates_mean)}).` : "."}
-                      {priority === "visitors" && ` 하루 평균 방문인구는 ${Math.round(r.reason.priority_value).toLocaleString()}명입니다(비교한 동네 평균 ${Math.round(r.reason.candidates_mean).toLocaleString()}명, ${table.meta.visit_pop_asof} 기준).`}
-                      {priority === "students" && ` 동네 가운데에서 ${table.meta.school_radius_km}km 안에 초·중·고 ${r.metrics.schools.count}곳, 학생 ${r.metrics.schools.students.toLocaleString()}명이 있습니다(비교한 동네 평균 ${Math.round(r.reason.candidates_mean).toLocaleString()}명, ${table.meta.school_year}년 공시).`}
-                      {r.widened_to_mid && ` 같은 업종이 5곳이 안 되어 ${r.mid_name} 전체로 넓히면 ${r.mid_count}곳입니다.`}
-                    </p>
-                    {r.redev_overlap && <p className="error">이 동네에도 재개발 구역이 있습니다: {r.redev_names.join(", ")}</p>}
-                    <p className="small">조건 점수 {r.t_score.toFixed(1)} (비교한 {reco!.candidates_count}개 동의 평균이 50)</p>
-                  </li>
-                ))}
+                {reco.results.map((r) => {
+                  const m = METRIC[priority], v = r.reason.priority_value, avg = r.reason.candidates_mean;
+                  const top = Math.max(avg, ...reco!.results.map((x) => x.reason.priority_value));
+                  return (
+                    <li key={r.dong_code}>
+                      <div className="rank-head"><span className="rank-no">{r.rank}<span className="sr">순위</span></span><h3>{r.dong_name}<small>{r.gu}</small></h3></div>
+                      <p className="rank-main"><span>{m.name}</span><strong>{m.show(v)}</strong></p>
+                      <div className="bar" aria-hidden="true"><i style={{ width: `${(v / top) * 100}%` }} /><b style={{ left: `${(avg / top) * 100}%` }} /></div>
+                      <p className="small">세로선은 비교한 {reco!.candidates_count}개 동의 평균 {m.show(avg)}입니다.</p>
+                      <dl className="facts">
+                        {priority !== "near" && <div><dt>거리</dt><dd>{r.metrics.dist_km}km</dd></div>}
+                        <div><dt>같은 업종</dt><dd>{r.metrics.same_count}곳</dd></div>
+                        {priority !== "few_competitors" && priority !== "clustered" && <div><dt>전체 점포 중</dt><dd>{pct(r.metrics.same_share)}</dd></div>}
+                        {(priority === "few_competitors" || priority === "clustered") && <div><dt>전체 점포</dt><dd>{r.metrics.total_stores.toLocaleString()}곳</dd></div>}
+                      </dl>
+                      {r.widened_to_mid && <p className="small">같은 업종이 5곳이 안 됩니다. {r.mid_name} 전체로 넓히면 {r.mid_count}곳입니다.</p>}
+                      {r.redev_overlap && <p className="error">이 동네에도 재개발 구역이 있습니다: {r.redev_names.join(", ")}</p>}
+                      <p className="small">조건 점수 {r.t_score.toFixed(1)} (평균이 50)</p>
+                    </li>
+                  );
+                })}
               </ol>
               <h2>나란히 비교</h2>
               <div className="scroll" tabIndex={0} role="region" aria-label="동네 비교표">

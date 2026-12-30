@@ -9,6 +9,7 @@ import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import help from "@/data/help.json";
 import { firstPages, MAX } from "@/lib/firstPages";
 import { Choice, DateField } from "./ui";
+import AddressSearch from "./AddressSearch";
 import Results from "./Results";
 
 const STEPS = ["사업", "가게", "건물", "거주", "문서", "확인", "결과"];
@@ -36,6 +37,7 @@ export default function App() {
   const [preview, setPreview] = useState<{ url: string; image: boolean } | null>(null);
   const [addr, setAddr] = useState("");
   const [where, setWhere] = useState<Where | null>(null);
+  const [finding, setFinding] = useState<"" | "검색" | "직접" | "실패">("");
   const head = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
 
@@ -56,6 +58,16 @@ export default function App() {
     put({ input: { ...i, ...p } });
   };
   const go = (step: number, p: Partial<Saved> = {}) => { moved.current = true; setErrors({}); setDocError(""); put({ ...p, step }); };
+
+  /** 도로명으로 먼저 찾고, 없으면 지번으로 찾습니다. */
+  function locate(...names: string[]) {
+    const all = names.filter(Boolean).map(findZone);
+    if (!all.length) return;
+    const w = { ...(all.find((x) => x.side !== "unknown") ?? all[0]), nearby: [...new Set(all.flatMap((x) => x.nearby))] };
+    setWhere(w);
+    if (w.side === "in") set({ projectType: "재개발" });
+    else if (where?.side === "in") set({ projectType: "" });
+  }
 
   const DATES: Record<number, (keyof Input)[]> = { 2: ["startDate", "regDate"], 3: ["permitDate"], 4: ["moveInDate", "liveStart"] };
   const dontKnow = (k: keyof Input, label = "날짜를 모릅니다") => ({ label, on: !!i.unknown?.includes(k), set: (on: boolean) => set({ [k]: "", unknown: [...(i.unknown ?? []).filter((x) => x !== k), ...(on ? [k] : [])] }) });
@@ -113,7 +125,7 @@ export default function App() {
       <header className="awning">
         <div className="awning-in">
           <p className="brand">챙김터</p>
-          {s.step > 0 && <button className="wipe" disabled={busy} onClick={() => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); setAddr(""); setWhere(null); go(0, initial); }}>기록 지우기</button>}
+          {s.step > 0 && <button className="wipe" disabled={busy} onClick={() => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); setAddr(""); setWhere(null); setFinding(""); go(0, initial); }}>기록 지우기</button>}
         </div>
         <ol className="stripes" aria-label="진행 단계">
           {STEPS.map((t, k) => (
@@ -145,11 +157,18 @@ export default function App() {
         {s.step === 1 && (
           <>
             <h1 ref={head} tabIndex={-1}>우리 가게가 구역 안인가요?</h1>
-            <form className="field" onSubmit={(e) => { e.preventDefault(); if (!addr.trim()) return; const w = findZone(addr); setWhere(w); if (w.side === "in") set({ projectType: "재개발" }); }}>
-              <label className="label" htmlFor="ad">가게 주소</label>
-              <p className="hint" id="ad-h">건너뛰어도 됩니다. 주소는 이 휴대폰 안에서만 찾아보고 저장하지 않습니다.</p>
+            <form className="field" onSubmit={(e) => { e.preventDefault(); locate(addr.trim()); }}>
+              <h2 className="label">가게 주소</h2>
+              <p className="hint" id="ad-h">건너뛰어도 됩니다. 검색하는 말은 카카오 주소 서비스로 전송됩니다. 이 서비스는 주소를 저장하지 않습니다.</p>
+              <button type="button" className="primary" aria-expanded={finding === "검색"} onClick={() => setFinding(finding === "검색" ? "" : "검색")}>{finding === "검색" ? "주소 검색 닫기" : addr ? "주소 다시 검색하기" : "주소 검색하기"}</button>
+              {finding === "검색" && <AddressSearch onFail={() => setFinding("실패")} onPick={(road, lot) => { setFinding(""); setAddr(road || lot); locate(road, lot); }} />}
+              {finding === "실패" && <p className="error" role="alert">주소 검색을 열지 못했습니다. 아래에 직접 적어 주세요.</p>}
+              {addr && finding !== "직접" && finding !== "실패" && <p className="picked"><strong>{addr}</strong> <a href={"https://map.kakao.com/link/search/" + encodeURIComponent(addr)} target="_blank" rel="noreferrer">지도에서 보기 (새 창)</a></p>}
+              {(finding === "" || finding === "검색") && <button type="button" className="link" onClick={() => setFinding("직접")}>주소를 직접 적을게요</button>}
+              {(finding === "직접" || finding === "실패") && <>
+              <label className="label sr" htmlFor="ad">가게 주소</label>
               <input id="ad" type="text" maxLength={100} autoComplete="off" aria-describedby="ad-h" value={addr} onChange={(e) => { setAddr(e.target.value); if (where?.side === "in") set({ projectType: "" }); setWhere(null); }} placeholder="예: 해운대구 중동 785-8" />
-              <button className="plain">구역 확인하기</button>
+              <button className="plain">구역 확인하기</button></>}
               <div aria-live="polite">{where && (
                 <div className="notice">
                   {where.side === "in" && <><p><strong>고시 도면으로 보면 중동5구역 안입니다.</strong> 아래 사업은 재개발로 골라 두었습니다.</p><p>보도에 따르면 {ZONE_STAGE.date}에 {ZONE_STAGE.name}를 받았습니다. 지금 단계는 조합에 확인하세요. <a href={ZONE_STAGE.source} target="_blank" rel="noreferrer">보도 보기</a></p></>}

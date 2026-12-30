@@ -6,6 +6,7 @@ import { cleanExtraction, cleanPapers } from "../lib/extract.ts";
 import { badDate, isHomeZone, stageOf, STAGES } from "../lib/state.ts";
 import { landUrl } from "../lib/land.ts";
 import { findZone } from "../lib/zone.ts";
+import rulesJson from "../data/rules.json" with { type: "json" };
 import stages from "../data/stages.json" with { type: "json" };
 import industries from "../data/industries.json" with { type: "json" };
 import table from "../data/dong_table.json" with { type: "json" };
@@ -144,9 +145,14 @@ test("네이버부동산 주소", () => {
   assert.match(landUrl(35.169, 129.178), /center=3ALYlO-2z9rZS&zoom=15&tradeTypes=B2&realEstateTypes=D02$/);
 });
 
-test("원문 대조 전 규칙은 결론을 숨긴다", () => {
-  for (const r of check(live)) assert.equal(r.verdict === null, !r.verified, r.id);
-  assert.equal(check(live).find((r) => r.id === "B01")?.verdict, null);
+test("원문 확인이 아닌 규칙은 결론을 숨긴다", () => {
+  assert.ok(check(base, false).every((r) => r.verdict !== null));
+  const b01 = rulesJson.rules[0], before = b01.status;
+  b01.status = "대조 전";
+  try {
+    assert.equal(check(base, false)[0].verdict, null);
+    assert.notEqual(check(base, true)[0].verdict, null);
+  } finally { b01.status = before; }
 });
 
 test("멈추는 경우와 금지 표현", () => {

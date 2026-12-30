@@ -85,7 +85,7 @@ function evalRule(id: string, i: Input): Out | null {
       if (!i.registered) return blank;
       if (i.unlicensed === "예") return null; // 무허가 건물의 사업자등록은 B04에서 봅니다.
       if (i.registered === "아니오") return ["확인 필요", "사업자등록을 하지 않았다고 답하셨습니다. 어떤 자료로 영업 사실을 확인하는지 조합에 물어보세요."];
-      // 3개월은 법이 아니라 팀이 정한 기준입니다(규칙표 v1.0).
+      // 3개월은 법이 아니라 팀이 정한 기준입니다(규칙표 v1.1).
       if (i.regDate && i.startDate && (i.regDate > addMonths(i.startDate, 3) || i.startDate > addMonths(i.regDate, 3)))
         return ["확인 필요", `사업자등록일(${i.regDate})과 영업 시작일(${i.startDate})이 3개월 넘게 다릅니다. 영업 사실을 보여 줄 자료를 준비하세요.`];
       return ["맞을 수 있음", `사업자등록을 했다고 답하셨습니다${i.regDate ? `(등록일 ${i.regDate})` : ""}.`];
