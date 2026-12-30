@@ -53,13 +53,13 @@ export default function App() {
   };
   const go = (step: number, p: Partial<Saved> = {}) => { moved.current = true; setErrors({}); setDocError(""); put({ ...p, step }); };
 
-  const DATES: (keyof Input)[] = ["startDate", "regDate", "permitDate", "moveInDate", "liveStart"];
+  const DATES: Record<number, (keyof Input)[]> = { 2: ["startDate", "regDate"], 3: ["permitDate"], 4: ["moveInDate", "liveStart"] };
   const dontKnow = (k: keyof Input, label = "날짜를 모릅니다") => ({ label, on: !!i.unknown?.includes(k), set: (on: boolean) => set({ [k]: "", unknown: [...(i.unknown ?? []).filter((x) => x !== k), ...(on ? [k] : [])] }) });
 
   function need(keys: (keyof Input)[], text: Partial<Record<keyof Input, string>> = {}): boolean {
     const e = Object.fromEntries([
       ...keys.filter((k) => !i[k] && !i.unknown?.includes(k)).map((k) => [k, text[k] ?? "하나를 골라 주세요."]),
-      ...DATES.filter((k) => i[k] && badDate(i[k] as string)).map((k) => [k, "날짜를 다시 확인해 주세요. 오늘보다 뒤이거나 너무 오래된 날짜입니다."]),
+      ...(DATES[s!.step] ?? []).filter((k) => i[k] && badDate(i[k] as string)).map((k) => [k, "날짜를 다시 확인해 주세요. 오늘보다 뒤이거나 너무 오래된 날짜입니다."]),
     ]);
     setErrors(e);
     if (Object.keys(e).length) requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-error] input, [data-error] select")?.focus());
@@ -70,7 +70,7 @@ export default function App() {
     if (s!.step === 1 && need(["projectType", "tenure"])) go(stopReasons(i).length ? 7 : 2);
     if (s!.step === 2 && need(["industry", "startDate", "registered", ...(i.registered === "예" ? (["regDate"] as const) : []), "operating"], { industry: "업종을 골라 주세요.", startDate: "영업을 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요.", regDate: "사업자등록일을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(3);
     if (s!.step === 3 && need(["permit", "buildingUse", "unlicensed"])) go(4);
-    if (s!.step === 4 && need(["livesIn", ...(i.livesIn === "예" ? (["moveInDate", "liveStart"] as const) : [])], { moveInDate: "전입신고일을 적거나 아래 칸을 골라 주세요.", liveStart: "살기 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(5);
+    if (s!.step === 4 && need(["livesIn", ...(i.livesIn === "예" ? (["moveInDate", "liveStart", "moveTo"] as const) : [])], { moveInDate: "전입신고일을 적거나 아래 칸을 골라 주세요.", liveStart: "살기 시작한 날을 적거나 \"날짜를 모릅니다\"를 골라 주세요." })) go(5);
   }
 
   async function upload(file: File) {
@@ -179,11 +179,12 @@ export default function App() {
         {s.step === 4 && (
           <>
             <h1 ref={head} tabIndex={-1}>이 가게에서 살고 계신가요?</h1>
-            <Choice legend="가게에 딸린 방에서 지내는 경우도 포함합니다" value={i.livesIn} onChange={(v) => set({ livesIn: v, ...(v === "아니오" ? { moveInDate: "", liveStart: "" } : {}) })} error={errors.livesIn} options={[{ value: "예", label: "네, 여기서 삽니다" }, { value: "아니오", label: "아니요, 집은 따로 있습니다" }]} />
+            <Choice legend="가게에 딸린 방에서 지내는 경우도 포함합니다" value={i.livesIn} onChange={(v) => set({ livesIn: v, ...(v === "아니오" ? { moveInDate: "", liveStart: "", moveTo: "" } : {}) })} error={errors.livesIn} options={[{ value: "예", label: "네, 여기서 삽니다" }, { value: "아니오", label: "아니요, 집은 따로 있습니다" }]} />
             {i.livesIn === "예" && (
               <>
                 <DateField label="전입신고일" hint="주민등록 초본에 적혀 있습니다." value={i.moveInDate} onChange={(v) => set({ moveInDate: v })} error={errors.moveInDate} unknown={dontKnow("moveInDate", "전입신고를 안 했거나 날짜를 모릅니다")} />
                 <DateField label="실제로 살기 시작한 날" value={i.liveStart} onChange={(v) => set({ liveStart: v })} error={errors.liveStart} unknown={dontKnow("liveStart")} />
+                <Choice legend="이사할 예정인가요?" value={i.moveTo} onChange={(v) => set({ moveTo: v })} error={errors.moveTo} options={[{ value: "구역 밖", label: "재개발 구역 밖으로 이사합니다" }, { value: "구역 안", label: "구역 안의 다른 곳으로 이사합니다" }, { value: "모름", label: "아직 정하지 못했습니다" }]} />
               </>
             )}
           </>

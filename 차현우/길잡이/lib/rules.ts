@@ -18,6 +18,7 @@ export type Input = {
   livesIn: "예" | "아니오" | "";
   moveInDate: string;
   liveStart: string;
+  moveTo: "구역 밖" | "구역 안" | "모름" | "";
   noticeDate: string;
   /** "날짜를 모릅니다"를 고른 칸 */
   unknown?: string[];
@@ -128,7 +129,10 @@ function evalRule(id: string, i: Input): Out | null {
         ? ["맞을 수 있음", "공람 공고일 기준으로 1년 이상 살았습니다."]
         : ["맞지 않을 수 있음", "공람 공고일 기준으로 산 기간이 1년이 안 됩니다." + OLD];
     case "H03":
-      return i.buildingUse === "주거용" ? ["맞을 수 있음", "주거용 건물에 살고 있다고 답하셨습니다. 구역 안의 다른 곳으로 이사하면 달라질 수 있으니 확인하세요."] : ["확인 필요", "건물 용도가 주거용이 아니거나 확인되지 않았습니다."];
+      if (i.buildingUse !== "주거용") return ["확인 필요", "건물 용도가 주거용이 아니거나 확인되지 않았습니다."];
+      if (!i.moveTo) return blank;
+      if (i.moveTo === "모름") return ["확인 필요", "이사할 곳이 아직 정해지지 않았습니다."];
+      return i.moveTo === "구역 밖" ? ["맞을 수 있음", "주거용 건물에 살다가 구역 밖으로 이사한다고 답하셨습니다."] : ["확인 필요", "구역 안의 다른 곳으로 이사하면 이사비 안내가 달라질 수 있습니다."];
     case "H04":
       return i.buildingUse === "주거용"
         ? ["맞을 수 있음", "건축물대장 용도가 주거용이라고 답하셨습니다."]

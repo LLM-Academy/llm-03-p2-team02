@@ -60,7 +60,9 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
   const ranked = reco ? [home, ...reco.results.map((r) => table.dongs.find((d) => d.dong_code === r.dong_code)!)] : [];
   const cols = [...ranked, ...table.dongs.filter((d) => extra.includes(d.dong_code) && !ranked.includes(d))];
 
-  const known = [["사업", i.projectType], ["구역", s.zoneName], ["사업 단계", s.stage], ["공람 공고일", i.noticeDate], ["업종", i.industry], ["영업 시작일", i.startDate]].filter(([, v]) => v);
+  const from = s.docs.map((d) => ({ name: d.name, f: d.extraction.noticeDate })).find((x) => x.f.value === i.noticeDate);
+  const noticePage = from?.f.page ? ` (${from.name}, ${from.f.page}쪽)` : "";
+  const known = [["사업", i.projectType], ["구역", s.zoneName], ["사업 단계", s.stage], ["공람 공고일", i.noticeDate && i.noticeDate + noticePage], ["업종", i.industry], ["영업 시작일", i.startDate], ["사업자등록일", i.regDate]].filter(([, v]) => v);
   const unknown = [!i.noticeDate && !stop.length && "공람 공고일", !s.stage && !stop.length && "사업 단계", i.projectType === "모름" && "사업 종류", i.livesIn === "예" && i.buildingUse !== "주거용" && "살고 있는 건물이 주거로 인정되는지"].filter(Boolean) as string[];
   const asks = results.filter((r) => r.verdict !== "맞을 수 있음").map((r) => r.ask);
 
@@ -107,13 +109,13 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
             <section className="hold" aria-labelledby="hold-h">
               <h2 id="hold-h">먼저 확인할 것이 있습니다</h2>
               <ul>{hold.map((r) => <li key={r}>{r}</li>)}</ul>
-              {known.length > 0 && <><h3>확인된 값</h3><dl>{known.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></>}
               {unknown.length > 0 && <><h3>아직 모르는 것</h3><p>{unknown.join(", ")}</p></>}
               <h3>물어볼 곳</h3>
               <p>우리 구역 조합 사무실, 구청의 정비사업 담당 부서</p>
               {stop.length > 0 && <button className="plain" onClick={() => { setTab("동네"); window.scrollTo(0, 0); head.current?.focus(); }}>옮길 동네는 비교해 볼 수 있습니다</button>}
             </section>
           )}
+          {known.length > 0 && <section><h2>확인된 값</h2><dl>{known.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>}
 
           {!stop.length && (
             <>

@@ -8,7 +8,7 @@ import stages from "../data/stages.json" with { type: "json" };
 import industries from "../data/industries.json" with { type: "json" };
 import table from "../data/dong_table.json" with { type: "json" };
 
-const base: Input = { projectType: "재개발", tenure: "임차", industry: "백반/한정식", permitNeed: "필요", startDate: "2019-03-02", registered: "예", regDate: "2019-03-02", permit: "있음", permitDate: "2019-02-20", buildingUse: "상가용", unlicensed: "아니오", operating: "영업 중", livesIn: "아니오", moveInDate: "", liveStart: "", noticeDate: "2021-06-01" };
+const base: Input = { projectType: "재개발", tenure: "임차", industry: "백반/한정식", permitNeed: "필요", startDate: "2019-03-02", registered: "예", regDate: "2019-03-02", permit: "있음", permitDate: "2019-02-20", buildingUse: "상가용", unlicensed: "아니오", operating: "영업 중", livesIn: "아니오", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "2021-06-01" };
 const v = (i: Input, id: string) => check(i, true).find((r) => r.id === id)?.verdict;
 
 test("달력 기준 개월 더하기", () => {
@@ -30,7 +30,7 @@ test("영업보상 요건", () => {
 });
 
 test("빈 답을 답한 것처럼 쓰지 않는다", () => {
-  const none: Input = { projectType: "재개발", tenure: "임차", industry: "", permitNeed: "필요", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", operating: "", livesIn: "예", moveInDate: "", liveStart: "", noticeDate: "" };
+  const none: Input = { projectType: "재개발", tenure: "임차", industry: "", permitNeed: "필요", startDate: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", operating: "", livesIn: "예", moveInDate: "", liveStart: "", moveTo: "", noticeDate: "" };
   const all = check(none, true);
   assert.equal(all.length, 9);
   for (const r of all) assert.equal(r.verdict, "확인 필요", r.id);
@@ -55,7 +55,7 @@ test("규칙표 v0.1: 등록, 신고일, 무허가 건물", () => {
   assert.equal(v(bad, "B02"), undefined);
 });
 
-const live: Input = { ...base, livesIn: "예", liveStart: "2021-03-01", moveInDate: "2021-03-01", buildingUse: "주거용" };
+const live: Input = { ...base, livesIn: "예", liveStart: "2021-03-01", moveInDate: "2021-03-01", moveTo: "구역 밖", buildingUse: "주거용" };
 test("주거 이전 요건", () => {
   assert.equal(v(live, "H01"), "맞을 수 있음");
   assert.equal(v({ ...live, liveStart: "2021-03-02", moveInDate: "2021-03-02" }, "H01"), "맞지 않을 수 있음");
@@ -63,6 +63,7 @@ test("주거 이전 요건", () => {
   assert.equal(v({ ...live, noticeDate: "" }, "H01"), "확인 불가");
   assert.equal(v(live, "H02"), undefined);
   assert.equal(v(live, "H03"), "맞을 수 있음");
+  for (const moveTo of ["구역 안", "모름", ""] as const) assert.equal(v({ ...live, moveTo }, "H03"), "확인 필요");
   // 상가 건물에 사는 경우: 3개월로 결론 내지 않고 1년 요건도 함께 확인하게 한다
   const shop = { ...live, buildingUse: "상가용" as const };
   for (const id of ["H01", "H02", "H03", "H04"]) assert.equal(v(shop, id), "확인 필요", id);

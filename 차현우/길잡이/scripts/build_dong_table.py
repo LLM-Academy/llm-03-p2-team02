@@ -75,6 +75,8 @@ for z in rows(sys.argv[2]):
     print(z["구"], z["구역"], z["지번"], "->", by_dong[found][0]["행정동명"] if found else "미확인")
     (redev[found] if found else unknown[z["구"]]).append(z["구역"])
 
+redev[home_code].append("중동5")  # 출발 동. 추천 후보가 아니라 비교표의 "지금 동네"에만 쓰입니다.
+
 dongs = []
 for code, rs in by_dong.items():
     lat, lng = center(rs)
@@ -101,7 +103,7 @@ table = {
                    "dong_name": by_dong[home_code][0]["행정동명"], "lat": round(origin[0], 6), "lng": round(origin[1], 6),
                    "coord_source": f"{zone_csv.name} 점포 {len(zone)}곳 좌표의 평균"},
         "center_method": "그 동 점포 좌표의 평균",
-        "redev_overlap_method": "구역의 대표 지번이 속한 행정동 수준의 어림입니다. 준공·이전고시·해제된 구역과 중동5구역은 뺐습니다. "
+        "redev_overlap_method": "구역의 대표 지번이 속한 행정동 수준의 어림입니다. 준공·이전고시·해제된 구역은 뺐습니다. "
                                 f"행정동을 못 찾은 구역 {sum(map(len, unknown.values()))}곳: {', '.join(n for v in unknown.values() for n in v) or '없음'}",
         "categories": [{"sub_name": i["small"], "mid_name": mid_of[i["small"]], "major_name": majors[i["small"]]} for i in items],
         "generated_at": date.today().isoformat(),
