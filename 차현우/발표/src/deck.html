@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분홍튤립 중간발표</title>
+<style>
+:root{--paper:#f4f1e7;--sheet:#fffdf4;--ink:#21494b;--muted:#56645a;--green:#305c51;--wash:#e0e7d3;--rose:#96566c;--gold:#d8b67d;--dark:#173c3f;--brick:#9c2f16;--line:#c3cbb8;--serif:"Noto Serif KR","Batang",serif;--sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;--ease:cubic-bezier(.19,1,.22,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0d2527;font-family:var(--sans);color:var(--ink);word-break:keep-all}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:var(--paper);overflow:hidden;cursor:pointer}
+.s{position:absolute;inset:0;padding:70px 96px;opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s}
+.s.on{opacity:1;visibility:visible}
+.s.dark{background:var(--dark);color:#f4f1e7}
+.kicker{font-size:22px;color:var(--rose);font-weight:700;letter-spacing:.04em;margin-bottom:12px}
+.dark .kicker{color:var(--gold)}
+h1,h2,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
+h2{font-size:54px;line-height:1.32}
+h2 em,h1 em,.em{font-style:normal;color:var(--rose)}
+.dark em,.dark .em{color:var(--gold)}
+p{font-size:25px;line-height:1.65}
+.sub{color:var(--muted);margin-top:12px}
+.dark .sub{color:#c9d5c8}
+.dark .card .sub{color:var(--muted)}
+.src{position:absolute;left:96px;bottom:24px;font-size:16px;color:var(--muted);max-width:820px;line-height:1.55}
+.dark .src{color:#a9bdb3}
+/* 용어 풀이: 매 장 오른쪽 아래 */
+.gloss{position:absolute;right:40px;bottom:22px;width:600px;background:var(--sheet);border:1px solid var(--line);border-left:6px solid var(--rose);padding:12px 20px;color:var(--ink);box-shadow:0 8px 24px rgba(23,60,63,.08)}
+.gloss b{display:block;font-size:14px;color:var(--rose);margin-bottom:3px;letter-spacing:.08em}
+.gloss dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:18px;line-height:1.45}
+.gloss dt{font-weight:700;white-space:nowrap}
+/* 등장 */
+.a{opacity:0;transform:translateY(26px)}
+.on .a{animation:up .8s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes up{to{opacity:1;transform:none}}
+.f{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.f.show{opacity:1;transform:none}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:28px 30px}
+.row{display:flex;gap:24px}
+.row>*{flex:1}
+.big{font-family:var(--serif);font-size:150px;line-height:1.05;color:var(--rose);font-variant-numeric:tabular-nums}
+.dark .big{color:var(--gold)}
+.tag{display:inline-block;font-size:17px;font-weight:700;padding:4px 14px;border-radius:99px;background:var(--wash);color:var(--green)}
+.tag.r{background:#efdbe0;color:var(--rose)}
+/* 진행 */
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--rose);transition:width .4s;z-index:5}
+#num{position:absolute;right:40px;top:30px;font-size:16px;color:var(--muted);z-index:3}
+#sec{position:absolute;right:120px;top:30px;display:flex;gap:18px;font-size:16px;color:var(--muted);z-index:3}
+#sec span.cur{color:var(--rose);font-weight:700;border-bottom:2px solid var(--rose)}
+.darkui #num,.darkui #sec{color:#a9bdb3}
+.darkui #sec span.cur{color:var(--gold);border-color:var(--gold)}
+.tulip{fill:none;stroke:var(--rose);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.tulip path{stroke-dasharray:200;stroke-dashoffset:200}
+.on .tulip path{animation:draw 2.4s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+button,a.btn{font:700 24px var(--sans);border:0;border-radius:4px;padding:18px 34px;background:var(--green);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost{background:transparent;border:2px solid var(--green);color:var(--green)}
+:focus-visible{outline:4px solid var(--rose);outline-offset:3px}
+/* 표지 */
+#cover{padding:0}
+#cover .photo{position:absolute;right:0;top:0;width:900px;height:900px;object-fit:cover;object-position:80% 60%;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.on .photo{animation:zoom 14s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+#cover .copy{position:absolute;left:96px;top:150px}
+#cover h1{font-size:92px;line-height:1.25;margin:26px 0 30px}
+/* 목차 */
+.toc{list-style:none;margin-top:46px;display:grid;grid-template-columns:1fr 1fr;column-gap:60px}
+.toc li{display:flex;gap:28px;align-items:baseline;border-top:1px solid var(--line);padding:30px 0;font:400 38px var(--serif)}
+.toc li i{font-style:normal;color:var(--rose);font-size:26px;width:44px}
+.toc li small{display:block;font:400 19px var(--sans);color:var(--muted);margin-top:8px}
+.toc li.hot{background:linear-gradient(90deg,#efdbe0,transparent)}
+/* 재개발 그림 */
+.town{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:end;margin-top:42px}
+.town .arrow{align-self:center;font-size:44px;color:var(--rose);text-align:center}
+.town figure{text-align:center}
+.town svg{width:100%;height:270px;background:var(--sheet);border:1px solid var(--line)}
+.town figcaption{font:400 30px var(--serif);margin-top:16px}
+.town figcaption small{display:block;font:400 19px var(--sans);color:var(--muted)}
+/* 타겟 */
+.who{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:38px}
+.who .card{min-height:235px}
+.who h3{font:400 34px var(--serif);margin:14px 0 8px}
+.who p{font-size:20px}
+.who .dim{opacity:.55}
+.who .hit{border:3px solid var(--rose);box-shadow:0 14px 40px rgba(150,86,108,.22)}
+.target{margin-top:28px;background:var(--dark);color:#f4f1e7;padding:24px 34px;font:400 36px var(--serif);border-radius:4px}
+.target em{color:var(--gold);font-style:normal}
+/* 점 */
+#dots{display:grid;grid-template-columns:repeat(25,20px);gap:9px}
+#dots i{width:20px;height:20px;border-radius:50%;background:var(--line);transition:background .3s}
+.on #dots i.hit{background:var(--rose)}
+/* 타임라인 */
+.tl{position:relative;height:150px;margin-top:40px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:62px;height:4px;background:var(--line)}
+.tl div{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:18px;white-space:nowrap}
+.tl div::after{content:"";display:block;width:22px;height:22px;border-radius:50%;background:var(--green);margin:19px auto 10px}
+.tl div.key{color:var(--rose);font-weight:700}
+.tl div.key::after{background:var(--rose);box-shadow:0 0 0 8px #efdbe0}
+.tl b{display:block;font:400 25px var(--serif)}
+.verdict{font:400 30px var(--serif);margin-top:8px}
+/* 공고문 */
+.doc{background:#fff;border:1px solid var(--line);padding:30px 36px;font:400 20px/2 var(--serif);box-shadow:0 14px 30px rgba(23,60,63,.12);transform:rotate(-1.2deg)}
+mark{background:linear-gradient(90deg,#f3d7a3,#f3d7a3) no-repeat 0 85%/0 45%;color:inherit;transition:background-size 1s var(--ease)}
+.show mark,.on .a mark{background-size:100% 45%}
+.facts li{list-style:none;border-top:1px solid var(--line);padding:18px 0;font-size:24px;line-height:1.55}
+.facts b{font:400 30px var(--serif);color:var(--rose);display:block}
+/* 전과 후 */
+.ba{margin-top:26px}
+.ba .r{display:grid;grid-template-columns:150px 1fr 70px 1.25fr;align-items:center;gap:14px;margin-bottom:14px}
+.ba .k{font:400 27px var(--serif)}
+.ba .before,.ba .after{padding:17px 22px;border-radius:4px;font-size:21px;line-height:1.5}
+.ba .before{background:#e8e4d8;color:#6b6e66}
+.ba .after{background:var(--green);color:#fff;opacity:0;transform:translateX(-30px);transition:.7s var(--ease)}
+.ba .go{font-size:38px;color:var(--rose);text-align:center;opacity:.2;transition:.5s}
+.ba .r.show .after{opacity:1;transform:none}
+.ba .r.show .go{opacity:1}
+.ba .r.f{opacity:1;transform:none}
+/* 휴대폰 */
+.phones{display:flex;gap:30px;justify-content:center;margin-top:24px}
+.phones figure{text-align:center;width:232px}
+.phone{width:232px;height:464px;border:9px solid var(--dark);border-radius:30px;overflow:hidden;background:var(--paper);box-shadow:0 18px 36px rgba(23,60,63,.22)}
+.phone img{width:100%;display:block}
+.phones figcaption{font-size:19px;margin-top:12px;font-weight:700}
+.phones figcaption small{display:block;font-weight:400;color:var(--muted);font-size:16px}
+/* 시연 */
+#slide{position:relative}
+#shots{position:absolute;right:170px;top:96px;width:310px;height:620px}
+#shots .phone{width:310px;height:620px;position:absolute;inset:0}
+#shots img{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s}
+#shots img.cur{opacity:1}
+.steps{list-style:none;counter-reset:n;margin:28px 0 34px}
+.steps li{counter-increment:n;font-size:24px;padding:9px 0;display:flex;gap:16px;align-items:center;transition:.3s;opacity:.55}
+.steps li::before{content:counter(n);width:36px;height:36px;border-radius:50%;background:var(--wash);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.steps li.cur{opacity:1;font-weight:700}
+.steps li.cur::before{background:var(--rose);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<main id="stage">
+<div id="sec"><span>문제정의</span><span>해결</span><span>앱 설명</span><span>시연</span><span>마무리</span></div>
+<div id="num" aria-live="polite"></div>
+
+<section class="s" id="cover" data-sec="-1">
+  <img class="photo" src="{{shop}}" alt="">
+  <div class="copy">
+    <svg class="tulip" width="96" height="96" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V18M16 25C9 25 5 22 3 17c7 0 11 3 13 8ZM16 22c5-1 9-5 10-9-6 1-9 4-10 9ZM7 5c3 1 6 4 9 8 3-4 6-7 9-8v5a9 9 0 0 1-18 0ZM11 8l5-5 5 5"/></svg>
+    <p class="kicker a" style="--d:.3s">2조 중간발표 · 분홍튤립</p>
+    <h1 class="a" style="--d:.5s">가게는 옮겨도,<br>장사는 <em>이어지도록.</em></h1>
+    <p class="a" style="--d:.9s">부산 재개발 구역에서 가게를 빌려 장사하는 사장님이<br>비우기 전에 확인할 것을 챙기는 모바일 웹</p>
+  </div>
+  <aside class="gloss a" style="--d:1.2s;right:auto;left:96px"><b>용어</b><dl><dt>재개발</dt><dd>낡은 동네를 헐고 도로와 건물을 새로 짓는 사업</dd><dt>모바일 웹</dt><dd>설치 없이 휴대폰 인터넷 창에서 쓰는 서비스</dd></dl></aside>
+</section>
+
+<section class="s" data-sec="-1">
+  <p class="kicker a">목차</p><h2 class="a" style="--d:.1s">오늘 말씀드릴 순서</h2>
+  <ol class="toc">
+    <li class="a hot" style="--d:.2s"><i>01</i><span>문제정의<small>왜 부산에서 이것이 문제인가</small></span></li>
+    <li class="a" style="--d:.3s"><i>02</i><span>해결<small>분홍튤립이 바꾸는 것</small></span></li>
+    <li class="a" style="--d:.4s"><i>03</i><span>앱 설명<small>흐름과 AI의 역할</small></span></li>
+    <li class="a" style="--d:.5s"><i>04</i><span>시연<small>휴대폰 화면으로 직접</small></span></li>
+    <li class="a" style="--d:.6s"><i>05</i><span>마무리<small>지금 되는 것과 남은 일</small></span></li>
+  </ol>
+</section>
+
+<section class="s" data-sec="0">
+  <p class="kicker a">문제정의 · 먼저, 재개발이란</p>
+  <h2 class="a" style="--d:.1s">새 동네를 짓기 전에,<br><em>누군가는 가게를 비워야 합니다.</em></h2>
+  <div class="town">
+    <figure class="a" style="--d:.3s"><svg viewBox="0 0 300 200" role="img" aria-label="낡은 동네와 영업 중인 가게"><g fill="#d8b67d" stroke="#21494b" stroke-width="2"><path d="M20 180V110l40-30 40 30v70z"/><path d="M200 180V100l40-28 40 28v80z"/></g><rect x="105" y="115" width="90" height="65" fill="#fffdf4" stroke="#21494b" stroke-width="2"/><path d="M100 115h100l-8-22h-84z" fill="#96566c"/><rect x="135" y="140" width="30" height="40" fill="#305c51"/><text x="150" y="85" text-anchor="middle" font-size="18" fill="#21494b">영업 중</text></svg><figcaption>지금<small>낡았지만 손님이 있는 동네</small></figcaption></figure>
+    <div class="arrow a" style="--d:.6s">→</div>
+    <figure class="a" style="--d:.8s"><svg viewBox="0 0 300 200" role="img" aria-label="가게를 비우고 철거하는 동네"><g fill="none" stroke="#9c2f16" stroke-width="3" stroke-dasharray="8 6"><path d="M20 180V110l40-30 40 30v70"/><path d="M105 180v-65h90v65"/><path d="M200 180V100l40-28 40 28v80"/></g><text x="150" y="60" text-anchor="middle" font-size="30" font-weight="700" fill="#9c2f16">비워 주세요</text></svg><figcaption class="em">이주·철거<small>사장님은 이때까지 옮겨야 합니다</small></figcaption></figure>
+    <div class="arrow a" style="--d:1.1s">→</div>
+    <figure class="a" style="--d:1.3s"><svg viewBox="0 0 300 200" role="img" aria-label="새 아파트 단지"><g fill="#e0e7d3" stroke="#305c51" stroke-width="2"><path d="M40 180V40h60v140zM120 180V20h60v160zM200 180V55h60v125z"/></g><path d="M52 60h36M52 85h36M52 110h36M132 45h36M132 70h36M132 95h36M212 80h36M212 105h36" stroke="#305c51" stroke-width="7"/></svg><figcaption>몇 년 뒤<small>새 아파트와 새 상가</small></figcaption></figure>
+  </div>
+  <aside class="gloss a" style="--d:1.5s"><b>용어</b><dl><dt>조합</dt><dd>구역의 땅·건물 주인들이 모여 사업을 맡는 단체</dd><dt>정비구역</dt><dd>재개발을 하기로 정한 땅의 범위</dd></dl></aside>
+</section>
+
+<section class="s" data-sec="0">
+  <p class="kicker a">문제정의 · 우리의 타겟</p>
+  <h2 class="a" style="--d:.1s">같은 구역에 있어도,<br><em>결정에서 빠져 있는 사람</em>이 있습니다.</h2>
+  <div class="who">
+    <div class="card a dim" style="--d:.3s"><span class="tag">대상 아님</span><h3>건물 주인</h3><p>조합원으로 사업에 참여합니다. 회의와 서류를 직접 받아 볼 수 있습니다.</p></div>
+    <div class="card a dim" style="--d:.45s"><span class="tag">대상 아님</span><h3>집을 빌려 사는 사람</h3><p>주거 지원은 따로 정한 규정을 봅니다. 이번 서비스에서는 다루지 않습니다.</p></div>
+    <div class="card a hit" style="--d:.7s"><span class="tag r">우리 타겟</span><h3>가게를 빌린 사장님</h3><p>가게를 잃으면 <strong>단골과 생계</strong>가 함께 흔들립니다. 그런데 조합원이 아닙니다.</p></div>
+  </div>
+  <div class="target a" style="--d:1s">부산 <em>재개발</em> 구역에서 <em>가게를 빌려</em> 장사하는 <em>소매점·음식점 사장님</em></div>
+  <aside class="gloss a" style="--d:1.3s"><b>용어</b><dl><dt>조합원</dt><dd>보통 구역 안 땅·건물 주인. 사업의 결정에 참여</dd><dt>상가 세입자</dt><dd>가게 자리를 빌려 장사하는 사람</dd></dl></aside>
+</section>
+
+<section class="s" data-sec="0">
+  <p class="kicker a">문제정의 · 왜 부산인가</p>
+  <h2 class="a" style="--d:.1s">한 동네의 일이 아닙니다. <em>부산 곳곳에서 되풀이됩니다.</em></h2>
+  <div class="row" style="margin-top:38px;align-items:flex-start">
+    <div style="flex:1.35">
+      <div><span class="big" data-count="114">114</span><span class="serif" style="font-size:42px"> / 175곳</span></div>
+      <p style="margin:0 0 22px">팀이 모은 부산 재개발 구역 중 <strong>아직 착공 전</strong>인 곳</p>
+      <div id="dots" aria-hidden="true"></div>
+    </div>
+    <div>
+      <div class="card f"><div class="big" style="font-size:88px"><span data-count="12.8">12.8</span>년</div><p>조합설립부터 착공까지 걸린 기간 (재개발, 중앙값)</p></div>
+      <div class="card f" style="margin-top:20px"><div class="big" style="font-size:88px"><span data-count="69">69</span>%</div><p>조합설립 후 <strong>10년이 지나도</strong> 착공하지 못하는 비율. 그동안 사장님은 언제 비울지 모릅니다.</p></div>
+    </div>
+  </div>
+  <aside class="gloss a"><b>용어</b><dl><dt>조합설립</dt><dd>사업을 맡을 조합을 구청이 허락함</dd><dt>중앙값</dt><dd>짧은 순서로 줄 세웠을 때 한가운데 값</dd></dl></aside>
+</section>
+
+<section class="s" data-sec="0">
+  <p class="kicker a">문제 ① 날짜</p>
+  <h2 class="a" style="--d:.1s">보상은 <em>"언제부터 장사했나"</em>를 봅니다.<br>그런데 그 기준 날짜를 모릅니다.</h2>
+  <div class="tl a" style="--d:.3s">
+    <div class="key" style="left:14%"><b>2021.08.27</b>기준 날짜 (공람 공고)</div>
+    <div style="left:42%"><b>2022.05.25</b>구역 지정</div>
+    <div style="left:84%"><b>2026.12.23</b>관리처분계획인가 고시</div>
+  </div>
+  <p class="a" style="--d:.5s;font-size:21px;color:var(--muted)">해운대구 중동5구역의 실제 날짜. 사람들이 아는 "구역 지정일"은 <strong>기준 날짜가 아닙니다.</strong></p>
+  <div class="row" style="margin-top:20px">
+    <div class="card f"><span class="tag">2021년 8월 26일에 개업</span><p class="verdict">영업 시작 시점 요건에 <strong style="color:var(--green)">맞을 수 있음</strong></p></div>
+    <div class="card f"><span class="tag r">2021년 8월 27일에 개업</span><p class="verdict">이 요건에 <strong style="color:var(--brick)">맞지 않을 수 있음</strong></p></div>
+    <div class="card f" style="background:#efdbe0"><p class="verdict">부산시 통합홈페이지에 이 날짜가 적힌 재개발 구역은 <strong class="em">175곳 중 1곳</strong></p></div>
+  </div>
+  <aside class="gloss a"><b>용어</b><dl><dt>공람 공고일</dt><dd>구역을 정하기 전에 계획을 주민에게 보여 주겠다고 알린 날</dd><dt>관리처분계획</dt><dd>새 건물을 누가 어떻게 나눠 받을지 정한 계획</dd><dt>고시</dt><dd>행정기관이 정한 것을 공식으로 널리 알림</dd></dl></aside>
+</section>
+
+<section class="s dark" data-sec="0">
+  <p class="kicker a">문제 ② 서류 · 부산 금정구 장전3구역 (2014년 보도)</p>
+  <h2 class="a" style="--d:.1s">증명하지 못하면, <em>최소 금액만 받을 수 있습니다</em></h2>
+  <div class="row" style="margin-top:44px;align-items:center">
+    <div>
+      <div class="big" style="font-size:190px"><span data-count="970">970</span><span style="font-size:70px">만 원</span></div>
+      <p>대부분의 상가에 <strong>일괄</strong> 지급된 것으로 보도된 영업보상비</p>
+    </div>
+    <div>
+      <div class="card f" style="color:var(--ink)"><p>"규모가 다른 식당이 영업보상비가 같다는 건 말이 안 된다"</p><p class="sub">식자재를 파는 세입자. 당시 <strong>세입자 35명이 소송 중</strong></p></div>
+      <div class="card f" style="color:var(--ink);margin-top:20px;border-left:8px solid var(--rose)"><p>조합 관계자의 설명:<br><strong class="serif" style="font-size:34px">"몇몇 분들은 입증 자체가 안돼<br>최소 금액을 지출하다 보니<br>그런 결과가 나온 것"</strong></p></div>
+    </div>
+  </div>
+  <aside class="gloss a"><b>용어</b><dl><dt>영업보상</dt><dd>가게를 옮기거나 쉬게 되어 생긴 손해를 보상하는 것</dd><dt>입증 자료</dt><dd>얼마나 장사했는지 보여 주는 서류 (매출, 세금, 신고증 등)</dd></dl></aside>
+</section>
+
+<section class="s" data-sec="0">
+  <p class="kicker a">문제 ③ 안내 · 해운대구 중동5구역에서 직접 확인</p>
+  <h2 class="a" style="--d:.1s">알려 주긴 합니다. <em>알아들을 수가 없을 뿐.</em></h2>
+  <div class="row" style="margin-top:36px;align-items:flex-start">
+    <div class="doc a" style="--d:.3s">
+      <p style="text-align:center;font-size:24px">보상계획 열람공고</p>
+      <p>「도시 및 주거환경정비법」 및 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」에 따라 … <mark>열람기간 내 서면으로 이의신청</mark> …</p>
+      <p><mark>미수령, 수취거부, 주소 불명에 대하여는 이 공고로 갈음합니다.</mark></p>
+      <p style="font-size:15px;color:var(--muted)">※ 실제 공고의 표현을 일부 옮겨 구성한 화면입니다.</p>
+    </div>
+    <ul class="facts">
+      <li class="f"><b>서류 목록이 없습니다</b>보상계획 공고 2건에 상가 세입자가 낼 서류 안내가 없음</li>
+      <li class="f"><b>못 받아도 알린 것이 됩니다</b>우편을 못 받으면 공고로 대신함</li>
+      <li class="f"><b>검색도 안 됩니다</b>구청 고시문 4건이 글자를 찾을 수 없는 스캔본</li>
+    </ul>
+  </div>
+  <aside class="gloss a"><b>용어</b><dl><dt>도시 및 주거환경정비법</dt><dd>재개발의 절차와 규칙을 정한 법</dd><dt>열람공고</dt><dd>서류를 와서 보라고 알리는 글</dd><dt>갈음</dt><dd>다른 것으로 대신함</dd></dl></aside>
+</section>
+
+<section class="s" data-sec="0">
+  <p class="kicker a">문제 ④ 옮길 곳</p>
+  <h2 class="a" style="--d:.1s">비우고 나면, <em>돌아올 자리도 갈 자리도</em> 막막합니다.</h2>
+  <div class="row" style="margin-top:44px">
+    <div class="card a" style="--d:.3s"><span class="tag">부산 중동5 새 단지</span><div class="big">0<span style="font-size:56px">호</span></div><p>기존 상가 세입자를 위한 <strong>임대상가</strong>. 새 상가 11호는 땅·건물 주인과 일반분양에 배정되었습니다.</p></div>
+    <div class="card f"><span class="tag">서울 한남 사례</span><div class="big">7<span style="font-size:56px">개월</span></div><p>가게를 닫은 음식점 사장이 새 자리를 구하기까지 걸린 시간. 구한 자리는 <strong>절반 크기</strong>.</p></div>
+    <div class="card f" style="border:3px solid var(--rose)"><span class="tag r">같은 사장님</span><p class="serif" style="font-size:54px;line-height:1.4;margin-top:22px">옮긴 동네도<br><em class="em">재개발 예정지</em></p><p>다시 이주를 앞두고 있습니다.</p></div>
+  </div>
+  <aside class="gloss a"><b>용어</b><dl><dt>임대상가</dt><dd>낮은 조건으로 빌려주려고 따로 둔 상가</dd><dt>일반분양</dt><dd>조합원이 아닌 사람에게 파는 것</dd></dl></aside>
+</section>
+
+<section class="s dark" data-sec="0">
+  <p class="kicker a">문제정의 · 한 문장으로</p>
+  <h2 class="a" style="--d:.2s;font-size:68px;line-height:1.45;margin-top:40px">가게를 빌린 사장님은<br><em>언제</em>가 기준인지, <em>무엇</em>을 내야 하는지,<br><em>어디로</em> 가야 하는지 모른 채<br>가게를 비워야 합니다.</h2>
+  <p class="f serif" style="font-size:40px;margin-top:40px">모르면, 받을 수 있는 것도 놓칠 수 있습니다.</p>
+</section>
+
+<section class="s" data-sec="1">
+  <p class="kicker a">해결</p>
+  <h2 class="a" style="--d:.1s">분홍튤립은 <em>"모름"을 "지금 할 일"로</em> 바꿉니다.</h2>
+  <div class="ba">
+    <div class="r f"><div class="k">① 날짜</div><div class="before">기준 날짜가 있는지도 모름</div><div class="go">→</div><div class="after">왜 중요한지 알려 주고, 중동5는 날짜와 출처를 보여 줌. 모르는 구역은 <strong>어디에 물어볼지</strong> 안내</div></div>
+    <div class="r f"><div class="k">② 서류</div><div class="before">뒤늦게 찾다가 증명하지 못함</div><div class="go">→</div><div class="after">보상 전, 청구, 이전 <strong>시점별 서류 체크리스트</strong>와 조합에 보낼 요청 글</div></div>
+    <div class="r f"><div class="k">③ 안내</div><div class="before">법 이름만 가득한 공고문</div><div class="go">→</div><div class="after">사진을 올리면 <strong>날짜·단계·서류</strong>를 찾아 원문 문장과 함께 보여 줌</div></div>
+    <div class="r f"><div class="k">④ 옮길 곳</div><div class="before">발품으로 동네를 찾아다님</div><div class="go">→</div><div class="after">업종과 거리에 맞는 <strong>동네 3곳과 이유</strong>, 네이버부동산 연결. 다른 재개발 구역이 있는 동네는 표시</div></div>
+  </div>
+  <p class="src">보상 대상인지, 금액이 얼마인지는<br>알려 드리지 않습니다.</p>
+</section>
+
+<section class="s" data-sec="2">
+  <p class="kicker a">앱 설명 · 흐름</p>
+  <h2 class="a" style="--d:.1s">묻는 대로 답하면, <em>확인할 것이 정리됩니다.</em></h2>
+  <div class="phones">
+    <figure class="a" style="--d:.3s"><div class="phone"><img src="{{d1}}" alt="구역 확인 화면"></div><figcaption>1. 구역 확인<small>주소와 사업 종류</small></figcaption></figure>
+    <figure class="a" style="--d:.45s"><div class="phone"><img src="{{d2}}" alt="가게 질문 화면"></div><figcaption>2. 가게 질문<small>업종, 시작일, 신고</small></figcaption></figure>
+    <figure class="a" style="--d:.6s"><div class="phone"><img src="{{d4}}" alt="문서 확인 화면"></div><figcaption>3. 문서 확인<small>원문과 비교해 승인</small></figcaption></figure>
+    <figure class="a" style="--d:.75s"><div class="phone"><img src="{{d6}}" alt="요건 점검 결과 화면"></div><figcaption>4. 요건 점검<small>맞을 수 있음 / 확인 필요</small></figcaption></figure>
+    <figure class="a" style="--d:.9s"><div class="phone"><img src="{{d8}}" alt="동네 비교 화면"></div><figcaption>5. 옮길 동네<small>3곳과 이유</small></figcaption></figure>
+  </div>
+  <p class="src">화면의 가게와 문서는 시연용 가상 정보입니다.</p>
+  <aside class="gloss a"><b>용어</b><dl><dt>요건 점검</dt><dd>보상에서 따지는 조건을 하나씩 살펴봄. 결정은 아님</dd></dl></aside>
+</section>
+
+<section class="s" data-sec="2">
+  <p class="kicker a">앱 설명 · AI의 역할</p>
+  <h2 class="a" style="--d:.1s">AI는 <em>읽고</em>, 규칙이 <em>따지고</em>, 사장님이 <em>정합니다.</em></h2>
+  <div class="row" style="margin-top:44px">
+    <div class="card a" style="--d:.3s;border-top:8px solid var(--rose)"><span class="tag r">AI</span><p class="serif" style="font-size:36px;margin:18px 0">문서 읽기</p><p>올린 고시문·안내문에서 구역, 날짜, 단계, 서류를 찾아 <strong>원문 문장</strong>과 함께 보여 줌</p></div>
+    <div class="card a" style="--d:.55s;border-top:8px solid var(--green)"><span class="tag">정해 둔 규칙</span><p class="serif" style="font-size:36px;margin:18px 0">점검과 계산</p><p>법 조문을 바탕으로 만든 규칙으로 요건을 점검하고, 공공데이터로 동네 순서를 계산</p></div>
+    <div class="card a" style="--d:.8s;border-top:8px solid var(--gold)"><span class="tag">사장님</span><p class="serif" style="font-size:36px;margin:18px 0">확인과 결정</p><p>AI가 찾은 값을 원문과 비교해 <strong>승인하거나 고침</strong>. 확인하기 전에는 결과를 보여 주지 않음</p></div>
+  </div>
+  <div class="target f" style="font-size:28px">지키는 선: 금액을 말하지 않습니다 · 보상 여부를 단정하지 않습니다 · 근거 없는 날짜를 채우지 않습니다 · 동의하지 않은 문서는 AI로 보내지 않습니다</div>
+  <aside class="gloss a"><b>용어</b><dl><dt>조문</dt><dd>법의 "제○조"에 적힌 문장</dd></dl></aside>
+</section>
+
+<section class="s" data-sec="3" id="demo">
+  <p class="kicker a">시연</p>
+  <h2 class="a" style="--d:.1s">가상의 카페 사장님이<br><em>가게를 확인해 봅니다.</em></h2>
+  <ol class="steps"><li class="cur">처음 화면</li><li>구역 확인</li><li>가게 질문</li><li>신고와 건물</li><li>문서 확인</li><li>지금 할 일</li><li>요건 점검</li><li>챙길 서류</li><li>옮길 동네</li></ol>
+  <a class="btn" href="http://localhost:3000/?demo" target="_blank" rel="noreferrer">앱 열어 시연하기 ↗</a>
+  <button class="ghost" type="button" id="next-shot" style="margin-left:12px">화면 넘기기</button>
+  <div id="shots"><div class="phone"><img class="cur" src="{{d0}}" alt="처음 화면"><img src="{{d1}}" alt="구역 확인"><img src="{{d2}}" alt="가게 질문"><img src="{{d3}}" alt="신고와 건물"><img src="{{d4}}" alt="문서 확인"><img src="{{d5}}" alt="지금 할 일"><img src="{{d6}}" alt="요건 점검"><img src="{{d7}}" alt="챙길 서류"><img src="{{d8}}" alt="옮길 동네"></div></div>
+  <aside class="gloss a" style="width:420px"><b>용어</b><dl><dt>가상 문서</dt><dd>연습용으로 팀이 만든, 실제가 아닌 문서</dd></dl></aside>
+</section>
+
+<section class="s" data-sec="4">
+  <p class="kicker a">마무리</p>
+  <h2 class="a" style="--d:.1s">지금 되는 것, <em>아직 아닌 것</em>, 다음에 할 것</h2>
+  <div class="row" style="margin-top:42px">
+    <div class="card a" style="--d:.3s"><span class="tag">지금 됩니다</span><ul class="facts"><li>구역 확인부터 서류, 동네 비교까지 한 흐름</li><li>AI 문서 읽기와 사람의 승인</li><li>보상 요건 점검 (재개발, 영업보상)</li></ul></div>
+    <div class="card a" style="--d:.45s"><span class="tag r">아직 아닙니다</span><ul class="facts"><li>실제 사장님 인터뷰와 사용 테스트</li><li>여러 실제 문서에서의 AI 정확도 확인</li><li>중동5 밖 가게에 맞는 거리 계산</li></ul></div>
+    <div class="card a" style="--d:.6s"><span class="tag">다음 계획</span><ul class="facts"><li>팀 밖 사람의 사용 테스트</li><li>시험 사례를 다시 돌려 결과 공개</li><li>말로 물으면 AI가 되묻고 동네 찾기</li></ul></div>
+  </div>
+</section>
+
+<section class="s dark" data-sec="4">
+  <div style="text-align:center;margin-top:130px">
+    <svg class="tulip" width="150" height="150" viewBox="0 0 32 32" aria-hidden="true" style="stroke:var(--gold)"><path d="M16 29V18M16 25C9 25 5 22 3 17c7 0 11 3 13 8ZM16 22c5-1 9-5 10-9-6 1-9 4-10 9ZM7 5c3 1 6 4 9 8 3-4 6-7 9-8v5a9 9 0 0 1-18 0ZM11 8l5-5 5 5"/></svg>
+    <h2 class="a" style="--d:.6s;font-size:72px;margin-top:34px">가게는 옮겨도,<br>장사는 <em>이어지도록.</em></h2>
+    <p class="a" style="--d:1.1s;margin-top:30px">감사합니다. 2조 · 분홍튤립</p>
+  </div>
+  <aside class="gloss a" style="--d:1.4s"><b>분홍 튤립</b><dl><dt>꽃말</dt><dd>배려와 애정. 사장님을 곁에서 챙긴다는 뜻을 담았습니다</dd></dl></aside>
+</section>
+</main>
+<script>
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.s')],bar=document.getElementById('bar'),num=document.getElementById('num'),sec=document.getElementById('sec'),secs=[...sec.children];
+const shots=[...document.querySelectorAll('#shots img')],steps=[...document.querySelectorAll('.steps li')];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let at=0,shot=0;
+const dots=document.getElementById('dots');
+for(let k=0;k<175;k++)dots.appendChild(document.createElement('i'));
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${s}) translate(-50%,-50%)`}
+function count(el){
+  if(el.closest('.f:not(.show)'))return;
+  const end=+el.dataset.count,dec=(el.dataset.count.split('.')[1]||'').length,t0=performance.now();
+  cancelAnimationFrame(el.raf);
+  if(still){el.textContent=end.toFixed(dec);return}
+  (function tick(t){const p=Math.min(1,Math.max(0,(t-t0)/1300));el.textContent=(end*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)el.raf=requestAnimationFrame(tick)})(t0);
+}
+function setShot(n){shot=(n+shots.length)%shots.length;shots.forEach((x,k)=>x.classList.toggle('cur',k===shot));steps.forEach((x,k)=>x.classList.toggle('cur',k===shot))}
+/* all: 뒤로 왔을 때는 조각을 모두 펼친 상태로 보여 줍니다 */
+function go(n,all){
+  at=Math.max(0,Math.min(slides.length-1,n));
+  const s=slides[at];
+  slides.forEach(x=>x.classList.toggle('on',x===s));
+  s.querySelectorAll('.f').forEach(x=>x.classList.toggle('show',!!all));
+  s.querySelectorAll('[data-count]').forEach(count);
+  s.querySelectorAll('#dots i').forEach((x,k)=>{x.classList.remove('hit');x.style.transitionDelay=still?'0s':k*8+'ms';if(k<114)requestAnimationFrame(()=>requestAnimationFrame(()=>x.classList.add('hit')))});
+  if(s.id==='demo')setShot(0);
+  const g=+s.dataset.sec;
+  sec.style.display=g<0?'none':'';
+  secs.forEach((x,k)=>x.classList.toggle('cur',k===g));
+  stage.classList.toggle('darkui',s.classList.contains('dark'));
+  num.textContent=`${at+1} / ${slides.length}`;
+  bar.style.width=(at+1)/slides.length*100+'%';
+  history.replaceState(null,'','#'+(at+1));
+}
+function next(){const f=slides[at].querySelector('.f:not(.show)');if(f){f.classList.add('show');f.querySelectorAll('[data-count]').forEach(count)}else if(at<slides.length-1)go(at+1)}
+function prev(){const f=[...slides[at].querySelectorAll('.f.show')].pop();if(f)f.classList.remove('show');else if(at>0)go(at-1,true)}
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if((e.key===' '||e.key==='Enter')&&e.target.closest('a,button'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='f'||e.key==='F'||e.key==='ㄹ')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+});
+stage.addEventListener('click',e=>{if(e.target.closest('a,button'))return;e.clientX<innerWidth*.2?prev():next()});
+document.getElementById('next-shot').addEventListener('click',()=>setShot(shot+1));
+addEventListener('resize',fit);fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
