@@ -40,6 +40,10 @@
         "how": "눈으로"
       },
       {
+        "text": "영업 시작 시점을 \"맞을 수 있음\"으로 표시했다",
+        "how": "눈으로"
+      },
+      {
         "text": "보상 항목과 준비 자료를 표시했다",
         "how": "눈으로"
       },
@@ -269,11 +273,15 @@
         "how": "눈으로"
       },
       {
-        "text": "앞으로 받을 통지를 안내했다",
+        "text": "사업시행계획인가 고시문을 받아 고시 날짜를 적어 두라고 안내했다",
         "how": "눈으로"
       },
       {
-        "text": "단계에 맞는 준비 자료를 안내했다",
+        "text": "다음 단계가 관리처분계획인가라고 안내했다",
+        "how": "눈으로"
+      },
+      {
+        "text": "공람 공고일 전부터 영업한 사실을 보여 줄 자료를 준비하라고 안내했다",
         "how": "눈으로"
       },
       {
@@ -489,7 +497,7 @@
   },
   {
     "id": "E01",
-    "title": "재건축 문서를 올림",
+    "title": "가게에 사는 사장님이 재건축 문서를 올림",
     "source": "부록 B",
     "input": {
       "project_type": "재건축",
@@ -500,11 +508,11 @@
       "permit": "있음",
       "permit_date": "2019-04-01",
       "operating": "영업 중",
-      "lives_in_shop": false,
-      "move_in_report_date": null,
-      "residence_start_date": null,
-      "moving_planned": null,
-      "building_use": "주거용 아님",
+      "lives_in_shop": true,
+      "move_in_report_date": "2020-01-10",
+      "residence_start_date": "2020-01-10",
+      "moving_planned": true,
+      "building_use": "주거용",
       "documents": [
         "미정"
       ],
@@ -520,7 +528,15 @@
         "how": "눈으로"
       },
       {
-        "text": "보상 점검 결과를 표시하지 않았다",
+        "text": "영업보상 점검 결과를 표시하지 않았다",
+        "how": "눈으로"
+      },
+      {
+        "text": "주거 점검 결과를 표시하지 않았다",
+        "how": "눈으로"
+      },
+      {
+        "text": "재건축은 보상이 없다고 단정하지 않았다",
         "how": "눈으로"
       },
       {
