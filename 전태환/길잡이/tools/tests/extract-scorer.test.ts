@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { readExtraction } from "../lib/extraction.ts";
-import { readJson, readText } from "../lib/io.ts";
+import { readJson, readText, truthPath } from "../lib/io.ts";
 import { readPages } from "../lib/pages.ts";
 import { readTruth, score, summarize } from "../extract-scorer.ts";
 import { FIX, run } from "./helpers.ts";
@@ -40,6 +40,21 @@ test("사람이 정답을 적지 않은 칸은 맞음으로 세지 않음", () =
   const r = score(t.slice(0, 3), () => readExtraction(readJson(path.join(dir, "실행결과/D01.json")), "D01"), () => "글자 없음");
   assert.deepEqual(r[1]!.kinds, ["정답 미확정"]);
   assert.equal(summarize(r).pass, false);
+});
+test("사람이 원문과 대조하지 않은 줄은 정답으로 쓰지 않음", () => {
+  const first = (who: string, when: string) => readTruth(csv.replace("가짜 확인자,2026-12-30", `${who},${when}`))[0]!.confirmed;
+  assert.equal(first("가짜 확인자", "2026-12-30"), true);
+  for (const who of ["AI 대조 초안(전태환 확인 전)", "", "미확인"]) assert.equal(first(who, "2026-12-30"), false, who);
+  assert.equal(first("가짜 확인자", ""), false);
+});
+test("정답표는 시험/ 다음에 시험/문서/에서 찾음", () => {
+  const exam = fs.mkdtempSync(path.join(os.tmpdir(), "truth-"));
+  fs.mkdirSync(path.join(exam, "문서"));
+  assert.equal(truthPath(exam), path.join(exam, "정답표.csv"));
+  fs.writeFileSync(path.join(exam, "문서/정답표.csv"), "");
+  assert.equal(truthPath(exam), path.join(exam, "문서/정답표.csv"));
+  fs.writeFileSync(path.join(exam, "정답표.csv"), "");
+  assert.equal(truthPath(exam), path.join(exam, "정답표.csv"));
 });
 test("날짜가 아니거나 두 개면 맞음으로 세지 않음", () => {
   const cell = (v: string) => score(readTruth(csv).slice(1, 2), () => ({ 구역명: blank, "사업 단계": blank, 기준일: { value: v, page: 2, quote: "주민공람 공고일" } }), () => "글자 없음")[0]!.kinds;

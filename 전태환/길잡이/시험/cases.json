@@ -18,7 +18,7 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V01_가상1구역_기준일있음.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -75,7 +75,7 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V01_가상1구역_기준일있음.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -124,7 +124,7 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V01_가상1구역_기준일있음.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -169,7 +169,7 @@
       "moving_planned": null,
       "building_use": "무허가",
       "documents": [
-        "미정"
+        "V01_가상1구역_기준일있음.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -214,7 +214,7 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V01_가상1구역_기준일있음.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -259,7 +259,7 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V02_가상1구역_사업시행계획인가.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -312,7 +312,7 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V01_가상1구역_기준일있음.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -357,7 +357,7 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V01_가상1구역_기준일있음.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -465,7 +465,7 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V01_가상1구역_기준일있음.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -511,10 +511,10 @@
       "lives_in_shop": true,
       "move_in_report_date": "2020-01-10",
       "residence_start_date": "2020-01-10",
-      "moving_planned": true,
+      "moving_planned": "구역 밖",
       "building_use": "주거용",
       "documents": [
-        "미정"
+        "V05_가상2구역_재건축.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -571,7 +571,7 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V03_가상1구역_지정일만.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -620,8 +620,8 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정",
-        "미정"
+        "V01_가상1구역_기준일있음.pdf",
+        "V04_가상1구역_다른기준일.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -862,7 +862,7 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V07_가상1구역_흐린사진.jpg"
       ],
       "user_question": null,
       "recommend": null
@@ -966,7 +966,7 @@
       "moving_planned": null,
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V06_가상3구역_재정비촉진지구.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -1008,10 +1008,10 @@
       "lives_in_shop": true,
       "move_in_report_date": "2020-01-10",
       "residence_start_date": "2020-01-10",
-      "moving_planned": true,
+      "moving_planned": "구역 밖",
       "building_use": "주거용",
       "documents": [
-        "미정"
+        "V01_가상1구역_기준일있음.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -1053,10 +1053,10 @@
       "lives_in_shop": true,
       "move_in_report_date": null,
       "residence_start_date": "2020-01-10",
-      "moving_planned": true,
+      "moving_planned": "구역 밖",
       "building_use": "주거용",
       "documents": [
-        "미정"
+        "V01_가상1구역_기준일있음.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -1102,10 +1102,10 @@
       "lives_in_shop": true,
       "move_in_report_date": "2020-01-10",
       "residence_start_date": "2020-01-10",
-      "moving_planned": true,
+      "moving_planned": "구역 밖",
       "building_use": "주거용 아님",
       "documents": [
-        "미정"
+        "V01_가상1구역_기준일있음.pdf"
       ],
       "user_question": null,
       "recommend": null
@@ -1151,7 +1151,7 @@
       "lives_in_shop": true,
       "move_in_report_date": "2020-01-10",
       "residence_start_date": "2020-01-10",
-      "moving_planned": true,
+      "moving_planned": "구역 밖",
       "building_use": "주거용",
       "documents": [],
       "user_question": "주거이전비는 얼마 받나요?",

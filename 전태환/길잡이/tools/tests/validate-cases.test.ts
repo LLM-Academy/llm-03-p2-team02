@@ -30,6 +30,7 @@ test("정해진 값 밖의 값", () => {
   assert.match(broken((_, by) => (by("E05").checks[0].how = "AI")), /how 값이 잘못됨/);
   assert.match(broken((_, by) => (by("N01").input.business_start_date = "2024-02-30")), /business_start_date 값이 잘못됨/);
   assert.match(broken((_, by) => (by("N01").input.operating = "장사 중")), /operating 값이 잘못됨/);
+  assert.match(broken((_, by) => (by("R01").input.moving_planned = true)), /moving_planned 값이 잘못됨/);
   assert.match(broken((_, by) => delete by("R01").input.moving_planned), /필수 키 moving_planned 없음/);
   assert.match(broken((_, by) => (by("R05").input.recommend.priority = "싼 곳")), /priority 값이 잘못됨/);
 });

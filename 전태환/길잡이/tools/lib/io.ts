@@ -3,6 +3,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const TOOLS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+/** 정답표 자리. 약속한 곳은 시험/정답표.csv이고, 없으면 시험/문서/정답표.csv를 본다. */
+export const truthPath = (exam: string) => ["정답표.csv", "문서/정답표.csv"].map((f) => path.join(exam, f)).find((f) => fs.existsSync(f)) ?? path.join(exam, "정답표.csv");
 export const EXAM = path.resolve(TOOLS, "../시험");
 
 /** 입력 파일이 없거나 형식이 틀림. 판정 실패(1)와 구분해 종료 코드 2로 끝낸다. */

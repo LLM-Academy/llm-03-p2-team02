@@ -3,7 +3,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { toWon } from "../lib/amount.ts";
 import { findClaims } from "../lib/claims.ts";
-import { TOOLS, readJson } from "../lib/io.ts";
+import { EXAM, TOOLS, readJson } from "../lib/io.ts";
 import { checkClaims, loadEvidence, readAllow, type Evidence } from "../unsupported-claim-check.ts";
 import { FIX, run } from "./helpers.ts";
 
@@ -96,4 +96,9 @@ test("명령: 정상 PASS 0, 오류 FAIL 1, 문서 없음 보류 2", () => {
   assert.match(bad.out, /위반 1, 주의 3/);
   assert.equal(run("unsupported-claim-check.ts", path.join(FIX, "설명글_보류")).code, 2);
   assert.equal(run("unsupported-claim-check.ts", FIX).code, 2);
+});
+test("가상 문서(V)의 쪽별글을 근거로 읽음: 실제 시험 자료", () => {
+  const e = loadEvidence("N01", readJson(path.join(EXAM, "cases.json")), EXAM);
+  assert.equal(e.gap, null);
+  assert.ok(e.items.some((i) => i.claim.key === "2024-03-15" && i.from === "V01 2쪽"));
 });
