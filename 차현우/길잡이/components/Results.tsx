@@ -8,7 +8,7 @@ import pkg from "@/package.json";
 import { answerQuestion, check, holdReasons, RULES_VERSION, stopReasons, type State, type Verdict } from "@/lib/rules";
 import { canUseVisitors, recommend, type Priority, type Table } from "@/lib/recommend";
 import { landUrl } from "@/lib/land";
-import { gather, isHomeZone, keepPast, STAGES, today, type Saved } from "@/lib/state";
+import { gather, isDemo, isHomeZone, keepPast, STAGES, today, type Saved } from "@/lib/state";
 import { ZONE_STAGE } from "@/lib/zone";
 import industries from "@/data/industries.json";
 import notice from "@/data/notice_p8.json";
@@ -155,6 +155,8 @@ export default function Results({ s, head, put, back }: { s: Saved; head: React.
     <div ref={body}>
       <h1 ref={head} tabIndex={-1}>{stop.length ? <>보상 점검은 <i>여기서 멈춥니다</i></> : <>확인할 것을 <i>정리했습니다</i></>}</h1>
       {isSample && <p className="banner"><strong>시연용 가상 날짜로 연습한 결과입니다.</strong> 실제 구역의 날짜가 아니고, 중동5구역의 점검 결과도 아닙니다.</p>}
+
+      {isDemo() && !isSample && <p className="banner"><strong>시연용 가상 가게의 점검 결과입니다.</strong> 가게의 업종과 날짜는 미리 채운 값이고, 실제 사장님의 정보가 아닙니다.</p>}
 
       <div className="tabs no-print" role="group" aria-label="볼 내용">
         {((stop.length ? ["점검", "동네"] : ["점검", "서류", "동네"]) as Tab[]).map((t) => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{{ 점검: "지금 할 일", 서류: "챙길 서류", 동네: "옮길 동네" }[t]}</button>)}

@@ -438,6 +438,7 @@ function Confirm({ s, zoneHint, head, preview, put, onRemove, onMore, onDone }: 
           <details open><summary>넣은 가상 고시문 보기</summary>{sample.pages.map((p, k) => <div key={k}><Paper text={p} page={k + 1} /><Terms text={p} /></div>)}</details>
         </div>
       )}
+      {isDemo() && !isSample && <p className="banner"><strong>시연용 가상 가게입니다.</strong> 가게의 업종과 날짜는 미리 채운 값이고, 실제 사장님의 정보가 아닙니다.</p>}
       {s.docs.length > 0 && !isSample && <p className="lead">{onDevice ? "사진에서" : "AI가"} 찾은 값입니다. 밑줄 친 문장이 읽은 원문입니다. 틀리면 고쳐 주세요.</p>}
       {onDevice && <p className="banner"><strong>휴대폰이 읽은 글자는 틀릴 수 있습니다.</strong> 밑줄 친 문장도 잘못 읽었을 수 있으니, 사진 속 날짜와 숫자를 직접 맞춰 보세요.</p>}
       {preview && !isSample && (preview.image ? <details className="orig" open={onDevice}><summary>올린 사진 보기</summary><img src={preview.url} alt="올린 문서 사진" /></details> : <p><a href={preview.url} target="_blank" rel="noreferrer">올린 PDF 열기</a></p>)}
