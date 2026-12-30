@@ -1,0 +1,24 @@
+# 인증키 — 절대 올리지 않음 (.env.example만 허용)
+.env
+.env.*
+!.env.example
+
+# 실제 고시문 원문 — 정효림 님의 자료 이용 조건 확인(법 확인 C, 1/2) 전까지 저장소에 올리지 않음
+시험/문서/실제/
+
+# 의존성·빌드 결과
+node_modules/
+.next/
+out/
+dist/
+/build/
+
+# 도구 실행 출력(필요하면 따로 올림)
+tools/out/
+
+# 편집기·OS·로그
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo
+next-env.d.ts
