@@ -1,13 +1,15 @@
 /**
- * 추출 결과(실행결과/Dxx.json)를 읽는 유일한 곳.
- * 차현우의 docs/추출_형식.md가 아직 없어 지시서의 예시 꼴로 가정했다. 형식이 나오면 여기만 고친다.
- *   {"구역명": {"값": "...", "쪽수": 1, "원문 인용": "..."}, "기준일": {...}, "사업 단계": {...}}
+ * 추출 결과(실행결과/Dxx.json)를 읽는 유일한 곳. 형식은 차현우/길잡이/docs/추출_형식.md를 따른다.
+ *   {"extraction": {"zoneName": {"value": "...", "page": 1, "quote": "..."}, "noticeDate": {...}, "stage": {...}}}
+ * 결과 화면에서 받은 파일은 같은 것이 docs[0].extraction에 들어 있다.
  */
 import { InputError, isObject } from "./io.ts";
 import { squeeze } from "./text.ts";
 
 export const FIELDS = ["구역명", "기준일", "사업 단계"] as const;
 export type Field = (typeof FIELDS)[number];
+/** 앱이 쓰는 칸 이름 */
+const KEY: Record<Field, string> = { "구역명": "zoneName", "기준일": "noticeDate", "사업 단계": "stage" };
 export interface Extracted { value: string | null; page: number | null; quote: string | null }
 export type Extraction = Record<Field, Extracted>;
 
@@ -30,16 +32,27 @@ export function toPage(v: unknown): number | null {
 
 export const toField = (name: string): Field | undefined => FIELDS.find((f) => squeeze(f) === squeeze(name));
 
+function findExtraction(json: Record<string, unknown>, from: string): Record<string, unknown> {
+  if (json.state === "ERROR") throw new InputError(`${from}: 앱이 추출에 실패한 결과입니다 (${String(json.code)})`);
+  if (isObject(json.extraction)) return json.extraction;
+  if (Array.isArray(json.docs)) {
+    const [doc, ...more] = json.docs as unknown[];
+    if (more.length) throw new InputError(`${from}: 문서가 여러 건 들어 있습니다. 문서 하나만 올린 결과를 넣으세요`);
+    if (isObject(doc) && doc.source !== "AI") throw new InputError(`${from}: AI가 읽은 결과가 아닙니다 (출처: ${String(doc.source)})`);
+    if (isObject(doc) && isObject(doc.extraction)) return doc.extraction;
+  }
+  throw new InputError(`${from}: "extraction"이 없습니다. 추출 형식이 바뀌었는지 확인하세요`);
+}
+
 export function readExtraction(json: unknown, from: string): Extraction {
   if (!isObject(json)) throw new InputError(`${from}: 추출 결과가 객체가 아닙니다`);
-  const get = (o: Record<string, unknown>, key: string) => Object.entries(o).find(([k]) => squeeze(k) === squeeze(key))?.[1];
+  const extraction = findExtraction(json, from);
   const read = (f: Field): Extracted => {
-    const cell = get(json, f);
+    const cell = extraction[KEY[f]];
     // 칸 자체가 없으면 형식이 다른 것이다. 빈칸으로 세면 형식 문제가 AI의 실수로 둔갑한다.
-    if (cell === undefined) throw new InputError(`${from}: "${f}" 칸이 없습니다. 추출 형식이 바뀌었는지 확인하세요`);
-    if (cell === null) return { value: null, page: null, quote: null };
-    if (!isObject(cell) || get(cell, "값") === undefined) throw new InputError(`${from}: "${f}"에 "값"이 없습니다`);
-    return { value: blankToNull(get(cell, "값")), page: toPage(get(cell, "쪽수")), quote: blankToNull(get(cell, "원문 인용")) };
+    if (!isObject(cell)) throw new InputError(`${from}: "${KEY[f]}"(${f}) 칸이 없습니다. 추출 형식이 바뀌었는지 확인하세요`);
+    for (const k of ["value", "page", "quote"]) if (cell[k] === undefined) throw new InputError(`${from}: "${KEY[f]}"에 "${k}"가 없습니다`);
+    return { value: blankToNull(cell.value), page: toPage(cell.page), quote: blankToNull(cell.quote) };
   };
   return { "구역명": read("구역명"), "기준일": read("기준일"), "사업 단계": read("사업 단계") };
 }

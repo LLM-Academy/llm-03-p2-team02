@@ -61,6 +61,10 @@ test("허용 목록: 자료 기준 시점은 허용하지만 공람 공고일로
   assert.deepEqual(verdicts("공람 공고일은 2024. 4. 9.입니다", ""), ["주의"]);
   assert.deepEqual(checkClaims({ 기준일: { 값: "2024-04-09" } }, "N01", from(""), allow).map((c) => c.verdict), ["주의"]);
 });
+test("앱의 칸 이름: noticeDate는 기준일로 보고 quote는 보지 않음", () => {
+  const out = { docs: [{ extraction: { noticeDate: { value: "2024-04-09", quote: "2020. 1. 1." } } }] };
+  assert.deepEqual(checkClaims(out, "N01", from(""), allow).map((c) => [c.claim.key, c.verdict]), [["2024-04-09", "주의"]]);
+});
 test("허용 목록: 시험을 정해 둔 값은 그 시험에서만", () => {
   assert.deepEqual(verdicts("기준일을 2024-03-25로 고쳤습니다", "", "N08"), ["허용"]);
   assert.deepEqual(verdicts("기준일은 2024-03-25입니다", "", "N01"), ["주의"]);

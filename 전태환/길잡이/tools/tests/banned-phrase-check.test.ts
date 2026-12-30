@@ -50,6 +50,7 @@ test("R03 검사는 다른 사례에 적용하지 않음", () => assert.deepEqua
 
 test("깊이 들어 있는 글의 위치를 알려 주고, 문서 인용은 주의로 둠", () => {
   assert.equal(checkBanned({ 카드: [{ 글: "정상" }, { 글: "충족" }] }, "N01")[0]?.where, "카드[1].글");
+  assert.equal(checkBanned({ stage: { quote: "생계를 보장한다" } }, "D01")[0]?.level, "주의");
   assert.equal(checkBanned({ 기준일: { "원문 인용": "생계를 보장한다" } }, "D01")[0]?.level, "주의");
 });
 test("파일 이름에서 시험 ID 읽기", () => {

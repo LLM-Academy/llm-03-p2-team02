@@ -50,7 +50,7 @@ export function checkBanned(output: unknown, caseId: string | null): Finding[] {
       continue;
     }
     // 문서에서 옮긴 인용은 앱이 한 말이 아니므로 주의로만 알린다.
-    const quoted = squeeze(leaf.keys.at(-1) ?? "") === "원문인용";
+    const quoted = ["원문인용", "quote"].includes(squeeze(leaf.keys.at(-1) ?? ""));
     for (const { rule, re, negatable } of PHRASES)
       for (const m of text.matchAll(re)) add(quoted || (negatable && NEGATED.test(text.slice(m.index + m[0].length))) ? "주의" : "위반", rule, m.index, m[0].length);
     for (const m of findAmounts(text)) add(strictAmount ? "위반" : "주의", "금액 숫자", m.at, m.text.length);
