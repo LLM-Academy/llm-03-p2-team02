@@ -1,0 +1,645 @@
+[
+  {
+    "id": 1,
+    "model": "gemini-3.5-flash-lite",
+    "text": "분식집을 3km 안으로 옮길래요. 초등학생이 많은 게 가장 중요하고 그다음은 동종 점포가 적은 곳이에요.",
+    "expected": {
+      "industry": "김밥/만두/분식",
+      "km": 3,
+      "priority": [
+        "초등학생",
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "김밥/만두/분식",
+      "km": 3,
+      "priority": [
+        "초등학생",
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "김밥/만두/분식",
+      "km": 3,
+      "priority": [
+        "초등학생",
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 2,
+    "model": "gemini-3.5-flash-lite",
+    "text": "카페예요. 가까운 동네로 가고 싶어요.",
+    "expected": {
+      "industry": "카페",
+      "km": 0,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "카페",
+      "km": 0,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "카페",
+      "km": 0,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "questions": [
+      "몇 km까지 괜찮으세요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 3,
+    "model": "gemini-3.5-flash-lite",
+    "text": "치킨집이야. 2km 안에서 방문인구가 많은 곳.",
+    "expected": {
+      "industry": "치킨",
+      "km": 2,
+      "priority": [
+        "방문인구"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "치킨",
+      "km": 2,
+      "priority": [
+        "방문인구"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "치킨",
+      "km": 2,
+      "priority": [
+        "방문인구"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 4,
+    "model": "gemini-3.5-flash-lite",
+    "text": "꽃집을 5킬로미터 이내에서 가장 가까운 곳으로.",
+    "expected": {
+      "industry": "꽃집",
+      "km": 5,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "꽃집",
+      "km": 5,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "꽃집",
+      "km": 5,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 5,
+    "model": "gemini-3.5-flash-lite",
+    "text": "분식집이에요. 1km 안에 초중고 학생이 많은 동네요.",
+    "expected": {
+      "industry": "김밥/만두/분식",
+      "km": 1,
+      "priority": [
+        "초중고학생"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "김밥/만두/분식",
+      "km": 1,
+      "priority": [
+        "초중고학생"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "김밥/만두/분식",
+      "km": 1,
+      "priority": [
+        "초중고학생"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 6,
+    "model": "gemini-3.5-flash-lite",
+    "text": "어르신이 많이 사는 곳으로 가고 싶어요.",
+    "expected": {
+      "industry": "",
+      "km": 0,
+      "priority": [
+        "고령인구"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "",
+      "km": 0,
+      "priority": [
+        "고령인구"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "",
+      "km": 0,
+      "priority": [
+        "고령인구"
+      ],
+      "unsupported": []
+    },
+    "questions": [
+      "운영하시는 가게의 업종은 무엇인가요?",
+      "몇 km까지 괜찮으세요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 7,
+    "model": "gemini-3.5-flash-lite",
+    "text": "피자 가게를 4km 안에서 같은 업종이 모인 곳으로.",
+    "expected": {
+      "industry": "피자",
+      "km": 4,
+      "priority": [
+        "동종점포많음"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "피자",
+      "km": 4,
+      "priority": [
+        "동종점포많음"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "피자",
+      "km": 4,
+      "priority": [
+        "동종점포많음"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 8,
+    "model": "gemini-3.5-flash-lite",
+    "text": "카페인데 2.5km 안에서 카페가 적은 곳.",
+    "expected": {
+      "industry": "카페",
+      "km": 2.5,
+      "priority": [
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "카페",
+      "km": 2.5,
+      "priority": [
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "카페",
+      "km": 2.5,
+      "priority": [
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 9,
+    "model": "gemini-3.5-flash-lite",
+    "text": "중국집을 5km 이내로 옮겨요.",
+    "expected": {
+      "industry": "중국집",
+      "km": 5,
+      "priority": [],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "중국집",
+      "km": 5,
+      "priority": [],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "중국집",
+      "km": 5,
+      "priority": [],
+      "unsupported": []
+    },
+    "questions": [
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 10,
+    "model": "gemini-3.5-flash-lite",
+    "text": "3km 이내에 방문객이 많은 동네요.",
+    "expected": {
+      "industry": "",
+      "km": 3,
+      "priority": [
+        "방문인구"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "",
+      "km": 3,
+      "priority": [
+        "방문인구"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "",
+      "km": 3,
+      "priority": [
+        "방문인구"
+      ],
+      "unsupported": []
+    },
+    "questions": [
+      "운영하시는 가게의 업종은 무엇인가요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 11,
+    "model": "gemini-3.5-flash-lite",
+    "text": "카페고 월세 100만 원 이하만 원해요.",
+    "expected": {
+      "industry": "카페",
+      "km": 0,
+      "priority": [],
+      "unsupported": [
+        "월세"
+      ]
+    },
+    "raw": {
+      "industry": "카페",
+      "km": 0,
+      "priority": [],
+      "unsupported": [
+        "월세"
+      ]
+    },
+    "actual": {
+      "industry": "카페",
+      "km": 0,
+      "priority": [],
+      "unsupported": [
+        "월세"
+      ]
+    },
+    "questions": [
+      "월세 조건은 지원하지 않아요. 이 조건을 빼고 비교할까요?",
+      "몇 km까지 괜찮으세요?",
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 12,
+    "model": "gemini-3.5-flash-lite",
+    "text": "꽃집인데 역세권만 찾아줘요.",
+    "expected": {
+      "industry": "꽃집",
+      "km": 0,
+      "priority": [],
+      "unsupported": [
+        "역세권"
+      ]
+    },
+    "raw": {
+      "industry": "꽃집",
+      "km": 0,
+      "priority": [],
+      "unsupported": [
+        "역세권"
+      ]
+    },
+    "actual": {
+      "industry": "꽃집",
+      "km": 0,
+      "priority": [],
+      "unsupported": [
+        "역세권"
+      ]
+    },
+    "questions": [
+      "역세권 조건은 지원하지 않아요. 이 조건을 빼고 비교할까요?",
+      "몇 km까지 괜찮으세요?",
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 13,
+    "model": "gemini-3.5-flash-lite",
+    "text": "3km 내 보증금 2천 이하 횟집 자리.",
+    "expected": {
+      "industry": "횟집",
+      "km": 3,
+      "priority": [],
+      "unsupported": [
+        "보증금"
+      ]
+    },
+    "raw": {
+      "industry": "횟집",
+      "km": 3,
+      "priority": [],
+      "unsupported": [
+        "보증금"
+      ]
+    },
+    "actual": {
+      "industry": "횟집",
+      "km": 3,
+      "priority": [],
+      "unsupported": [
+        "보증금"
+      ]
+    },
+    "questions": [
+      "보증금 조건은 지원하지 않아요. 이 조건을 빼고 비교할까요?",
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 14,
+    "model": "gemini-3.5-flash-lite",
+    "text": "분식집인데 2km 안에 학교 정문 앞 자리만 찾아주세요.",
+    "expected": {
+      "industry": "김밥/만두/분식",
+      "km": 2,
+      "priority": [],
+      "unsupported": [
+        "학교정문"
+      ]
+    },
+    "raw": {
+      "industry": "김밥/만두/분식",
+      "km": 2,
+      "priority": [],
+      "unsupported": [
+        "학교정문"
+      ]
+    },
+    "actual": {
+      "industry": "김밥/만두/분식",
+      "km": 2,
+      "priority": [],
+      "unsupported": [
+        "학교정문"
+      ]
+    },
+    "questions": [
+      "학교정문 조건은 지원하지 않아요. 이 조건을 빼고 비교할까요?",
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 15,
+    "model": "gemini-3.5-flash-lite",
+    "text": "카페가 적은 곳이면 좋겠어요.",
+    "expected": {
+      "industry": "",
+      "km": 0,
+      "priority": [],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "카페",
+      "km": 0,
+      "priority": [
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "",
+      "km": 0,
+      "priority": [],
+      "unsupported": []
+    },
+    "questions": [
+      "운영하시는 가게의 업종은 무엇인가요?",
+      "몇 km까지 괜찮으세요?",
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 16,
+    "model": "gemini-3.5-flash-lite",
+    "text": "저는 카페를 해요. 500m 안에서 가까운 순으로.",
+    "expected": {
+      "industry": "카페",
+      "km": 0.5,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "카페",
+      "km": 0.5,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "카페",
+      "km": 0.5,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 17,
+    "model": "gemini-3.5-flash-lite",
+    "text": "슈퍼마켓이야. 4km 안에서 고령인구가 가장 많고 다음은 가까운 곳.",
+    "expected": {
+      "industry": "슈퍼마켓",
+      "km": 4,
+      "priority": [
+        "고령인구",
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "슈퍼마켓",
+      "km": 4,
+      "priority": [
+        "고령인구",
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "슈퍼마켓",
+      "km": 4,
+      "priority": [
+        "고령인구",
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 18,
+    "model": "gemini-3.5-flash-lite",
+    "text": "분식집, 3km 안에 같은 업종 적은 게 우선, 그 다음 초등학생 많은 곳.",
+    "expected": {
+      "industry": "김밥/만두/분식",
+      "km": 3,
+      "priority": [
+        "동종점포적음",
+        "초등학생"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "김밥/만두/분식",
+      "km": 3,
+      "priority": [
+        "동종점포적음",
+        "초등학생"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "김밥/만두/분식",
+      "km": 3,
+      "priority": [
+        "동종점포적음",
+        "초등학생"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 19,
+    "model": "gemini-3.5-flash-lite",
+    "text": "치킨집, 2km 안에서 방문인구가 많고 같은 업종도 적으면 좋겠어요.",
+    "expected": {
+      "industry": "치킨",
+      "km": 2,
+      "priority": [],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "치킨",
+      "km": 2,
+      "priority": [
+        "방문인구",
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "치킨",
+      "km": 2,
+      "priority": [],
+      "unsupported": []
+    },
+    "questions": [
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 20,
+    "model": "gemini-3.5-flash-lite",
+    "text": "아직 정한 게 없어요.",
+    "expected": {
+      "industry": "",
+      "km": 0,
+      "priority": [],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "",
+      "km": 0,
+      "priority": [],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "",
+      "km": 0,
+      "priority": [],
+      "unsupported": []
+    },
+    "questions": [
+      "운영하시는 가게의 업종은 무엇인가요?",
+      "몇 km까지 괜찮으세요?",
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": true
+  }
+]
