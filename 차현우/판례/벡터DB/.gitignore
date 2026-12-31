@@ -1,0 +1,4 @@
+node_modules/
+.env*
+*.crt
+로컬DB/
