@@ -14,7 +14,7 @@ const rows = [row("2다2", "가. 보상 전 비우기", "세입자 쪽", "3다3"
 const deps: Deps = { listen: no, readPaper: no, rulings: async () => rows, moves: no };
 const sheet = (o: Record<string, string>, s: "확인" | "들음" = "확인"): Sheet => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { v, s }]));
 const turn = (event: Event, x: Partial<Turn> = {}): Turn => ({ event, consent: { words: false, photo: false }, sheet: {}, asked: [], blurry: [], ...x });
-const ok = { 권리: "빌렸어요", 요구: "가게 비우기", "사업 종류": "재개발", "보낸 사람": "조합", "재결서·소장": "아니에요" };
+const ok = { 권리: "빌렸어요", 요구: "가게 비우기", "사업 종류": "재개발", "보낸 사람": "조합", "재결서·소장": "아니에요", 공탁: "아니에요" };
 const cases = async (o: Record<string, string>, heard: Record<string, string> = {}): Promise<any> => (await createRunTurn(deps)(turn({ type: "열기", tab: "판례" }, { sheet: { ...sheet(o), ...sheet(heard, "들음") } }))).screen;
 
 test("그래프: 단추만으로 AI 없이 오늘의 한 장까지 간다", async () => {
@@ -32,8 +32,8 @@ test("그래프: 판례는 세입자가 확인한 답으로만 고르고, 공탁
   assert.deepEqual(nos(await cases({ ...ok, "재결서·소장": "받았어요", 공탁: "아니에요" })), [["2다2"], "3다3"]);
   assert.deepEqual(nos(await cases({ ...ok, "재결서·소장": "받았어요", 공탁: "맡겼대요" })), [["3다3"], "2다2"]);
   assert.deepEqual(nos(await cases({ ...ok, 공탁: "맡겼대요" })), [["3다3"], "2다2"]);
-  assert.deepEqual(await cases({ ...ok, "재결서·소장": "받았어요" }), { kind: "판례 질문", id: "공탁" });
-  assert.deepEqual(await cases(ok, { 공탁: "맡겼대요" }), { kind: "판례 질문", id: "공탁" });
+  assert.deepEqual(await cases({ ...ok, 공탁: "" }), { kind: "판례 질문", id: "공탁" });
+  assert.deepEqual(await cases({ ...ok, 공탁: "" }, { 공탁: "맡겼대요" }), { kind: "판례 질문", id: "공탁" });
   assert.deepEqual(await cases({}, ok), { kind: "판례 질문", id: "권리" });
   for (const x of [{ 권리: "내 건물이에요" }, { 권리: "모르겠어요" }, { 요구: "보상 금액" }, { 요구: "재계약·권리금", "재결서·소장": "모르겠어요" }, { "사업 종류": "모르겠어요" }, { "보낸 사람": "건물주" }, { "재결서·소장": "모르겠어요" }, { 공탁: "모르겠어요" }]) assert.equal((await cases({ ...ok, ...x })).kind, "판례 보류", JSON.stringify(x));
   assert.equal((await createRunTurn({ ...deps, rulings: async () => [] })(turn({ type: "열기", tab: "판례" }, { sheet: sheet(ok) }))).screen.kind, "판례 없음");

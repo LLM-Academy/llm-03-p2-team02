@@ -81,16 +81,16 @@ const NOT_YET: Record<string, [string, string]> = {
 export async function ruling(t: Turn, d: Deps): Promise<AnyScreen> {
   const sure = (cell: string) => (t.sheet[cell]?.s === "들음" ? "" : (t.sheet[cell]?.v ?? ""));
   const hold = (message: string): AnyScreen => ({ kind: "판례 보류", message, tel: "132" });
+  const unknown = sure("재결서·소장") === "모르겠어요";
   for (const id of GATE) {
-    // 재결서가 없다고 해도 공탁 이야기를 들었으면 꼭 묻습니다. 공탁 앞뒤의 결론이 반대입니다.
-    if (id === "공탁" && sure("재결서·소장") !== "받았어요" && !t.sheet["공탁"]) continue;
+    if (id === "공탁" && unknown) break;
+    // 공탁은 재결서가 없다고 해도 꼭 묻습니다. 앞뒤의 결론이 반대이고, AI가 공탁 이야기를 놓칠 수 있습니다.
     if (!sure(id)) return { kind: "판례 질문", id };
     if (NOT_YET[id] && sure(id) !== NOT_YET[id][0]) return hold(NOT_YET[id][1]);
   }
   const deposit = sure("공탁") === "맡겼대요" ? "받았어요" : sure("공탁");
-  const got = deposit ? "받았어요" : sure("재결서·소장");
   try {
-    const found = pickCases(got as Got, deposit as Got, await d.rulings());
+    const found = pickCases(unknown ? "모르겠어요" : "받았어요", deposit as Got, await d.rulings());
     if (typeof found === "string") return hold(found);
     return found.similar.length ? { kind: "판례", ...found } : { kind: "판례 없음", message: NO_RULING, tel: "132" };
   } catch {
