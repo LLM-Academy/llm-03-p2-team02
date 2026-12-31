@@ -52,7 +52,7 @@ for r in stores:
 
 # 출발점: 구역 안 점포 좌표의 평균. 행정동은 같은 점포들이 상가정보에서 속한 동.
 schools = json.loads((ROOT.parents[1] / "정효림/길잡이/학교자료/dong_schools.json").read_text(encoding="utf-8"))
-# 방문인구(부산시 생활인구)는 이성한이 해운대구와 수영구만 받아 두었습니다. 없는 동은 비워 둡니다.
+# 방문인구(부산시 생활인구)는 이성한이 5개 구·군 62개 동을 받아 두었습니다. 없는 동은 비워 둡니다.
 visits = json.loads((ROOT.parents[1] / "이성한/길잡이/out/dong_table.json").read_text(encoding="utf-8"))
 visit_of = {d["dong_code"]: d["visit_pop"] for d in visits["dongs"]}
 zone_csv = ROOT.parents[1] / "정효림/중동5구역_자료/중동5_구역안_점포목록_2026-09.csv"

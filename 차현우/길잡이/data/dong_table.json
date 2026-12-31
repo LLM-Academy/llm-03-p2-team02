@@ -149,7 +149,7 @@
     "major_name": "소매"
    }
   ],
-  "generated_at": "2026-12-30"
+  "generated_at": "2026-12-31"
  },
  "dongs": [
   {
@@ -1736,7 +1736,7 @@
     "중식": 15,
     "한식": 140
    },
-   "visit_pop": null,
+   "visit_pop": 4185,
    "schools": {
     "count": 13,
     "students": 5344
@@ -1976,7 +1976,7 @@
     "중식": 9,
     "한식": 73
    },
-   "visit_pop": null,
+   "visit_pop": 2666,
    "schools": {
     "count": 17,
     "students": 5629
@@ -2038,7 +2038,7 @@
     "중식": 11,
     "한식": 182
    },
-   "visit_pop": null,
+   "visit_pop": 3851,
    "schools": {
     "count": 9,
     "students": 3622
@@ -2100,7 +2100,7 @@
     "중식": 4,
     "한식": 29
    },
-   "visit_pop": null,
+   "visit_pop": 1260,
    "schools": {
     "count": 15,
     "students": 4972
@@ -2163,7 +2163,7 @@
     "중식": 8,
     "한식": 75
    },
-   "visit_pop": null,
+   "visit_pop": 3093,
    "schools": {
     "count": 3,
     "students": 780
@@ -2225,7 +2225,7 @@
     "중식": 44,
     "한식": 589
    },
-   "visit_pop": null,
+   "visit_pop": 14190,
    "schools": {
     "count": 2,
     "students": 897
@@ -2285,7 +2285,7 @@
     "중식": 4,
     "한식": 45
    },
-   "visit_pop": null,
+   "visit_pop": 1678,
    "schools": {
     "count": 13,
     "students": 3938
@@ -2345,7 +2345,7 @@
     "중식": 8,
     "한식": 117
    },
-   "visit_pop": null,
+   "visit_pop": 1685,
    "schools": {
     "count": 12,
     "students": 3598
@@ -2405,7 +2405,7 @@
     "중식": 10,
     "한식": 159
    },
-   "visit_pop": null,
+   "visit_pop": 5696,
    "schools": {
     "count": 10,
     "students": 4967
@@ -2467,7 +2467,7 @@
     "중식": 3,
     "한식": 57
    },
-   "visit_pop": null,
+   "visit_pop": 1448,
    "schools": {
     "count": 12,
     "students": 5927
@@ -2529,7 +2529,7 @@
     "중식": 2,
     "한식": 13
    },
-   "visit_pop": null,
+   "visit_pop": 875,
    "schools": {
     "count": 14,
     "students": 5442
@@ -2591,7 +2591,7 @@
     "중식": 21,
     "한식": 248
    },
-   "visit_pop": null,
+   "visit_pop": 10492,
    "schools": {
     "count": 10,
     "students": 5591
@@ -2651,7 +2651,7 @@
     "중식": 5,
     "한식": 55
    },
-   "visit_pop": null,
+   "visit_pop": 2460,
    "schools": {
     "count": 11,
     "students": 5587
@@ -2711,7 +2711,7 @@
     "중식": 4,
     "한식": 38
    },
-   "visit_pop": null,
+   "visit_pop": 1519,
    "schools": {
     "count": 13,
     "students": 6691
@@ -2773,7 +2773,7 @@
     "중식": 6,
     "한식": 90
    },
-   "visit_pop": null,
+   "visit_pop": 3037,
    "schools": {
     "count": 12,
     "students": 8416
@@ -2838,7 +2838,7 @@
     "중식": 13,
     "한식": 211
    },
-   "visit_pop": null,
+   "visit_pop": 8130,
    "schools": {
     "count": 6,
     "students": 3758
@@ -2898,7 +2898,7 @@
     "중식": 12,
     "한식": 129
    },
-   "visit_pop": null,
+   "visit_pop": 3926,
    "schools": {
     "count": 11,
     "students": 7845
@@ -2958,7 +2958,7 @@
     "중식": 6,
     "한식": 45
    },
-   "visit_pop": null,
+   "visit_pop": 4053,
    "schools": {
     "count": 10,
     "students": 5761
@@ -3020,7 +3020,7 @@
     "중식": 12,
     "한식": 128
    },
-   "visit_pop": null,
+   "visit_pop": 12374,
    "schools": {
     "count": 10,
     "students": 7233
@@ -3082,7 +3082,7 @@
     "중식": 13,
     "한식": 88
    },
-   "visit_pop": null,
+   "visit_pop": 5760,
    "schools": {
     "count": 11,
     "students": 9663
@@ -3142,7 +3142,7 @@
     "중식": 26,
     "한식": 206
    },
-   "visit_pop": null,
+   "visit_pop": 10801,
    "schools": {
     "count": 7,
     "students": 4766
@@ -3202,7 +3202,7 @@
     "중식": 13,
     "한식": 125
    },
-   "visit_pop": null,
+   "visit_pop": 6718,
    "schools": {
     "count": 12,
     "students": 9827
@@ -3262,7 +3262,7 @@
     "중식": 5,
     "한식": 107
    },
-   "visit_pop": null,
+   "visit_pop": 3650,
    "schools": {
     "count": 11,
     "students": 5797
@@ -3322,7 +3322,7 @@
     "중식": 14,
     "한식": 117
    },
-   "visit_pop": null,
+   "visit_pop": 4707,
    "schools": {
     "count": 6,
     "students": 3289
@@ -3382,7 +3382,7 @@
     "중식": 13,
     "한식": 151
    },
-   "visit_pop": null,
+   "visit_pop": 3352,
    "schools": {
     "count": 13,
     "students": 6837
@@ -3442,7 +3442,7 @@
     "중식": 3,
     "한식": 65
    },
-   "visit_pop": null,
+   "visit_pop": 2117,
    "schools": {
     "count": 1,
     "students": 81
@@ -3502,7 +3502,7 @@
     "중식": 11,
     "한식": 87
    },
-   "visit_pop": null,
+   "visit_pop": 7872,
    "schools": {
     "count": 6,
     "students": 2629
@@ -3564,7 +3564,7 @@
     "중식": 11,
     "한식": 272
    },
-   "visit_pop": null,
+   "visit_pop": 6062,
    "schools": {
     "count": 0,
     "students": 0
@@ -3624,7 +3624,7 @@
     "중식": 14,
     "한식": 171
    },
-   "visit_pop": null,
+   "visit_pop": 5842,
    "schools": {
     "count": 8,
     "students": 2517
@@ -3684,7 +3684,7 @@
     "중식": 1,
     "한식": 81
    },
-   "visit_pop": null,
+   "visit_pop": 816,
    "schools": {
     "count": 1,
     "students": 48
@@ -3744,7 +3744,7 @@
     "중식": 1,
     "한식": 70
    },
-   "visit_pop": null,
+   "visit_pop": 3734,
    "schools": {
     "count": 3,
     "students": 946
@@ -3804,7 +3804,7 @@
     "중식": 3,
     "한식": 47
    },
-   "visit_pop": null,
+   "visit_pop": 1824,
    "schools": {
     "count": 1,
     "students": 40
@@ -3864,7 +3864,7 @@
     "중식": 39,
     "한식": 371
    },
-   "visit_pop": null,
+   "visit_pop": 7041,
    "schools": {
     "count": 8,
     "students": 7807
@@ -3924,7 +3924,7 @@
     "중식": 14,
     "한식": 153
    },
-   "visit_pop": null,
+   "visit_pop": 6562,
    "schools": {
     "count": 0,
     "students": 0

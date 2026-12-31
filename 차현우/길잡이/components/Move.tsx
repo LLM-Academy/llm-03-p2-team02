@@ -20,7 +20,7 @@ const RECO_ERROR: Record<string, string> = {
   TOO_FEW_CANDIDATES: "이 거리 안에는 비교할 동네가 세 곳이 안 됩니다. 거리를 넓혀 보세요.",
   ZERO_STDDEV: "이 조건으로는 동네끼리 차이가 없습니다. 다른 조건을 골라 보세요.",
   ZERO_TOTAL_STORES: "점포 자료가 비어 있는 동네가 있어 계산하지 못했습니다.",
-  VISIT_POP_UNAVAILABLE: "이 거리 안에는 오가는 사람 수를 모르는 동네가 있습니다. 거리를 5km 안으로 줄이거나 다른 조건을 골라 보세요.",
+  VISIT_POP_UNAVAILABLE: "이 거리 안에는 오가는 사람 수를 모르는 동네가 있습니다. 거리를 줄이거나 다른 조건을 골라 보세요.",
   UNKNOWN_INDUSTRY: "이 업종은 동네 자료에 없습니다. 다른 업종을 골라 보세요.",
 };
 // 업종마다 먼저 볼 조건은 합본 기획안 7장의 가설입니다. 인터뷰로 확인되지 않았습니다.
@@ -63,7 +63,7 @@ export default function Move({ id, nav, move, setMove }: { id: string; nav: Nav;
   const sample = table.meta.sample && <p className="banner"><strong>동네 이름과 숫자는 모두 가상입니다.</strong> 실제 점포 자료를 넣기 전에 화면을 확인하는 용도입니다.</p>;
   const credit = (
     <details><summary>자료와 계산 방법</summary>
-      <p className="notice">이 순서는 고른 조건에 가까운 정도일 뿐이고 매출이나 성공을 뜻하지 않습니다. 임대료와 매출은 순위에 들어 있지 않습니다. 꼭 직접 가 보고 정하세요. 자료: 소상공인시장진흥공단 상가(상권)정보, {table.meta.store_data_asof} 기준. 거리는 중동5구역 가운데에서 그 동네 점포들의 가운데까지 직선으로 쟀습니다. 방문인구: 부산광역시 일평균 생활인구수(통신사 자료), {table.meta.visit_pop_asof} 기준. 해운대구와 수영구만 있습니다. 학교 자료: 한국교육학술정보원 학교알리미, {table.meta.school_year}년 공시. 동네 가운데에서 직선 {table.meta.school_radius_km}km 안을 센 값이라 같은 학교가 여러 동네에 들어갈 수 있습니다. 재개발 구역은 대표 번지가 있는 동네 기준이라 실제 경계와 다를 수 있습니다.</p>
+      <p className="notice">이 순서는 고른 조건에 가까운 정도일 뿐이고 매출이나 성공을 뜻하지 않습니다. 임대료와 매출은 순위에 들어 있지 않습니다. 꼭 직접 가 보고 정하세요. 자료: 소상공인시장진흥공단 상가(상권)정보, {table.meta.store_data_asof} 기준. 거리는 중동5구역 가운데에서 그 동네 점포들의 가운데까지 직선으로 쟀습니다. 방문인구: 부산광역시 일평균 생활인구수(통신사 자료), {table.meta.visit_pop_asof} 기준. 학교 자료: 한국교육학술정보원 학교알리미, {table.meta.school_year}년 공시. 동네 가운데에서 직선 {table.meta.school_radius_km}km 안을 센 값이라 같은 학교가 여러 동네에 들어갈 수 있습니다. 재개발 구역은 대표 번지가 있는 동네 기준이라 실제 경계와 다를 수 있습니다.</p>
     </details>
   );
   const fail = <Screen title="동네를 고르지 못했어요" lead={error} acts={<Btn onClick={() => { set({ exclude: false }); go("find"); }}>조건 바꾸기</Btn>} />;

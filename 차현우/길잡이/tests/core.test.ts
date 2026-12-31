@@ -105,10 +105,16 @@ test("동네 추천: 학생이 많은 곳", () => {
   assert.equal(table.dongs.find((x) => x.dong_name === "중1동")!.schools.students, 4066);
 });
 
-test("동네 추천: 방문인구는 자료가 있는 거리에서만", () => {
-  const cafe = (maxKm: number) => recommend(table as unknown as Table, { industry: "카페", maxKm, priority: "visitors" });
-  assert.equal(cafe(5).results.length, 3);
-  assert.throws(() => cafe(8), /VISIT_POP_UNAVAILABLE/);
+test("동네 추천: 방문인구는 62개 동에 있고, 빈 동이 있으면 멈춘다", () => {
+  const real = table as unknown as Table;
+  const cafe = (t: Table, maxKm: number) => recommend(t, { industry: "카페", maxKm, priority: "visitors" });
+  assert.equal(real.dongs.length, 62);
+  assert.ok(real.dongs.every((d) => d.visit_pop! > 0));
+  for (const km of [2, 3, 5, 8]) assert.equal(cafe(real, km).results.length, 3);
+  const far = real.dongs.find((d) => d.dist_km > 5 && d.dist_km <= 8)!;
+  const gap = { ...real, dongs: real.dongs.map((d) => (d === far ? { ...d, visit_pop: null } : d)) };
+  assert.equal(cafe(gap, 5).results.length, 3);
+  assert.throws(() => cafe(gap, 8), /VISIT_POP_UNAVAILABLE/);
 });
 
 test("헷갈리는 절차는 맞는 사람에게만", () => {
