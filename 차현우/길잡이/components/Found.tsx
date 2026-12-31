@@ -118,7 +118,7 @@ export default function Found({ id, nav, wipe }: { id: string; nav: Nav; wipe: (
       {rule.id === "B03" && rule.verdict === "확인 필요" && <p>{industries.items.find((x) => x.small === i.industry)?.tip}</p>}
       <p className="notice">준비할 것: {rule.prep.join(", ")}</p>
       <p className="notice">물어볼 말: &ldquo;{rule.ask}&rdquo;</p>
-      <p className="small">{rule.law && <>근거: {rule.law}. </>}확인 상태: {rule.status}</p>
+      <p className="small">{rule.law && <>근거: {rule.law}.<Links list={rule.links} /> </>}확인 상태: {rule.status}</p>
       <p className="small" aria-live="polite">{copied}</p>
     </Screen>
   );
