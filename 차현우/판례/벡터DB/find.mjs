@@ -11,7 +11,7 @@ const [vector] = await embedQueries([text]);
 const db = await connect();
 const { similar, opposite } = compare(facts, issue, await loadHits(db, text, vector), await loadRows(db));
 await db.close();
-const show = (r) => console.log(`${r.court} ${r.case_no} (${r.decided_on})${r.reviewed ? "" : " · 사람 확인 전"}\n   결과: ${r.result}\n   원문: "${r.quote}"\n   같은 점: ${r.same.join(" / ") || "없음"}\n   다른 점: ${[...r.different, r.caution].filter(Boolean).join(" / ")}\n   ${r.url}`);
+const show = (r) => console.log(`${r.court} ${r.case_no} (${r.decided_on})${r.reviewed ? "" : " · 사람 확인 전"}\n   결과: ${r.result}\n   그 뒤: ${r.status}\n   원문: "${r.quote}"\n   같은 점: ${r.same.join(" / ") || "없음"}\n   다른 점: ${[...r.different, r.caution].filter(Boolean).join(" / ")}\n   ${r.url}`);
 if (!similar.length) console.log("\n비슷한 사건을 찾지 못했어요. 법률구조공단(132)에 물어보세요.");
 else {
   console.log(`\n쟁점: ${issue}`);

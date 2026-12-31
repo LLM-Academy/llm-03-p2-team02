@@ -14,7 +14,7 @@ const ISSUE = { "재계약·권리금": "다. 건물주의 갱신·권리금", "
 // 보상 단계는 판결 37줄 중 4줄에만 적혀 있어 점수가 없습니다. 보상 전인지 뒤인지는 쟁점(가, 나)이 가릅니다.
 const POINTS = { "사업 종류": 4, 상대방: 3, "보상 단계": 0, 권리: 1 };
 const BLANK = new Set(["", "모름", "판결문에 없음", "해당 없음"]);
-// 통합표의 이 칸에 적힌 번호는 반대 결론이 아니라 "함께 볼 판결"입니다. 번호가 칸에 남아 있으니 지우지 마세요.
+// 사건표의 이 칸에 적힌 번호는 반대 결론이 아니라 "함께 볼 판결"입니다. 번호가 칸에 남아 있으니 지우지 마세요.
 const DOUBTFUL_OPPOSITE = new Set(["13", "16"]);
 
 const dispute = JSON.parse(fs.readFileSync(here("같은분쟁.json"), "utf8"));
@@ -86,7 +86,7 @@ export function compare(facts, issue, hits, rows) {
       const near = k === "사업 종류" && [mine, theirs].sort().join() === "도시환경정비,재개발";
       if (mine === theirs) { points += p; same.push(`${k}: ${mine}`); } else { if (near) points += p - 1; different.push(`${k}: 나는 ${mine}, 이 판결은 ${theirs}`); }
     }
-    return { row_no: r.row_no, case_no: r.case_no, court: r.court, decided_on: r.decided_on, url: r.url, reviewed: Boolean(r.reviewed_by), issue: r.detail["쟁점"], favors: r.detail["결론이 유리한 쪽"], result: r.detail["결과"], quote: r.detail["원문 문장"], caution: r.detail["우리와 다른 점"], points, same, different, unknown };
+    return { row_no: r.row_no, case_no: r.case_no, court: r.court, decided_on: r.decided_on, url: r.url, reviewed: Boolean(r.reviewed_by), issue: r.detail["쟁점"], favors: r.detail["결론이 유리한 쪽"], result: r.detail["결과"], status: r.detail["최종 상태"], quote: r.detail["원문 문장"], caution: r.detail["우리와 다른 점"], points, same, different, unknown };
   };
   const best = new Map();
   for (const r of usable) {

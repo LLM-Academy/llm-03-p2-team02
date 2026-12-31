@@ -71,6 +71,21 @@ test("규칙표 v0.1: 등록, 신고일, 무허가 건물", () => {
   assert.equal(v(bad, "B02"), undefined);
 });
 
+test("규칙표 v1.6: 넘겨받은 가게는 전 주인의 날짜로 결론 내지 않는다", () => {
+  const why = (i: Input, id: string) => check(i, true).find((r) => r.id === id)!.why;
+  const bad = { ...base, unlicensed: "예" as const };
+  for (const takeover of ["예", "모름", ""] as const) {
+    assert.equal(v({ ...base, takeover }, "B03"), "확인 필요", takeover);
+    assert.equal(v({ ...base, takeover, permitNeed: "불필요" }, "B03"), "맞을 수 있음", takeover);
+    assert.equal(v({ ...base, takeover }, "B04"), "맞을 수 있음", takeover);
+    assert.equal(v({ ...bad, takeover }, "B04"), "확인 필요", takeover);
+    assert.equal(v({ ...bad, takeover, registered: "아니오", regDate: "" }, "B04"), "확인 필요", takeover);
+  }
+  assert.match(why({ ...base, takeover: "예" }, "B03"), /식품위생법 제39조/);
+  assert.match(why(bad, "B04"), /물건을 쌓아 두면 안 되는 곳/);
+  assert.match(why({ ...base, noticeDate: "2012-08-01" }, "B01"), /사업시행계획인가 고시일/);
+});
+
 test("1989년 예외: 그 뒤에 생겼다고 답한 경우에만 맞지 않을 수 있음", () => {
   for (const [old1989, want] of [["아니오", "맞지 않을 수 있음"], ["예", "확인 필요"], ["모름", "확인 필요"], ["", "확인 필요"]] as const) {
     const shop = { ...base, unlicensed: "예" as const, old1989 };

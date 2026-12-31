@@ -119,7 +119,7 @@ export default function Results({ s, put, back, move }: { s: Saved; put: (p: Par
                       {r.id === "B03" && r.verdict === "확인 필요" && tip && <p>{tip}</p>}
                       <details open={!r.verdict}><summary>준비 자료와 물어볼 말</summary>
                         <p>준비 자료: {r.prep.join(", ")}</p><p>물어볼 말: “{r.ask}”</p>
-                        <p className="small">{r.law && <>근거: {r.law}. </>}확인 상태: {r.status}</p>
+                        <p className="small">{r.law && <>근거: {r.law}.<Links list={r.links} /> </>}확인 상태: {r.status}</p>
                       </details>
                     </li>
                   ))}
