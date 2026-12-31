@@ -1,0 +1,32 @@
+/* 디자인 안 (이성한, 2026-12-31). 차현우/길잡이/app/globals.css 맨 아래에 붙이면 되는 모양입니다. 검토 전이라 앱에는 넣지 않았습니다. */
+
+/* 1. 글꼴: 앱 안에서는 고딕 하나만. 명조는 고시문 원문(.source, .paper)에만 남깁니다. */
+h1, h2, h3, legend, .label, thead th, .asks li, .rank-no, .rank-main strong { font-family: var(--sans), "Malgun Gothic", sans-serif; }
+h1 { font-weight: 700; font-size: 1.75rem; line-height: 1.4; }
+h2 { font-weight: 700; font-size: 1.375rem; }
+h3, legend, .label { font-weight: 600; font-size: 1.1875rem; }
+
+/* 2. 간격: 제목과 설명은 붙이고, 설명과 입력칸은 뗍니다. */
+.screen h1 { margin-bottom: .6rem; }
+.screen .lead { margin: 0 0 1rem; }
+.screen .notice { margin: .9rem 0; }
+
+/* 3. 테두리: 고르는 카드가 바탕과 구분되게 합니다. 지금 1.48:1, 바꾸면 3.56:1. */
+.screen .choice { border-color: var(--edge); }
+.screen .choice:has(input:checked) { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); background: var(--wash); }
+.progress { background: var(--line); }
+
+/* 4. 모서리: 단추, 입력칸, 상자를 12px 하나로. "전체 보기" 화면의 각진 단추도 같아집니다. */
+.primary, .plain, .file, .notice, .chip, .sheet, .hold, .stages, input[type="date"], input[type="text"], select,
+.screen .primary, .screen .plain, .screen .file { border-radius: 12px; }
+
+/* 5. 누르는 곳: 전화번호를 손가락으로 누르기 쉽게 44px 이상으로. */
+a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--green); border-radius: 12px; background: var(--sheet); font-weight: 600; text-decoration: none; }
+
+/* 6. 비교표: 휴대폰에서 네 동네가 한 번에 보이게 글자와 칸을 줄입니다. 동네를 더 넣으면(6칸부터) 지금처럼 옆으로 밉니다. */
+.screen table { font-size: 1rem; }
+.screen th, .screen td { padding: .6rem .15rem .6rem 0; line-height: 1.35; }
+.screen table:not(:has(thead th:nth-child(6))) { table-layout: fixed; }
+.screen table:not(:has(thead th:nth-child(6))) th { white-space: normal; }
+.screen table:not(:has(thead th:nth-child(6))) thead th:first-child { width: 22%; }
+.screen table:has(thead th:nth-child(6)) :is(th, td) { padding-right: .75rem; }

@@ -8,7 +8,8 @@
     "test": "vitest run",
     "build:table": "tsx src/build_dong_table.ts",
     "fill:visit": "tsx src/fill_visit_pop.ts",
-    "check:table": "tsx src/check_dong_table.ts"
+    "check:table": "tsx src/check_dong_table.ts",
+    "make:check": "tsx src/make_check.ts"
   },
   "devDependencies": {
     "tsx": "^4.23.18",
