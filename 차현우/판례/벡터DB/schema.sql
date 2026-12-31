@@ -2,7 +2,7 @@
 create extension if not exists vector;
 
 create table if not exists case_rulings (
-  prec_id text primary key,            -- 법제처 판례일련번호. 같은 사건번호가 다른 법원에도 있어 번호 대신 씁니다.
+  prec_id text primary key,            -- 법제처 판례일련번호, 법원 누리집에만 있으면 scourt-게시글번호. 같은 사건번호가 다른 법원에도 있어 번호 대신 씁니다.
   case_no text not null,
   court text not null,
   decided_on date not null,

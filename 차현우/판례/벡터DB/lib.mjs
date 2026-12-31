@@ -58,6 +58,9 @@ export async function connect() {
   return { where: `이 PC(${LOCAL})`, exec: (s) => c.exec(s), query: (s, p) => c.query(s, p), close: () => c.close() };
 }
 
+/** 집 세입자의 판결인지. 사건표가 있으면 권리 칸으로, 없으면 판결문에 주거이전비가 나오는지로 봅니다. */
+export const isHousing = (rights, body) => (rights.length ? rights.includes("빌려서 거주") : /주거\s*이전비/.test(body));
+
 export function readCsv(path) {
   const rows = [[""]];
   const s = fs.readFileSync(path, "utf8").replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
