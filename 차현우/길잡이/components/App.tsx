@@ -255,6 +255,7 @@ export default function App() {
       }}>다음</Btn>}
       links={<Go onClick={() => answer({ [k]: "", unknown: [...(i.unknown ?? []).filter((x) => x !== k), k] })}>날짜를 몰라요</Go>}>
       <DateField label={{ startDate: "시작한 날", regDate: "등록한 날", permitDate: "신고(허가)한 날" }[k]} value={i[k]} onChange={(v) => set({ [k]: v })} error={error} />
+      <p className="small">&ldquo;2021년 8월&rdquo;처럼 대략만 알면 &ldquo;날짜를 몰라요&rdquo;를 눌러 주세요. 짐작한 날짜를 넣으면 결과가 틀릴 수 있어요.</p>
       {extra}
     </Screen>
   );
@@ -385,7 +386,8 @@ export default function App() {
       );
       case "tenure": return (
         <Screen title="가게는 빌린 건가요?" lead="내 가게라면 보상 점검은 하지 않고 동네 찾기로 가요."
-          acts={<Pick options={[["임차", "빌려서 장사해요"], ["소유", "내 가게예요"]]} value={i.tenure} onPick={(v) => answer({ tenure: v })} />}>
+          acts={<Pick options={[["임차", "빌려서 장사해요"], ["소유", "내 가게예요"]]} value={i.tenure} onPick={(v) => answer({ tenure: v })} />}
+          links={<Go onClick={() => answer({ tenure: "모름" })}>잘 모르겠어요</Go>}>
           <Living />
         </Screen>
       );
@@ -505,7 +507,7 @@ export default function App() {
     const reason = note ?? s!.edits[0]?.reason ?? "";
     const show = (v: string) => v || "모름";
     const rows: [string, string, string][] = [
-      ["project", "사업", i.projectType === "모름" ? "모름" : i.projectType], ["tenure", "가게", i.tenure === "소유" ? "내 가게" : "빌림"], ["zonename", "구역", show(s!.zoneName)], ["stage", "단계", show(s!.stage)], ["date", "알린 날", show(i.noticeDate) + (isSample && i.noticeDate ? " (가상)" : "")],
+      ["project", "사업", i.projectType === "모름" ? "모름" : i.projectType], ["tenure", "가게", i.tenure === "소유" ? "내 가게" : i.tenure === "모름" ? "모름" : "빌림"], ["zonename", "구역", show(s!.zoneName)], ["stage", "단계", show(s!.stage)], ["date", "알린 날", show(i.noticeDate) + (isSample && i.noticeDate ? " (가상)" : "")],
       ["industry", "업종", i.industry], ["takeover", "넘겨받은 가게", i.takeover === "예" ? "네" : i.takeover === "아니오" ? "아니요" : "모름"], ["startDate", "시작한 날", show(i.startDate)],
       ["registered", "사업자등록", i.registered === "예" ? "했어요" : "안 했어요"], ["regDate", "등록한 날", show(i.regDate)], ["operating", "지금 영업", i.operating],
       ["permit", "영업신고", i.permit === "있음" ? "있어요" : i.permit === "없음" ? "없어요" : "모름"], ["permitDate", "신고한 날", show(i.permitDate)], ["use", "건물 용도", i.buildingUse],

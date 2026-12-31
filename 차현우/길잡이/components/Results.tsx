@@ -13,7 +13,7 @@ import notice from "@/data/notice_p8.json";
 import Mixups from "./Mixups";
 import { Links, Living, REQUEST } from "./ui";
 import Terms from "./Terms";
-import { MARK } from "./Found";
+import { DISCLAIMER, mark, shown } from "./Found";
 import { run, type MoveState } from "./Move";
 
 type Tab = "점검" | "서류";
@@ -114,7 +114,7 @@ export default function Results({ s, put, back, move }: { s: Saved; put: (p: Par
                 <ul className="checks">
                   {results.map((r) => (
                     <li key={r.id}>
-                      <div className="check-h"><h3>{r.title}</h3>{r.verdict ? <span className="verdict"><i aria-hidden="true">{MARK[r.verdict]}</i>{r.verdict}</span> : <span className="verdict">조문 대조 전</span>}</div>
+                      <div className="check-h"><h3>{r.title}</h3><span className="verdict">{r.verdict && <i aria-hidden="true">{mark(r.verdict)}</i>}{shown(r.verdict)}</span></div>
                       {r.why && <p>{r.why}</p>}
                       {r.id === "B03" && r.verdict === "확인 필요" && tip && <p>{tip}</p>}
                       <details open={!r.verdict}><summary>준비 자료와 물어볼 말</summary>
@@ -126,7 +126,7 @@ export default function Results({ s, put, back, move }: { s: Saved; put: (p: Par
                 </ul>
               </section>
               <Living />
-              <p className="notice">요건을 하나씩 살펴본 것이고, 보상을 받을 수 있다는 뜻이 아닙니다. 먼저 조합과 협의하고, 협의가 안 되면 토지수용위원회가 정합니다. 그 결정도 다툴 수 있습니다.</p>
+              <p className="notice">{DISCLAIMER}</p>
               {asks.length > 0 && (
                 <section>
                   <h2>조합과 구청에 물어볼 말</h2>
@@ -154,7 +154,7 @@ export default function Results({ s, put, back, move }: { s: Saved; put: (p: Par
             <section>
               <h2>예전 규칙으로 점검한 결과</h2>
               <p className="small">위의 결과는 지금 규칙({RULES_VERSION})으로 다시 점검한 것입니다. 아래는 예전 결과이니 참고만 하세요.</p>
-              {older.map((x) => <details key={x.rules}><summary>규칙 버전 {x.rules}, {x.date} 점검</summary><p>공람 공고일: {x.noticeDate || "모름"}{x.sample && " (시연용 가상 날짜)"}</p><ul>{x.results.map((y) => <li key={y.title}>{y.title}: {y.verdict}</li>)}</ul></details>)}
+              {older.map((x) => <details key={x.rules}><summary>규칙 버전 {x.rules}, {x.date} 점검</summary><p>공람 공고일: {x.noticeDate || "모름"}{x.sample && " (시연용 가상 날짜)"}</p><ul>{x.results.map((y) => <li key={y.title}>{y.title}: {shown(y.verdict)}</li>)}</ul></details>)}
             </section>
           )}
 

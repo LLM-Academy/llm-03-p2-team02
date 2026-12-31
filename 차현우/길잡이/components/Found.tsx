@@ -3,7 +3,7 @@ import { useState } from "react";
 import checklist from "@/data/checklist.json";
 import help from "@/data/help.json";
 import industries from "@/data/industries.json";
-import { answerQuestion, type Result, type Verdict } from "@/lib/rules";
+import { answerQuestion, type Result } from "@/lib/rules";
 import { SHOW, type outcome } from "@/lib/flow";
 import type { Saved } from "@/lib/state";
 import { Alt, Btn, copyText, Go, Links, Living, Screen } from "./ui";
@@ -12,8 +12,10 @@ import { Alt, Btn, copyText, Go, Links, Living, Screen } from "./ui";
 export const RESULT_SCREENS = ["warn", "todo", "asks", "verdicts", "verdict", "docs", "getdoc", "why", "overview", "report"];
 export type Nav = { s: Saved; put: (p: Partial<Saved>) => void; go: (screen: string) => void; back: () => void; o: ReturnType<typeof outcome> };
 
-export const MARK: Record<Verdict, string> = { "맞을 수 있음": "○", "맞지 않을 수 있음": "△", "확인 필요": "?", "확인 불가": "–" };
-const DISCLAIMER = "요건을 하나씩 살펴본 것이고, 보상을 받을 수 있다는 뜻이 아닙니다. 먼저 조합과 협의하고, 협의가 안 되면 토지수용위원회가 정합니다. 그 결정도 다툴 수 있습니다.";
+/** 화면에 보여 줄 말(규칙표 v1.7). 결론은 두 가지로만 보이고, 자세한 이유는 why에 적습니다. */
+export const mark = (v: string) => (v === "맞을 수 있음" ? "○" : "?");
+export const shown = (v: string | null) => (!v || v === "조문 대조 전" ? "조문 대조 전" : v === "맞을 수 있음" ? "확인됨" : "더 알아볼 것");
+export const DISCLAIMER = "\"확인됨\"은 그 조건을 확인했다는 뜻입니다. 요건을 하나씩 살펴본 것이고, 보상을 받을 수 있다는 뜻이 아닙니다. 먼저 조합과 협의하고, 협의가 안 되면 토지수용위원회가 정합니다. 그 결정도 다툴 수 있습니다.";
 const label = (id: string) => id.slice(id.indexOf(id.startsWith("문서:") ? ":" : "|") + 1);
 
 const Contacts = () => <ul>{help.contacts.map((c) => <li key={c.name}><a href={c.url} target="_blank" rel="noreferrer">{c.name}</a>: {c.what}{c.tel && <>, 전화 <a href={`tel:${c.tel}`}>{c.tel}</a> ({c.fee})</>}</li>)}</ul>;
@@ -105,14 +107,14 @@ export default function Found({ id, nav, wipe }: { id: string; nav: Nav; wipe: (
       links={<><Go onClick={back}>이전으로</Go><Go onClick={() => go("report")}>전체 보기</Go></>}>
       {unsure}
       {SHOW && o.results.some((r) => !r.verified) && <p className="banner"><strong>개발용 화면입니다.</strong> 법 조문 대조가 끝나지 않은 항목의 결과도 보입니다. 사장님에게 보여 주지 마세요.</p>}
-      <ul className="rows">{o.results.map((r, k) => <li key={r.id}><button className="row" onClick={() => { setPicked(k); go("verdict"); }}><span>{r.title}</span><strong className={r.verdict === "맞을 수 있음" ? undefined : "no"}>{r.verdict ? <><i aria-hidden="true">{MARK[r.verdict]}</i> {r.verdict}</> : "조문 대조 전"} ›</strong></button></li>)}</ul>
+      <ul className="rows">{o.results.map((r, k) => <li key={r.id}><button className="row" onClick={() => { setPicked(k); go("verdict"); }}><span>{r.title}</span><strong className={r.verdict === "맞을 수 있음" ? undefined : "no"}>{r.verdict && <i aria-hidden="true">{mark(r.verdict)}</i>} {shown(r.verdict)} ›</strong></button></li>)}</ul>
       <p className="small">{DISCLAIMER}</p>
       <Living />
     </Screen>
   );
 
   if (id === "verdict" && rule) return (
-    <Screen tag={rule.verdict ?? "조문 대조 전"} title={rule.title} lead={rule.why || undefined}
+    <Screen tag={shown(rule.verdict)} title={rule.title} lead={rule.why || undefined}
       acts={<><Btn onClick={() => { setDoc(0); go("docs"); }}>서류 챙기기</Btn><Alt onClick={() => copy(rule.ask)}>물어볼 말 복사하기</Alt></>}
       links={<Go onClick={back}>다른 요건 보기</Go>}>
       {rule.id === "B03" && rule.verdict === "확인 필요" && <p>{industries.items.find((x) => x.small === i.industry)?.tip}</p>}

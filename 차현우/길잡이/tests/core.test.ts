@@ -86,6 +86,13 @@ test("규칙표 v1.6: 넘겨받은 가게는 전 주인의 날짜로 결론 내�
   assert.match(why({ ...base, noticeDate: "2012-08-01" }, "B01"), /사업시행계획인가 고시일/);
 });
 
+test("규칙표 v1.7: 상가와 주택이 함께인 건물, 빌린 가게인지 모름, 대략만 아는 날짜", () => {
+  assert.equal(v({ ...base, buildingUse: "상가와 주거 함께" }, "B04"), "확인 필요");
+  assert.match(stopReasons({ ...base, tenure: "모름" })[0], /임대차계약서/);
+  assert.equal(v({ ...base, startDate: "", unknown: ["startDate"] }, "B01"), "확인 필요");
+  assert.equal(v({ ...base, permitDate: "", unknown: ["permitDate"] }, "B03"), "확인 필요");
+});
+
 test("1989년 예외: 그 뒤에 생겼다고 답한 경우에만 맞지 않을 수 있음", () => {
   for (const [old1989, want] of [["아니오", "맞지 않을 수 있음"], ["예", "확인 필요"], ["모름", "확인 필요"], ["", "확인 필요"]] as const) {
     const shop = { ...base, unlicensed: "예" as const, old1989 };

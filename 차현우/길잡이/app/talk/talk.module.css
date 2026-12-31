@@ -1,0 +1,60 @@
+/* 전태환 합친화면 설계 17쪽의 색과 크기입니다. 원래 화면의 globals.css와 섞이지 않게 여기에만 둡니다. */
+.app { --z: 1; background: #f2f2f7; color: #1c1c1e; font-family: var(--sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.5; max-width: 480px; min-height: calc(100dvh / var(--z)); margin: 0 auto; display: flex; flex-direction: column; zoom: var(--z); }
+:global(body):has(.app) { background: #f2f2f7; }
+.app[data-big] { --z: 1.18; }
+.app :focus-visible { outline: 3px solid #1c1c1e; outline-offset: 2px; }
+.app h1:focus { outline: none; }
+.app p { margin: 0; }
+.app a { color: #c01f53; }
+.head { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 18px; }
+.main { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 8px 20px 24px; animation: up .35s ease-out; }
+.main h1 { font: 600 28px/1.35 var(--sans), sans-serif; letter-spacing: -.02em; margin: 10px 0 0; }
+.main h1.title { font-size: 34px; line-height: 1.25; }
+.main h2 { font: 600 15px/1.4 var(--sans), sans-serif; letter-spacing: 0; margin: 0 0 4px; color: #66626b; }
+.fine { font-size: 15px; color: #66626b; }
+.flower { flex: 1; display: grid; place-items: center; }
+.flower svg { width: 150px; height: 150px; }
+.card { background: #fff; border-radius: 26px; padding: 18px 20px; margin: 0; list-style: none; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.top span { font-size: 15px; color: #66626b; }
+.card dl { margin: 6px 0 0; }
+.card dl div { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; }
+.card dt { width: 6em; flex: none; font-size: 15px; color: #66626b; }
+.card dd { margin: 0; font-size: 18px; font-weight: 600; flex: 1; }
+.card dd.state { flex: none; font-size: 15px; font-weight: 400; color: #66626b; }
+.card li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; font-size: 18px; font-weight: 600; }
+.card li + li { border-top: 1px solid #e5e5ea; }
+.card li small { display: block; font-size: 15px; font-weight: 400; color: #66626b; }
+.card li small b { color: #1c1c1e; }
+.card li em { font-style: normal; font-weight: 400; color: #66626b; }
+.stop { background: #a5163f; color: #fff; border-radius: 26px; padding: 18px 20px; }
+.main .stop h2 { color: #fff; }
+.stop p, .act { font-size: 23px; line-height: 1.4; font-weight: 600; }
+.say { background: #f2f2f7; border-radius: 18px; padding: 8px 14px 14px; margin-top: 12px; }
+.form { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.form label { font-weight: 600; }
+.form input { display: block; width: 100%; min-height: 56px; margin-top: 6px; padding: 0 16px; font: inherit; font-size: 18px; color: inherit; background: #fff; border: 1px solid #8e8e93; border-radius: 18px; }
+.acts { margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.primary, .pick, .small { font: 600 18px/1.3 var(--sans), sans-serif; border: 0; cursor: pointer; }
+.app .primary { display: grid; place-items: center; min-height: 56px; width: 100%; border-radius: 28px; background: #d92b62; color: #fff; text-decoration: none; }
+.pick { min-height: 56px; width: 100%; border-radius: 18px; background: #fff; color: #1c1c1e; }
+.pick[aria-pressed="true"] { background: #ffc9d8; }
+.small { min-height: 44px; min-width: 44px; padding: 0 12px; background: none; color: #c01f53; font-size: 16px; flex: none; }
+.menu { position: sticky; bottom: 0; display: flex; background: #fff; box-shadow: 0 -2px 12px #0000001a; padding-bottom: env(safe-area-inset-bottom); }
+.menu button { flex: 1; min-height: 60px; border: 0; background: none; font: 600 16px/1.3 var(--sans), sans-serif; color: #66626b; cursor: pointer; }
+.menu button[aria-current] { color: #c01f53; box-shadow: inset 0 3px #d92b62; }
+@keyframes up { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .main { animation: none; } }
+.app .warn { background: #ffe3a3; border-radius: 18px; padding: 14px 16px; }
+.pickOne { font-weight: 600; }
+.pickOne select { display: block; width: 100%; min-height: 52px; margin-top: 6px; padding: 0 14px; font: inherit; color: inherit; background: #fff; border: 1px solid #8e8e93; border-radius: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { flex: 1 0 auto; min-height: 46px; padding: 0 14px; border: 0; border-radius: 23px; background: #fff; color: #1c1c1e; font: 600 16px/1.3 var(--sans), sans-serif; cursor: pointer; }
+.chips button[aria-pressed="true"] { background: #c01f53; color: #fff; }
+.card li b.big { display: block; font-size: 23px; color: #1c1c1e; }
+.card li a.small { display: grid; place-items: center; }
+.tick { display: flex; align-items: center; gap: 12px; flex: 1; min-height: 44px; cursor: pointer; }
+.tick input { border-color: #8e8e93; border-radius: 8px; margin: 0; }
+.tick input:checked { background-color: #c01f53; border-color: #c01f53; }
+.card dd.blank { font-weight: 400; color: #66626b; }

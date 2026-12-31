@@ -4,7 +4,7 @@ export type Verdict = "맞을 수 있음" | "맞지 않을 수 있음" | "확인
 
 export type Input = {
   projectType: "재개발" | "기타" | "재정비촉진지구" | "모름" | "";
-  tenure: "임차" | "소유" | "";
+  tenure: "임차" | "소유" | "모름" | "";
   industry: string;
   permitNeed: "필요" | "불필요" | "모름";
   startDate: string;
@@ -43,7 +43,8 @@ export function stopReasons(i: Input, docType = "", zoneName = ""): string[] {
   if (i.projectType === "기타") r.push("이 서비스는 재개발 사업만 점검합니다.");
   if (i.projectType === "재정비촉진지구") r.push("재정비촉진지구는 기준이 되는 공람이 다를 수 있어 점검하지 않습니다.");
   if (i.projectType === "모름") r.push("재개발 사업이 맞는지 먼저 확인해야 합니다.");
-  if (i.tenure === "소유") r.push("가게를 소유한 사장님의 보상과 상가 분양은 이 서비스에서 다루지 않습니다.");
+  if (i.tenure === "소유") r.push("가게를 소유한 사장님의 보상과 상가 분양은 이 서비스에서 다루지 않습니다. 조합에 문의하세요.");
+  if (i.tenure === "모름") r.push("빌린 가게인지 먼저 확인해야 합니다. 임대차계약서가 있는지 찾아보세요.");
   const other = [docType, zoneName].find((x) => /재건축|촉진|소규모|가로\s*주택/.test(x));
   if (i.projectType === "재개발" && other) r.push(`재개발이라고 답하셨는데 문서에는 "${other}"(으)로 적혀 있습니다. ${/촉진/.test(other) ? "재정비촉진지구는 재개발과 기준이 다를 수 있고, 기준이 되는 공람도 다를 수 있습니다." : /가로\s*주택/.test(other) ? "가로주택정비는 재개발과 다른 사업이고, 시행자가 구청·LH 같은 공공인지 조합인지에 따라 보상이 다릅니다. 시행자를 확인하세요." : /소규모/.test(other) ? "소규모 정비사업은 재개발과 근거 법과 기준이 다릅니다." : "이 서비스는 재개발 사업만 점검합니다."} 어느 쪽인지 먼저 확인해야 합니다.`);
   return r;
@@ -62,7 +63,7 @@ const NO_PERMIT = " 신고나 허가 없이 하던 영업에는 따로 정한 �
 const LAND = " 허가 없이 땅의 모양이나 쓰임을 바꾼 곳이거나 물건을 쌓아 두면 안 되는 곳이면 달라질 수 있으니, 모르면 구청에 확인하세요.";
 const blank: Out = ["확인 필요", "아직 답하지 않았거나 모르는 칸이 있습니다."];
 // 시행규칙 부칙: 1989년 1월 24일 당시의 무허가 건물은 적법한 건축물로 봅니다. 그 뒤에 생겼다고 답한 경우에만 1년 조건으로 결론 냅니다.
-const late = (i: Input, why: string): Out => i.old1989 === "아니오" ? ["맞지 않을 수 있음", why] : ["확인 필요", why + " 다만 1989년 1월 24일에 이미 무허가 건물이었다면 기준이 달라질 수 있으니, 언제부터 그랬는지 구청에 확인하세요."];
+const late = (i: Input, why: string): Out => i.old1989 === "아니오" ? ["맞지 않을 수 있음", why + " 영업보상 요건에 맞지 않을 수 있으니 조합에 확인하세요."] : ["확인 필요", why + " 다만 1989년 1월 24일에 이미 무허가 건물이었다면 기준이 달라질 수 있으니, 언제부터 그랬는지 구청에 확인하세요."];
 
 function evalRule(id: string, i: Input): Out | null {
   // 이보다 앞서 공람한 구역은 기준일을 어느 날로 볼지 팀이 확정하지 못해 결론을 내지 않습니다(수정 요청 3-3).
@@ -75,7 +76,7 @@ function evalRule(id: string, i: Input): Out | null {
       if (!i.noticeDate) return noNotice;
       return i.startDate < i.noticeDate
         ? ["맞을 수 있음", `영업 시작일(${i.startDate})이 공람 공고일(${i.noticeDate})보다 앞입니다. 영업에 필요한 사람과 시설을 갖추고 있는지도 확인하세요.`]
-        : ["맞지 않을 수 있음", `영업 시작일(${i.startDate})이 공람 공고일(${i.noticeDate})과 같거나 뒤입니다.`];
+        : ["맞지 않을 수 있음", `영업 시작일(${i.startDate})이 공람 공고일(${i.noticeDate})과 같거나 뒤입니다. 영업보상 요건에 맞지 않을 수 있으니 조합에 확인하세요.`];
     case "B02":
       if (!i.registered) return blank;
       if (i.unlicensed === "예") return null; // 무허가 건물의 사업자등록은 B04에서 봅니다.
@@ -113,6 +114,7 @@ function evalRule(id: string, i: Input): Out | null {
       if (!i.unlicensed || !i.buildingUse) return blank;
       if (i.unlicensed === "모름" || i.buildingUse === "모름") return ["확인 필요", "건축물대장에서 건물 용도와 허가 여부를 확인해 주세요."];
       if (i.buildingUse === "주거용") return ["확인 필요", "주거용 건물에서 영업하고 계십니다. 용도에 맞게 쓰는 것인지 확인이 필요합니다."];
+      if (i.buildingUse === "상가와 주거 함께") return ["확인 필요", "상가와 주택이 함께 있는 건물입니다. 가게 자리의 용도가 무엇인지 건축물대장에서 확인해 주세요."];
       return ["맞을 수 있음", "상가로 쓸 수 있는 건물이라고 답하셨습니다." + LAND];
     case "B05":
       if (!i.operating) return blank;
