@@ -3,6 +3,7 @@ import { isDeepStrictEqual } from "node:util";
 import { review } from "./review.ts";
 import { holdout } from "./holdout.ts";
 import { explore, ToolError } from "./tools.ts";
+import { terminalChat } from "./chat.ts";
 
 const example = (text:string, industry:string, km:number, priority:string[], unsupported:string[] = []) =>
   ({text, expected:{industry,km,priority,unsupported}});
@@ -114,7 +115,11 @@ priority는 선호 순서대로, 없거나 여러 선호의 순서가 불명확�
   return JSON.parse(generatedText(await readResponse(res)));
 }
 const mode = process.argv[2] || "--offline";
-if (!["--offline","--one","--all","--holdout","--check","--probe","--tools"].includes(mode)) throw Error("실행 옵션 확인");
+if (mode==="--manual") {
+  await terminalChat(data);
+  process.exit(0);
+}
+if (!["--offline","--one","--all","--holdout","--check","--probe","--tools","--chat"].includes(mode)) throw Error("실행 옵션 확인");
 const key = process.env.GEMINI_API_KEY?.trim();
 // AQ. 등 키 내부의 점은 유효하다. 마스킹된 표시와 명백한 오입력만 거른다.
 if (mode !== "--offline" && (!key || /…|\.{3}|^gen-lang-client-|[^\x21-\x7e]/.test(key) || key.length < 20)) {
@@ -123,6 +128,24 @@ if (mode !== "--offline" && (!key || /…|\.{3}|^gen-lang-client-|[^\x21-\x7e]/.
     /[^\x21-\x7e]/.test(key) ? "공백 또는 특수 문자 포함" : "입력이 너무 짧음";
   console.error("입력 확인 필요 · " + why + " · 요청을 보내지 않았어요.");
   process.exit(1);
+}
+const generate = async (payload:unknown)=>readResponse(await requestGemini(endpoint+":generateContent",{
+  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key!},body:JSON.stringify(payload)
+}));
+if (mode==="--chat") {
+  try { await terminalChat(data,{extract:text=>extract(text,key!),generate,
+    select:async (prompt,schema)=>{
+      const res=await fetch(endpoint+":generateContent",{
+        method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key!},
+        signal:AbortSignal.timeout(15000),
+        body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{
+          temperature:0,responseFormat:{text:{mimeType:"APPLICATION_JSON",schema}}
+        }})
+      });
+      return JSON.parse(generatedText(await readResponse(res)));
+    }}); }
+  catch(error) { report(error); }
+  process.exit(process.exitCode ?? 0);
 }
 if (mode === "--tools") {
   const demo = process.argv.slice(3);
@@ -139,9 +162,7 @@ if (mode === "--tools") {
         continue;
       }
       const request = {industry:actual.industry,km:actual.km,priority:actual.priority} as Request;
-      const output = await explore(data,request,async payload=>readResponse(await requestGemini(endpoint+":generateContent",{
-        method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key!},body:JSON.stringify(payload)
-      })));
+      const output = await explore(data,request,generate);
       console.log(JSON.stringify({id,model,...output}));
     } catch(error) { report(error); if (!(error instanceof ToolError)) break; }
   }

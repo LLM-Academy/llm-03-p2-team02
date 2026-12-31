@@ -25,10 +25,14 @@ case "$mode" in
   --all) count=20 ;;
   --holdout) count=10 ;;
   --tools) count=3; if (( $# > 1 )); then count=$(( $# - 1 )); fi ;;
+  --manual) exec node evaluate.ts --manual ;;
+  --chat) count=0 ;;
   --offline) exec node evaluate.ts --offline ;;
   *) exit 2 ;;
 esac
-if [[ "$mode" == --check ]]; then
+if [[ "$mode" == --chat ]]; then
+  print "동네 탐색 · 키 없이 실행하려면 --manual을 사용하세요."
+elif [[ "$mode" == --check ]]; then
   print "Gemini 모델 정보만 조회합니다. 문장은 보내지 않습니다."
 elif [[ "$mode" == --probe ]]; then
   print "Gemini에 Say hello 한 문장만 보내 생성 요청을 확인합니다."
