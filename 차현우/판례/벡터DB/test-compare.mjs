@@ -29,8 +29,7 @@ for (const [name, table] of [["손으로 적은 사건표", HAND], ["AI가 뽑�
     asked += asks;
     const { issue } = d;
     const { similar, opposite } = compare(facts, issue, hits[i], rows);
-    // 05와 21은 같은 분쟁이고 대법원 것(21)을 보여 주는 것이 맞습니다.
-    const at = similar.findIndex((r) => gold.replace("2018나31860", "2019다249831").split(" ").includes(r.case_no)) + 1;
+    const at = similar.findIndex((r) => gold.split(" ").includes(r.case_no)) + 1;
     first += at === 1; three += at > 0;
     return `${i + 1}: ${at ? `정답 ${at}번째` : "정답 없음"} [${issue?.slice(0, 1) ?? "-"}] ${similar.map((r) => `${r.row_no} ${r.case_no}(${r.points})`).join(", ") || "0건"} | 반대 ${opposite?.case_no ?? "없음"}${asks ? ` | ${asks}번 되물음` : ""}`;
   });
@@ -39,6 +38,8 @@ for (const [name, table] of [["손으로 적은 사건표", HAND], ["AI가 뽑�
 console.log("\nAI와 손이 다른 칸:"); HAND.forEach((h, i) => { const d = Object.keys(h).filter((k) => h[k] !== ai[i][k]); if (d.length) console.log(`${i + 1}: ${d.map((k) => `${k} 손=${h[k]} AI=${ai[i][k]}`).join(", ")}`); });
 
 // 꼭 지켜야 하는 것
+for (const [q, gold] of Q) for (const no of gold.split(" ")) assert.ok(rows.some((r) => r.case_no === no && !["뒤집힘", "참고"].includes(r.grade)), `정답으로 쓸 수 없는 판결: ${no} (${q})`);
+for (const no of ["13", "16"]) { const r = rows.find((x) => x.row_no === no); assert.equal(compare({ ...F("보상 대상", 조합) }, r.detail["쟁점"], [{ case_no: r.case_no }], rows).opposite, null, "함께 볼 판결이 반대 결론으로 나옴"); }
 const run = (f, i) => compare(f, decide(f).issue, hits[i], rows);
 const before = F("비우기", 조합, "협의 전", "재개발", "빌려서 장사"), after = { ...before, "보상 단계": "공탁됨" };
 assert.equal(run(before, 0).similar[0].case_no, "2009다28394");
