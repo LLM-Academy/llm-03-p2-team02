@@ -3,6 +3,17 @@ import assert from "node:assert/strict";
 import { review } from "./review.ts";
 
 const base = {industry:"피자",km:2,priority:["방문인구","거리"],unsupported:[]};
+test("역세권 무관과 필수를 구분하고 손님 수를 방문인구로 바꾸기 전에 묻는다",()=>{
+  const raw = {...base, priority:[], unsupported:["역세권"]};
+  const r=review("고객이 자주 찾아오는 동네, 역세권은 상관 없어요",raw);
+  assert.deepEqual(r.actual.unsupported,[]);
+  assert.deepEqual(r.actual.priority,[]);
+  assert.match(r.questions[0],/일평균 방문인구/);
+  assert.deepEqual(review("역세권은 꼭 필요해요",raw).actual.unsupported,["역세권"]);
+});
+test("중요도가 같으면 나열한 순서로 정렬하지 않는다",()=>{
+  assert.deepEqual(review("가까운 곳과 방문인구가 똑같이 중요해요",base).actual.priority,[]);
+});
 test("반경만 지정한 경우와 거리까지 정렬하라는 경우를 구분한다",()=>{
   assert.deepEqual(review("피자 가게예요. 2km 내 방문객 많은 곳",base).actual.priority,["방문인구"]);
   assert.deepEqual(review("방문객 수 우선, 다음은 가까운 순",base).actual.priority,base.priority);

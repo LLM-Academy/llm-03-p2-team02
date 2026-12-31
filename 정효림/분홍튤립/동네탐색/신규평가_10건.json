@@ -1,0 +1,324 @@
+[
+  {
+    "id": 1,
+    "model": "gemini-3.5-flash-lite",
+    "text": "횟집을 합니다. 반경 1500m에서 방문객 많은 동네를 보여 주세요.",
+    "expected": {
+      "industry": "횟집",
+      "km": 1.5,
+      "priority": [
+        "방문인구"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "횟집",
+      "km": 1.5,
+      "priority": [
+        "방문인구"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "횟집",
+      "km": 1.5,
+      "priority": [
+        "방문인구"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 2,
+    "model": "gemini-3.5-flash-lite",
+    "text": "횟집을 합니다. 반경 1500m에서 가까운 순으로 보여 주세요.",
+    "expected": {
+      "industry": "횟집",
+      "km": 1.5,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "횟집",
+      "km": 1.5,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "횟집",
+      "km": 1.5,
+      "priority": [
+        "거리"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 3,
+    "model": "gemini-3.5-flash-lite",
+    "text": "주변에 꽃집이 별로 없는 동네를 찾고 있어요.",
+    "expected": {
+      "industry": "",
+      "km": 0,
+      "priority": [],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "",
+      "km": 0,
+      "priority": [
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "",
+      "km": 0,
+      "priority": [],
+      "unsupported": []
+    },
+    "questions": [
+      "운영하시는 가게의 업종은 무엇인가요?",
+      "몇 km까지 괜찮으세요?",
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 4,
+    "model": "gemini-3.5-flash-lite",
+    "text": "제가 꽃집을 해요. 주변에 꽃집이 별로 없는 동네를 찾고 있어요.",
+    "expected": {
+      "industry": "꽃집",
+      "km": 0,
+      "priority": [
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "꽃집",
+      "km": 0,
+      "priority": [
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "꽃집",
+      "km": 0,
+      "priority": [
+        "동종점포적음"
+      ],
+      "unsupported": []
+    },
+    "questions": [
+      "몇 km까지 괜찮으세요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 5,
+    "model": "gemini-3.5-flash-lite",
+    "text": "카페를 운영해요. 4km 안에 손님이 많이 방문하는 동네, 지하철역 근처만 가능해요.",
+    "expected": {
+      "industry": "카페",
+      "km": 4,
+      "priority": [
+        "방문인구"
+      ],
+      "unsupported": [
+        "역세권"
+      ]
+    },
+    "raw": {
+      "industry": "카페",
+      "km": 4,
+      "priority": [],
+      "unsupported": [
+        "역세권"
+      ]
+    },
+    "actual": {
+      "industry": "카페",
+      "km": 4,
+      "priority": [],
+      "unsupported": [
+        "역세권"
+      ]
+    },
+    "questions": [
+      "역세권 조건은 지원하지 않아요. 이 조건을 빼고 비교할까요?",
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": false
+  },
+  {
+    "id": 6,
+    "model": "gemini-3.5-flash-lite",
+    "text": "카페를 운영해요. 4km 안에 손님이 많이 방문하는 동네, 역세권은 상관없어요.",
+    "expected": {
+      "industry": "카페",
+      "km": 4,
+      "priority": [
+        "방문인구"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "카페",
+      "km": 4,
+      "priority": [],
+      "unsupported": [
+        "역세권"
+      ]
+    },
+    "actual": {
+      "industry": "카페",
+      "km": 4,
+      "priority": [],
+      "unsupported": [
+        "역세권"
+      ]
+    },
+    "questions": [
+      "역세권 조건은 지원하지 않아요. 이 조건을 빼고 비교할까요?",
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": false
+  },
+  {
+    "id": 7,
+    "model": "gemini-3.5-flash-lite",
+    "text": "피자집입니다. 3km 이내에 초등학생이 많고 같은 업종이 적으면 해요. 둘 다 똑같이 중요해요.",
+    "expected": {
+      "industry": "피자",
+      "km": 3,
+      "priority": [],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "피자",
+      "km": 3,
+      "priority": [],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "피자",
+      "km": 3,
+      "priority": [],
+      "unsupported": []
+    },
+    "questions": [
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 8,
+    "model": "gemini-3.5-flash-lite",
+    "text": "피자집입니다. 3km 이내에 초등학생이 많고 같은 업종이 적으면 해요. 같은 업종이 적은 게 더 중요해요.",
+    "expected": {
+      "industry": "피자",
+      "km": 3,
+      "priority": [
+        "동종점포적음",
+        "초등학생"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "피자",
+      "km": 3,
+      "priority": [
+        "동종점포적음",
+        "초등학생"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "피자",
+      "km": 3,
+      "priority": [
+        "동종점포적음",
+        "초등학생"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  },
+  {
+    "id": 9,
+    "model": "gemini-3.5-flash-lite",
+    "text": "치킨집을 800m 안으로 옮길 건데 초등학교 정문 앞이어야 해요.",
+    "expected": {
+      "industry": "치킨",
+      "km": 0.8,
+      "priority": [],
+      "unsupported": [
+        "학교정문"
+      ]
+    },
+    "raw": {
+      "industry": "치킨",
+      "km": 0.8,
+      "priority": [],
+      "unsupported": [
+        "학교정문"
+      ]
+    },
+    "actual": {
+      "industry": "치킨",
+      "km": 0.8,
+      "priority": [],
+      "unsupported": [
+        "학교정문"
+      ]
+    },
+    "questions": [
+      "학교정문 조건은 지원하지 않아요. 이 조건을 빼고 비교할까요?",
+      "가장 먼저 비교할 기준은 무엇인가요?"
+    ],
+    "match": true
+  },
+  {
+    "id": 10,
+    "model": "gemini-3.5-flash-lite",
+    "text": "치킨집을 800m 안으로 옮길 건데 초등학생이 많은 동네가 좋아요.",
+    "expected": {
+      "industry": "치킨",
+      "km": 0.8,
+      "priority": [
+        "초등학생"
+      ],
+      "unsupported": []
+    },
+    "raw": {
+      "industry": "치킨",
+      "km": 0.8,
+      "priority": [
+        "초등학생"
+      ],
+      "unsupported": []
+    },
+    "actual": {
+      "industry": "치킨",
+      "km": 0.8,
+      "priority": [
+        "초등학생"
+      ],
+      "unsupported": []
+    },
+    "questions": [],
+    "match": true
+  }
+]

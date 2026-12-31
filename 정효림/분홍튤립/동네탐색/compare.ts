@@ -40,27 +40,40 @@ export async function loadLocal() {
   };
 }
 
-type Data = Awaited<ReturnType<typeof loadLocal>>;
+export type Data = Awaited<ReturnType<typeof loadLocal>>;
 const directions = { 초등학생: -1, 초중고학생: -1, 고령인구: -1, 방문인구: -1, 동종점포적음: 1, 동종점포많음: -1, 거리: 1 };
-type Key = keyof typeof directions;
+export type Key = keyof typeof directions;
 export type Request = { industry: string; km: number; priority: Key[] };
 
 /** 사용자가 확인한 순서대로 비교한다. 앞 기준이 같을 때만 다음 기준을 쓴다. */
-export function compare(data: Data, { industry, km, priority }: Request) {
+export function eligibleRows(data: Data, { industry, km, priority }: Request) {
   if (!data.industries.includes(industry) || !Number.isFinite(km) || km <= 0 || km > 100)
     throw Error("업종과 반경을 확인해 주세요.");
   if (!priority.length || priority.some(k => !Object.hasOwn(directions, k)) ||
       new Set(priority).size !== priority.length ||
       (priority.includes("동종점포적음") && priority.includes("동종점포많음")))
     throw Error("우선순위를 다시 선택해 주세요.");
-  const eligible = data.rows.filter(d => d.redev_overlap === false && d.dong_code !== data.origin &&
+  return data.rows.filter(d => d.redev_overlap === false && d.dong_code !== data.origin &&
     Number.isFinite(d.dist_km) && d.dist_km >= 0 && d.dist_km <= km);
+}
+
+export function metric(d: Data["rows"][number], industry:string, key:Key) {
+  switch (key) {
+    case "초등학생": return d.elementary;
+    case "초중고학생": return d.schools.students;
+    case "고령인구": return d.seniors;
+    case "방문인구": return d.visit_pop;
+    case "거리": return d.dist_km;
+    default: return d.sub_counts[industry];
+  }
+}
+
+export function compare(data: Data, request: Request, readMetric = metric) {
+  const {industry,priority} = request;
+  const eligible = eligibleRows(data, request);
   const candidates = eligible.map(d => {
-    const count = d.sub_counts[industry];
-    const values = { 초등학생: d.elementary, 초중고학생: d.schools.students, 고령인구: d.seniors,
-      방문인구: d.visit_pop, 동종점포적음: count, 동종점포많음: count, 거리: d.dist_km };
     return { code: d.dong_code, name: d.dong_name, km: d.dist_km,
-      evidence: priority.map(key => ({ key, value: values[key] })) };
+      evidence: priority.map(key => ({ key, value: readMetric(d,industry,key) })) };
   }).filter(c => c.evidence.every(e => Number.isFinite(e.value)));
   candidates.sort((a,b) => {
     for (const [i,key] of priority.entries()) {

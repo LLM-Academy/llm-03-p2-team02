@@ -23,6 +23,8 @@ case "$mode" in
   --probe) count=1 ;;
   --one) count=1 ;;
   --all) count=20 ;;
+  --holdout) count=10 ;;
+  --tools) count=3; if (( $# > 1 )); then count=$(( $# - 1 )); fi ;;
   --offline) exec node evaluate.ts --offline ;;
   *) exit 2 ;;
 esac
@@ -43,4 +45,4 @@ elif [[ -z "${GEMINI_API_KEY:-}" ]]; then
   print
 fi
 export GEMINI_API_KEY
-exec node evaluate.ts "$mode"
+exec node evaluate.ts "$mode" "${@:2}"

@@ -1,6 +1,8 @@
 import { loadLocal, compare, type Request } from "./compare.ts";
 import { isDeepStrictEqual } from "node:util";
 import { review } from "./review.ts";
+import { holdout } from "./holdout.ts";
+import { explore, ToolError } from "./tools.ts";
 
 const example = (text:string, industry:string, km:number, priority:string[], unsupported:string[] = []) =>
   ({text, expected:{industry,km,priority,unsupported}});
@@ -85,7 +87,7 @@ function generatedText(body:any) {
 function report(error:unknown) {
   const cause = error instanceof Error ? error.cause as {code?:string} | undefined : undefined;
   const code = cause?.code;
-  const message = error instanceof Diagnostic ? error.message :
+  const message = error instanceof Diagnostic || error instanceof ToolError ? error.message :
     error instanceof Error && ["TimeoutError","AbortError"].includes(error.name) ? "응답 대기 시간 초과" :
     typeof code==="string" && /^[A-Z0-9_]{2,64}$/.test(code) ? "네트워크 연결 실패 · "+code :
     error instanceof SyntaxError ? "생성된 문장의 JSON 형식 오류" :
@@ -112,7 +114,7 @@ priority는 선호 순서대로, 없거나 여러 선호의 순서가 불명확�
   return JSON.parse(generatedText(await readResponse(res)));
 }
 const mode = process.argv[2] || "--offline";
-if (!["--offline","--one","--all","--check","--probe"].includes(mode)) throw Error("실행 옵션 확인");
+if (!["--offline","--one","--all","--holdout","--check","--probe","--tools"].includes(mode)) throw Error("실행 옵션 확인");
 const key = process.env.GEMINI_API_KEY?.trim();
 // AQ. 등 키 내부의 점은 유효하다. 마스킹된 표시와 명백한 오입력만 거른다.
 if (mode !== "--offline" && (!key || /…|\.{3}|^gen-lang-client-|[^\x21-\x7e]/.test(key) || key.length < 20)) {
@@ -121,6 +123,29 @@ if (mode !== "--offline" && (!key || /…|\.{3}|^gen-lang-client-|[^\x21-\x7e]/.
     /[^\x21-\x7e]/.test(key) ? "공백 또는 특수 문자 포함" : "입력이 너무 짧음";
   console.error("입력 확인 필요 · " + why + " · 요청을 보내지 않았어요.");
   process.exit(1);
+}
+if (mode === "--tools") {
+  const demo = process.argv.slice(3);
+  for (const id of (demo.length ? demo.map(Number) : [1,17,3])) {
+    const scenario = cases[id-1];
+    if (!scenario) { console.error("예시 번호는 1~20입니다."); process.exitCode=1; break; }
+    try {
+      const {text,expected} = scenario;
+      const {actual,questions} = review(text,await extract(text,key!));
+      console.log(JSON.stringify({id,text,actual,questions}));
+      // 고정 시연에서 사전 승인한 조건과 일치해야만 조회한다.
+      if (questions.length || !isDeepStrictEqual(actual,expected)) {
+        console.log("검색 보류 · 조건 확인 필요");
+        continue;
+      }
+      const request = {industry:actual.industry,km:actual.km,priority:actual.priority} as Request;
+      const output = await explore(data,request,async payload=>readResponse(await requestGemini(endpoint+":generateContent",{
+        method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key!},body:JSON.stringify(payload)
+      })));
+      console.log(JSON.stringify({id,model,...output}));
+    } catch(error) { report(error); if (!(error instanceof ToolError)) break; }
+  }
+  process.exit(process.exitCode ?? 0);
 }
 if (mode === "--probe") {
   try {
@@ -142,9 +167,11 @@ if (mode === "--check") {
   process.exit(process.exitCode ?? 0);
 }
 let passed = 0;
+let rawPassed = 0;
 let completed = 0;
-const suite = mode === "--one" ? cases.slice(0,1) : cases;
-const start = mode === "--all" ? Number(process.env.EVAL_START ?? 1) : 1;
+const suite = mode === "--holdout" ? holdout : mode === "--one" ? cases.slice(0,1) : cases;
+const batch = mode === "--all" || mode === "--holdout";
+const start = batch ? Number(process.env.EVAL_START ?? 1) : 1;
 if (!Number.isInteger(start) || start < 1 || start > suite.length) throw Error("평가 시작 번호 확인");
 for (const [i,{text,expected}] of suite.entries()) {
   if (i+1 < start) continue;
@@ -158,9 +185,10 @@ for (const [i,{text,expected}] of suite.entries()) {
   const {actual, questions} = review(text,raw);
   completed++;
   const match = isDeepStrictEqual(actual,expected);
+  if (isDeepStrictEqual(raw,expected)) rawPassed++;
   if (match) passed++;
   else process.exitCode=1;
-  if (mode==="--all") console.log("RESULT "+JSON.stringify({id:i+1,model,text,expected,raw,actual,questions,match}));
+  if (batch) console.log("RESULT "+JSON.stringify({id:i+1,model,text,expected,raw,actual,questions,match}));
   else console.log(i+1,mode==="--offline"?"예상값":match?"일치":"불일치",text,actual);
   if (!match) console.log("기대값",expected);
   if (match && expected.industry && expected.km && expected.priority.length && !expected.unsupported.length) {
@@ -169,4 +197,8 @@ for (const [i,{text,expected}] of suite.entries()) {
   }
 }
 if (!completed) console.log("평가 미실시 · 분석 결과를 받지 못했어요.");
-else console.log(mode==="--offline" ? "오프라인 예시 점검 · Gemini 호출 없음" : "Gemini 정답 일치", passed, "/",completed);
+else if (mode==="--offline") console.log("오프라인 예시 점검 · Gemini 호출 없음",passed,"/",completed);
+else {
+  console.log(`이번 실행 ${start}~${start+completed-1}번 · 모델 원본 ${rawPassed}/${completed} · 검증 후 ${passed}/${completed}`);
+  if (start+completed<=suite.length) console.log("다음 시작 번호",start+completed);
+}
