@@ -1,4 +1,5 @@
 import { cleanExtraction, cleanPapers, FIELDS } from "@/lib/extract";
+import { overLimit } from "@/lib/limit";
 
 export const maxDuration = 90;
 
@@ -53,6 +54,8 @@ export async function POST(req: Request) {
 
   const key = process.env.GEMINI_API_KEY;
   if (!key) return fail("NO_KEY", "문서를 읽는 AI가 아직 연결되지 않았습니다. 문서를 보면서 직접 적어 주세요.", 503);
+  const wait = overLimit(req);
+  if (wait) return fail("LIMIT", wait, 429);
   const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 
   try {

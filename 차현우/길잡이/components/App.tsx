@@ -17,6 +17,7 @@ import Move, { MOVE_SCREENS, startMove, type MoveState } from "./Move";
 import Mixups from "./Mixups";
 import Reading from "./Reading";
 import Results from "./Results";
+import Say, { type SayState } from "./Say";
 import Terms from "./Terms";
 
 const SAMPLE = "가상 고시문에서 구역 이름과 날짜를 찾고 있습니다.";
@@ -65,6 +66,8 @@ export default function App() {
   const [where, setWhere] = useState<Where | null>(null);
   const [finding, setFinding] = useState<"" | "검색" | "직접" | "실패">("");
   const [move, setMove] = useState<MoveState | null>(null);
+  /** 글로 시작하기의 화면들. 저장하지 않습니다. */
+  const [say, setSay] = useState<SayState>([]);
   /** 아직 저장하지 않은 날짜와 메모. 화면을 옮기면 비웁니다. */
   const [draft, setDraft] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
@@ -221,7 +224,7 @@ export default function App() {
     later(3200, () => { setFound(sample.extraction as Extraction); later(2400, () => { setBusy(false); addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers }); }); });
   }
 
-  const wipe = () => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); setFile(null); setAddr(""); setWhere(null); setFinding(""); setMove(null); fix.current = false; setDraft(null); setNote(null); resetKept(); pushed.current = 0; window.history.replaceState({ ...window.history.state, depth: 0 }, ""); setS(initial); };
+  const wipe = () => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); setFile(null); setAddr(""); setWhere(null); setFinding(""); setMove(null); setSay([]); fix.current = false; setDraft(null); setNote(null); resetKept(); pushed.current = 0; window.history.replaceState({ ...window.history.state, depth: 0 }, ""); setS(initial); };
 
   const o = outcome(s);
   const mv = move ?? startMove(i.industry);
@@ -274,7 +277,7 @@ export default function App() {
       case "start": return (
         <Screen title="가게를 비워야 한다고 들으셨나요?" lead="뭘 물어야 할지 몰라도 괜찮아요. 하나씩 여쭤볼게요."
           acts={<><Alt onClick={() => go("addr")}>네</Alt><Alt onClick={() => go("addr")}>잘 모르겠어요</Alt></>}
-          links={<Go onClick={() => go("find")}>옮길 동네만 찾을래요</Go>}>
+          links={<><Go onClick={() => go("say")}>글로 시작하기</Go><Go onClick={() => go("find")}>옮길 동네만 찾을래요</Go></>}>
           <p className="notice">해운대구 중동5구역에서 가게를 빌려 장사하는 소매점·음식점 사장님을 위한 도구예요. 보상을 받을 수 있는지, 얼마인지는 알려 드리지 않아요.</p>
           <p className="small">답한 내용은 이 휴대폰(브라우저)에만 저장돼요.</p>
         </Screen>
@@ -535,6 +538,7 @@ export default function App() {
 
   const screen = id === "report" ? <Results s={s} put={put} back={() => go("answers")} move={mv} />
     : id === "stop" || RESULT_SCREENS.includes(id) || id === "ask" ? <Found id={id} nav={nav} wipe={wipe} />
+    : id === "say" ? <Say steps={say} setSteps={setSay} close={back} shrink={shrink} />
     : id === "cases" ? <Cases input={i} back={back} />
     : MOVE_SCREENS.includes(id) ? <Move id={id} nav={nav} move={mv} setMove={setMove} />
     : questions();
@@ -549,7 +553,7 @@ export default function App() {
             <button className="pill" disabled={busy || id === "ask"} onClick={() => go("ask")}>물어보기</button>
           </div>
         </div>
-        {s.trail.length > 0 && <div className="bar-row"><button className="link" disabled={busy} onClick={back}>‹ 이전</button><div className="progress" role="progressbar" aria-label="진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(id) * 100)}><i style={{ width: `${progress(id) * 100}%` }} /></div></div>}
+        {s.trail.length > 0 && id !== "say" && <div className="bar-row"><button className="link" disabled={busy} onClick={back}>‹ 이전</button><div className="progress" role="progressbar" aria-label="진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(id) * 100)}><i style={{ width: `${progress(id) * 100}%` }} /></div></div>}
       </header>
       <main className="page" key={id + s.trail.length}>
         {(isSample || isDemo()) && id !== "report" && id !== "date" && RESULT_SCREENS.includes(id) && <p className="banner small">{isSample ? "시연용 가상 날짜로 연습한 결과입니다. 실제 구역의 점검 결과가 아닙니다." : "시연용 가상 가게입니다. 실제 사장님의 정보가 아닙니다."}</p>}

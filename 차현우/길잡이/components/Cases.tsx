@@ -34,7 +34,7 @@ export default function Cases({ input, back }: { input: Input; back: () => void 
   );
 }
 
-const Card = ({ title, x }: { title: string; x: Case }) => (
+export const Card = ({ title, x }: { title: string; x: Case }) => (
   <section className="sheet">
     <h2>{title}{!x.reviewed && " · 사람 확인 전"}</h2>
     <dl>
