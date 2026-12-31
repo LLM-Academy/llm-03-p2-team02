@@ -5,10 +5,8 @@ import { CARDS, FREE, OPTIONS, type Card } from "./content.ts";
 
 export type Cell = { v: string; s: "들음" | "확인" | "알아볼 것" };
 export type Sheet = Record<string, Cell | undefined>;
-export type Chat = { who: "사장님" | "도우미"; text: string };
 export type Event =
   | { type: "시작" }
-  | { type: "말"; text: string }
   | { type: "종이"; data: string; mime: string }
   | { type: "종이값"; values: Record<string, string> } // 휴대폰에서 읽은 값
   | { type: "종이 확인" }
@@ -16,24 +14,12 @@ export type Event =
   | { type: "답"; cell: string; value: string; tab?: "내 정리" | "판례" | "동네" } // tab: 탭 안에서 답하면 그 탭에 남음
   | { type: "열기"; tab: "오늘" | "내 정리" | "서류" | "전화" }
   | { type: "열기"; tab: "동네"; km: number; by: "사람 많음" | "가까움" | "카페 적음" | "카페 모임" }
-  | { type: "열기"; tab: "판례"; confirmed?: boolean }
-  | { type: "동네 상담"; text: string; history: Chat[] }; // history: 브라우저가 가진 앞 대화
+  | { type: "열기"; tab: "판례"; confirmed?: boolean };
 export type Turn = { event: Event; consent: { words: boolean; photo: boolean }; sheet: Sheet; asked: string[]; blurry: string[] };
 
 const ORDER = ["재결서·소장", "사업 종류", "권리", "보낸 사람", "종이", "보상 이야기", "연 방법", "지금 영업", "건물 용도"];
 const options = (cell: string): readonly string[] | undefined => (OPTIONS as Record<string, readonly string[]>)[cell];
 const isCell = (cell: string) => !!options(cell) || (FREE as readonly string[]).includes(cell);
-
-/** 말에 그대로 있는 인용이 붙고 보기에 맞는 값만 남깁니다. */
-export function fromSpeech(text: string, heard: Record<string, { value: string; quote: string }>): Sheet {
-  const out: Sheet = {};
-  for (const [cell, h] of Object.entries(heard)) {
-    if (!h?.value || !h.quote || !text.includes(h.quote) || !isCell(cell)) continue;
-    if (h.value === "모르겠어요" || (options(cell) && !options(cell)!.includes(h.value))) continue;
-    out[cell] = { v: h.value, s: "들음" };
-  }
-  return out;
-}
 
 export function fromAnswer(cell: string, value: string): Sheet {
   if (!value || !isCell(cell) || (options(cell) && !options(cell)!.includes(value))) return {};
@@ -46,7 +32,7 @@ export function merge(sheet: Sheet, next: Sheet): Sheet {
   return out;
 }
 
-/** 말·종이가 아닌 입력을 사건표에 반영합니다. */
+/** 단추 답과 종이 확인을 사건표에 반영합니다. */
 export function apply(t: Turn): Turn {
   const e = t.event;
   if (e.type === "답") {
@@ -81,7 +67,7 @@ export function pending(t: Pick<Turn, "sheet" | "asked">): string[] {
 
 export function card(sheet: Sheet, asked: string[] = []): Card {
   const v = (cell: string) => sheet[cell]?.v;
-  // AI가 듣기만 한 값으로는 마음 놓는 안내를 내지 않습니다.
+  // AI가 읽기만 한 값으로는 마음 놓는 안내를 내지 않습니다.
   const sure = (cell: string) => (sheet[cell]?.s === "들음" ? undefined : v(cell));
   const id: Card["id"] =
     v("재결서·소장") === "받았어요" ? "받음"

@@ -36,14 +36,6 @@ test("Supabase 표에서 거리와 재개발 겹침까지 읽고, 출발 동은 
   assert.match(sql.join(" "), /dist_km, redev_overlap/);
 });
 
-test("듣기 AI의 답을 칸별 값과 인용으로 돌려준다", async () => {
-  let body = "";
-  const fake = async (_u: unknown, init?: RequestInit) => { body = String(init!.body); return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"items":[{"cell":"보낸 사람","value":"조합","quote":"조합에서"}]}' }] } }] })); };
-  const ai = gemini("k", fake as typeof fetch);
-  assert.deepEqual(await ai.listen("조합에서 비우래요"), { "보낸 사람": { value: "조합", quote: "조합에서" } });
-  assert.match(body, /조합에서 비우래요/);
-});
-
 test("동의가 없으면 판례 검색에서 임베딩을 부르지 않는다", async () => {
   let mode = "";
   const db = { query: async (q: string, p?: unknown[]) => { if (!q.includes("search_rulings")) return { rows: [row("02", "2011다2", "차현우")] }; mode = String(p![2]); return { rows: [{ case_no: "2011다2" }] }; } };
@@ -51,19 +43,14 @@ test("동의가 없으면 판례 검색에서 임베딩을 부르지 않는다",
   assert.deepEqual([mode, r.similar.length], ["text", 1]);
 });
 
-test("상담 AI의 답을 도구 부르기나 말하기로 바꾼다", async () => {
-  const answers = [{ action: "찾기", industry: "카페", quote: "카페", km: 2, by: "가까움", say: "", deposit: "", rent: "", area: "" }, { action: "말하기", industry: "", quote: "", km: 0, by: "", say: "어떤 가게세요?", deposit: "", rent: "150만 원", area: "" }];
-  let sent = "";
-  const ai = gemini("k", (async (_: unknown, o: any) => { sent = o.body; return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(answers.shift()) }] } }] })); }) as typeof fetch);
-  const req = { text: "카페 옮길 곳", history: [{ who: "도우미" as const, text: "안녕하세요" }], industry: "", industries: ["카페"], results: [] };
-  assert.deepEqual(await ai.guide(req), { find: { industry: "카페", quote: "카페", km: 2, by: "가까움" } });
-  assert.deepEqual(await ai.guide(req), { say: "어떤 가게세요?", terms: { 월세: "150만 원" } });
-  assert.match(sent, /카페 옮길 곳/);
-});
-
-test("업종을 몰라도 동 목록은 준다(AI 설명의 동 이름 검사에 씀). 점포 수는 조회하지 않는다", async () => {
+test("업종을 몰라도 동 목록은 준다. 점포 수는 조회하지 않는다", async () => {
   const sql: string[] = [];
   const db = { query: async (q: string) => { sql.push(q); return { rows: q.includes("from industries") ? [] : [{ dong_code: "A", dong_name: "가동", visit_pop: 5, dist_km: 1, redev_overlap: false }] }; } };
   assert.deepEqual((await supabaseMoves(db)("")).dongs.map((d) => d.dong_name), ["가동"]);
   assert.doesNotMatch(sql.join(" "), /dong_store_counts/);
+});
+
+test("종이 읽기 AI의 답을 칸별 값과 확실함으로 돌려준다", async () => {
+  const ai = gemini("k", (async () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ items: [{ cell: "보낸 사람", value: "조합", sure: true }] }) }] } }] }))) as typeof fetch);
+  assert.deepEqual(await ai.readPaper("x", "image/png"), { "보낸 사람": { value: "조합", sure: true } });
 });

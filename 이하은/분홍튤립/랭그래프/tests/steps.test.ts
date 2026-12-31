@@ -1,27 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hear, read, neighborhoods, ruling, render, type Deps, type Dong } from "../src/steps.ts";
+import { read, neighborhoods, ruling, render, type Deps, type Dong } from "../src/steps.ts";
 import type { Turn, Sheet } from "../src/core.ts";
 import { caseRulings } from "../src/adapters.ts";
 
 const yes = (v: string) => ({ v, s: "확인" as const });
 const turn = (t: Partial<Turn> = {}): Turn => ({ event: { type: "시작" }, consent: { words: true, photo: true }, sheet: {}, asked: [], blurry: [], ...t });
 const never = () => { throw new Error("부르면 안 됨"); };
-const deps = (d: Partial<Deps> = {}): Deps => ({ listen: never, readPaper: never, rulings: never, moves: never, ...d });
+const deps = (d: Partial<Deps> = {}): Deps => ({ readPaper: never, rulings: never, moves: never, ...d });
 const dong = (dong_code: string, over: Partial<Dong> = {}): Dong => ({ dong_code, dong_name: dong_code, dist_km: 1, visit_pop: 100, sub_counts: { 카페: 1 }, redev_overlap: false, ...over });
-
-test("동의하지 않으면 말도 사진도 AI에 보내지 않는다", async () => {
-  const no = { words: false, photo: false };
-  const a = await hear(turn({ event: { type: "말", text: "비우래요" }, consent: no }), deps());
-  const b = await read(turn({ event: { type: "종이", data: "x", mime: "image/png" }, consent: no }), deps());
-  assert.deepEqual([a.turn.sheet, b.turn.sheet], [{}, {}]);
-});
-
-test("AI가 실패하면 사건표는 그대로이고 알려 준다", async () => {
-  const r = await hear(turn({ event: { type: "말", text: "비우래요" } }), deps({ listen: async () => { throw new Error("503"); } }));
-  assert.deepEqual(r.turn.sheet, {});
-  assert.match(r.notice!, /알아듣지 못했/);
-});
 
 test("종이에서 읽은 값은 들음이고 흐린 칸이 표시된다", async () => {
   const r = await read(turn({ event: { type: "종이", data: "x", mime: "image/png" } }), deps({
@@ -98,14 +85,6 @@ test("서류 탭은 알아볼 칸도 보여 준다", async () => {
   assert.deepEqual(s.kind === "서류" && s.check, ["건물 용도"]);
 });
 
-test("동의가 없거나 읽은 것이 없으면 알려 준다", async () => {
-  const no = { words: false, photo: false };
-  const paper = { type: "종이" as const, data: "x", mime: "image/png" };
-  assert.ok((await hear(turn({ event: { type: "말", text: "a" }, consent: no }), deps())).notice);
-  assert.ok((await read(turn({ event: paper, consent: no }), deps())).notice);
-  assert.ok((await read(turn({ event: paper }), deps({ readPaper: async () => ({}) }))).notice);
-});
-
 test("확인한 판결이 있는데 비슷한 것이 없으면 다른 문구, 동의 여부를 검색에 넘긴다", async () => {
   let words: boolean | undefined;
   const t = turn({ event: { type: "열기", tab: "판례", confirmed: true }, sheet: { ...facts, "공탁": yes("아니에요") }, consent: { words: false, photo: false } });
@@ -116,4 +95,27 @@ test("확인한 판결이 있는데 비슷한 것이 없으면 다른 문구, �
 test("동네 안내에는 어디서 잰 거리인지 적는다", async () => {
   const s = (await render(open({ sheet: { "업종": yes("카페") } }), deps({ moves }))).screen;
   assert.match(s.kind === "동네" ? s.note : "", /중동5구역에서 잰/);
+});
+
+test("동의가 없으면 사진을 AI에 보내지 않고, 실패하거나 읽은 것이 없으면 알려 준다", async () => {
+  const paper = { type: "종이" as const, data: "x", mime: "image/png" };
+  assert.ok((await read(turn({ event: paper, consent: { words: false, photo: false } }), deps())).notice);
+  assert.ok((await read(turn({ event: paper }), deps({ readPaper: async () => ({}) }))).notice);
+  const failed = await read(turn({ event: paper }), deps({ readPaper: async () => { throw new Error("503"); } }));
+  assert.deepEqual([failed.turn.sheet, !!failed.notice], [{}, true]);
+});
+
+test("동네 화면의 각 동에는 네이버부동산 상가 월세 지도가 붙는다", async () => {
+  const one = async () => ({ ...(await moves()), dongs: [{ dong_code: "A", dong_name: "가동", dist_km: 1, visit_pop: 1, sub_counts: {}, redev_overlap: false, lat: 35.1, lng: 129.1 }], industries: ["카페"], origin: "Z" });
+  const s = (await render(open({ sheet: { "업종": yes("카페") } }), deps({ moves: one }))).screen as any;
+  assert.match(s.list[0].map, /^https:\/\/fin\.land\.naver\.com\/map\?center=.+-.+&.*tradeTypes=B2/);
+});
+
+test("종이를 못 읽어도 글을 적으라고 하지 않는다", async () => {
+  const t = turn({ event: { type: "종이", data: "x", mime: "image/png" } });
+  for (const readPaper of [async () => ({}), async () => { throw new Error("x"); }]) {
+    const { notice } = await read(t, deps({ readPaper }));
+    assert.match(notice!, /단추로 답해/);
+    assert.doesNotMatch(notice!, /적어/);
+  }
 });

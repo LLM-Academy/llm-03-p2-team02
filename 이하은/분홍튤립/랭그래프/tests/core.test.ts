@@ -1,20 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fromAnswer, fromSpeech, merge, pending, card, apply, show, type Turn } from "../src/core.ts";
+import { fromAnswer, merge, pending, card, apply, show, type Turn } from "../src/core.ts";
 
 const yes = (v: string) => ({ v, s: "확인" as const });
 const turn = (t: Partial<Turn> = {}): Turn => ({ event: { type: "시작" }, consent: { words: true, photo: true }, sheet: {}, asked: [], blurry: [], ...t });
-
-test("말에서 뽑은 값은 들음이고, 말에 없는 인용이나 보기에 없는 값은 버린다", () => {
-  const text = "조합에서 다음 달까지 가게를 비우래요.";
-  assert.deepEqual(fromSpeech(text, {
-    "보낸 사람": { value: "조합", quote: "조합에서" },
-    "사업 종류": { value: "재개발", quote: "재개발이래요" },
-    "요구": { value: "돈 내기", quote: "비우래요" },
-    "기한": { value: "다음 달", quote: "다음 달까지" },
-    "권리": { value: "빌렸어요", quote: "" },
-  }), { "보낸 사람": { v: "조합", s: "들음" }, "기한": { v: "다음 달", s: "들음" } });
-});
 
 test("들음은 확인을 덮지 못하고, 확인은 들음을 덮는다", () => {
   assert.equal(merge({ "보낸 사람": yes("건물주") }, { "보낸 사람": { v: "조합", s: "들음" } })["보낸 사람"]!.v, "건물주");

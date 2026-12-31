@@ -5,16 +5,8 @@ import type { Deps } from "../src/steps.ts";
 import type { Turn } from "../src/core.ts";
 
 const never = () => { throw new Error("부르면 안 됨"); };
-const deps = (d: Partial<Deps> = {}): Deps => ({ listen: never, readPaper: never, rulings: never, moves: never, ...d });
+const deps = (d: Partial<Deps> = {}): Deps => ({ readPaper: never, rulings: never, moves: never, ...d });
 const start: Turn = { event: { type: "시작" }, consent: { words: true, photo: true }, sheet: {}, asked: [], blurry: [] };
-
-test("말 → 사건표 → 다음 질문, 다음 차례에 필요한 것을 모두 돌려준다", async () => {
-  const run = createRunTurn(deps({ listen: async () => ({ "보낸 사람": { value: "조합", quote: "조합에서" } }) }));
-  const out = await run({ ...start, event: { type: "말", text: "조합에서 비우래요" } });
-  assert.deepEqual(out.sheet, { "보낸 사람": { v: "조합", s: "들음" } });
-  assert.deepEqual(out.screen, { kind: "질문", id: "재결서·소장", left: 8 });
-  assert.deepEqual([out.asked, out.blurry, out.notice], [[], [], undefined]);
-});
 
 test("단추만으로 AI 없이 오늘의 한 장까지 간다", async () => {
   const run = createRunTurn(deps());
@@ -32,12 +24,6 @@ test("종이를 읽으면 확인 화면과 흐린 칸이 나온다", async () =>
   const out = await run({ ...start, event: { type: "종이", data: "x", mime: "image/png" } });
   assert.deepEqual(out.screen, { kind: "종이 확인", blurry: ["보낸 날"] });
   assert.deepEqual(out.blurry, ["보낸 날"]);
-});
-
-test("알림은 그 차례에만 나온다", async () => {
-  const run = createRunTurn(deps({ listen: async () => { throw new Error("503"); } }));
-  assert.match((await run({ ...start, event: { type: "말", text: "a" } })).notice!, /알아듣지 못했/);
-  assert.equal((await run(start)).notice, undefined);
 });
 
 const paper = { type: "종이" as const, data: "x", mime: "image/png" };
@@ -61,7 +47,7 @@ test("흐린 날짜를 고치면 확인 화면으로 돌아오고, 다 맞아요
   assert.ok(done.asked.includes("종이"));
 });
 
-test("읽지 못했으면 확인 화면이 아니고, 말에서 들은 값이 확인이 되지 않는다", async () => {
+test("읽지 못했으면 확인 화면이 아니고, 종이에서 들은 값이 확인이 되지 않는다", async () => {
   const run = createRunTurn(deps({ readPaper: async () => { throw new Error("503"); } }));
   const [failed, done] = await session(run, { ...start, sheet: { "보낸 사람": { v: "조합", s: "들음" } } }, [paper, { type: "종이 확인" }]);
   assert.equal(failed.screen.kind, "질문");
@@ -78,4 +64,24 @@ test("오늘 탭을 먼저 눌러도 들음 값으로는 서둘러 비우지 마
   const heard = (v: string) => ({ v, s: "들음" as const });
   const [out] = await session(createRunTurn(deps()), { ...start, sheet: { "재결서·소장": heard("아니에요"), "사업 종류": heard("재개발"), "권리": heard("빌렸어요") } }, [{ type: "열기", tab: "오늘" }]);
   assert.equal(out.screen.kind === "한 장" && out.screen.card.id, "모름");
+});
+
+test("알림은 그 차례에만 나온다", async () => {
+  const run = createRunTurn(deps({ readPaper: async () => { throw new Error("503"); } }));
+  assert.match((await run({ ...start, event: { type: "종이", data: "x", mime: "image/png" } })).notice!, /읽지 못했/);
+  assert.equal((await run(start)).notice, undefined);
+});
+
+test("다툼이 있으면 판례를 권하고, 판례를 본 뒤에는 동네를 권한다", async () => {
+  const run = createRunTurn(deps());
+  assert.equal((await run(start)).suggest, undefined);
+  assert.equal((await run({ ...start, sheet: { "요구": { v: "보상 금액", s: "확인" } } })).suggest, "판례");
+});
+
+test("판례 화면에는 상담 때 보여 줄 한 장이 붙는다", async () => {
+  const ruling = { case_no: "2011다1", court: "대법원", url: "u", quote: "q", same: [], different: [] };
+  const run = createRunTurn(deps({ rulings: async () => ({ similar: [ruling], opposite: null, ask: [], reviewed: true }) }));
+  const sheet = Object.fromEntries(Object.entries({ "요구": "가게 비우기", "재결서·소장": "아니에요", "공탁": "아니에요" }).map(([k, v]) => [k, { v, s: "확인" as const }]));
+  const out = await run({ ...start, sheet, event: { type: "열기", tab: "판례", confirmed: true } });
+  assert.deepEqual([(out.screen as any).handout.links, out.suggest], [[{ case_no: "2011다1", court: "대법원", url: "u" }], "동네"]);
 });

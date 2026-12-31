@@ -1,26 +1,18 @@
 // 한 차례에 하는 일. AI와 DB는 밖에서 넣어 줍니다(Deps).
 import { DOCUMENTS, MOVE_WARNING, NO_RULING, PHONES } from "./content.ts";
-import { apply, card, fromAnswer, fromSpeech, merge, PAPER_READ, show, type Chat, type Screen, type Sheet, type Turn } from "./core.ts";
+import { apply, card, fromAnswer, merge, PAPER_READ, show, type Screen, type Sheet, type Turn } from "./core.ts";
 
 export type Dong = { dong_code: string; dong_name: string; dist_km: number; visit_pop: number | null; sub_counts: Record<string, number>; redev_overlap: boolean | null; lat?: number | null; lng?: number | null };
 export type Pick = Dong & { map?: string };
-export type ToolResult = { args: { industry: string; km: number; by: string }; dongs?: { name: string; km: number; visit_pop: number | null; stores: number }[]; error?: string };
-export type GuideRequest = { text: string; history: Chat[]; industry: string; industries: string[]; results: ToolResult[] };
-/** 상담 AI의 한 걸음: 동네 찾기 도구를 부르거나, 사장님에게 말하기 */
-// quote: 업종을 알게 된 사장님 말 그대로. terms: 네이버부동산에서 맞출 조건, 말한 글자 그대로
-export type Terms = { 보증금?: string; 월세?: string; 넓이?: string };
-export type GuideStep = { find: { industry: string; quote: string; km: number; by: "사람 많음" | "가까움" | "카페 적음" | "카페 모임" } } | { say: string; terms?: Terms };
 /** 상담 때 보여 줄 한 장 */
 export type Handout = { facts: Facts; links: { case_no: string; court: string; url: string }[]; tel: string };
 export type Facts = { 다툼: string; 상대방: string; "보상 단계": string; "사업 종류": string; 권리: string };
 export type Ruling = { case_no: string; court: string; url: string; quote: string; same: string[]; different: string[] };
 export type Found = { similar: Ruling[]; opposite: Ruling | null; ask: { field: string; question: string }[]; reviewed?: boolean };
 export type Deps = {
-  listen: (text: string) => Promise<Record<string, { value: string; quote: string }>>;
   readPaper: (data: string, mime: string) => Promise<Record<string, { value: string; sure: boolean }>>;
-  rulings: (facts: Facts, consent: { words: boolean }) => Promise<Found>;
+  rulings: (facts: Facts, consent: { words: boolean }) => Promise<Found>; // words: 판례 뜻 검색에 AI를 써도 되는지
   moves: (industry: string) => Promise<Moves>;
-  guide?: (request: GuideRequest) => Promise<GuideStep>;
 };
 export type Moves = { dongs: Dong[]; industries: string[]; origin: string; asof: { store: string; visit: string | null } };
 export type AnyScreen =
@@ -30,26 +22,12 @@ export type AnyScreen =
   | { kind: "업종 질문"; options: string[] }
   | { kind: "안내"; message: string }
   | { kind: "전화"; items: typeof PHONES }
-  | { kind: "동네"; warning: string; list: Dong[]; industry: string; note: string }
+  | { kind: "동네"; warning: string; list: Pick[]; industry: string; note: string }
   | { kind: "판례 질문"; id: string }
   | { kind: "판례 보류"; message: string; tel: string }
   | { kind: "판례 확인"; facts: Facts }
   | { kind: "판례 없음"; message: string; tel: string; handout: Handout }
-  | { kind: "판례"; similar: Ruling[]; opposite: Ruling | null; handout: Handout }
-  | { kind: "동네 상담"; message: string; list: Pick[]; industry?: string; warning?: string; note?: string; conditions?: Terms };
-
-export async function hear(t: Turn, d: Deps): Promise<{ turn: Turn; notice?: string }> {
-  if (t.event.type !== "말" && t.event.type !== "동네 상담") return { turn: t };
-  // 동네 상담의 말도 듣습니다(재결서를 받았다는 말을 놓치지 않으려고). 알림은 상담이 따로 냅니다.
-  const quiet = t.event.type === "동네 상담";
-  if (!t.consent.words) return { turn: t, notice: quiet ? undefined : "동의하지 않으셔서 말을 AI에 보내지 않았어요. 단추로 답해 주세요." };
-  try {
-    const heard = fromSpeech(t.event.text, await d.listen(t.event.text));
-    return { turn: { ...t, sheet: merge(t.sheet, heard) } };
-  } catch {
-    return { turn: t, notice: quiet ? undefined : "말을 알아듣지 못했어요. 단추로 답해 주세요." };
-  }
-}
+  | { kind: "판례"; similar: Ruling[]; opposite: Ruling | null; handout: Handout };
 
 const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v);
 
@@ -66,10 +44,10 @@ export async function read(t: Turn, d: Deps): Promise<{ turn: Turn; notice?: str
       // 흐리거나, 날짜 칸인데 날짜가 아니면 꼭 확인받습니다.
       if (!r.sure || (cell !== "보낸 사람" && !isDate(r.value))) blurry.push(cell);
     }
-    if (!Object.keys(values).length) return { turn: t, notice: "종이에서 읽은 것이 없어요. 다시 찍거나 직접 적어 주세요." };
+    if (!Object.keys(values).length) return { turn: t, notice: "종이에서 읽은 것이 없어요. 다시 찍거나 단추로 답해 주세요." };
     return { turn: { ...t, sheet: merge(t.sheet, values), blurry, asked: [...t.asked, PAPER_READ] } };
   } catch {
-    return { turn: t, notice: "종이를 읽지 못했어요. 다시 찍거나 직접 적어 주세요." };
+    return { turn: t, notice: "종이를 읽지 못했어요. 다시 찍거나 단추로 답해 주세요." };
   }
 }
 
@@ -138,15 +116,25 @@ export async function render(t: Turn, d: Deps): Promise<{ screen: AnyScreen; ask
   return done(await ruling(t, d));
 }
 
-export const moveNote = (m: Moves) => `재개발 구역이 있거나 아직 모르는 동은 뺐어요. 방문인구 ${m.asof.visit ?? "기준월 모름"}, 점포 ${m.asof.store} 기준. 거리는 중동5구역에서 잰 것이에요. 장사가 잘될 곳을 예측한 것은 아니에요.`;
+// 네이버부동산 주소의 위치 값: (좌표 + 200) × 1천만을 62진법으로 적습니다. (차현우 land.ts와 같은 방식)
+const code = (x: number) => {
+  const digits = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let s = "";
+  for (let n = Math.round((x + 200) * 1e7); n > 0; n = Math.floor(n / 62)) s = digits[n % 62] + s;
+  return s;
+};
+/** 그 동 위치의 상가(D02) 월세(B2) 매물 지도 */
+const withMap = (d: Dong): Pick => ({ ...d, map: d.lat != null && d.lng != null ? `https://fin.land.naver.com/map?center=${code(d.lng)}-${code(d.lat)}&zoom=15&tradeTypes=B2&realEstateTypes=D02` : undefined });
 
-export async function move(t: Turn, d: Deps, km: number, by: "사람 많음" | "가까움" | "카페 적음" | "카페 모임"): Promise<AnyScreen> {
+const moveNote = (m: Moves) => `재개발 구역이 있거나 아직 모르는 동은 뺐어요. 방문인구 ${m.asof.visit ?? "기준월 모름"}, 점포 ${m.asof.store} 기준. 거리는 중동5구역에서 잰 것이에요. 장사가 잘될 곳을 예측한 것은 아니에요.`;
+
+async function move(t: Turn, d: Deps, km: number, by: "사람 많음" | "가까움" | "카페 적음" | "카페 모임"): Promise<AnyScreen> {
   const industry = t.sheet["업종"]?.v ?? "";
   try {
     const m = await d.moves(industry);
     // 목록에 없는 업종으로 세면 모든 동이 0곳으로 보입니다.
     if (!m.industries.includes(industry)) return { kind: "업종 질문", options: m.industries };
-    const list = neighborhoods(m.dongs, { km, by, industry, origin: m.origin });
+    const list = neighborhoods(m.dongs, { km, by, industry, origin: m.origin }).map(withMap);
     return { kind: "동네", warning: MOVE_WARNING, list, industry, note: moveNote(m) };
   } catch {
     return { kind: "안내", message: "지금은 동네 자료를 읽지 못했어요. 잠시 뒤 다시 눌러 주세요." };

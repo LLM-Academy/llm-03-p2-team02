@@ -5,9 +5,8 @@ import { neighborhoods, render, type Deps } from "../src/steps.ts";
 import { jsonMoves } from "../src/adapters.ts";
 
 const moves = jsonMoves(new URL("../../../../이성한/길잡이/out/dong_table.json", import.meta.url));
-const calls = { listen: 0, readPaper: 0, rulings: 0 };
+const calls = { readPaper: 0, rulings: 0 };
 const deps: Deps = {
-  listen: async () => (calls.listen++, { "보낸 사람": { value: "조합", quote: "조합" } }),
   readPaper: async () => (calls.readPaper++, { "보낸 날": { value: "2026-12-28", sure: true } }),
   rulings: async () => (calls.rulings++, { similar: [], opposite: null, ask: [] }),
   moves,
@@ -17,7 +16,7 @@ const base: Turn = { event: { type: "시작" }, consent: { words: true, photo: t
 // 1. 화면설계를 한 바퀴 도는 시연 한 번의 AI 호출
 const answer = (cell: string, value: string): Turn["event"] => ({ type: "답", cell, value });
 const session: Turn["event"][] = [
-  { type: "시작" }, { type: "말", text: "조합에서 비우래요" },
+  { type: "시작" }, answer("보낸 사람", "조합"),
   answer("재결서·소장", "아니에요"), answer("사업 종류", "재개발"), answer("권리", "빌렸어요"),
   { type: "종이", data: "x", mime: "image/png" }, { type: "종이 확인" },
   answer("보상 이야기", "아직이요"), answer("연 방법", "직접 차렸어요"), answer("지금 영업", "영업 중이에요"), answer("건물 용도", "상가예요"),
