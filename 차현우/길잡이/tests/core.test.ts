@@ -259,6 +259,9 @@ test("실제 동네 표: 기획안의 숫자와 형식", () => {
   const sum = table.dongs.filter((x) => x.gu === "해운대구").reduce((a, x) => a + x.sub_counts["백반/한정식"], 0);
   assert.equal(sum, 1049);
   assert.equal(table.dongs.length, 62);
+  const redev = (n: string) => table.dongs.find((x) => x.gu === "금정구" && x.dong_name === n)!;
+  for (const n of ["서1동", "서3동"]) assert.ok(redev(n).redev_overlap && (redev(n).redev_names as string[]).includes("서금사재정비촉진6"), n);
+  assert.equal(redev("서2동").redev_overlap, null); // 걸치는지 모르면 "없음"이라고 하지 않음
   assert.deepEqual(table.meta.categories.map((c) => c.sub_name).sort(), industries.items.map((x) => x.small).sort());
   assert.ok(table.dongs.some((x) => x.dong_code === table.meta.origin.dong_code));
   for (const x of table.dongs) assert.ok(Object.values(x.sub_counts).reduce((a, b) => a + b, 0) <= x.total_stores, x.dong_name);

@@ -21,7 +21,7 @@
    "coord_source": "중동5_구역안_점포목록_2026-09.csv 점포 92곳 좌표의 평균"
   },
   "center_method": "그 동 점포 좌표의 평균",
-  "redev_overlap_method": "구역의 대표 지번이 속한 행정동 수준의 어림입니다. 준공·이전고시·해제된 구역은 뺐습니다. 행정동을 못 찾은 구역 3곳: 서금사재정비촉진6, 명안A, 온천7",
+  "redev_overlap_method": "구역의 대표 지번이 속한 행정동 수준의 어림입니다. 준공·이전고시·해제된 구역은 뺐습니다. 행정동을 다 확인하지 못한 구역 3곳: 서금사재정비촉진6, 명안A, 온천7",
   "categories": [
    {
     "sub_name": "백반/한정식",
@@ -2350,8 +2350,10 @@
     "count": 12,
     "students": 3598
    },
-   "redev_overlap": null,
-   "redev_names": []
+   "redev_overlap": true,
+   "redev_names": [
+    "서금사재정비촉진6"
+   ]
   },
   {
    "dong_code": "26260510",
@@ -2536,7 +2538,8 @@
    },
    "redev_overlap": true,
    "redev_names": [
-    "서금사재정비촉진5"
+    "서금사재정비촉진5",
+    "서금사재정비촉진6"
    ]
   },
   {

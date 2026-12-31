@@ -64,9 +64,18 @@ assert len(home) == 1, f"구역이 여러 행정동에 걸칩니다: {home}"
 home_code = next(iter(home))
 
 # 재개발 구역의 행정동: 대표 지번과 본번이 같은 점포의 동. 없으면 본번이 가장 가까운 점포 다섯 곳이 모두 같은 동일 때만 씁니다.
+# 사람이 여러 동을 확인한 구역은 CSV의 행정동 칸(;로 나눔)을 그대로 씁니다. "미확인"이 섞이면 더 걸치는 동이 있을 수 있다는 뜻입니다.
 redev = defaultdict(list)
 unknown = defaultdict(list)
 for z in rows(sys.argv[2]):
+    if z["행정동"]:
+        for name in z["행정동"].split(";"):
+            if name == "미확인":
+                unknown[z["구"]].append(z["구역"])
+            else:
+                code, = {r["행정동코드"] for r in stores if r["시군구명"] == z["구"] and r["행정동명"] == name}
+                redev[code].append(z["구역"])
+        continue
     found = None
     if z["지번"] != "미확인":
         main = int(z["지번"].split("-")[0])
@@ -109,7 +118,7 @@ table = {
                    "coord_source": f"{zone_csv.name} 점포 {len(zone)}곳 좌표의 평균"},
         "center_method": "그 동 점포 좌표의 평균",
         "redev_overlap_method": "구역의 대표 지번이 속한 행정동 수준의 어림입니다. 준공·이전고시·해제된 구역은 뺐습니다. "
-                                f"행정동을 못 찾은 구역 {sum(map(len, unknown.values()))}곳: {', '.join(n for v in unknown.values() for n in v) or '없음'}",
+                                f"행정동을 다 확인하지 못한 구역 {sum(map(len, unknown.values()))}곳: {', '.join(n for v in unknown.values() for n in v) or '없음'}",
         "categories": [{"sub_name": i["small"], "mid_name": mid_of[i["small"]], "major_name": majors[i["small"]]} for i in items],
         "generated_at": date.today().isoformat(),
     },
