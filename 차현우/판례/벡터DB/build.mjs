@@ -21,7 +21,7 @@ const rulings = texts.map((t) => {
   };
 });
 
-const facts = readCsv(here("../../../송성민/길잡이/판례_정리표_통합_2026-12-31.csv")).map((r) => ({
+const facts = ["../../../송성민/길잡이/판례_정리표_통합_2026-12-31.csv", "../../../송성민/길잡이/판례_정리표_나머지조사_2026-12-31.csv", "추가_사건표.csv"].flatMap((p) => readCsv(here(p))).map((r) => ({
   row_no: r["번호"], prec_id: seqOf(r["원문 주소"]), project_type: orNull(r["사업 종류"]), right_type: orNull(r["권리"]), opponent: orNull(r["상대방"]), project_stage: orNull(r["사업 단계"]),
   comp_stage: orNull(r["보상 단계"]), issue: orNull(r["쟁점"]), favors: orNull(r["결론이 유리한 쪽"]), quote: r["원문 문장"], detail: r,
 }));
