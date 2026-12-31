@@ -4,7 +4,10 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.ts",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "demo": "node scripts/demo.ts",
+    "measure": "node scripts/measure.ts",
+    "graph": "node scripts/draw.ts"
   },
   "engines": {
     "node": ">=22.18"

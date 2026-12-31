@@ -1,0 +1,24 @@
+// 브라우저가 보낸 것을 그대로 믿지 않고 모양과 크기를 봅니다. (차현우 님 앱의 lib/graph/input.ts를 바탕으로 함)
+import * as z from "zod";
+import { FREE, OPTIONS } from "./content.ts";
+import { MAX_VALUE } from "./core.ts";
+
+const cell = z.enum([...FREE, ...Object.keys(OPTIONS)]);
+const value = z.string().min(1).max(MAX_VALUE);
+const event = z.union([
+  z.object({ type: z.enum(["시작", "종이 확인", "나중에"]) }),
+  z.object({ type: z.literal("종이"), data: z.string().min(1).max(4_000_000), mime: z.enum(["image/jpeg", "image/png", "image/webp"]) }),
+  z.object({ type: z.literal("종이값"), values: z.partialRecord(z.enum(["보낸 사람", "기한", "보낸 날"]), value) }),
+  z.object({ type: z.literal("답"), cell, value, tab: z.enum(["내 정리", "판례", "동네"]).optional() }),
+  z.object({ type: z.literal("열기"), tab: z.enum(["오늘", "내 정리", "서류", "전화"]) }),
+  z.object({ type: z.literal("열기"), tab: z.literal("판례"), confirmed: z.boolean().optional() }),
+  z.object({ type: z.literal("열기"), tab: z.literal("동네"), km: z.number().min(1).max(20), by: z.enum(["사람 많음", "가까움", "카페 적음", "카페 모임"]) }),
+]);
+
+export const TurnInput = z.object({
+  event,
+  consent: z.object({ words: z.boolean(), photo: z.boolean() }),
+  sheet: z.partialRecord(cell, z.object({ v: value, s: z.enum(["들음", "확인", "알아볼 것"]), other: value.optional() })),
+  asked: z.array(z.string().max(20)).max(20),
+  blurry: z.array(cell).max(5),
+});

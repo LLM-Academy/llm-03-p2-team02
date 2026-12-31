@@ -1,21 +1,25 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { read, neighborhoods, ruling, render, type Deps, type Dong } from "../src/steps.ts";
+import { readPaper as read, neighborhoods, type Deps, type Dong } from "../src/steps.ts";
+import { createRunTurn } from "../src/graph.ts";
 import type { Turn, Sheet } from "../src/core.ts";
 import { caseRulings } from "../src/adapters.ts";
 
 const yes = (v: string) => ({ v, s: "확인" as const });
 const turn = (t: Partial<Turn> = {}): Turn => ({ event: { type: "시작" }, consent: { words: true, photo: true }, sheet: {}, asked: [], blurry: [], ...t });
 const never = () => { throw new Error("부르면 안 됨"); };
-const deps = (d: Partial<Deps> = {}): Deps => ({ readPaper: never, rulings: never, moves: never, ...d });
+/** 시험도 앱처럼 그래프 전체를 거칩니다. */
+const render = (t: Turn, d: Deps) => createRunTurn(d)(t);
+const ruling = async (t: Turn, d: Deps) => (await render(t, d)).screen;
+const deps = (d: Partial<Deps> = {}): Deps => ({ readPaper: never, rulings: never, moves: never, log: () => {}, ...d });
 const dong = (dong_code: string, over: Partial<Dong> = {}): Dong => ({ dong_code, dong_name: dong_code, dist_km: 1, visit_pop: 100, sub_counts: { 카페: 1 }, redev_overlap: false, ...over });
 
 test("종이에서 읽은 값은 들음이고 흐린 칸이 표시된다", async () => {
   const r = await read(turn({ event: { type: "종이", data: "x", mime: "image/png" } }), deps({
     readPaper: async () => ({ "보낸 사람": { value: "조합", sure: true }, "보낸 날": { value: "2026-12-28", sure: false }, "요구": { value: "가게 비우기", sure: true } }),
   }));
-  assert.deepEqual(r.turn.sheet, { "보낸 사람": { v: "조합", s: "들음" }, "보낸 날": { v: "2026-12-28", s: "들음" } });
-  assert.deepEqual(r.turn.blurry, ["보낸 날"]);
+  assert.deepEqual(r.turn!.sheet, { "보낸 사람": { v: "조합", s: "들음" }, "보낸 날": { v: "2026-12-28", s: "들음" } });
+  assert.deepEqual(r.turn!.blurry, ["보낸 날"]);
 });
 
 test("옮길 동네: 재개발이 있거나 모르는 동, 먼 동, 지금 동은 뺀다", () => {
@@ -33,7 +37,7 @@ test("판례: 공탁을 모르면 먼저 묻고, 모르겠다고 하면 찾지 �
 });
 
 test("판례: 재결서·소장을 받았으면 둘 중 무엇인지 묻는다", async () => {
-  const s = await ruling(turn({ event: { type: "열기", tab: "판례" }, sheet: { ...facts, "재결서·소장": yes("받았어요") } }), deps());
+  const s = await ruling(turn({ event: { type: "열기", tab: "판례" }, sheet: { ...facts, "재결서·소장": yes("받았어요") }, asked: ["긴급"] }), deps());
   assert.deepEqual(s, { kind: "판례 질문", id: "받은 서류" });
 });
 
@@ -102,7 +106,7 @@ test("동의가 없으면 사진을 AI에 보내지 않고, 실패하거나 읽�
   assert.ok((await read(turn({ event: paper, consent: { words: false, photo: false } }), deps())).notice);
   assert.ok((await read(turn({ event: paper }), deps({ readPaper: async () => ({}) }))).notice);
   const failed = await read(turn({ event: paper }), deps({ readPaper: async () => { throw new Error("503"); } }));
-  assert.deepEqual([failed.turn.sheet, !!failed.notice], [{}, true]);
+  assert.deepEqual([failed.turn, !!failed.notice], [undefined, true]);
 });
 
 test("동네 화면의 각 동에는 네이버부동산 상가 월세 지도가 붙는다", async () => {

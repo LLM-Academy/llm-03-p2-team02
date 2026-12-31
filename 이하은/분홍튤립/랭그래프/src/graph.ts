@@ -1,57 +1,80 @@
 // LangGraph로 잇는 곳. 무엇을 누를 때마다 한 번 돕니다. checkpointer는 없습니다(사건표는 브라우저가 가집니다).
+// 노드 하나는 일 하나만 합니다. 어디로 갈지는 화살표(input, where, search)만 정합니다.
 import { END, START, StateGraph, StateSchema } from "@langchain/langgraph";
 import * as z from "zod";
-import { apply, type Sheet, type Turn } from "./core.ts";
-import { read, render, type AnyScreen, type Deps } from "./steps.ts";
+import { apply, card, clashes, pending, tabOf, where, type Sheet, type Turn } from "./core.ts";
+import { DOCUMENTS, PHONES } from "./content.ts";
+import { TurnInput } from "./input.ts";
+import { findRulings, move, prepare, readPaper, type AnyScreen, type Deps, type Facts } from "./steps.ts";
 
 const State = new StateSchema({
   turn: z.custom<Turn>(),
   notice: z.custom<string>().optional(),
+  facts: z.custom<Facts>().optional(), // 판례준비가 판례검색에 넘기는 다섯 칸
   screen: z.custom<AnyScreen>().optional(),
 });
 type S = typeof State.State;
+type Out = { turn?: Turn; notice?: string; facts?: Facts; screen?: AnyScreen };
 
-// 종이 사진만 AI가 읽고, 나머지(단추, 탭)는 바로 사건표에 반영합니다.
+const koreaToday = () => new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
+
+// 화살표 1: 종이 사진만 AI가 읽습니다.
 const input = ({ turn }: S) => (turn.event.type === "종이" ? "읽기" : "반영");
+// 화살표 3: 사장님이 다섯 칸을 확인한 뒤에만 찾습니다.
+const search = ({ screen }: S) => (screen ? END : "판례검색");
 
-// 사건표가 정리된 뒤 갈 곳. 코드가 정합니다.
-const branch = ({ turn: { event: e } }: S) => {
-  const tab = e.type === "열기" || e.type === "답" ? e.tab : undefined;
-  return tab === "판례" ? "판례" : tab === "동네" ? "옮길동네" : tab === "오늘" ? "오늘의한장" : tab ? "보따리" : "질문흐름";
-};
+export function buildGraph(d: Deps) {
+  const today = d.today ?? koreaToday;
+  return new StateGraph(State)
+    .addNode("읽기", ({ turn }: S): Promise<Out> => readPaper(turn, d))
+    .addNode("반영", ({ turn }: S): Out => ({ turn: apply(turn) }))
+    .addNode("긴급", ({ turn }: S): Out => ({
+      screen: { kind: "긴급", title: "오늘 안에 132에 전화하세요", tel: "132", back: tabOf(turn.event) },
+      turn: { ...turn, asked: [...turn.asked, "긴급"] },
+    }))
+    .addNode("종이확인", ({ turn }: S): Out => ({ screen: { kind: "종이 확인", blurry: turn.blurry, clash: clashes(turn.sheet) } }))
+    .addNode("다음질문", ({ turn }: S): Out => ({ screen: { kind: "질문", id: pending(turn)[0], left: pending(turn).length } }))
+    .addNode("오늘의한장", ({ turn }: S): Out => ({ screen: { kind: "한 장", card: card(turn.sheet, turn.asked, today()) } }))
+    .addNode("내정리", ({ turn }: S): Out => ({ screen: { kind: "내 정리", sheet: turn.sheet } }))
+    .addNode("서류", ({ turn }: S): Out => ({ screen: { kind: "서류", items: DOCUMENTS, check: Object.keys(turn.sheet).filter((c) => turn.sheet[c]!.s === "알아볼 것") } }))
+    .addNode("전화", (): Out => ({ screen: { kind: "전화", items: PHONES } }))
+    .addNode("옮길동네", async ({ turn }: S): Promise<Out> => ({ screen: await move(turn, d) }))
+    .addNode("판례준비", ({ turn }: S): Out => prepare(turn))
+    .addNode("판례검색", async ({ turn, facts }: S): Promise<Out> => ({ screen: await findRulings(turn, facts!, d) }))
+    .addConditionalEdges(START, input, ["읽기", "반영"])
+    .addEdge("읽기", "반영")
+    // 화살표 2: 갈 곳은 core.ts의 where가 정합니다.
+    .addConditionalEdges("반영", ({ turn }: S) => where(turn), ["긴급", "종이확인", "다음질문", "오늘의한장", "내정리", "서류", "전화", "옮길동네", "판례준비"])
+    .addConditionalEdges("판례준비", search, ["판례검색", END])
+    .addEdge("긴급", END)
+    .addEdge("종이확인", END)
+    .addEdge("다음질문", END)
+    .addEdge("오늘의한장", END)
+    .addEdge("내정리", END)
+    .addEdge("서류", END)
+    .addEdge("전화", END)
+    .addEdge("옮길동네", END)
+    .addEdge("판례검색", END)
+    .compile();
+}
+
+/** 브라우저가 보낸 값의 모양이 맞지 않을 때. 앱 서버는 400으로 답하고, 화면의 사건표는 그대로 두세요. */
+export class BadInput extends Error {}
 
 // 다툼이 보이면 ②를 권합니다. 보상을 받는지는 판정하지 않습니다.
 const dispute = (s: Sheet) => (!!s["요구"] && s["요구"].v !== "그 밖") || s["재결서·소장"]?.v === "받았어요" || !!s["기한"];
 
-export function buildGraph(d: Deps) {
-  const screen = async ({ turn }: S) => {
-    const r = await render(turn, d);
-    return { screen: r.screen, turn: { ...turn, asked: r.asked } };
-  };
-  const places = ["질문흐름", "오늘의한장", "옮길동네", "판례", "보따리"] as const;
-  const g = new StateGraph(State)
-    .addNode("읽기", ({ turn }: S) => read(turn, d))
-    .addNode("반영", ({ turn }: S) => ({ turn: apply(turn) }))
-    .addNode("질문흐름", screen)
-    .addNode("오늘의한장", screen)
-    .addNode("옮길동네", screen)
-    .addNode("판례", screen)
-    .addNode("보따리", screen)
-    .addConditionalEdges(START, input, ["읽기", "반영"])
-    .addEdge("읽기", "반영")
-    .addConditionalEdges("반영", branch, [...places]);
-  for (const place of places) g.addEdge(place, END);
-  return g.compile();
-}
-
 /** 앱 서버가 부르는 곳 하나. 돌려준 sheet, asked, blurry는 다음 차례에 다시 보내 주세요. */
 export function createRunTurn(d: Deps) {
   const graph = buildGraph(d);
-  return async (turn: Turn) => {
-    const out = await graph.invoke({ turn });
+  return async (body: Turn) => {
+    const checked = TurnInput.safeParse(body);
+    if (!checked.success) throw new BadInput("입력의 모양이 맞지 않습니다");
+    const out = await graph.invoke({ turn: checked.data as Turn });
     const t = out.turn as Turn;
     const screen = out.screen as AnyScreen;
-    const suggest: "판례" | "동네" | undefined = screen.kind.startsWith("판례") ? (screen.kind === "판례" || screen.kind === "판례 없음" ? "동네" : undefined) : dispute(t.sheet) ? "판례" : undefined;
+    const seen = screen.kind === "판례" || screen.kind === "판례 없음";
+    const suggest: "판례" | "동네" | undefined = seen ? "동네" : !screen.kind.startsWith("판례") && dispute(t.sheet) ? "판례" : undefined;
     return { screen, suggest, sheet: t.sheet, asked: t.asked, blurry: t.blurry, notice: out.notice as string | undefined };
   };
 }

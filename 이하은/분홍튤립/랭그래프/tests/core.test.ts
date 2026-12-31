@@ -1,8 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fromAnswer, merge, pending, card, apply, show, type Turn } from "../src/core.ts";
+import { fromAnswer, merge, pending, card as cardOn, apply, where, type Sheet, type Turn } from "../src/core.ts";
 
 const yes = (v: string) => ({ v, s: "확인" as const });
+const TODAY = "2026-12-31";
+const card = (sheet: Sheet, asked: string[] = []) => cardOn(sheet, asked, TODAY);
 const turn = (t: Partial<Turn> = {}): Turn => ({ event: { type: "시작" }, consent: { words: true, photo: true }, sheet: {}, asked: [], blurry: [], ...t });
 
 test("들음은 확인을 덮지 못하고, 확인은 들음을 덮는다", () => {
@@ -15,14 +17,14 @@ test("모르겠어요는 알아볼 것, 보기에 없는 답은 받지 않는다
   assert.deepEqual(fromAnswer("권리", "전세"), {});
 });
 
-test("화면 C의 순서로 묻고, 보낸 사람은 말에 있으면 묻지 않는다", () => {
-  assert.deepEqual(pending(turn()), ["재결서·소장", "사업 종류", "권리", "보낸 사람", "종이", "보상 이야기", "연 방법", "지금 영업", "건물 용도"]);
+test("정한 순서로 묻고, AI가 읽기만 한 칸은 다시 묻는다", () => {
+  assert.deepEqual(pending(turn()), ["재결서·소장", "사업 종류", "권리", "보낸 사람", "종이", "보상 이야기", "공탁", "연 방법", "지금 영업", "건물 용도"]);
   const t = turn({ sheet: { "보낸 사람": { v: "조합", s: "들음" }, "사업 종류": { v: "재개발", s: "들음" }, "재결서·소장": yes("아니에요") }, asked: ["종이"] });
-  assert.deepEqual(pending(t), ["사업 종류", "권리", "보상 이야기", "연 방법", "지금 영업", "건물 용도"]);
+  assert.deepEqual(pending(t), ["사업 종류", "권리", "보낸 사람", "보상 이야기", "공탁", "연 방법", "지금 영업", "건물 용도"]);
 });
 
-test("서둘러 비우지 마세요는 재개발, 빌린 가게, 재결서 없음일 때만 나온다", () => {
-  const base = { "재결서·소장": yes("아니에요"), "사업 종류": yes("재개발"), "권리": yes("빌렸어요") };
+test("서둘러 비우지 마세요는 다섯 칸이 모두 확인됐을 때만 나온다", () => {
+  const base = { "재결서·소장": yes("아니에요"), "사업 종류": yes("재개발"), "권리": yes("빌렸어요"), "보낸 사람": yes("조합"), "공탁": yes("아니에요") };
   assert.equal(card(base).id, "기본");
   assert.equal(card({ ...base, "재결서·소장": yes("받았어요") }).id, "받음");
   assert.equal(card({}).id, "모름");
@@ -36,9 +38,8 @@ test("서둘러 비우지 마세요는 재개발, 빌린 가게, 재결서 없�
 
 test("재결서를 받았다고 하면 질문을 멈추고 전화부터 한 번 안내한다", () => {
   const t = apply(turn({ event: { type: "답", cell: "재결서·소장", value: "받았어요" } }));
-  const first = show(t);
-  assert.equal(first.screen.kind, "긴급");
-  assert.equal(show({ ...t, asked: first.asked }).screen.kind, "질문");
+  assert.equal(where(t), "긴급");
+  assert.equal(where({ ...t, asked: ["긴급"] }), "다음질문");
 });
 
 test("흐린 값이 남아 있으면 다 맞아요가 되지 않고, 고르면 풀린다", () => {
@@ -54,16 +55,15 @@ test("흐린 값이 남아 있으면 다 맞아요가 되지 않고, 고르면 �
 
 test("다 답하면 오늘의 한 장이 나온다", () => {
   let t = turn();
-  for (const [cell, value] of [["재결서·소장", "아니에요"], ["사업 종류", "재개발"], ["권리", "빌렸어요"], ["보낸 사람", "조합"], ["보상 이야기", "아직이요"], ["연 방법", "직접 차렸어요"], ["지금 영업", "영업 중이에요"], ["건물 용도", "모르겠어요"]] as const)
+  for (const [cell, value] of [["재결서·소장", "아니에요"], ["사업 종류", "재개발"], ["권리", "빌렸어요"], ["보낸 사람", "조합"], ["보상 이야기", "아직이요"], ["공탁", "아니에요"], ["연 방법", "직접 차렸어요"], ["지금 영업", "영업 중이에요"], ["건물 용도", "모르겠어요"]] as const)
     t = apply({ ...t, event: { type: "답", cell, value } });
   t = apply({ ...t, event: { type: "나중에" } });
-  const s = show(t).screen;
-  assert.equal(s.kind, "한 장");
-  assert.equal(s.kind === "한 장" && s.card.bring, "조합에서 온 종이");
+  assert.equal(where(t), "오늘의한장");
+  assert.equal(card(t.sheet, t.asked).bring, "조합에서 온 종이");
 });
 
 test("공탁이나 보낸 사람을 모르겠다고 하면 서둘러 비우지 마세요가 아니다", () => {
-  const base = { "재결서·소장": yes("아니에요"), "사업 종류": yes("재개발"), "권리": yes("빌렸어요") };
+  const base = { "재결서·소장": yes("아니에요"), "사업 종류": yes("재개발"), "권리": yes("빌렸어요"), "보낸 사람": yes("조합"), "공탁": yes("아니에요") };
   const unknown = { v: "모르겠어요", s: "알아볼 것" as const };
   for (const cell of ["공탁", "보낸 사람"]) assert.equal(card({ ...base, [cell]: unknown }).id, "물어보기");
 });

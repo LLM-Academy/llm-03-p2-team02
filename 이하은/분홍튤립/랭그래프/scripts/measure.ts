@@ -1,7 +1,7 @@
 // 효과 문서의 수치를 다시 만드는 코드: node scripts/measure.ts
 import { createRunTurn } from "../src/graph.ts";
-import { apply, card, type Turn, type Sheet } from "../src/core.ts";
-import { neighborhoods, render, type Deps } from "../src/steps.ts";
+import { apply, card, where, type Turn, type Sheet } from "../src/core.ts";
+import { neighborhoods, type Deps } from "../src/steps.ts";
 import { jsonMoves } from "../src/adapters.ts";
 
 const moves = jsonMoves(new URL("../../../../이성한/길잡이/out/dong_table.json", import.meta.url));
@@ -40,13 +40,14 @@ const space: [string, ReturnType<typeof cells>][] = [
   ["재결서·소장", cells(["받았어요", "아니에요", "모르겠어요"], ["들음", "확인"])],
   ["사업 종류", cells(["재개발", "재건축", "모르겠어요"], ["들음", "확인"])],
   ["권리", cells(["빌렸어요", "내 건물이에요", "모르겠어요"], ["들음", "확인"])],
-  ["보낸 사람", cells(["조합", "건물주", "모르겠어요"], ["확인"])],
+  ["보낸 사람", cells(["조합", "건물주", "모르겠어요"], ["들음", "확인"])],
   ["공탁", cells(["맡겼대요", "아니에요", "모르겠어요"], ["확인"])],
 ];
 let sheets: Sheet[] = [{}];
 for (const [k, options] of space) sheets = sheets.flatMap((s) => options.map((c) => (c ? { ...s, [k]: c } : s)));
-const calm = sheets.filter((s) => card(s).id === "기본");
-const bad = calm.filter((s) => s["사업 종류"]?.v !== "재개발" || s["권리"]?.v !== "빌렸어요" || s["재결서·소장"]?.v !== "아니에요" || ["맡겼대요", "모르겠어요"].includes(s["공탁"]?.v ?? "") || ["건물주", "모르겠어요"].includes(s["보낸 사람"]?.v ?? "") || [s["사업 종류"], s["권리"], s["재결서·소장"]].some((c) => c?.s !== "확인"));
+const calm = sheets.filter((s) => card(s, [], "2026-12-31").id === "기본");
+const want = { "사업 종류": "재개발", "권리": "빌렸어요", "재결서·소장": "아니에요", "보낸 사람": "조합", "공탁": "아니에요" };
+const bad = calm.filter((s) => Object.entries(want).some(([k, v]) => s[k]?.v !== v || s[k]?.s !== "확인"));
 console.log("2 조합", sheets.length, "서둘러 비우지 마세요", calm.length, "금지 조건에서 나온 것", bad.length);
 
 // 3. 옮길 동네: 화면설계 12쪽의 숫자와 대조
@@ -64,5 +65,5 @@ console.log("3 동", m.dongs.length, "쓸 수 있는 동", m.dongs.filter((d) =>
 
 // 4. LangGraph를 거치는 비용: 같은 단추 누르기를 그래프 있이/없이
 const press: Turn = { ...base, event: answer("권리", "빌렸어요") };
-const time = async (f: () => Promise<unknown>) => { for (let i = 0; i < 200; i++) await f(); const t = performance.now(); for (let i = 0; i < 5000; i++) await f(); return (performance.now() - t) / 5000; };
-for (let i = 0; i < 3; i++) console.log("4 ms 직접", (await time(() => render(apply(press), deps))).toFixed(4), "그래프", (await time(() => run(press))).toFixed(4));
+const time = async (f: () => unknown) => { for (let i = 0; i < 200; i++) await f(); const t = performance.now(); for (let i = 0; i < 5000; i++) await f(); return (performance.now() - t) / 5000; };
+for (let i = 0; i < 3; i++) console.log("4 ms 직접", (await time(() => where(apply(press)))).toFixed(4), "그래프", (await time(() => run(press))).toFixed(4));
