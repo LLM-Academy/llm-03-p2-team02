@@ -38,30 +38,21 @@ export const jsonMoves = (path: string | URL) => async (): Promise<Moves> => {
   return { dongs, industries: meta.categories.map((c: any) => c.sub_name), origin: meta.origin.dong_code, asof: { store: meta.store_data_asof, visit: meta.visit_pop_asof } };
 };
 
-const km = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
-  const rad = Math.PI / 180;
-  const h = Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lng - a.lng) * rad) / 2) ** 2;
-  return 2 * 6371 * Math.asin(Math.sqrt(h));
-};
-
-/** 동네 숫자는 Supabase 표에서 읽습니다. 표에 없는 재개발 겹침 값과 출발 위치만 JSON에서 가져옵니다. */
-export const supabaseMoves = (db: Db, tablePath: string | URL) => async (industry: string): Promise<Moves> => {
-  const { meta, dongs: local } = await readTable(tablePath);
+/** 동네 숫자, 거리, 재개발 겹침을 Supabase 표에서 읽습니다. originDong은 중동5구역이 있는 중1동입니다. */
+export const supabaseMoves = (db: Db, originDong = "26350530") => async (industry: string): Promise<Moves> => {
   const industries = (await db.query("select industry_code, sub_name from industries order by sub_name")).rows;
   const code = industries.find((i) => i.sub_name === industry)?.industry_code;
-  const rows = code ? (await db.query("select dong_code, dong_name, lat, lng, visit_pop, store_data_asof::text, visit_pop_asof from dongs")).rows : [];
+  const rows = code ? (await db.query("select dong_code, dong_name, visit_pop, dist_km, redev_overlap, store_data_asof::text, visit_pop_asof from dongs")).rows : [];
   const counts = code ? (await db.query("select dong_code, store_count from dong_store_counts where industry_code = $1", [code])).rows : [];
   const count = new Map(counts.map((c) => [c.dong_code, c.store_count]));
-  const redev = new Map(local.map((d: any) => [d.dong_code, d.redev_overlap]));
   const dongs: Dong[] = rows.map((r) => ({
-    dong_code: r.dong_code, dong_name: r.dong_name, visit_pop: r.visit_pop,
-    dist_km: Math.round(km(meta.origin, r) * 100) / 100,
+    dong_code: r.dong_code, dong_name: r.dong_name, visit_pop: r.visit_pop, dist_km: r.dist_km,
     sub_counts: { [industry]: count.get(r.dong_code) ?? 0 },
-    redev_overlap: (redev.get(r.dong_code) ?? null) as boolean | null,
+    redev_overlap: r.redev_overlap,
   }));
-  return { dongs, industries: industries.map((i) => i.sub_name), origin: meta.origin.dong_code, asof: { store: rows[0]?.store_data_asof ?? meta.store_data_asof, visit: rows[0]?.visit_pop_asof ?? meta.visit_pop_asof } };
+  // 거리가 비어 있는 동은 가까운 곳으로 치지 않습니다.
+  return { dongs: dongs.filter((d) => d.dist_km !== null), industries: industries.map((i) => i.sub_name), origin: originDong, asof: { store: rows[0]?.store_data_asof, visit: rows[0]?.visit_pop_asof ?? null } };
 };
-
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
 
 export function gemini(key: string, fetcher: typeof fetch = fetch, model = "gemini-3.8-flash") {

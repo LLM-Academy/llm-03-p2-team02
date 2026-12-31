@@ -24,18 +24,16 @@ test("같은 분쟁에서 검색에 안 확인한 2심이 잡혀도 확인한 3�
   assert.equal(mode, "text");
 });
 
-test("Supabase 표에서 읽은 동네에 재개발 값과 거리를 붙인다", async () => {
-  const table = new URL("../../../../이성한/길잡이/out/dong_table.json", import.meta.url);
-  const json = JSON.parse(fs.readFileSync(table, "utf8"));
-  const sample = json.dongs.find((d: any) => d.redev_overlap === false);
-  const db = { query: async (q: string) => ({ rows:
+test("Supabase 표에서 거리와 재개발 겹침까지 읽고, 출발 동은 중1동", async () => {
+  const sql: string[] = [];
+  const db = { query: async (q: string) => { sql.push(q); return { rows:
     q.includes("from industries") ? [{ industry_code: "I1", sub_name: "카페" }]
-    : q.includes("from dong_store_counts") ? [{ dong_code: sample.dong_code, store_count: 7 }]
-    : [{ dong_code: sample.dong_code, dong_name: sample.dong_name, lat: sample.lat, lng: sample.lng, visit_pop: 5, store_data_asof: "2026-09-30", visit_pop_asof: "2026-09" }] }) };
-  const r = await supabaseMoves(db, table)("카페");
-  assert.equal(r.dongs[0].sub_counts["카페"], 7);
-  assert.equal(r.dongs[0].redev_overlap, false);
-  assert.ok(Math.abs(r.dongs[0].dist_km - sample.dist_km) < 0.05, `${r.dongs[0].dist_km} != ${sample.dist_km}`);
+    : q.includes("from dong_store_counts") ? [{ dong_code: "A", store_count: 7 }]
+    : [{ dong_code: "A", dong_name: "가동", visit_pop: 5, dist_km: 1.2, redev_overlap: false, store_data_asof: "2026-09-30", visit_pop_asof: "2026-09" }] }; } };
+  const r = await supabaseMoves(db)("카페");
+  assert.deepEqual(r.dongs, [{ dong_code: "A", dong_name: "가동", visit_pop: 5, dist_km: 1.2, redev_overlap: false, sub_counts: { 카페: 7 } }]);
+  assert.equal(r.origin, "26350530");
+  assert.match(sql.join(" "), /dist_km, redev_overlap/);
 });
 
 test("듣기 AI의 답을 칸별 값과 인용으로 돌려준다", async () => {

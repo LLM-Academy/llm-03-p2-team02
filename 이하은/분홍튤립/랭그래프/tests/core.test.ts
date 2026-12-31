@@ -72,3 +72,9 @@ test("다 답하면 오늘의 한 장이 나온다", () => {
   assert.equal(s.kind, "한 장");
   assert.equal(s.kind === "한 장" && s.card.bring, "조합에서 온 종이");
 });
+
+test("공탁이나 보낸 사람을 모르겠다고 하면 서둘러 비우지 마세요가 아니다", () => {
+  const base = { "재결서·소장": yes("아니에요"), "사업 종류": yes("재개발"), "권리": yes("빌렸어요") };
+  const unknown = { v: "모르겠어요", s: "알아볼 것" as const };
+  for (const cell of ["공탁", "보낸 사람"]) assert.equal(card({ ...base, [cell]: unknown }).id, "물어보기");
+});

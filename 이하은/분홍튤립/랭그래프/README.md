@@ -1,4 +1,6 @@
-# 분홍튤립 에이전트 모듈
+# 분홍튤립 랭그래프
+
+설명 문서는 [문서/](문서/)에 있습니다: [에이전트 구조](문서/랭그래프_에이전트_설명-2026-12-31.md), [설계](문서/랭그래프_구조_설계-2026-12-31.md), [효과 수치](문서/랭그래프_효과_수치-2026-12-31.md). 같은 이름의 PDF도 있습니다.
 
 2026-12-31 · 제안(팀 합의 전) · 화면 문구는 모두 사람 확인 전
 
@@ -27,7 +29,7 @@ LangChain의 에이전트 층은 쓰지 않습니다. Gemini는 `fetch`로 부�
 | `src/core.ts` | 사건표 합치기, 질문 순서, 오늘의 한 장 |
 | `src/steps.ts` | 듣기, 읽기, 동네, 판례 |
 | `src/graph.ts` | LangGraph로 잇기. 앱 서버는 `createRunTurn`만 부름 |
-| `src/adapters.ts` | Gemini, 판례 벡터 DB(`차현우/판례/벡터DB`), 동네 자료(Supabase 표 또는 `이성한/길잡이/out/dong_table.json`) |
+| `src/adapters.ts` | Gemini, 판례 벡터 DB(`차현우/판례/벡터DB`), 동네 자료(Supabase 표, 시험용은 `이성한/길잡이/out/dong_table.json`) |
 
 `npm test`로 시험하고 `npm run typecheck`로 타입을 검사합니다. 시험은 가짜 AI와 가짜 DB를 씁니다.
 
@@ -46,7 +48,7 @@ import pg from "pg";
 import { createRunTurn } from "./src/graph.ts";
 import { caseRulings, gemini, supabaseMoves } from "./src/adapters.ts";
 
-// pg는 앱에서 설치합니다. 두 DB가 같은 Supabase 프로젝트인지는 확인 전이라 주소를 따로 받습니다.
+// pg는 랭그래프/에 설치해 두었습니다. 두 DB가 같은 Supabase 프로젝트인지는 확인 전이라 주소를 따로 받습니다.
 const cases = new pg.Pool({ connectionString: process.env.DATABASE_URL }); // 판례
 const dongs = new pg.Pool({ connectionString: process.env.DONG_DATABASE_URL }); // 동네
 const ai = gemini(process.env.GEMINI_API_KEY!);
@@ -54,7 +56,7 @@ const run = createRunTurn({
   listen: ai.listen,
   readPaper: ai.readPaper,
   rulings: caseRulings(cases, ai.embed),
-  moves: supabaseMoves(dongs, new URL("../../../이성한/길잡이/out/dong_table.json", import.meta.url)),
+  moves: supabaseMoves(dongs),
 });
 // turn = { event, consent, sheet, asked, blurry }
 const { screen, sheet, asked, blurry, notice } = await run(turn);
@@ -65,7 +67,8 @@ const { screen, sheet, asked, blurry, notice } = await run(turn);
 - 앱 화면과의 연결
 - 실제 Gemini와 실제 판례 DB로는 돌려 보지 않았습니다.
 - 확인을 마친 판결이 없어 판례는 "아직 없어요"만 나옵니다.
-- 옮길 동네는 재개발이 없다고 확인된 동만 씁니다(62개 중 15개). Supabase 표에는 이 값이 없어 JSON 파일에서 가져옵니다. Supabase 연결(`supabaseMoves`)은 실제 DB로 돌려 보지 않았습니다.
+- 옮길 동네는 재개발이 없다고 확인된 동만 씁니다(저장소 JSON 기준 62개 중 15개). Supabase `dongs` 표에 `dist_km`, `redev_overlap` 칸이 있는 것은 화면에서 확인했지만, 연결(`supabaseMoves`)은 실제 DB로 돌려 보지 않았습니다.
+- 판례 표(`case_rulings` 등)는 Supabase `team02-db`의 public 스키마에 없습니다.
 - 앱(`차현우/길잡이`)은 고치지 않았습니다. "이전" 단추는 브라우저가 앞 차례의 값을 되돌립니다. 알림은 넣지 않았습니다.
 - 동네까지의 거리는 늘 중동5구역에서 잽니다. 다른 구역의 가게에는 맞지 않습니다.
 - 앱에서 LangSmith 추적(`LANGSMITH_TRACING`)을 켜지 마세요. 말과 사진이 다른 서비스로 나갑니다.
