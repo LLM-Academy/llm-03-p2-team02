@@ -25,7 +25,7 @@
 | [판례 부산지법 2019구합21482 주거이전비청구](https://lfind.kr/cases/%EB%B6%80%EC%82%B0%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90/2019%EA%B5%AC%ED%95%A921482) | 링크 | - | [엘파인드 판례 요약](https://lfind.kr/cases/%EB%B6%80%EC%82%B0%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90/2019%EA%B5%AC%ED%95%A921482) | 부산지방법원 `2019구합21482` 부산진구 재개발 세입자 주거이전비 청구 일부 인용 |
 | [공공자료 부산시 정비사업 세입자보상관련1](https://dynamice.busan.go.kr/home/BARA_0000000030146/view.do?no=328&pgMode=view&ntt_id=21105) | 링크 | - | [부산시 정비사업 통합홈페이지](https://dynamice.busan.go.kr/home/BARA_0000000030146/view.do?no=328&pgMode=view&ntt_id=21105) | 「범천5 재개발」 자유게시판의 개인 게시자 글(2026-12-07). 부산시 공식자료 아님: 공람공고일 기준 세입자 실태조사 범위 갈등 |
 | [공공자료 부산시 정비사업 세입자보상관련2](https://dynamice.busan.go.kr/home/BARA_0000000030146/view.do?no=328&pgMode=view&ntt_id=21205) | 링크 | - | [부산시 정비사업 통합홈페이지](https://dynamice.busan.go.kr/home/BARA_0000000030146/view.do?no=328&pgMode=view&ntt_id=21205) | 같은 게시자의 후속 글(2026-12-22). 부산시 공식자료 아님 |
-| [통계_부산정비구역_착공전_유형별분포.csv](통계_부산정비구역_착공전_유형별분포.csv) | CSV | < 1 KB | 팀 내부 데이터(`busan_redevelopment_milestones.csv`) 집계 | 부산 착공 전 295개 정비구역 사업유형별 분포(비재개발 58.6%, 법정 보상 사각지대 56.6%) |
+| [통계_부산정비구역_착공전_유형별분포.csv](통계_부산정비구역_착공전_유형별분포.csv) | CSV | < 1 KB | 팀 내부 데이터(`busan_redevelopment_milestones.csv`) 집계 | 부산 착공 전 265개 정비구역 사업유형별 분포(비재개발 57.0%, 법정 보상 사각지대 55.1%. 「미사용」·시험용 구역 제외) |
 
 ---
 
