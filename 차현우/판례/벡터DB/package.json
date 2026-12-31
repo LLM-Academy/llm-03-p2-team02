@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node build.mjs",
     "search": "node search.mjs",
-    "test": "node test.mjs"
+    "test": "node test.mjs && node test-compare.mjs",
+    "find": "node find.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
