@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { answer, type Answers, cell, CELLS, docs, left, nextAsk, places, status, today, unknowns } from "../lib/talk.ts";
+import { type Case, pickCases } from "../lib/cases.ts";
 import type { Table } from "../lib/recommend.ts";
 import tableJson from "../data/dong_table.json" with { type: "json" };
 
@@ -57,4 +58,18 @@ test("새 화면: 보따리는 모르는 칸마다 알아볼 곳을 알려 주�
   assert.deepEqual(unknowns(all).map((x) => x.name), ["건물 용도"]);
   assert.equal(docs(all).length, 5);
   assert.ok(!docs({ right: "내 건물이에요" }).some((d) => d.name === "임대차계약서"));
+});
+
+test("새 화면: 판례는 재결서를 받기 전과 뒤를 섞지 않고, 모르면 고르지 않는다", () => {
+  const row = (case_no: string, issue: string, project: string, right: string, favors: string, opposite = ""): Case => ({ case_no, issue, project, right, favors, opposite, court: "대법원", decided_on: "2020-01-01", url: "", reviewed: true, result: "", status: "", quote: "", caution: "" });
+  const rows = [
+    row("1다1", "가. 보상 전 비우기", "재건축", "빌려서 장사", "상대방 쪽", "2다2"),
+    row("2다2", "가. 보상 전 비우기", "도시환경정비", "빌려서 장사", "세입자 쪽", "1다1, 3다3"),
+    row("3다3", "나. 재결·공탁 뒤 비우기", "재개발", "판결문에 없음", "상대방 쪽", "2다2(보상 전)"),
+  ];
+  const see = (x: Answers) => { const p = pickCases({ ...all, ...x }, rows); return typeof p === "string" ? "안내" : [p.similar.map((r) => r.case_no), p.opposite?.case_no]; };
+  assert.deepEqual(see({}), [["2다2"], "3다3"]);
+  assert.deepEqual(see({ ruling: "받았어요" }), [["3다3"], "2다2"]);
+  for (const x of [{ ruling: "모르겠어요" }, { ruling: "" }, { project: "모르겠어요" }, { right: "내 건물이에요" }, { sender: "건물주" }]) assert.equal(see(x), "안내");
+  assert.deepEqual(pickCases(all, []), { similar: [], opposite: null });
 });

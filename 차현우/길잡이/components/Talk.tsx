@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import tableJson from "@/data/dong_table.json";
 import { landUrl } from "@/lib/land";
+import { type Case, pickCases, sameAs, unlike } from "@/lib/cases";
 import type { Table as DongTable } from "@/lib/recommend";
 import { answer, type Answers, cell, CELLS, docs, left, nextAsk, places, show, type Sort, SORTS, status, today, unknowns } from "@/lib/talk";
 import c from "@/app/talk/talk.module.css";
@@ -175,11 +176,31 @@ const PHONES = [
   { name: "정부24", what: "서류 떼기가 안 될 때", tel: "1588-2188" },
 ];
 
-// 판례 데이터를 잇기 전의 틀입니다. 이을 때 이 값을 사람이 확인한 판결로 바꿉니다.
-const CASES = [
-  { title: "비슷한 판례", rows: [["법원의 말", "판결문 문장"], ["같은 점", "조합이 비우라고 함"], ["다른 점", "사업 종류, 옛날 법"], ["판결문", "사건번호와 원문 링크"]] },
-  { title: "결과가 다른 판례", rows: [["법원의 말", "판결문 문장"], ["달랐던 점", "보상금을 이미 맡겼음"], ["판결문", "사건번호와 원문 링크"]] },
-];
+/** 가게를 비우라고 할 때의 판례. 목록만 받아 오고, 고르는 일은 휴대폰 안에서 합니다. */
+function Cases({ a }: { a: Answers }) {
+  const [rows, setRows] = useState<Case[] | "wait" | "fail">("wait");
+  useEffect(() => { fetch("/api/cases").then((r) => (r.ok ? r.json() : Promise.reject())).then(setRows, () => setRows("fail")); }, []);
+  const found = Array.isArray(rows) ? pickCases(a, rows) : null;
+  const none = <>아직 보여 드릴 판례가 없어요. 법률구조공단 <Call132 />에 물어보세요.</>;
+  return <>
+    <h2>조합이 가게를 비우라고 할 때</h2>
+    <div role="status">{rows === "wait" ? <p>판례를 가져오고 있어요</p> : rows === "fail" ? <p className={c.warn}>{none}</p> : typeof found === "string" ? <p className={c.warn}>{found}</p> : !found!.similar.length && <p className={c.warn}>{none}</p>}</div>
+    {found && typeof found !== "string" && found.similar.length > 0 && <>
+      {found.similar.map((x) => <CaseCard key={x.case_no} title="비슷한 판례" x={x} />)}
+      {found.opposite ? <CaseCard title="결과가 다른 판례" x={found.opposite} /> : <p>결과가 다른 판례는 아직 못 찾았어요.</p>}
+      <p className={c.fine}>내 가게의 결과를 알려 주는 것은 아니에요. 비우기 전에 <Call132 />에 물어보세요.</p>
+    </>}
+  </>;
+}
+
+const CaseCard = ({ title, x }: { title: string; x: Case }) => (
+  <section className={c.card}>
+    <h2>{title}{!x.reviewed && " · 사람 확인 전"}</h2>
+    <dl>{[["결과", x.result], ["법원의 말", `“${x.quote}”`], ["같은 점", sameAs(x)], ["다른 점", unlike(x)], ["그 뒤", x.status]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd className={c.long}>{v}</dd></div>)}
+      <div><dt>판결문</dt><dd className={c.long}><a href={x.url} target="_blank" rel="noreferrer">{x.court} {x.case_no} (새 창)</a><br />{show(x.decided_on)}</dd></div>
+    </dl>
+  </section>
+);
 
 function Bag({ a, got, mark }: { a: Answers; got: string[]; mark: (got: string[]) => void }) {
   const [tab, setTab] = useState<"서류" | "전화" | "판례">("서류");
@@ -200,11 +221,7 @@ function Bag({ a, got, mark }: { a: Answers; got: string[]; mark: (got: string[]
     </> : tab === "전화" ? <>
       <ul className={c.card}>{PHONES.map((x) => <li key={x.tel}><span>{x.name}<small>{x.what}</small></span><a className={c.small} href={`tel:${x.tel}`} aria-label={`${x.name} ${x.tel}에 전화하기`}>{x.tel}</a></li>)}</ul>
       <p className={c.fine}>조합 번호는 조합이 보낸 종이에 적혀 있어요. 없으면 구청의 정비사업 담당 부서에 물어보세요.</p>
-    </> : <>
-      <p className={c.warn}><strong>아직 준비 중이에요.</strong> 아래는 어떻게 보일지 그린 예시 틀이고, 실제 판결이 아니에요.</p>
-      {CASES.map((x) => <section key={x.title} className={c.card}><h2>{x.title} · 예시 틀</h2><dl>{x.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className={c.blank}>{v}</dd></div>)}</dl></section>)}
-      <p className={c.fine}>사람이 판결문과 맞춰 본 것만 보여 드려요.</p>
-    </>}
+    </> : <Cases a={a} />}
   </>;
 }
 

@@ -57,4 +57,4 @@
 .tick { display: flex; align-items: center; gap: 12px; flex: 1; min-height: 44px; cursor: pointer; }
 .tick input { border-color: #8e8e93; border-radius: 8px; margin: 0; }
 .tick input:checked { background-color: #c01f53; border-color: #c01f53; }
-.card dd.blank { font-weight: 400; color: #66626b; }
+.card dd.long { font-size: 17px; font-weight: 400; min-width: 0; overflow-wrap: anywhere; }
