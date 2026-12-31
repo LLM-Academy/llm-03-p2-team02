@@ -1,3 +1,4 @@
+import { type Case, type Got, noFit, pickCases } from "../lib/cases.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -378,4 +379,22 @@ test("발표용 답은 문서 화면까지 빠짐없이 채워져 있고 요건 
   // 날짜 화면만 남아 있습니다.
   assert.equal(firstGap(demo), "date");
   assert.deepEqual(check({ ...demo.input, noticeDate: "2021-06-01" }, true).map((r) => r.verdict), Array(5).fill("맞을 수 있음"));
+});
+
+test("판례: 보상금을 맡기기 전과 뒤를 섞지 않고, 모르거나 맞지 않는 답이면 고르지 않는다", () => {
+  const row = (case_no: string, issue: string, project: string, right: string, favors: string, opposite = ""): Case => ({ case_no, issue, project, right, favors, opposite, court: "대법원", decided_on: "2020-01-01", url: "", reviewed: true, result: "", status: "", quote: "", caution: "" });
+  const rows = [
+    row("1다1", "가. 보상 전 비우기", "재건축", "빌려서 장사", "상대방 쪽", "2다2"),
+    row("2다2", "가. 보상 전 비우기", "도시환경정비", "빌려서 장사", "세입자 쪽", "1다1, 3다3"),
+    row("3다3", "나. 재결·공탁 뒤 비우기", "재개발", "판결문에 없음", "상대방 쪽", "2다2(보상 전)"),
+  ];
+  const see = (r: Got, d: Got) => { const p = pickCases(r, d, rows); return typeof p === "string" ? "안내" : [p.similar.map((x) => x.case_no), p.opposite?.case_no]; };
+  assert.deepEqual(see("아니에요", ""), [["2다2"], "3다3"]);
+  assert.deepEqual(see("받았어요", "아니에요"), [["2다2"], "3다3"]);
+  assert.deepEqual(see("받았어요", "받았어요"), [["3다3"], "2다2"]);
+  for (const [r, d] of [["", ""], ["모르겠어요", ""], ["받았어요", ""], ["받았어요", "모르겠어요"]] as [Got, Got][]) assert.equal(see(r, d), "안내");
+  assert.deepEqual(pickCases("아니에요", "", []), { similar: [], opposite: null });
+  assert.equal(noFit({ projectType: "", tenure: "" }), "");
+  assert.equal(noFit({ projectType: "재개발", tenure: "임차" }), "");
+  for (const x of [{ projectType: "모름", tenure: "임차" }, { projectType: "기타", tenure: "" }, { projectType: "재개발", tenure: "소유" }, { projectType: "", tenure: "모름" }] as const) assert.ok(noFit(x));
 });

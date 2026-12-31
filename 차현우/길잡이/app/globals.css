@@ -195,6 +195,7 @@ tbody th { font-weight: 400; color: var(--muted); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* 시안: 한 화면에 질문 하나. 위에는 진행 막대, 단추는 아래에 둡니다. */
+.pills { display: flex; gap: .5rem; }
 .pill { background: var(--sheet); border: 1px solid var(--green); border-radius: 99px; color: var(--green); font: inherit; font-size: 1rem; font-weight: 600; min-height: 2.75rem; padding: 0 1rem; cursor: pointer; }
 .bar-row { display: flex; align-items: center; gap: .9rem; }
 .bar-row .link { white-space: nowrap; text-decoration: none; }

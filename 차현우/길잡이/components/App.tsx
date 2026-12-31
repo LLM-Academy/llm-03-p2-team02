@@ -11,6 +11,7 @@ import { firstPages, MAX } from "@/lib/firstPages";
 import { readOnDevice } from "@/lib/deviceRead";
 import { Alt, Btn, Choice, copyText, DateField, Go, Living, Pick, REQUEST, Screen, Tulip } from "./ui";
 import AddressSearch from "./AddressSearch";
+import Cases from "./Cases";
 import Found, { resetKept, RESULT_SCREENS, type Nav } from "./Found";
 import Move, { MOVE_SCREENS, startMove, type MoveState } from "./Move";
 import Mixups from "./Mixups";
@@ -534,6 +535,7 @@ export default function App() {
 
   const screen = id === "report" ? <Results s={s} put={put} back={() => go("answers")} move={mv} />
     : id === "stop" || RESULT_SCREENS.includes(id) || id === "ask" ? <Found id={id} nav={nav} wipe={wipe} />
+    : id === "cases" ? <Cases input={i} back={back} />
     : MOVE_SCREENS.includes(id) ? <Move id={id} nav={nav} move={mv} setMove={setMove} />
     : questions();
 
@@ -542,7 +544,10 @@ export default function App() {
       <header className="top no-print">
         <div className="top-in">
           <button className="brand" title="새로 고침" onClick={() => window.location.reload()}><Tulip />분홍튤립</button>
-          <button className="pill" disabled={busy || id === "ask"} onClick={() => go("ask")}>물어보기</button>
+          <div className="pills">
+            <button className="pill" disabled={busy || id === "cases"} onClick={() => go("cases")}>판례</button>
+            <button className="pill" disabled={busy || id === "ask"} onClick={() => go("ask")}>물어보기</button>
+          </div>
         </div>
         {s.trail.length > 0 && <div className="bar-row"><button className="link" disabled={busy} onClick={back}>‹ 이전</button><div className="progress" role="progressbar" aria-label="진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(id) * 100)}><i style={{ width: `${progress(id) * 100}%` }} /></div></div>}
       </header>
