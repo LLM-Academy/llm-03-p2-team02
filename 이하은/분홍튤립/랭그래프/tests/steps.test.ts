@@ -55,7 +55,7 @@ test("판례: 5칸을 보여 주고 확인받은 뒤에야 찾는다", async () 
   const first = await ruling(turn({ event: { type: "열기", tab: "판례" }, sheet }), deps());
   assert.deepEqual(first, { kind: "판례 확인", facts: { 다툼: "비우기", 상대방: "사업시행자(조합 등)", "보상 단계": "협의 전", "사업 종류": "재개발", 권리: "빌려서 장사" } });
   const none = await ruling(turn({ event: { type: "열기", tab: "판례", confirmed: true }, sheet }), deps({ rulings: async () => ({ similar: [], opposite: null, ask: [] }) }));
-  assert.deepEqual(none, { kind: "판례 없음", message: "아직 확인을 마친 판례가 없어요.", tel: "132" });
+  assert.deepEqual(none, { kind: "판례 없음", message: "아직 확인을 마친 판례가 없어요.", tel: "132", handout: { facts: (first as { facts: object }).facts, links: [], tel: "132" } });
 });
 
 test("단추만 누른 차례에는 AI와 DB를 부르지 않는다", async () => {

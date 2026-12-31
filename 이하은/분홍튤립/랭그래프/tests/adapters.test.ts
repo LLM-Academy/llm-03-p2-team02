@@ -29,9 +29,9 @@ test("Supabase 표에서 거리와 재개발 겹침까지 읽고, 출발 동은 
   const db = { query: async (q: string) => { sql.push(q); return { rows:
     q.includes("from industries") ? [{ industry_code: "I1", sub_name: "카페" }]
     : q.includes("from dong_store_counts") ? [{ dong_code: "A", store_count: 7 }]
-    : [{ dong_code: "A", dong_name: "가동", visit_pop: 5, dist_km: 1.2, redev_overlap: false, store_data_asof: "2026-09-30", visit_pop_asof: "2026-09" }] }; } };
+    : [{ dong_code: "A", dong_name: "가동", visit_pop: 5, dist_km: 1.2, redev_overlap: false, lat: 35.1, lng: 129.1, store_data_asof: "2026-09-30", visit_pop_asof: "2026-09" }] }; } };
   const r = await supabaseMoves(db)("카페");
-  assert.deepEqual(r.dongs, [{ dong_code: "A", dong_name: "가동", visit_pop: 5, dist_km: 1.2, redev_overlap: false, sub_counts: { 카페: 7 } }]);
+  assert.deepEqual(r.dongs, [{ dong_code: "A", dong_name: "가동", visit_pop: 5, dist_km: 1.2, redev_overlap: false, lat: 35.1, lng: 129.1, sub_counts: { 카페: 7 } }]);
   assert.equal(r.origin, "26350530");
   assert.match(sql.join(" "), /dist_km, redev_overlap/);
 });
@@ -49,4 +49,21 @@ test("동의가 없으면 판례 검색에서 임베딩을 부르지 않는다",
   const db = { query: async (q: string, p?: unknown[]) => { if (!q.includes("search_rulings")) return { rows: [row("02", "2011다2", "차현우")] }; mode = String(p![2]); return { rows: [{ case_no: "2011다2" }] }; } };
   const r = await caseRulings(db, async () => { throw new Error("부르면 안 됨"); })(facts, { words: false });
   assert.deepEqual([mode, r.similar.length], ["text", 1]);
+});
+
+test("상담 AI의 답을 도구 부르기나 말하기로 바꾼다", async () => {
+  const answers = [{ action: "찾기", industry: "카페", quote: "카페", km: 2, by: "가까움", say: "", deposit: "", rent: "", area: "" }, { action: "말하기", industry: "", quote: "", km: 0, by: "", say: "어떤 가게세요?", deposit: "", rent: "150만 원", area: "" }];
+  let sent = "";
+  const ai = gemini("k", (async (_: unknown, o: any) => { sent = o.body; return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(answers.shift()) }] } }] })); }) as typeof fetch);
+  const req = { text: "카페 옮길 곳", history: [{ who: "도우미" as const, text: "안녕하세요" }], industry: "", industries: ["카페"], results: [] };
+  assert.deepEqual(await ai.guide(req), { find: { industry: "카페", quote: "카페", km: 2, by: "가까움" } });
+  assert.deepEqual(await ai.guide(req), { say: "어떤 가게세요?", terms: { 월세: "150만 원" } });
+  assert.match(sent, /카페 옮길 곳/);
+});
+
+test("업종을 몰라도 동 목록은 준다(AI 설명의 동 이름 검사에 씀). 점포 수는 조회하지 않는다", async () => {
+  const sql: string[] = [];
+  const db = { query: async (q: string) => { sql.push(q); return { rows: q.includes("from industries") ? [] : [{ dong_code: "A", dong_name: "가동", visit_pop: 5, dist_km: 1, redev_overlap: false }] }; } };
+  assert.deepEqual((await supabaseMoves(db)("")).dongs.map((d) => d.dong_name), ["가동"]);
+  assert.doesNotMatch(sql.join(" "), /dong_store_counts/);
 });

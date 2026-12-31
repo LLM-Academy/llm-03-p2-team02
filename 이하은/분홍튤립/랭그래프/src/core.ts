@@ -5,6 +5,7 @@ import { CARDS, FREE, OPTIONS, type Card } from "./content.ts";
 
 export type Cell = { v: string; s: "들음" | "확인" | "알아볼 것" };
 export type Sheet = Record<string, Cell | undefined>;
+export type Chat = { who: "사장님" | "도우미"; text: string };
 export type Event =
   | { type: "시작" }
   | { type: "말"; text: string }
@@ -15,7 +16,8 @@ export type Event =
   | { type: "답"; cell: string; value: string; tab?: "내 정리" | "판례" | "동네" } // tab: 탭 안에서 답하면 그 탭에 남음
   | { type: "열기"; tab: "오늘" | "내 정리" | "서류" | "전화" }
   | { type: "열기"; tab: "동네"; km: number; by: "사람 많음" | "가까움" | "카페 적음" | "카페 모임" }
-  | { type: "열기"; tab: "판례"; confirmed?: boolean };
+  | { type: "열기"; tab: "판례"; confirmed?: boolean }
+  | { type: "동네 상담"; text: string; history: Chat[] }; // history: 브라우저가 가진 앞 대화
 export type Turn = { event: Event; consent: { words: boolean; photo: boolean }; sheet: Sheet; asked: string[]; blurry: string[] };
 
 const ORDER = ["재결서·소장", "사업 종류", "권리", "보낸 사람", "종이", "보상 이야기", "연 방법", "지금 영업", "건물 용도"];
