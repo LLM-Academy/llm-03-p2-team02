@@ -27,7 +27,7 @@ test("1. 어느 탭에서 재결서를 받았다고 해도 전화 안내가 먼�
   for (const tab of [undefined, "판례", "내 정리", "동네"] as const) {
     const answer = { type: "답" as const, cell: "재결서·소장", value: "받았어요", ...(tab && { tab }) };
     const out = await press(deps(), turn({}), answer);
-    assert.deepEqual(out.screen, { kind: "긴급", title: "오늘 안에 132에 전화하세요", tel: "132", back: tab });
+    assert.deepEqual(out.screen, { kind: "긴급", title: "오늘 안에 132에 전화하세요", body: "받은 날과 서류에 적힌 날짜를 함께 말씀하세요. 다툴 수 있는 기한이 정해져 있어요.", tel: "132", back: tab });
   }
   const again = await press(deps(), turn({}), { type: "답", cell: "재결서·소장", value: "받았어요", tab: "판례" }, { type: "열기", tab: "판례" });
   assert.equal(again.screen.kind, "판례 질문");

@@ -1,6 +1,7 @@
 // 한 차례에 하는 일. AI와 DB는 밖에서 넣어 줍니다(Deps).
-import { MOVE_WARNING, NO_RULING, type Card, type PHONES } from "./content.ts";
-import { fromPaper, type Sheet, type Sort, type Turn } from "./core.ts";
+import { MOVE_WARNING, NO_RULING, type Card, type DOCUMENTS, type PHONES } from "./content.ts";
+import type { CheckScreen } from "./check.ts";
+import { fromPaper, otherProject, PAPER_READ, type Sheet, type Sort, type Turn } from "./core.ts";
 
 export type Dong = { dong_code: string; dong_name: string; dist_km: number; visit_pop: number | null; sub_counts: Record<string, number>; redev_overlap: boolean | null; lat?: number | null; lng?: number | null };
 export type Pick = Dong & { map?: string };
@@ -10,7 +11,7 @@ export type Facts = { 다툼: string; 상대방: string; "보상 단계": string
 export type Ruling = { case_no: string; court: string; url: string; quote: string; same: string[]; different: string[] };
 export type Found = { similar: Ruling[]; opposite: Ruling | null; ask: { field: string; question: string }[]; reviewed?: boolean };
 export type Deps = {
-  readPaper: (data: string, mime: string) => Promise<Record<string, { value: string; sure: boolean }>>;
+  readPaper: (data: string, mime: string) => Promise<Record<string, { value: string; sure: boolean; alt?: string }>>;
   rulings: (facts: Facts, consent: { words: boolean }) => Promise<Found>; // words: 판례 뜻 검색에 AI를 써도 되는지
   moves: (industry: string) => Promise<Moves>;
   today?: () => string; // YYYY-MM-DD. 빠지면 한국 날짜
@@ -18,16 +19,17 @@ export type Deps = {
 };
 export type Moves = { dongs: Dong[]; industries: string[]; origin: string; asof: { store: string; visit: string | null } };
 export type AnyScreen =
-  | { kind: "긴급"; title: string; tel: string; back?: string } // back: 전화 안내를 본 뒤 돌아갈 탭
-  | { kind: "질문"; id: string; left: number }
-  | { kind: "종이 확인"; blurry: string[]; clash: { cell: string; before: string; now: string }[] }
+  | { kind: "긴급"; title: string; body: string; tel: string; back?: string } // back: 전화 안내를 본 뒤 돌아갈 탭
+  | { kind: "질문"; id: string; left: number; why?: string }
+  | { kind: "종이 확인"; blurry: string[]; clash: { cell: string; before: string; now: string }[]; choices?: Record<string, string[]>; project?: string }
   | { kind: "한 장"; card: Card }
-  | { kind: "내 정리"; sheet: Sheet }
-  | { kind: "서류"; items: string[]; check: string[] }
+  | { kind: "내 정리"; rows: { cell: string; v?: string; s?: string; other?: string }[]; extra: { cell: string; v?: string; s?: string; other?: string }[]; filled: number; total: number }
+  | { kind: "서류"; items: typeof DOCUMENTS; check: { cell: string; hint?: string }[]; note: string }
   | { kind: "업종 질문"; options: string[] }
   | { kind: "안내"; message: string }
   | { kind: "전화"; items: typeof PHONES }
   | { kind: "동네"; warning: string; list: Pick[]; industry: string; note: string }
+  | CheckScreen
   | { kind: "판례 질문"; id: string }
   | { kind: "판례 보류"; message: string; tel: string }
   | { kind: "판례 확인"; facts: Facts }
@@ -46,7 +48,10 @@ export async function readPaper(t: Turn, d: Deps): Promise<{ turn?: Turn; notice
   if (!t.consent.photo) return { notice: "동의하지 않으셔서 사진을 AI에 보내지 않았어요." };
   try {
     const turn = fromPaper(t, await d.readPaper(t.event.data, t.event.mime));
-    return turn ? { turn } : { notice: "종이에서 읽은 것이 없어요. 다시 찍거나 단추로 답해 주세요." };
+    if (!turn) return { notice: "종이에서 읽은 것이 없어요. 다시 찍거나 단추로 답해 주세요." };
+    // 사업 이름만 읽힌 종이는 확인 화면이 없어 알림으로 알려 줍니다.
+    const project = otherProject(turn.sheet);
+    return { turn, ...(project && !turn.asked.includes(PAPER_READ) && { notice: `종이에 "${project}"(이)라고 적혀 있어요. 어떤 사업인지 조합이나 구청에 문의하세요.` }) };
   } catch (e) {
     failed(d, "종이 읽기", e);
     return { notice: "종이를 읽지 못했어요. 다시 찍거나 단추로 답해 주세요." };

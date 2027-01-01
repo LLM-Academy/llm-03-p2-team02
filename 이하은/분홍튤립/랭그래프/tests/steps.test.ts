@@ -86,7 +86,7 @@ test("동네 화면에는 기준일이 있고, 자료를 못 읽으면 알려 �
 
 test("서류 탭은 알아볼 칸도 보여 준다", async () => {
   const s = (await render(turn({ event: { type: "열기", tab: "서류" }, sheet: { "건물 용도": { v: "모르겠어요", s: "알아볼 것" } } }), deps())).screen;
-  assert.deepEqual(s.kind === "서류" && s.check, ["건물 용도"]);
+  assert.deepEqual(s.kind === "서류" && s.check.map((c) => c.cell), ["건물 용도"]);
 });
 
 test("확인한 판결이 있는데 비슷한 것이 없으면 다른 문구, 동의 여부를 검색에 넘긴다", async () => {

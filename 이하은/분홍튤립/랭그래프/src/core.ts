@@ -1,15 +1,20 @@
 // 코드가 정하는 부분. AI도 DB도 부르지 않습니다.
-import { CARDS, FREE, OPTIONS, type Card } from "./content.ts";
+import { BRING_WHY, CARDS, FREE, OPTIONS, type Card } from "./content.ts";
 
 /** asked에 남기는 표시: 종이를 읽었고 아직 "다 맞아요"를 누르지 않음 */
 export const PAPER_READ = "종이 읽음";
 /** 종이에서 읽는 칸은 세 가지뿐입니다. */
 export const PAPER_CELLS = ["보낸 사람", "기한", "보낸 날"];
+// 재개발이 아닌 사업인지. "소규모재개발"처럼 재개발이 들어 있어도 앞의 네 낱말이 있으면 다른 사업입니다.
+// "정비사업"처럼 종류를 알 수 없는 말은 다른 사업으로 치지 않습니다.
+const isOther = (name: string) => /재건축|촉진|소규모|가로\s*주택/.test(name) || (!name.includes("재개발") && name !== "모르겠어요" && !/^(도시\s*)?(및\s*주거환경\s*)?정비\s*(사업|구역)?$/.test(name.trim()));
+/** 종이나 사건표에 적힌 재개발이 아닌 사업 */
+export const otherProject = (sheet: Sheet) => [sheet["문서 사업"]?.v, sheet["문서 사업"]?.other].find((x) => !!x && isOther(x));
 /** 기한이 이만큼 남았거나 지났으면 마음 놓는 안내를 내지 않습니다. 7일은 제안이며 팀이 정할 값입니다. */
 export const NEAR_DAYS = 7;
 
 /** other: 이미 확인한 값과 다르게 새 종이에서 읽힌 값. 사장님이 고르면 사라집니다. */
-export type Cell = { v: string; s: "들음" | "확인" | "알아볼 것"; other?: string };
+export type Cell = { v: string; s: "들음" | "확인" | "알아볼 것"; other?: string; alt?: string }; // alt: 흐린 날짜의 다른 후보
 export type Sheet = Record<string, Cell | undefined>;
 export type Sort = "사람 많음" | "가까움" | "카페 적음" | "카페 모임";
 export type Event =
@@ -18,14 +23,14 @@ export type Event =
   | { type: "종이값"; values: Record<string, string> } // 휴대폰에서 읽은 값
   | { type: "종이 확인" }
   | { type: "나중에" } // 종이를 나중에
-  | { type: "답"; cell: string; value: string; tab?: "내 정리" | "판례" | "동네" } // tab: 탭 안에서 답하면 그 탭에 남음
-  | { type: "열기"; tab: "오늘" | "내 정리" | "서류" | "전화" }
+  | { type: "답"; cell: string; value: string; tab?: "내 정리" | "판례" | "동네" | "점검" } // tab: 탭 안에서 답하면 그 탭에 남음
+  | { type: "열기"; tab: "오늘" | "내 정리" | "서류" | "전화" | "점검" }
   | { type: "열기"; tab: "동네"; km: number; by: Sort }
   | { type: "열기"; tab: "판례"; confirmed?: boolean };
 export type Turn = { event: Event; consent: { words: boolean; photo: boolean }; sheet: Sheet; asked: string[]; blurry: string[] };
 
 const ORDER = ["재결서·소장", "사업 종류", "권리", "보낸 사람", "종이", "보상 이야기", "공탁", "연 방법", "지금 영업", "건물 용도"];
-const DATES = ["보낸 날", "기한"];
+const DATES = ["보낸 날", "기한", "공람 공고일", "영업 시작일", "등록일", "신고일"];
 /** 사건표 값의 최대 길이. 입력 검사(input.ts)도 같은 값을 씁니다. */
 export const MAX_VALUE = 60;
 const options = (cell: string): readonly string[] | undefined => (Object.hasOwn(OPTIONS, cell) ? (OPTIONS as Record<string, readonly string[]>)[cell] : undefined);
@@ -36,7 +41,9 @@ const withMark = (list: string[], x: string) => [...without(list, x), x];
 
 /** 사장님이 누른 답. 보기에 없는 답과 날짜가 아닌 날짜는 받지 않습니다. */
 export function fromAnswer(cell: string, value: string): Sheet {
-  if (!fits(cell, value) || (DATES.includes(cell) && value !== "모르겠어요" && !isDate(value))) return {};
+  // 보낸 사람은 단추에 없으면 직접 써도 받습니다. AI가 읽은 값은 fromPaper에서 보기만 받습니다.
+  const written = cell === "보낸 사람" && !!value.trim();
+  if ((!written && !fits(cell, value)) || (DATES.includes(cell) && value !== "모르겠어요" && !isDate(value))) return {};
   return { [cell]: { v: value, s: value === "모르겠어요" ? "알아볼 것" : "확인" } };
 }
 
@@ -53,7 +60,7 @@ export function merge(sheet: Sheet, next: Sheet): Sheet {
 }
 
 /** 종이에서 읽은 값을 사건표에 "들음"으로 적습니다. 쓸 값이 없으면 undefined. */
-export function fromPaper(t: Turn, found: Record<string, { value: string; sure: boolean }>): Turn | undefined {
+export function fromPaper(t: Turn, found: Record<string, { value: string; sure: boolean; alt?: string }>): Turn | undefined {
   const values: Sheet = {};
   const unsure: string[] = [];
   for (const cell of PAPER_CELLS) {
@@ -61,11 +68,16 @@ export function fromPaper(t: Turn, found: Record<string, { value: string; sure: 
     // 종이에서 못 알아봤다는 답("모르겠어요")은 값으로 적지 않습니다.
     if (!r || !fits(cell, r.value) || r.value === "모르겠어요") continue;
     values[cell] = { v: r.value.slice(0, MAX_VALUE), s: "들음" };
+    if (!r.sure && DATES.includes(cell) && r.alt && isDate(r.alt) && r.alt !== r.value) values[cell]!.alt = r.alt;
     // 흐리거나, 너무 길거나, 날짜 칸인데 날짜가 아니면 꼭 확인받습니다.
     if (!r.sure || r.value.length > MAX_VALUE || (DATES.includes(cell) && !isDate(r.value))) unsure.push(cell);
   }
-  if (!Object.keys(values).length) return undefined;
-  const sheet = merge(t.sheet, values);
+  // 사업 이름은 재개발이 아닐 때만 적습니다. 점검을 멈추고 마음 놓는 안내를 막는 데만 씁니다.
+  const name = Object.hasOwn(found, "문서 사업") ? found["문서 사업"].value.slice(0, MAX_VALUE) : "";
+  const project: Sheet = name ? { "문서 사업": { v: name, s: "들음" } } : {};
+  const odd: Sheet = otherProject(project) ? project : {};
+  if (!Object.keys(values).length) return Object.keys(odd).length ? { ...t, sheet: merge(t.sheet, odd) } : undefined;
+  const sheet = merge(t.sheet, { ...values, ...odd });
   // 이번에 다시 읽히지 않은 "들음" 값은 "다 맞아요" 한 번에 넘기지 않고 따로 확인받습니다.
   const stale = PAPER_CELLS.filter((cell) => !values[cell] && sheet[cell]?.s === "들음");
   return { ...t, sheet, blurry: [...unsure, ...stale], asked: withMark(t.asked, PAPER_READ) };
@@ -81,7 +93,9 @@ export function apply(t: Turn): Turn {
     // 종이에서 읽힌 값(v, other)은 날짜 모양이 아니어도 고를 수 있습니다. 그런 기한은 마음 놓는 안내를 막습니다.
     const had = t.sheet[e.cell];
     const fromThePaper = !!e.value && e.value !== "모르겠어요" && (e.value === had?.other || (e.value === had?.v && had.s === "들음"));
-    const next: Sheet = fromThePaper ? { [e.cell]: { v: e.value, s: "확인" } } : fromAnswer(e.cell, e.value);
+    // 직접 쓴 "○○구역 조합"은 조합입니다. 다른 사업의 조합은 쓴 그대로 둡니다.
+    const union = e.cell === "보낸 사람" && e.value.trim().endsWith("조합") && !/재건축|촉진|소규모|가로\s*주택/.test(e.value);
+    const next: Sheet = fromThePaper ? { [e.cell]: { v: e.value, s: "확인" } } : fromAnswer(e.cell, union ? "조합" : e.value);
     if (!next[e.cell]) return t;
     // 재결서 답을 고쳤다가 다시 "받았어요"로 바꾸면 긴급 안내도 다시 나와야 합니다.
     const asked = e.cell === "재결서·소장" && e.value !== "받았어요" ? without(t.asked, "긴급") : t.asked;
@@ -103,8 +117,8 @@ export function apply(t: Turn): Turn {
 export const pending = (t: Pick<Turn, "sheet" | "asked">): string[] =>
   ORDER.filter((id) => !t.asked.includes(id) && (!t.sheet[id] || t.sheet[id]!.s === "들음" || !!t.sheet[id]!.other));
 
-export type Place = "긴급" | "종이확인" | "다음질문" | "오늘의한장" | "내정리" | "서류" | "전화" | "옮길동네" | "판례준비";
-const TABS = { "오늘": "오늘의한장", "내 정리": "내정리", "서류": "서류", "전화": "전화", "동네": "옮길동네", "판례": "판례준비" } as const;
+export type Place = "긴급" | "종이확인" | "다음질문" | "오늘의한장" | "내정리" | "서류" | "전화" | "옮길동네" | "판례준비" | "보상점검";
+const TABS = { "오늘": "오늘의한장", "내 정리": "내정리", "서류": "서류", "전화": "전화", "동네": "옮길동네", "판례": "판례준비", "점검": "보상점검" } as const;
 export const tabOf = (e: Event) => (e.type === "열기" || e.type === "답" ? e.tab : undefined);
 
 /** 다음에 갈 노드 하나. 화면을 고르는 곳은 여기 한 곳뿐입니다. */
@@ -126,7 +140,7 @@ export function card(sheet: Sheet, asked: string[], today: string): Card {
   const sure = (cell: string) => (sheet[cell]?.s === "확인" && !sheet[cell]!.other ? v(cell) : undefined);
   const deadline = [sheet["기한"]?.v, sheet["기한"]?.other].filter((d) => d !== undefined);
   // "서둘러 비우지 마세요"는 아래가 모두 맞을 때만 냅니다. 하나라도 모르면 132에 묻게 합니다.
-  const calm = sure("사업 종류") === "재개발" && sure("권리") === "빌렸어요" && sure("보낸 사람") === "조합" && sure("공탁") === "아니에요" && (!sheet["기한"] || (sure("기한") !== undefined && !deadline.some((d) => near(d, today))));
+  const calm = !otherProject(sheet) && sure("사업 종류") === "재개발" && sure("권리") === "빌렸어요" && sure("보낸 사람") === "조합" && sure("공탁") === "아니에요" && (!sheet["기한"] || (sure("기한") !== undefined && !deadline.some((d) => near(d, today))));
   const id: Card["id"] =
     v("재결서·소장") === "받았어요" ? "받음"
     : sure("재결서·소장") !== "아니에요" ? "모름"
@@ -134,5 +148,6 @@ export function card(sheet: Sheet, asked: string[], today: string): Card {
     : calm ? "기본"
     : "물어보기";
   const noPaper = asked.includes("종이") && !sheet["보낸 날"];
-  return { ...CARDS[id], bring: noPaper ? "조합에서 온 종이" : "사업자등록증" };
+  const bring = noPaper ? "조합에서 온 종이" : "사업자등록증";
+  return { ...CARDS[id], bring, why: BRING_WHY[bring] };
 }

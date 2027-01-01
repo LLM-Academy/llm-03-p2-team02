@@ -2,8 +2,9 @@
 // 노드 하나는 일 하나만 합니다. 어디로 갈지는 화살표(input, where, search)만 정합니다.
 import { END, START, StateGraph, StateSchema } from "@langchain/langgraph";
 import * as z from "zod";
-import { apply, card, clashes, pending, tabOf, where, type Sheet, type Turn } from "./core.ts";
-import { DOCUMENTS, PHONES } from "./content.ts";
+import { checkup } from "./check.ts";
+import { apply, card, clashes, otherProject, pending, tabOf, where, type Sheet, type Turn } from "./core.ts";
+import { CHECK_HINTS, DOCUMENT_NOTE, DOCUMENTS, PHONES, QUESTION_WHY, SUMMARY_CELLS, URGENT_BODY } from "./content.ts";
 import { TurnInput } from "./input.ts";
 import { findRulings, move, prepare, readPaper, type AnyScreen, type Deps, type Facts } from "./steps.ts";
 
@@ -18,6 +19,17 @@ type Out = { turn?: Turn; notice?: string; facts?: Facts; screen?: AnyScreen };
 
 const koreaToday = () => new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 
+const choices = (sheet: Sheet) => {
+  const found = Object.entries(sheet).flatMap(([cell, c]) => (c?.alt ? [[cell, [c.v, c.alt]]] : []));
+  return found.length ? { choices: Object.fromEntries(found) as Record<string, string[]> } : {};
+};
+const summary = (sheet: Sheet): AnyScreen => {
+  const rows = SUMMARY_CELLS.map((cell) => ({ cell, ...sheet[cell] }));
+  // 열두 칸 밖의 답(공탁, 점검용 답 등)도 여기서 고칠 수 있어야 합니다.
+  const extra = Object.keys(sheet).filter((cell) => !SUMMARY_CELLS.includes(cell) && sheet[cell]).map((cell) => ({ cell, ...sheet[cell] }));
+  return { kind: "내 정리", rows, extra, filled: rows.filter((r) => r.v).length, total: rows.length };
+};
+
 // 화살표 1: 종이 사진만 AI가 읽습니다.
 const input = ({ turn }: S) => (turn.event.type === "종이" ? "읽기" : "반영");
 // 화살표 3: 사장님이 다섯 칸을 확인한 뒤에만 찾습니다.
@@ -29,22 +41,23 @@ export function buildGraph(d: Deps) {
     .addNode("읽기", ({ turn }: S): Promise<Out> => readPaper(turn, d))
     .addNode("반영", ({ turn }: S): Out => ({ turn: apply(turn) }))
     .addNode("긴급", ({ turn }: S): Out => ({
-      screen: { kind: "긴급", title: "오늘 안에 132에 전화하세요", tel: "132", back: tabOf(turn.event) },
+      screen: { kind: "긴급", title: "오늘 안에 132에 전화하세요", body: URGENT_BODY, tel: "132", back: tabOf(turn.event) },
       turn: { ...turn, asked: [...turn.asked, "긴급"] },
     }))
-    .addNode("종이확인", ({ turn }: S): Out => ({ screen: { kind: "종이 확인", blurry: turn.blurry, clash: clashes(turn.sheet) } }))
-    .addNode("다음질문", ({ turn }: S): Out => ({ screen: { kind: "질문", id: pending(turn)[0], left: pending(turn).length } }))
+    .addNode("종이확인", ({ turn }: S): Out => ({ screen: { kind: "종이 확인", blurry: turn.blurry, clash: clashes(turn.sheet), ...choices(turn.sheet), ...(otherProject(turn.sheet) && { project: otherProject(turn.sheet) }) } }))
+    .addNode("다음질문", ({ turn }: S): Out => ({ screen: { kind: "질문", id: pending(turn)[0], left: pending(turn).length, ...(QUESTION_WHY[pending(turn)[0]] && { why: QUESTION_WHY[pending(turn)[0]] }) } }))
     .addNode("오늘의한장", ({ turn }: S): Out => ({ screen: { kind: "한 장", card: card(turn.sheet, turn.asked, today()) } }))
-    .addNode("내정리", ({ turn }: S): Out => ({ screen: { kind: "내 정리", sheet: turn.sheet } }))
-    .addNode("서류", ({ turn }: S): Out => ({ screen: { kind: "서류", items: DOCUMENTS, check: Object.keys(turn.sheet).filter((c) => turn.sheet[c]!.s === "알아볼 것") } }))
+    .addNode("내정리", ({ turn }: S): Out => ({ screen: summary(turn.sheet) }))
+    .addNode("서류", ({ turn }: S): Out => ({ screen: { kind: "서류", items: DOCUMENTS, check: Object.keys(turn.sheet).filter((c) => turn.sheet[c]!.s === "알아볼 것").map((cell) => ({ cell, hint: CHECK_HINTS[cell] })), note: DOCUMENT_NOTE } }))
     .addNode("전화", (): Out => ({ screen: { kind: "전화", items: PHONES } }))
     .addNode("옮길동네", async ({ turn }: S): Promise<Out> => ({ screen: await move(turn, d) }))
+    .addNode("보상점검", ({ turn }: S): Out => ({ screen: checkup(turn.sheet, today()) }))
     .addNode("판례준비", ({ turn }: S): Out => prepare(turn))
     .addNode("판례검색", async ({ turn, facts }: S): Promise<Out> => ({ screen: await findRulings(turn, facts!, d) }))
     .addConditionalEdges(START, input, ["읽기", "반영"])
     .addEdge("읽기", "반영")
     // 화살표 2: 갈 곳은 core.ts의 where가 정합니다.
-    .addConditionalEdges("반영", ({ turn }: S) => where(turn), ["긴급", "종이확인", "다음질문", "오늘의한장", "내정리", "서류", "전화", "옮길동네", "판례준비"])
+    .addConditionalEdges("반영", ({ turn }: S) => where(turn), ["긴급", "종이확인", "다음질문", "오늘의한장", "내정리", "서류", "전화", "옮길동네", "판례준비", "보상점검"])
     .addConditionalEdges("판례준비", search, ["판례검색", END])
     .addEdge("긴급", END)
     .addEdge("종이확인", END)
@@ -54,6 +67,7 @@ export function buildGraph(d: Deps) {
     .addEdge("서류", END)
     .addEdge("전화", END)
     .addEdge("옮길동네", END)
+    .addEdge("보상점검", END)
     .addEdge("판례검색", END)
     .compile();
 }
