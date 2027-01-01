@@ -1,14 +1,20 @@
 import { FIELDS, type Extraction, type FieldKey, type Paper } from "./extract.ts";
 import industries from "../data/industries.json" with { type: "json" };
+import type { Sheet } from "./graph/core.ts";
+import type { AnyScreen } from "./graph/steps.ts";
 import { type Input } from "./rules.ts";
 
 export type Doc = { name: string; source: "AI" | "기기" | "예시"; model: string | null; extraction: Extraction; papers?: Paper[] };
 export type Edit = { field: FieldKey; from: string; to: string; reason: string };
 /** 어느 규칙 버전으로 나온 결과인지 남기는 기록 */
 export type Past = { rules: string; date: string; noticeDate: string; sample: boolean; results: { title: string; verdict: string }[] };
+/** 이야기 한 차례가 끝난 모습. 이전을 누르면 하나씩 걷어 냅니다. */
+export type Step = { screen: AnyScreen; sheet: Sheet; asked: string[]; blurry: string[]; notice?: string };
 export type Saved = {
   /** 지나온 화면. 마지막이 지금 화면입니다. */
   trail: string[];
+  /** trail의 "care"마다 하나씩 짝이 되는 이야기 화면 */
+  steps: Step[];
   /** 주소 검색으로 본 중동5 안팎. 주소는 저장하지 않습니다. */
   side: "" | "in" | "edge" | "out" | "unknown";
   input: Input;
@@ -48,6 +54,7 @@ export const isHomeZone = (name: string) => /중동제?5(?!\d)/.test(name.replac
 
 export const initial: Saved = {
   trail: [],
+  steps: [],
   side: "",
   input: { projectType: "", tenure: "", industry: "", permitNeed: "모름", startDate: "", takeover: "", registered: "", regDate: "", permit: "", permitDate: "", buildingUse: "", unlicensed: "", old1989: "", operating: "", noticeDate: "", unknown: [] },
   zoneName: "", stage: "", docType: "", docs: [], edits: [], approved: false, checked: [], past: [],
@@ -82,12 +89,21 @@ export function load(): Saved | null {
   }
 }
 
+const isStep = (x: any) => !!x?.screen?.kind && !!x.sheet && typeof x.sheet === "object" && Array.isArray(x.asked) && Array.isArray(x.blurry) && Object.values(x.sheet).every((c: any) => typeof c?.v === "string" && ["들음", "확인", "알아볼 것"].includes(c.s));
+/** 이야기 화면과 지나온 길의 짝이 맞지 않으면 이야기만 비웁니다. 예전의 "글로 시작하기" 화면은 없어졌습니다. */
+function story(s: any): Pick<Saved, "trail" | "steps"> {
+  const trail: string[] = Array.isArray(s.trail) ? s.trail.filter((x: unknown) => typeof x === "string" && x !== "say") : [];
+  const steps: Step[] = Array.isArray(s.steps) ? s.steps : [];
+  if (steps.length === trail.filter((x) => x === "care").length && steps.every(isStep)) return { trail, steps };
+  return { trail: trail.filter((x) => !/^(care|words|photo|fix:)/.test(x)), steps: [] };
+}
+
 /** 저장된 기록을 지금 모양으로 바꿉니다. 화면 번호(step)를 쓰던 예전 기록은 trail이 없어 비어 있는 채로 돌려줍니다. */
 export function revive(s: any): Saved | null {
   const ok = (d: Doc) => d?.extraction && FIELDS.every((k) => d.extraction[k]);
   if (!(s?.input && Array.isArray(s.docs) && s.docs.every(ok) && Array.isArray(s.edits) && Array.isArray(s.checked))) return null;
   const { step, ...rest } = s;
-  return { ...initial, ...rest, trail: Array.isArray(s.trail) ? s.trail : [], past: Array.isArray(s.past) ? s.past : [], input: { ...initial.input, ...s.input, ...(s.input.projectType === "재건축" ? { projectType: "기타" } : {}), permitNeed: permitNeedOf(s.input.industry) } };
+  return { ...initial, ...rest, ...story(s), past: Array.isArray(s.past) ? s.past : [], input: { ...initial.input, ...s.input, ...(s.input.projectType === "재건축" ? { projectType: "기타" } : {}), permitNeed: permitNeedOf(s.input.industry) } };
 }
 // 저장 공간이 막힌 브라우저에서도 앱은 계속 쓸 수 있어야 하므로 실패를 넘깁니다.
 export function save(s: Saved) {

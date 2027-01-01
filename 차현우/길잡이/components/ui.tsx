@@ -33,8 +33,6 @@ export function DateField({ label, hint, value, onChange, error, unknown }: { la
   );
 }
 
-export const Tulip = () => <svg className="tulip" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V18M16 25C9 25 5 22 3 17c7 0 11 3 13 8ZM16 22c5-1 9-5 10-9-6 1-9 4-10 9ZM7 5c3 1 6 4 9 8 3-4 6-7 9-8v5a9 9 0 0 1-18 0ZM11 8l5-5 5 5" /></svg>;
-
 export const Links = ({ list }: { list?: { name: string; url: string }[] }) => <>{list?.map((x) => <span key={x.url}> <a href={x.url} target="_blank" rel="noreferrer">{x.name} (새 창)</a></span>)}</>;
 
 /** 팀 결정사항 8번의 문구. 첫 질문 화면과 결과 화면에 같이 씁니다. */

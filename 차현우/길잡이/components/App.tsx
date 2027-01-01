@@ -2,24 +2,29 @@
 import { useEffect, useRef, useState } from "react";
 import industries from "@/data/industries.json";
 import sample from "@/data/sample_doc.json";
-import { badDate, clear, HOME_NOTICE, HOME_ZONE, initial, isDemo, isHomeZone, load, keepPast, permitNeedOf, save, stageOf, STAGES, today, type Doc, type Edit, type Saved } from "@/lib/state";
+import { badDate, clear, HOME_NOTICE, HOME_ZONE, initial, isDemo, isHomeZone, load, keepPast, permitNeedOf, save, stageOf, STAGES, today, type Doc, type Edit, type Saved, type Step } from "@/lib/state";
 import { applies, firstGap, nextScreen, outcome, progress, stops } from "@/lib/flow";
 import { FIELDS, fromText, type Extraction, type FieldKey } from "@/lib/extract";
+import { toInput } from "@/lib/graph/check";
+import { otherProject, type Event } from "@/lib/graph/core";
 import { RULES_VERSION, type Input } from "@/lib/rules";
 import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import { firstPages, MAX } from "@/lib/firstPages";
 import { readOnDevice } from "@/lib/deviceRead";
-import { Alt, Btn, Choice, copyText, DateField, Go, Living, Pick, REQUEST, Screen, Tulip } from "./ui";
+import { Alt, Btn, Choice, copyText, DateField, Go, Living, Pick, REQUEST, Screen } from "./ui";
 import AddressSearch from "./AddressSearch";
+import CareView, { navOf, Photo, Words, type Care, type Consent, type Tab } from "./Care";
 import Cases from "./Cases";
 import Found, { resetKept, RESULT_SCREENS, type Nav } from "./Found";
 import Move, { MOVE_SCREENS, startMove, type MoveState } from "./Move";
+import Landing from "./Landing";
 import Mixups from "./Mixups";
 import Reading from "./Reading";
 import Results from "./Results";
-import Say, { type SayState } from "./Say";
 import Terms from "./Terms";
 
+const EMPTY: Step = { screen: { kind: "안내", message: "" }, sheet: {}, asked: [], blurry: [] };
+const isCare = (x: string) => x === "care" || x === "words" || x === "photo" || x.startsWith("fix:");
 const SAMPLE = "가상 고시문에서 구역 이름과 날짜를 찾고 있습니다.";
 
 /** 휴대폰 사진은 4MB를 자주 넘으므로 긴 쪽 2400px로 줄여 보냅니다. */
@@ -66,8 +71,13 @@ export default function App() {
   const [where, setWhere] = useState<Where | null>(null);
   const [finding, setFinding] = useState<"" | "검색" | "직접" | "실패">("");
   const [move, setMove] = useState<MoveState | null>(null);
-  /** 글로 시작하기의 화면들. 저장하지 않습니다. */
-  const [say, setSay] = useState<SayState>([]);
+  /** 이야기: 서버에 묻는 중인지, AI로 보낼지 묻고 있는 글, 이번에 받은 동의, 올린 종이 사진. 저장하지 않습니다. */
+  const [asking, setAsking] = useState(false);
+  const [told, setTold] = useState("");
+  const [wordsOk, setWordsOk] = useState(false);
+  const [paperShot, setPaperShot] = useState("");
+  const [big, setBig] = useState(false);
+  const [voice, setVoice] = useState(false);
   /** 아직 저장하지 않은 날짜와 메모. 화면을 옮기면 비웁니다. */
   const [draft, setDraft] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
@@ -99,7 +109,7 @@ export default function App() {
       setError("");
       setDocError("");
       setDraft(null);
-      setS((x) => x && { ...x, trail: x.trail.slice(0, depth) });
+      setS((x) => { if (!x) return x; const trail = x.trail.slice(0, depth); return { ...x, trail, steps: x.steps.slice(0, trail.filter((y) => y === "care").length) }; });
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -110,7 +120,18 @@ export default function App() {
     if (!moved.current) return;
     window.scrollTo(0, 0);
     document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
-  }, [s?.trail.length, busy]);
+  }, [s?.trail.length, s?.steps, busy]);
+  useEffect(() => { document.documentElement.classList.toggle("big", big); }, [big]);
+  // 듣기를 켜 두면 화면이 바뀔 때마다 제목과 중요한 글을 읽어 줍니다.
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    if (!voice) return;
+    const u = new SpeechSynthesisUtterance([...document.querySelectorAll("main h1, main [data-say]")].map((e) => e.textContent).join(". "));
+    u.lang = "ko-KR"; u.rate = .95;
+    speechSynthesis.speak(u);
+    return () => speechSynthesis.cancel();
+  }, [voice, s?.trail.length, s?.steps]);
 
   // 규칙이 바뀐 뒤 다시 열어도 예전 결과를 볼 수 있게 버전과 함께 남깁니다.
   useEffect(() => {
@@ -139,8 +160,57 @@ export default function App() {
   const back = () => {
     fix.current = false;
     if (pushed.current > 0) window.history.back();
-    else { moved.current = true; window.history.replaceState({ ...window.history.state, depth: s.trail.length - 1 }, ""); put({ trail: s.trail.slice(0, -1) }); }
+    else { moved.current = true; const trail = s.trail.slice(0, -1); window.history.replaceState({ ...window.history.state, depth: trail.length }, ""); put({ trail, steps: s.steps.slice(0, trail.filter((x) => x === "care").length) }); }
   };
+
+  /* ---------- 이야기(lib/graph) ---------- */
+  const now = s.steps.at(-1) ?? EMPTY;
+  /** 사건표를 서버에 보내 다음 화면을 받습니다. 여러 개를 보내면 마지막 화면만 보여 줍니다. */
+  async function send(events: Event[], { consent = { words: false, photo: false }, swap = false }: { consent?: Consent; swap?: boolean } = {}) {
+    if (uploading.current) return;
+    setError("");
+    setAsking(true);
+    uploading.current = true;
+    try {
+      let next = now;
+      for (const event of events) {
+        const res = await fetch("/api/turn", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event, consent, sheet: next.sheet, asked: next.asked, blurry: next.blurry }) });
+        const body = await res.json().catch(() => null);
+        if (!res.ok || !body?.screen) return setError(body?.message ?? "지금은 답을 처리하지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+        next = { screen: body.screen, sheet: body.sheet, asked: body.asked, blurry: body.blurry, notice: body.notice };
+      }
+      // 브라우저에 남길 것이 커지지 않게, 동네는 보여 줄 세 곳과 고른 업종만 둡니다.
+      const x = next.screen;
+      if (x.kind === "동네") next = { ...next, screen: { ...x, list: x.list.slice(0, 3).map((d) => ({ ...d, sub_counts: { [x.industry]: d.sub_counts[x.industry] ?? 0 } })) } };
+      const last = s!.trail.at(-1);
+      const trail = swap ? s!.trail.slice(0, -1) : s!.trail, steps = swap && last === "care" ? s!.steps.slice(0, -1) : s!.steps;
+      if (swap) { moved.current = true; window.history.replaceState({ ...window.history.state, depth: trail.length + 1 }, ""); put({ trail: [...trail, "care"], steps: [...steps, next] }); }
+      else go("care", { ...s!, steps: [...steps, next] });
+    } catch {
+      setError("인터넷 연결을 확인하고 다시 눌러 주세요.");
+    } finally {
+      uploading.current = false;
+      setAsking(false);
+    }
+  }
+  const open = (tab: Tab) => send([tab === "동네" ? { type: "열기", tab, km: 2, by: "사람 많음" } : { type: "열기", tab }]);
+  const tell = (text: string) => {
+    if (wordsOk) return void send([{ type: "말", text }], { consent: { words: true, photo: false } });
+    setTold(text);
+    go("words");
+  };
+  /** 이야기에서 답한 것을 자세한 점검에 채워 두 번 묻지 않습니다. 비어 있는 것만 이어서 묻습니다. */
+  function detail() {
+    const got = Object.fromEntries(Object.entries(toInput(now.sheet, today())).filter(([, v]) => v)) as Partial<Input>;
+    const unknown = ([["공람 공고일", "noticeDate"], ["영업 시작일", "startDate"], ["등록일", "regDate"]] as const).filter(([cell]) => now.sheet[cell]?.v === "모르겠어요").map(([, k]) => k);
+    const input: Input = { ...i, ...got, unknown: [...new Set([...(i.unknown ?? []).filter((k) => !got[k as keyof Input]), ...unknown])] };
+    const home = s!.side === "in" ? { zoneName: s!.zoneName || HOME_ZONE, stage: s!.stage || ZONE_STAGE.name } : {};
+    // 종이에 다른 사업이 적혀 있으면 이야기의 점검처럼 여기서도 멈춥니다.
+    const docType = otherProject(now.sheet) || (s!.docs.length ? s!.docType : "");
+    const n = { ...s!, ...home, input, docType };
+    fix.current = true;
+    go(stops(n).length ? "stop" : firstGap(n) || "answers", n);
+  }
   /** 도로명으로 먼저 찾고, 없으면 지번으로 찾습니다. */
   function locate(...names: string[]) {
     const all = names.filter(Boolean).map(findZone);
@@ -224,14 +294,16 @@ export default function App() {
     later(3200, () => { setFound(sample.extraction as Extraction); later(2400, () => { setBusy(false); addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers }); }); });
   }
 
-  const wipe = () => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); setFile(null); setAddr(""); setWhere(null); setFinding(""); setMove(null); setSay([]); fix.current = false; setDraft(null); setNote(null); resetKept(); pushed.current = 0; window.history.replaceState({ ...window.history.state, depth: 0 }, ""); setS(initial); };
+  const wipe = () => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); setFile(null); setAddr(""); setWhere(null); setFinding(""); setMove(null); setTold(""); setWordsOk(false); setPaperShot(""); fix.current = false; setDraft(null); setNote(null); resetKept(); pushed.current = 0; window.history.replaceState({ ...window.history.state, depth: 0 }, ""); setS(initial); };
 
   const o = outcome(s);
-  const mv = move ?? startMove(i.industry);
+  const mv = move ?? startMove(i.industry || (now.sheet["업종"]?.v ?? ""));
   const nav: Nav = { s, put, go, back, o };
   // 빠진 답이 있으면 결과 대신 그 질문을 보여 줍니다.
   let id = RESULT_SCREENS.includes(at) && !o.stop.length && firstGap(s) ? firstGap(s) : at;
   if (id === "method" && !file) id = "paper";
+  // 글은 저장하지 않으므로, 새로 고친 뒤에는 그 앞의 이야기로 돌아갑니다.
+  if (id === "words" && !told) id = s.steps.length ? "care" : "start";
   if (id === "zone" && !s.side) id = "addr";
   // 동네 조건은 저장하지 않으므로, 새로 고친 뒤에는 조건부터 다시 고릅니다.
   if (MOVE_SCREENS.includes(id) && !move) id = "find";
@@ -274,18 +346,10 @@ export default function App() {
     );
 
     switch (id) {
-      case "start": return (
-        <Screen title="가게를 비워야 한다고 들으셨나요?" lead="뭘 물어야 할지 몰라도 괜찮아요. 하나씩 여쭤볼게요."
-          acts={<><Alt onClick={() => go("addr")}>네</Alt><Alt onClick={() => go("addr")}>잘 모르겠어요</Alt></>}
-          links={<><Go onClick={() => go("say")}>글로 시작하기</Go><Go onClick={() => go("find")}>옮길 동네만 찾을래요</Go></>}>
-          <p className="notice">해운대구 중동5구역에서 가게를 빌려 장사하는 소매점·음식점 사장님을 위한 도구예요. 보상을 받을 수 있는지, 얼마인지는 알려 드리지 않아요.</p>
-          <p className="small">답한 내용은 이 휴대폰(브라우저)에만 저장돼요.</p>
-        </Screen>
-      );
       case "addr": return (
         <Screen title="가게 주소를 알려 주세요" lead="재개발 구역인지 볼게요. 주소는 저장하지 않아요."
           acts={<Btn aria-expanded={finding === "검색"} onClick={() => setFinding(finding === "검색" ? "" : "검색")}>{finding === "검색" ? "주소 검색 닫기" : "주소 검색하기"}</Btn>}
-          links={<><Go onClick={() => setFinding("직접")}>직접 적을게요</Go><Go onClick={() => { setWhere(null); answer({}, { side: "" }); }}>건너뛰기</Go></>}>
+          links={<><Go onClick={() => setFinding("직접")}>직접 적을게요</Go><Go onClick={() => { if (isCare(s.trail.at(-2) ?? "")) return back(); setWhere(null); answer({}, { side: "" }); }}>건너뛰기</Go></>}>
           <p className="small">검색하는 말은 카카오 주소 서비스로 가요.</p>
           {finding === "검색" && <AddressSearch onFail={() => setFinding("실패")} onPick={(road, lot) => { setFinding(""); setAddr(road || lot); locate(road, lot); }} />}
           {finding === "실패" && <p className="error" role="alert">주소 검색을 열지 못했습니다. 아래에 직접 적어 주세요.</p>}
@@ -302,10 +366,15 @@ export default function App() {
         const title = { in: "재개발 구역 안에 있어요", edge: "구역 경계에 붙어 있어요", out: "중동5구역 밖이에요", unknown: "구역 안인지 확인하지 못했어요", "": "" }[s.side];
         return (
           <Screen tag={s.side === "in" ? HOME_ZONE : undefined} title={title}
-            acts={<Btn onClick={() => answer()}>다음</Btn>}
+            acts={<Btn disabled={asking} onClick={() => {
+              if (s.trail.at(-3) !== "care" && !s.trail.at(-3)?.startsWith("fix:")) return answer();
+              const tab = now.screen.kind === "점검 질문" ? { tab: "점검" as const } : now.screen.kind === "전화" ? { tab: "내 정리" as const } : {};
+              send(s.side === "in" ? [{ type: "답", cell: "공람 공고일", value: HOME_NOTICE.date, ...tab }, { type: "답", cell: "사업 종류", value: "재개발", ...tab }] : [tab.tab === "점검" ? { type: "열기", tab: "점검" } : { type: "시작" }]);
+            }}>{s.side === "in" ? "네, 이 구역이에요" : "다음"}</Btn>}
             links={<Go onClick={back}>주소 다시 찾기</Go>}>
+            {error && <p className="error" role="alert">{error}</p>}
             {addr && <p><a href={"https://map.kakao.com/link/search/" + encodeURIComponent(addr)} target="_blank" rel="noreferrer">지도에서 보기 (새 창)</a></p>}
-            {s.side === "in" && <><p>고시 도면으로 본 결과예요. {ZONE_STAGE.noticed}에 {ZONE_STAGE.name}가 고시됐어요. 지금 단계는 조합에 확인하세요.</p><p><a href={ZONE_STAGE.source} target="_blank" rel="noreferrer">{ZONE_STAGE.notice} 원문 보기 (새 창)</a></p></>}
+            {s.side === "in" && <><p>주민에게 처음 알린 날(공람 공고일)은 {HOME_NOTICE.label}이에요. {HOME_NOTICE.no}에서 확인했어요.</p><p>고시 도면으로 본 결과예요. {ZONE_STAGE.noticed}에 {ZONE_STAGE.name}가 고시됐어요. 지금 단계는 조합에 확인하세요.</p><p><a href={ZONE_STAGE.source} target="_blank" rel="noreferrer">{ZONE_STAGE.notice} 원문 보기 (새 창)</a></p></>}
             {s.side === "edge" && <p>안인지 밖인지 정하지 않았어요. 조합이나 구청에 확인하세요.</p>}
             {s.side === "out" && <p>고시 도면으로 본 결과예요.</p>}
             {s.side === "unknown" && <p>구역 밖이라는 뜻이 아니에요. 지번 주소나 도로명 주소로 다시 적어 보세요.</p>}
@@ -538,27 +607,55 @@ export default function App() {
 
   const screen = id === "report" ? <Results s={s} put={put} back={() => go("answers")} move={mv} />
     : id === "stop" || RESULT_SCREENS.includes(id) || id === "ask" ? <Found id={id} nav={nav} wipe={wipe} />
-    : id === "say" ? <Say steps={say} setSteps={setSay} close={back} shrink={shrink} />
     : id === "cases" ? <Cases input={i} back={back} />
     : MOVE_SCREENS.includes(id) ? <Move id={id} nav={nav} move={mv} setMove={setMove} />
     : questions();
 
+  const landing = id === "start", care = isCare(id);
+  const c: Care = {
+    // 알림은 그 답을 받은 화면에서만 보여 줍니다.
+    now: id === "care" ? now : { ...now, notice: undefined }, busy: asking, error, setError, send, open, go, back, tell, wipe, detail, shrink,
+    checked: s.checked, setChecked: (checked) => put({ checked }), inZone: s.side === "in",
+    read: async (f, say) => { uploading.current = true; try { return (await readOnDevice(f, say)).text; } finally { uploading.current = false; } },
+  };
+  const here = care && id === "care" ? navOf(now.screen.kind) : "";
+  const pageView = care && !!here;
+  const reset = () => { if (!landing) go("start"); };
+
   return (
     <>
-      <header className="top no-print">
-        <div className="top-in">
-          <button className="brand" title="새로 고침" onClick={() => window.location.reload()}><Tulip />분홍튤립</button>
-          <div className="pills">
-            <button className="pill" disabled={busy || id === "cases"} onClick={() => go("cases")}>판례</button>
-            <button className="pill" disabled={busy || id === "ask"} onClick={() => go("ask")}>물어보기</button>
+      <div className="tl" data-v={landing ? "landing" : "in"}>
+        <header>
+          {!landing && <button id="back" disabled={busy || asking} onClick={back}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>이전</button>}
+          <button className="brand" aria-label="분홍튤립 첫 화면" disabled={busy || asking} onClick={reset}><svg viewBox="-46 -102 92 104" aria-hidden="true"><path d="M0 0C-40 0-52-35-44-70C-42-84-36-94-30-100C-18-88-8-74 0-60C8-74 18-88 30-100C36-94 42-84 44-70C52-35 40 0 0 0Z" fill="#d8426e" /><path d="M0 0C-30-8-34-50 0-96C34-50 30-8 0 0Z" fill="#f7b6c5" /></svg>분홍튤립</button>
+          <nav id="nav" aria-label="차림" hidden={landing || undefined} data-page={pageView ? "" : undefined}>
+            {([["오늘", "오늘", "M5 3h14v18H5zM9 12l2.2 2.4L15.5 9.5"], ["서류", "보따리", "M5 10h14l1.5 10.500h-17zM8.5 10c-2-6 2-6 3.5-2c1.5-4 5.5-4 3.5 2"], ["동네", "동네", "M12 21c-4-5-6.5-8-6.5-11.500a6.5 6.5 0 0113 0C18.5 13 16 16 12 21z"], ["내 정리", "내 정리", "M4 4h16v16H4zM4 9.500h16M4 14.800h16M10 9.500V20"]] as const).map(([tab, label, d]) => <button key={tab} disabled={busy || asking} aria-current={here === tab ? "page" : undefined} onClick={() => here !== tab && open(tab)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{label}</button>)}
+          </nav>
+          <div className="tools">
+            <button className="t" aria-pressed={big} onClick={() => setBig(!big)}>크게</button>
+            <button className="t" aria-pressed={voice} title="화면 글을 소리로 읽어 드려요" onClick={() => setVoice(!voice)}>듣기</button>
+            {care && !pageView && <button className="btn sm onph" disabled={asking} onClick={() => open("내 정리")}>내 정리</button>}
           </div>
-        </div>
-        {s.trail.length > 0 && id !== "say" && <div className="bar-row"><button className="link" disabled={busy} onClick={back}>‹ 이전</button><div className="progress" role="progressbar" aria-label="진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(id) * 100)}><i style={{ width: `${progress(id) * 100}%` }} /></div></div>}
-      </header>
-      <main className="page" key={id + s.trail.length}>
-        {(isSample || isDemo()) && id !== "report" && id !== "date" && RESULT_SCREENS.includes(id) && <p className="banner small">{isSample ? "시연용 가상 날짜로 연습한 결과입니다. 실제 구역의 점검 결과가 아닙니다." : "시연용 가상 가게입니다. 실제 사장님의 정보가 아닙니다."}</p>}
-        {screen}
-      </main>
+        </header>
+      </div>
+      {landing ? <div className="tl">
+        {error && <p className="err" role="alert" style={{ textAlign: "center" }}>{error}</p>}
+        <Landing begun={s.steps.length > 0} demo={isDemo()} busy={asking} start={(text) => (text ? tell(text) : send([{ type: "시작" }]))} paper={() => go("photo")} move={() => open("동네")} resume={() => send([{ type: "시작" }])} check={() => go("addr")} />
+      </div>
+      : care ? <div className="tl" key={id + s.trail.length + (now.screen.kind === "동네" || now.screen.kind === "업종 질문" ? "" : s.steps.length)}>
+        {id === "words" ? <Words c={c} text={told} agree={() => { setWordsOk(true); send([{ type: "말", text: told }], { consent: { words: true, photo: false }, swap: true }); }} refuse={() => send([{ type: "시작" }], { swap: true })} />
+          : id === "photo" ? <Photo c={c} swap setShot={setPaperShot} />
+          : <CareView c={c} fix={id.startsWith("fix:") ? id.slice(4) : undefined} shot={paperShot} setShot={setPaperShot} />}
+      </div>
+      : <div className="old">
+        <div className="page no-print" style={{ paddingBottom: 0 }}><div className="bar-row"><div className="progress" role="progressbar" aria-label="진행" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(id) * 100)}><i style={{ width: `${progress(id) * 100}%` }} /></div>
+          <div className="more-links"><button className="link" disabled={busy || id === "cases"} onClick={() => go("cases")}>판례</button><button className="link" disabled={busy || id === "ask"} onClick={() => go("ask")}>물어보기</button></div></div></div>
+        <main className="page" key={id + s.trail.length}>
+          {(isSample || isDemo()) && id !== "report" && id !== "date" && RESULT_SCREENS.includes(id) && <p className="banner small">{isSample ? "시연용 가상 날짜로 연습한 결과입니다. 실제 구역의 점검 결과가 아닙니다." : "시연용 가상 가게입니다. 실제 사장님의 정보가 아닙니다."}</p>}
+          {screen}
+        </main>
+      </div>}
+      <div className="tl"><div className="disc">이 서비스는 재개발 보상을 준비할 때 확인할 것을 안내합니다. 보상 여부와 금액은 판정하지 않으며, 법률 상담을 대신하지 않습니다.</div></div>
     </>
   );
 }

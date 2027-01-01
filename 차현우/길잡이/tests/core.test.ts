@@ -398,3 +398,12 @@ test("판례: 보상금을 맡기기 전과 뒤를 섞지 않고, 모르거나 �
   assert.equal(noFit({ projectType: "재개발", tenure: "임차" }), "");
   for (const x of [{ projectType: "모름", tenure: "임차" }, { projectType: "기타", tenure: "" }, { projectType: "재개발", tenure: "소유" }, { projectType: "", tenure: "모름" }] as const) assert.ok(noFit(x));
 });
+
+test("저장된 이야기는 길과 짝이 맞을 때만 이어 가고, 예전 글로 시작하기 화면은 건너뛴다", () => {
+  const step = { screen: { kind: "한 장" }, sheet: { 권리: { v: "빌렸어요", s: "확인" } }, asked: [], blurry: [] };
+  const open = (trail: string[], steps: unknown) => { const s = revive({ ...initial, trail, steps })!; return [s.trail, s.steps.length]; };
+  assert.deepEqual(open(["care", "fix:권리"], [step]), [["care", "fix:권리"], 1]);
+  assert.deepEqual(open(["addr", "care", "care"], [step]), [["addr"], 0]);
+  assert.deepEqual(open(["care"], [{ ...step, sheet: { 권리: { v: 1 } } }]), [[], 0]);
+  assert.deepEqual(open(["say"], undefined), [[], 0]);
+});

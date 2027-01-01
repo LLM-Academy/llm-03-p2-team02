@@ -97,3 +97,19 @@ export function fromText(text: string): { extraction: Extraction; papers: Paper[
     papers: cleanPapers({ papers: PAPERS.flatMap((name) => { const quote = listed.find((l) => squeeze(l).includes(squeeze(name))); return quote ? [{ name, quote, page: null }] : []; }) }),
   };
 }
+
+/** 가게를 비우라는 종이에서 누가, 언제 보냈고, 언제까지인지 찾습니다. 헷갈리는 것은 넣지 않습니다. 날짜는 사장님이 꼭 확인합니다. */
+export function fromLetter(text: string): Record<string, string> {
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean), out: Record<string, string> = {};
+  const only = (list: string[]) => { const x = [...new Set(list)]; return x.length === 1 ? x[0] : ""; };
+  const union = /조\s*합/.test(text), owner = /임\s*대\s*인|건\s*물\s*주/.test(text);
+  const due = only(lines.flatMap((l) => l.split(/까\s*지/).slice(0, -1).flatMap((x) => datesIn(x).slice(-1))));
+  const sent = only(lines.filter((l) => !/까\s*지/.test(l) && squeeze(l).replace(/[\d년월일.\-/]|발송일?|작성일?|시행일?|날짜|[:：()]/g, "") === "").flatMap(datesIn));
+  // "재건축 조합"처럼 사업이라는 말이 없어도, 재개발이 아닌 종이를 놓치지 않습니다.
+  const kind = fromText(text).extraction.projectType.value ?? (/재\s*개발/.test(text) ? null : text.match(/재건축|재정비\s*촉진|가로\s*주택/)?.[0]);
+  if (union !== owner) out["보낸 사람"] = union ? "조합" : "건물주";
+  if (due) out["기한"] = due;
+  if (sent) out["보낸 날"] = sent;
+  if (kind) out["문서 사업"] = kind.slice(0, 60);
+  return out;
+}

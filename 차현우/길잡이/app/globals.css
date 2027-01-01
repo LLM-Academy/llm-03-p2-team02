@@ -1,22 +1,16 @@
-/* 발표 자료(분홍튤립_인터랙티브_발표)의 색과 모양을 옮겼습니다. 글자는 작은 화면에서 읽기 쉽게 더 크고 진하게 씁니다. */
-:root {
-  --paper: #f4f1e7;
-  --sheet: #fffdf4;
-  --ink: #21494b;
-  --muted: #56645a;
-  --green: #305c51;
-  --wash: #e0e7d3;
-  --rose: #96566c;
-  --gold: #d8b67d;
-  --dark: #173c3f;
-  --brick: #9c2f16;
-  --line: #c3cbb8;
-  --edge: #74836f;
-  --radius: 3px;
+/* 자세한 점검 화면의 모양입니다. 색과 글꼴은 tulip.css에 맞췄고, 이름이 겹쳐 .old 안에서만 씁니다. */
+@keyframes rise { from { opacity: 0; transform: translateY(15px); } }
+@keyframes underline { from { background-size: 0 3px; } }
+@keyframes scan { from { transform: translateY(-100%); } }
+@keyframes insert { from { opacity: 0; transform: translateY(-60%) rotate(-4deg); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes file { from { opacity: 0; transform: translateY(-4rem) rotate(12deg); } }
+.old {
+& {
+  --paper: #faf6f1; --sheet: #fffdfa; --ink: #2e2428; --muted: #6b5d61; --green: #a92a54; --wash: #fbe4e6; --rose: #d8426e;
+  --gold: #f3b0bf; --dark: #2e2428; --brick: #a8371c; --line: #e6dad2; --edge: #85767a; --radius: 5px; --serif: var(--dohyeon);
 }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 7rem; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.1875rem/1.7 var(--sans), "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: anywhere; overflow-x: clip; }
+& { color: var(--ink); font-size: 1.12rem; line-height: 1.65; }
 legend, .label, strong, button { font-weight: 600; }
 h1, h2, h3, legend, .label { font-family: var(--serif), "Batang", serif; }
 h1 { font-size: clamp(1.9rem, 1.45rem + 2vw, 2.6rem); line-height: 1.4; letter-spacing: -.03em; font-weight: 400; margin: 0 0 1.5rem; text-wrap: balance; }
@@ -29,11 +23,6 @@ ul, ol { padding-left: 1.3em; margin: .5rem 0; }
 a { color: var(--green); text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
 
-.top { max-width: 30rem; margin: 0 auto; padding: 0 1.25rem; position: relative; z-index: 2; }
-.top-in { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4rem; }
-.brand { margin: 0; padding: 0; min-height: 2.75rem; background: none; border: 0; color: inherit; font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: .5rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -.05em; }
-.tulip { width: 1.8rem; height: 1.9rem; fill: none; stroke: var(--rose); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.wipe { background: none; border: 0; color: inherit; font: inherit; font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; min-height: 2.75rem; padding: 0 .25rem; cursor: pointer; white-space: nowrap; }
 
 
 .page { max-width: 30rem; margin: 0 auto; padding: 1.25rem 1.25rem 2rem; }
@@ -195,8 +184,6 @@ tbody th { font-weight: 400; color: var(--muted); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* 시안: 한 화면에 질문 하나. 위에는 진행 막대, 단추는 아래에 둡니다. */
-.pills { display: flex; gap: .5rem; }
-.pill { background: var(--sheet); border: 1px solid var(--green); border-radius: 99px; color: var(--green); font: inherit; font-size: 1rem; font-weight: 600; min-height: 2.75rem; padding: 0 1rem; cursor: pointer; }
 .bar-row { display: flex; align-items: center; gap: .9rem; }
 .bar-row .link { white-space: nowrap; text-decoration: none; }
 .progress { flex: 1; height: 6px; background: var(--wash); border-radius: 3px; overflow: hidden; }
@@ -236,19 +223,11 @@ tbody th { font-weight: 400; color: var(--muted); }
 .screen .choice:has(input:checked) { border-color: var(--green); background: var(--sheet); }
 .screen input[type="date"], .screen input[type="text"], .screen select, .screen textarea { border-radius: 12px; }
 .screen .notice { border-radius: 12px; }
-body:has(.screen[data-warn]) { background: #fbefec; }
 
-@keyframes rise { from { opacity: 0; transform: translateY(15px); } }
-@keyframes underline { from { background-size: 0 3px; } }
-@keyframes scan { from { transform: translateY(-100%); } }
-@keyframes insert { from { opacity: 0; transform: translateY(-60%) rotate(-4deg); } }
-@keyframes grow { from { transform: scaleX(0); } }
-@keyframes file { from { opacity: 0; transform: translateY(-4rem) rotate(12deg); } }
 
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (forced-colors: active) { input[type="radio"], input[type="checkbox"] { appearance: auto; } }
 @media print {
-  .top, .no-print { display: none !important; }
+  .no-print { display: none !important; }
   .on-print[hidden] { display: block !important; }
   .page { max-width: none; padding: 0; font-size: 12pt; }
   .page * { animation: none !important; box-shadow: none !important; }
@@ -256,3 +235,16 @@ body:has(.screen[data-warn]) { background: #fbefec; }
   .checks > li, .hold { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }
+
+/* 이성한 님 초안의 제목과 종이 단추 */
+.screen h1 { font: 400 2.1rem/1.25 var(--disp); }
+.screen .primary, .screen .plain { border: 0; border-radius: 0; background: var(--p0); }
+.screen .primary { background: var(--p2); color: #fff; }
+.screen .primary:hover:enabled, .screen a.primary:hover { background: var(--p3); box-shadow: none; }
+.screen .plain:hover:enabled, .screen .plain[aria-pressed="true"] { background: var(--p1); }
+.screen .file { border-color: var(--ink); color: var(--ink); box-shadow: none; }
+.screen .choices, .screen .choice, .screen .notice, .screen input, .screen select { border-radius: 5px; }
+.more-links { display: flex; gap: 1.2rem; margin-left: auto; }
+}
+body:has(.screen[data-warn]) { background: #fdeee6; }
+@media print { .no-print { display: none !important; } }
