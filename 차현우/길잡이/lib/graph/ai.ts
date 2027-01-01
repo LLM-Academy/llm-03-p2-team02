@@ -2,6 +2,7 @@
 import { OPTIONS } from "./content.ts";
 import { INDUSTRIES, SPOKEN } from "./core.ts";
 import type { Deps } from "./steps.ts";
+import { WISH_CANNOT, WISH_KEYS, wishPrompt } from "./wish.ts";
 
 async function items(parts: unknown[], item: Record<string, unknown>): Promise<any[]> {
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
@@ -38,6 +39,12 @@ export const listen: Deps["listen"] = async (text) => {
 ${SPOKEN.map((k) => `${k}: ${say(k)}`).join("\n")}
 말: """${text}"""`;
   return Object.fromEntries((await items([{ text: prompt }], { cell: { type: "string", enum: SPOKEN }, value: str, quote: str })).map((f) => [f.cell, { value: f.value, quote: f.quote }]));
+};
+
+export const wish: Deps["wish"] = async (text) => {
+  const list = (values: string[]) => ({ type: "array", items: { type: "string", enum: values } });
+  const [found] = await items([{ text: wishPrompt(text) }], { industry: { type: "string", enum: ["", ...INDUSTRIES] }, km: { type: "number" }, priority: list(WISH_KEYS), unsupported: list(WISH_CANNOT) });
+  return found;
 };
 
 export const readPaper: Deps["readPaper"] = async (data, mime) => {

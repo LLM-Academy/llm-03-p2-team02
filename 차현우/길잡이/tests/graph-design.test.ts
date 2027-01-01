@@ -7,7 +7,7 @@ import type { Deps } from "../lib/graph/steps.ts";
 import type { Sheet, Turn } from "../lib/graph/core.ts";
 
 const never = () => { throw new Error("부르면 안 됨"); };
-const make = (d: Partial<Deps> = {}) => createRunTurn({ listen: never, readPaper: never, rulings: never, moves: never, log: () => {}, today: () => "2026-12-31", ...d });
+const make = (d: Partial<Deps> = {}) => createRunTurn({ listen: never, wish: never, readPaper: never, rulings: never, moves: never, log: () => {}, today: () => "2026-12-31", ...d });
 const run = make();
 const yes = (v: string) => ({ v, s: "확인" as const });
 const turn = (sheet: Sheet = {}, event: Turn["event"] = { type: "시작" }, asked: string[] = []): Turn => ({ event, consent: { words: false, photo: true }, sheet, asked, blurry: [] });

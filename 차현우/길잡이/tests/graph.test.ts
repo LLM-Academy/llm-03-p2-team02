@@ -13,7 +13,7 @@ import table from "../data/dong_table.json" with { type: "json" };
 const no = async () => { throw new Error("부르면 안 됨"); };
 const row = (case_no: string, issue: string, favors: string, opposite: string): Case => ({ case_no, issue, favors, opposite, project: "재개발", right: "빌려서 장사", court: "대법원", decided_on: "2020-01-01", url: "", reviewed: true, result: "", status: "", quote: "", caution: "" });
 const rows = [row("2다2", "가. 보상 전 비우기", "세입자 쪽", "3다3"), row("3다3", "나. 재결·공탁 뒤 비우기", "상대방 쪽", "2다2")];
-const deps: Deps = { log: () => {}, today: () => "2026-12-31", listen: no, readPaper: no, rulings: async () => rows, moves: no };
+const deps: Deps = { log: () => {}, today: () => "2026-12-31", listen: no, wish: no, readPaper: no, rulings: async () => rows, moves: no };
 const sheet = (o: Record<string, string>, s: "확인" | "들음" = "확인"): Sheet => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { v, s }]));
 const turn = (event: Event, x: Partial<Turn> = {}): Turn => ({ event, consent: { words: false, photo: false }, sheet: {}, asked: [], blurry: [], ...x });
 const ok = { 권리: "빌렸어요", 요구: "가게 비우기", "사업 종류": "재개발", "보낸 사람": "조합", "재결서·소장": "아니에요", 공탁: "아니에요", "받은 서류": "재결서" };

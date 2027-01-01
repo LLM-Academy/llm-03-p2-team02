@@ -21,6 +21,11 @@ export type Cell = { v: string; s: "들음" | "확인" | "알아볼 것"; other?
 export type Sheet = Record<string, Cell | undefined>;
 export const SORTS = ["사람 많음", "가까움", "같은 가게 모임", "같은 가게 적음", "초등학생 많음", "어르신 많음"] as const;
 export type Sort = (typeof SORTS)[number];
+/** 동네를 찾는 조건. then은 by의 값이 같을 때만 쓰는 두 번째 기준입니다. */
+export type Want = { km: number; by: Sort; then?: Sort };
+export const MAX_KM = 20;
+/** 두 번째 기준으로 쓸 수 있는지. 같은 기준이나 "모인 곳과 적은 곳"처럼 반대인 짝은 안 됩니다. */
+export const fitsThen = (by: Sort, then: Sort) => by !== then && !(by.startsWith("같은 가게") && then.startsWith("같은 가게"));
 export type Event =
   | { type: "시작" }
   | { type: "말"; text: string }
@@ -30,9 +35,10 @@ export type Event =
   | { type: "종이 적음"; values: Record<string, string> } // 사장님이 종이를 보고 직접 적은 값
   | { type: "종이 확인" }
   | { type: "나중에" } // 종이를 나중에
-  | { type: "답"; cell: string; value: string; tab?: "내 정리" | "판례" | "동네" | "점검"; km?: number; by?: Sort } // tab: 탭 안에서 답하면 그 탭에 남음. km, by: 동네 탭에서 고른 조건
+  | { type: "답"; cell: string; value: string; tab?: "내 정리" | "판례" | "동네" | "점검"; km?: number; by?: Sort; then?: Sort } // tab: 탭 안에서 답하면 그 탭에 남음. km, by, then: 동네 탭에서 고른 조건
   | { type: "열기"; tab: "오늘" | "내 정리" | "서류" | "전화" | "점검" }
-  | { type: "열기"; tab: "동네"; km: number; by: Sort }
+  | ({ type: "동네 말"; text: string } & Want) // 원하는 동네 한 줄. km, by, then은 지금 화면의 조건
+  | ({ type: "열기"; tab: "동네" } & Want)
   | { type: "열기"; tab: "판례"; confirmed?: boolean };
 export type Turn = { event: Event; consent: { words: boolean; photo: boolean }; sheet: Sheet; asked: string[]; blurry: string[] };
 
@@ -162,7 +168,7 @@ export const pending = (t: Pick<Turn, "sheet" | "asked">): string[] =>
 
 export type Place = "긴급" | "종이확인" | "다음질문" | "오늘의한장" | "내정리" | "서류" | "전화" | "옮길동네" | "판례준비" | "보상점검";
 const TABS = { "오늘": "오늘의한장", "내 정리": "내정리", "서류": "서류", "전화": "전화", "동네": "옮길동네", "판례": "판례준비", "점검": "보상점검" } as const;
-export const tabOf = (e: Event) => (e.type === "열기" || e.type === "답" ? e.tab : undefined);
+export const tabOf = (e: Event) => (e.type === "열기" || e.type === "답" ? e.tab : e.type === "동네 말" ? "동네" as const : undefined);
 
 /** 다음에 갈 노드 하나. 화면을 고르는 곳은 여기 한 곳뿐입니다. */
 export function where(t: Turn): Place {

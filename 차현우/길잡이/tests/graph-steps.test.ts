@@ -11,7 +11,7 @@ const never = () => { throw new Error("부르면 안 됨"); };
 /** 시험도 앱처럼 그래프 전체를 거칩니다. */
 const render = (t: Turn, d: Deps) => createRunTurn(d)(t);
 const ruling = async (t: Turn, d: Deps) => (await render(t, d)).screen;
-const deps = (d: Partial<Deps> = {}): Deps => ({ listen: never, readPaper: never, rulings: never, moves: never, log: () => {}, ...d });
+const deps = (d: Partial<Deps> = {}): Deps => ({ listen: never, wish: never, readPaper: never, rulings: never, moves: never, log: () => {}, ...d });
 const dong = (dong_code: string, over: Partial<Dong> = {}): Dong => ({ dong_code, dong_name: dong_code, dist_km: 1, visit_pop: 100, sub_counts: { 카페: 1 }, redev_overlap: false, ...over });
 
 test("종이에서 읽은 값은 들음이고 흐린 칸이 표시된다", async () => {

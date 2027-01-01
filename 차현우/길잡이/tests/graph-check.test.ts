@@ -8,7 +8,7 @@ import { pending } from "../lib/graph/core.ts";
 import type { Sheet, Turn } from "../lib/graph/core.ts";
 
 const never = () => { throw new Error("부르면 안 됨"); };
-const run = createRunTurn({ listen: never, readPaper: never, rulings: never, moves: never, log: () => {}, today: () => "2026-12-31" });
+const run = createRunTurn({ listen: never, wish: never, readPaper: never, rulings: never, moves: never, log: () => {}, today: () => "2026-12-31" });
 const yes = (v: string) => ({ v, s: "확인" as const });
 const turn = (sheet: Sheet = {}, event: Turn["event"] = { type: "열기", tab: "점검" }): Turn => ({ event, consent: { words: false, photo: false }, sheet, asked: [], blurry: [] });
 const open = async (sheet: Sheet) => (await run(turn(sheet))).screen as any;
@@ -98,7 +98,7 @@ test("다른 사업이면 조합이나 구청에 문의하라며 점검을 멈�
 
 test("재개발이라고 답해도 종이에 다른 사업이 적혀 있으면 멈추고, 마음 놓는 안내도 내지 않는다", async () => {
   for (const name of ["재건축", "재정비촉진", "가로주택정비", "소규모재개발"]) {
-    const reader = createRunTurn({ listen: never, readPaper: async () => ({ "문서 사업": { value: name, sure: true } }), rulings: never, moves: never, log: () => {}, today: () => "2026-12-31" });
+    const reader = createRunTurn({ listen: never, wish: never, readPaper: async () => ({ "문서 사업": { value: name, sure: true } }), rulings: never, moves: never, log: () => {}, today: () => "2026-12-31" });
     const calm = { ...full, "보낸 사람": yes("조합"), "공탁": yes("아니에요") };
     const read = await reader(turn(calm, { type: "종이", data: "AAAA", mime: "image/png" }) && { ...turn(calm, { type: "종이", data: "AAAA", mime: "image/png" }), consent: { words: false, photo: true } });
     const s = await open(read.sheet);
@@ -117,7 +117,7 @@ test("종이를 잘못 읽었으면 재개발이라고 고쳐 점검을 이어 �
 });
 
 test("재개발 종이는 따로 적지 않는다", async () => {
-  const reader = createRunTurn({ listen: never, readPaper: async () => ({ "문서 사업": { value: "주택재개발", sure: true }, "보낸 사람": { value: "조합", sure: true } }), rulings: never, moves: never, log: () => {} });
+  const reader = createRunTurn({ listen: never, wish: never, readPaper: async () => ({ "문서 사업": { value: "주택재개발", sure: true }, "보낸 사람": { value: "조합", sure: true } }), rulings: never, moves: never, log: () => {} });
   const out = await reader({ ...turn({}, { type: "종이", data: "AAAA", mime: "image/png" }), consent: { words: false, photo: true } });
   assert.equal(out.sheet["문서 사업"], undefined);
 });
@@ -136,7 +136,7 @@ test("오늘의 한 장의 다음 서류에는 왜 필요한지 적는다", asyn
   assert.deepEqual([s.card.bring, s.card.why], ["사업자등록증", "언제부터 장사했는지 볼 수 있어요"]);
 });
 
-const readOnly = (values: Record<string, string>) => createRunTurn({ listen: never, readPaper: async () => Object.fromEntries(Object.entries(values).map(([k, value]) => [k, { value, sure: true }])), rulings: never, moves: never, log: () => {}, today: () => "2026-12-31" });
+const readOnly = (values: Record<string, string>) => createRunTurn({ listen: never, wish: never, readPaper: async () => Object.fromEntries(Object.entries(values).map(([k, value]) => [k, { value, sure: true }])), rulings: never, moves: never, log: () => {}, today: () => "2026-12-31" });
 const shot = (sheet: Sheet = {}) => ({ ...turn(sheet, { type: "종이", data: "AAAA", mime: "image/png" }), consent: { words: false, photo: true } });
 
 test("네 낱말 말고 다른 사업 이름이 적혀 있어도 멈춘다", async () => {

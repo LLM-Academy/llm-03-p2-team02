@@ -239,6 +239,7 @@ html.big & .tools .t{padding:0 .35rem}
  #res>.map{order:2;position:sticky;top:5.4rem}#res>.box,#res>.note{grid-column:1/-1;order:3}#res .win{margin-top:0}
 }
 /* 앱에서 더한 것 */
+.wish{max-width:34rem}.wish h2{font-size:1.2rem;margin-top:1rem}.wish select{font:inherit;font-weight:600;border:0;background:none;min-height:3.1rem;padding:0 .8rem;width:100%;color:inherit}
 .st.ask{display:inline;margin:0}
 #nav button{background:none;border-width:0 0 3px;border-style:solid;cursor:pointer}
 @media (max-width:999px){#nav:not([data-page]){display:none}}

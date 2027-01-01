@@ -4,7 +4,7 @@ import table from "@/data/dong_table.json";
 import { sameAs, unlike, type Case } from "@/lib/cases";
 import { fromLetter } from "@/lib/extract";
 import { CHECK_HINTS, OPTIONS, QUESTION_TEXT } from "@/lib/graph/content";
-import { INDUSTRIES, isDate, PAPER_CELLS, pending, type Event, type Sheet, type Sort } from "@/lib/graph/core";
+import { fitsThen, INDUSTRIES, isDate, PAPER_CELLS, pending, SORTS, type Event, type Sheet, type Sort, type Want } from "@/lib/graph/core";
 import type { AnyScreen, Dong } from "@/lib/graph/steps";
 import { landUrl } from "@/lib/land";
 import type { Step } from "@/lib/state";
@@ -26,7 +26,8 @@ export type Care = {
   open: (tab: Tab, swap?: boolean) => void;
   go: (screen: string) => void;
   back: () => void;
-  tell: (text: string) => void;
+  /** want: 동네 탭에서 적은 글이면 지금 고른 조건 */
+  tell: (text: string, want?: Want) => void;
   wipe: () => void;
   detail: () => void;
   checked: string[];
@@ -130,12 +131,12 @@ function Ask({ c, cell, why, tab, options, swap }: { c: Care; cell: string; why?
 }
 
 /* ---------- 글과 종이 ---------- */
-export function Words({ c, text, agree, refuse }: { c: Care; text: string; agree: () => void; refuse: () => void }) {
+export function Words({ c, text, move, agree, refuse }: { c: Care; text: string; move?: boolean; agree: () => void; refuse: () => void }) {
   return (
     <Talk c={c}>
       <p className="said">{text}</p>
       <Q>적으신 글을 AI로 보내도 될까요?</Q>
-      <p data-say>구글 AI(Gemini)가 읽고 알맞은 칸에 나눠 담아요. 무료 등급이라 구글이 서비스 개선에 쓸 수 있어요.</p>
+      <p data-say>구글 AI(Gemini)가 읽고 {move ? "동네를 찾는 조건으로 나눠 담아요" : "알맞은 칸에 나눠 담아요"}. 무료 등급이라 구글이 서비스 개선에 쓸 수 있어요.</p>
       <p className="box"><b>이름, 가게 이름, 주소, 전화번호가 들어 있으면 지우고 다시 적어 주세요.</b></p>
       <div className="ask"><button className="btn go" disabled={c.busy} onClick={agree}>네, 보내 주세요</button><button className="btn" disabled={c.busy} onClick={refuse}>아니요, 단추로 할게요</button></div>
     </Talk>
@@ -338,15 +339,43 @@ const BY: Record<Sort, [string, React.ReactNode]> = {
   "어르신 많음": ["어르신 많은 곳", <><circle cx="10" cy="6" r="3" /><path d="M5 20c0-11 10-11 10 0M18 20v-8a2 2 0 00-3-1.5" /></>],
 };
 const HOME = table.meta.origin;
+const KMS = [2, 3, 5, 8];
+/** 찾는 거리. 글로 적은 1.5km처럼 단추에 없는 거리도 함께 보여 줍니다. */
+const kms = (km: number) => (!km || KMS.includes(km) ? KMS : [...KMS, km].sort((a, b) => a - b));
+const Then = ({ id, by, then, busy, pick }: { id: string; by?: Sort; then?: Sort; busy: boolean; pick: (then?: Sort) => void }) => <><h2><label htmlFor={id}>그다음으로 볼 것은요?</label></h2><div className="sel"><select id={id} value={then ?? ""} disabled={busy || !by} onChange={(e) => pick((e.target.value || undefined) as Sort | undefined)}><option value="">없어요</option>{by && SORTS.filter((k) => fitsThen(by, k)).map((k) => <option key={k} value={k}>{BY[k][0]}</option>)}</select></div></>;
+
+/** 글에서 읽은 조건을 보여 주고, 고치거나 빈 곳을 채운 뒤에만 찾습니다. */
+function WishCheck({ c, x }: { c: Care; x: Screen<"동네 확인"> }) {
+  const [v, setV] = useState({ industry: x.industry, km: x.km, by: x.by, then: x.then });
+  const { industry, km, by, then } = v;
+  const empty = [!industry && "업종", !km && "거리", !by && "찾는 기준"].filter(Boolean);
+  const first = (k?: Sort) => setV({ ...v, by: k, then: k && then && fitsThen(k, then) ? then : undefined });
+  return (
+    <main className="pg"><h1 tabIndex={-1}>이렇게 찾을까요?</h1>
+      <p className="said">{x.text}</p>
+      <p data-say>{empty.length ? `아직 모르는 것이 있어요. 직접 골라 주세요: ${empty.join(", ")}` : "다르면 고쳐 주세요."}</p>
+      {x.cannot.length > 0 && <p className="box" data-say>이 조건은 자료가 없어 빼고 찾아요: <b>{x.cannot.join(", ")}</b></p>}
+      {x.tip && <p className="box" data-say>{x.tip}</p>}<Status c={c} />
+      <form className="wish" onSubmit={(e) => { e.preventDefault(); if (by && !empty.length) c.send([{ type: "답", cell: "업종", value: industry, tab: "동네", km, by, then }], { swap: true }); }}>
+        <h2><label htmlFor="wi">어떤 장사를 하세요?</label></h2><div className="sel"><select id="wi" value={industry} onChange={(e) => setV({ ...v, industry: e.target.value })}><option value="">골라 주세요</option>{INDUSTRIES.map((o) => <option key={o}>{o}</option>)}</select></div>
+        <h2><label htmlFor="wk">중동5구역에서 몇 km까지 볼까요?</label></h2><div className="sel"><select id="wk" value={km || ""} onChange={(e) => setV({ ...v, km: Number(e.target.value) })}><option value="">골라 주세요</option>{kms(x.km).map((n) => <option key={n} value={n}>{n}km</option>)}</select></div>
+        <h2><label htmlFor="wb">어떤 곳을 먼저 볼까요?</label></h2><div className="sel"><select id="wb" value={by ?? ""} onChange={(e) => first((e.target.value || undefined) as Sort | undefined)}><option value="">골라 주세요</option>{SORTS.map((k) => <option key={k} value={k}>{BY[k][0]}</option>)}</select></div>
+        <Then id="wt" by={by} then={then} busy={c.busy} pick={(k) => setV({ ...v, then: k })} />
+        <div className="cta"><button className="btn go" disabled={c.busy || !!empty.length}>이대로 찾기</button><button type="button" className="btn" disabled={c.busy} onClick={c.back}>그만두기</button></div>
+      </form>
+    </main>
+  );
+}
 
 function Move({ c, x }: { c: Care; x: Screen<"동네" | "업종 질문"> }) {
-  const ready = x.kind === "동네", km = ready ? x.km : 2, by: Sort = ready ? x.by : "사람 많음", ind = ready ? x.industry : "";
-  const set = (o: { km?: number; by?: Sort }) => c.send([{ type: "열기", tab: "동네", km, by, ...o }], { swap: true });
+  const ready = x.kind === "동네", km = ready ? x.km : 2, by: Sort = ready ? x.by : "사람 많음", then = ready ? x.then : undefined, ind = ready ? x.industry : "";
+  const [line, setLine] = useState("");
+  const set = (o: Partial<Want>) => { const w = { km, by, then, ...o }; return c.send([{ type: "열기", tab: "동네", ...w, then: w.then && fitsThen(w.by, w.then) ? w.then : undefined }], { swap: true }); };
   const top = ready ? x.list.slice(0, 3) : [], same = (d: Dong) => d.sub_counts[ind] ?? 0;
   const VAL: Record<Sort, (d: Dong) => number> = { "사람 많음": (d) => d.visit_pop ?? 0, 가까움: (d) => -d.dist_km, "같은 가게 모임": same, "같은 가게 적음": (d) => -same(d), "초등학생 많음": (d) => d.kids ?? 0, "어르신 많음": (d) => d.old ?? 0 };
   const big = (k: Sort, d: Dong) => ({ "사람 많음": d.visit_pop === null ? "방문인구 모름" : `하루 ${num(Math.round(d.visit_pop))}명`, 가까움: `약 ${d.dist_km.toFixed(1)}km`, "같은 가게 모임": `${ind} ${same(d)}곳`, "같은 가게 적음": `${ind} ${same(d)}곳`, "초등학생 많음": `초등학생 ${num(d.kids ?? 0)}명`, "어르신 많음": `65세 이상 ${num(d.old ?? 0)}명` })[k];
-  const shops = by.startsWith("같은 가게");
-  const facts = (d: Dong) => [d.gu, ...(["사람 많음", "가까움", ...(shops ? [] : ["같은 가게 모임"])] as Sort[]).filter((k) => k !== by).map((k) => big(k, d))].filter(Boolean).join(", ");
+  const shops = [by, then].some((k) => k?.startsWith("같은 가게"));
+  const facts = (d: Dong) => [d.gu, ...[...new Set<Sort>([...(then ? [then] : []), "사람 많음", "가까움", ...(shops ? [] : ["같은 가게 모임" as const])])].filter((k) => k !== by).map((k) => big(k, d))].filter(Boolean).join(", ");
   // 좋은 점과 아쉬운 점은 보이는 후보끼리의 숫자 차이만 말합니다.
   const SAY: Record<Sort, (n: number, more: boolean) => string> = {
     "사람 많음": (n, m) => `오가는 사람이 하루 ${num(Math.round(n))}명 더 ${m ? "많아요" : "적어요"}`, 가까움: (n, m) => `${num(Math.round(n * 1000))}m 더 ${m ? "가까워요" : "멀어요"}`,
@@ -354,7 +383,7 @@ function Move({ c, x }: { c: Care; x: Screen<"동네" | "업종 질문"> }) {
     "초등학생 많음": (n, m) => `주변 초등학생이 ${num(n)}명 더 ${m ? "많아요" : "적어요"}`, "어르신 많음": (n, m) => `65세 이상 주민이 ${num(n)}명 더 ${m ? "많아요" : "적어요"}`,
   };
   const diff = (d: Dong, sign: 1 | -1) => {
-    for (const k of new Set<Sort>([by, "사람 많음", "가까움", ...(shops ? [] : ["같은 가게 적음" as const])])) {
+    for (const k of new Set<Sort>([by, ...(then ? [then] : []), "사람 많음", "가까움", ...(shops ? [] : ["같은 가게 적음" as const])])) {
       if (k === "사람 많음" && top.some((t) => t.visit_pop === null)) continue;
       const best = top.filter((t) => t !== d).map((t) => [t, VAL[k](d) - VAL[k](t)] as const).filter(([, n]) => n * sign > 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
       if (best) return `${best[0].dong_name}보다 ${SAY[k](Math.abs(best[1]), sign > 0)}`;
@@ -366,9 +395,11 @@ function Move({ c, x }: { c: Care; x: Screen<"동네" | "업종 질문"> }) {
     <main className="pg"><h1 tabIndex={-1}>옮길 동네 찾기</h1>
       {ready && <div className="box" style={{ marginTop: 0 }} data-say>{x.warning}</div>}<Status c={c} />
       <div className="mv"><div>
+        <form className="own" onSubmit={(e) => { e.preventDefault(); if (line.trim() && !c.busy) c.tell(line.trim(), { km, by, then }); }}><label className="sr" htmlFor="mvTxt">원하는 동네를 한 줄로 적기</label><input id="mvTxt" maxLength={200} autoComplete="off" placeholder="한 줄로: 5km 안에 카페 몰린 데" value={line} onChange={(e) => setLine(e.target.value)} /><button className="btn sm go" disabled={c.busy || !line.trim()}>찾기</button></form>
         {ready && <><h2>어떤 곳이 좋으세요?</h2><div className="seg by">{(Object.keys(BY) as Sort[]).map((k) => <button key={k} className="btn" disabled={c.busy} aria-pressed={by === k} onClick={() => set({ by: k })}><svg viewBox="0 0 24 24" aria-hidden="true">{BY[k][1]}</svg>{BY[k][0]}</button>)}</div>
-          <h2>얼마나 가까우면 좋을까요?</h2><div className="seg" style={{ "--n": 4 } as React.CSSProperties}>{[2, 3, 5, 8].map((n) => <button key={n} className="btn" disabled={c.busy} aria-pressed={km === n} onClick={() => set({ km: n })}>{n}km</button>)}</div></>}
-        <h2><label htmlFor="ind">어떤 장사를 하세요?</label></h2><div className="sel"><select id="ind" value={ind} disabled={c.busy} onChange={(e) => e.target.value && c.send([{ type: "답", cell: "업종", value: e.target.value, tab: "동네", km, by }], { swap: true })}><option value="">골라 주세요</option>{(x.kind === "업종 질문" ? x.options : INDUSTRIES).map((o) => <option key={o}>{o}</option>)}</select></div>
+          <Then id="then" by={by} then={then} busy={c.busy} pick={(k) => set({ then: k })} />{then && <p className="note">“{BY[by][0]}”의 숫자가 같을 때만 “{BY[then][0]}” 순서로 봐요.</p>}
+          <h2>얼마나 가까우면 좋을까요?</h2><div className="seg" style={{ "--n": kms(km).length } as React.CSSProperties}>{kms(km).map((n) => <button key={n} className="btn" disabled={c.busy} aria-pressed={km === n} onClick={() => set({ km: n })}>{n}km</button>)}</div></>}
+        <h2><label htmlFor="ind">어떤 장사를 하세요?</label></h2><div className="sel"><select id="ind" value={ind} disabled={c.busy} onChange={(e) => e.target.value && c.send([{ type: "답", cell: "업종", value: e.target.value, tab: "동네", km, by, then }], { swap: true })}><option value="">골라 주세요</option>{(x.kind === "업종 질문" ? x.options : INDUSTRIES).map((o) => <option key={o}>{o}</option>)}</select></div>
         {ready && <button className="link" onClick={() => c.go("find")}>보증금과 월세까지 넣어 찾기</button>}
       </div><div id="res">
         {!ready ? <div className="box">먼저 어떤 장사를 하시는지 골라 주세요. 비슷한 가게를 세어 드릴게요.</div> : !top.length ? <div className="box">이 거리에는 보여 드릴 동네가 없어요. 거리를 넓혀 보세요.</div> : <>
@@ -432,6 +463,7 @@ export default function CareView({ c, fix, shot, setShot }: { c: Care; fix?: str
       case "점검": case "점검 멈춤": return <Check c={c} x={x} />;
       case "판례": case "판례 확인": case "판례 보류": case "판례 없음": return <Law c={c} x={x} />;
       case "동네": case "업종 질문": return <Move c={c} x={x} />;
+      case "동네 확인": return <WishCheck c={c} x={x} />;
       case "안내": return <main className="pg"><h1 tabIndex={-1}>잠깐만요</h1><Status c={c} /><p className="box">{x.message}</p></main>;
     }
   })();
@@ -440,4 +472,4 @@ export default function CareView({ c, fix, shot, setShot }: { c: Care; fix?: str
 
 /** 아래(컴퓨터는 위) 차림에서 지금 어디인지 */
 export const navOf = (kind: AnyScreen["kind"]): "오늘" | "서류" | "동네" | "내 정리" | "" =>
-  kind === "한 장" ? "오늘" : kind === "내 정리" ? "내 정리" : kind === "동네" || kind === "업종 질문" ? "동네" : ["서류", "전화", "점검", "점검 멈춤", "판례", "판례 확인", "판례 보류", "판례 없음"].includes(kind) ? "서류" : "";
+  kind === "한 장" ? "오늘" : kind === "내 정리" ? "내 정리" : kind === "동네" || kind === "업종 질문" || kind === "동네 확인" ? "동네" : ["서류", "전화", "점검", "점검 멈춤", "판례", "판례 확인", "판례 보류", "판례 없음"].includes(kind) ? "서류" : "";

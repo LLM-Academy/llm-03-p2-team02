@@ -7,7 +7,7 @@ import { checkup } from "./check.ts";
 import { apply, card, clashes, otherProject, pending, tabOf, where, type Sheet, type Turn } from "./core.ts";
 import { CHECK_HINTS, DOCUMENT_NOTE, DOCUMENTS, PHONES, QUESTION_WHY, SUMMARY_CELLS, URGENT_BODY } from "./content.ts";
 import { TurnInput } from "./input.ts";
-import { findRulings, hear, move, prepare, readPaper, type AnyScreen, type Deps, type Facts, type Said } from "./steps.ts";
+import { findRulings, hear, hearWish, move, prepare, readPaper, type AnyScreen, type Deps, type Facts, type Said } from "./steps.ts";
 
 const State = new StateSchema({
   turn: z.custom<Turn>(),
@@ -33,7 +33,8 @@ const summary = (sheet: Sheet): AnyScreen => {
 };
 
 // 화살표 1: 글과 종이 사진만 AI가 봅니다.
-const input = ({ turn }: S) => (turn.event.type === "말" ? "듣기" : turn.event.type === "종이" ? "읽기" : "반영");
+// 정효림 님의 한 줄 동네 찾기는 사건표와 섞이지 않게 따로 듣습니다.
+const input = ({ turn }: S) => (turn.event.type === "말" ? "듣기" : turn.event.type === "종이" ? "읽기" : turn.event.type === "동네 말" ? "동네듣기" : "반영");
 // 화살표 3: 사장님이 다섯 칸을 확인한 뒤에만 찾습니다.
 const search = ({ screen }: S) => (screen ? END : "판례검색");
 
@@ -42,6 +43,7 @@ export function buildGraph(d: Deps) {
   return new StateGraph(State)
     .addNode("듣기", ({ turn }: S): Promise<Out> => hear(turn, d))
     .addNode("읽기", ({ turn }: S): Promise<Out> => readPaper(turn, d))
+    .addNode("동네듣기", ({ turn }: S): Promise<Out> => hearWish(turn, d))
     .addNode("반영", ({ turn }: S): Out => ({ turn: apply(turn) }))
     .addNode("긴급", ({ turn }: S): Out => ({
       screen: { kind: "긴급", title: "오늘 안에 132에 전화하세요", body: URGENT_BODY, tel: "132", back: tabOf(turn.event) },
@@ -58,9 +60,11 @@ export function buildGraph(d: Deps) {
     .addNode("보상점검", ({ turn }: S): Out => ({ screen: checkup(turn.sheet, today()) }))
     .addNode("판례준비", ({ turn }: S): Out => prepare(turn))
     .addNode("판례검색", async ({ turn, facts }: S): Promise<Out> => ({ screen: await findRulings(turn, facts!, d) }))
-    .addConditionalEdges(START, input, ["듣기", "읽기", "반영"])
+    .addConditionalEdges(START, input, ["듣기", "읽기", "동네듣기", "반영"])
     .addEdge("듣기", "반영")
     .addEdge("읽기", "반영")
+    // 조건을 읽었으면 확인 화면에서 멈추고, 못 읽었으면 보던 동네 화면으로 갑니다.
+    .addConditionalEdges("동네듣기", ({ screen }: S) => (screen ? END : "반영"), ["반영", END])
     // 화살표 2: 갈 곳은 core.ts의 where가 정합니다. 글에서 들은 값이 있으면 맞는지부터 묻습니다.
     .addConditionalEdges("반영", ({ turn, said }: S) => (said?.length ? "말확인" : where(turn)), ["말확인", "긴급", "종이확인", "다음질문", "오늘의한장", "내정리", "서류", "전화", "옮길동네", "판례준비", "보상점검"])
     .addConditionalEdges("판례준비", search, ["판례검색", END])

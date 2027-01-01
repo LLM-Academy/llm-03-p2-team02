@@ -6,7 +6,7 @@ import { badDate, clear, HOME_NOTICE, HOME_ZONE, initial, isDemo, isHomeZone, lo
 import { applies, firstGap, nextScreen, outcome, progress, stops } from "@/lib/flow";
 import { FIELDS, fromText, type Extraction, type FieldKey } from "@/lib/extract";
 import { toInput } from "@/lib/graph/check";
-import { otherProject, type Event } from "@/lib/graph/core";
+import { otherProject, type Event, type Want } from "@/lib/graph/core";
 import { RULES_VERSION, type Input } from "@/lib/rules";
 import { findZone, ZONE_STAGE, type Where } from "@/lib/zone";
 import { firstPages, MAX } from "@/lib/firstPages";
@@ -73,7 +73,7 @@ export default function App() {
   const [move, setMove] = useState<MoveState | null>(null);
   /** 이야기: 서버에 묻는 중인지, AI로 보낼지 묻고 있는 글, 이번에 받은 동의, 올린 종이 사진. 저장하지 않습니다. */
   const [asking, setAsking] = useState(false);
-  const [told, setTold] = useState("");
+  const [told, setTold] = useState<{ text: string; want?: Want }>({ text: "" });
   const [wordsOk, setWordsOk] = useState(false);
   const [paperShot, setPaperShot] = useState("");
   const [big, setBig] = useState(false);
@@ -194,9 +194,10 @@ export default function App() {
     }
   }
   const open = (tab: Tab) => send([tab === "동네" ? { type: "열기", tab, km: 2, by: "사람 많음" } : { type: "열기", tab }]);
-  const tell = (text: string) => {
-    if (wordsOk) return void send([{ type: "말", text }], { consent: { words: true, photo: false } });
-    setTold(text);
+  const heard = ({ text, want }: typeof told): Event => (want ? { type: "동네 말", text, ...want } : { type: "말", text });
+  const tell = (text: string, want?: Want) => {
+    if (wordsOk) return void send([heard({ text, want })], { consent: { words: true, photo: false } });
+    setTold({ text, want });
     go("words");
   };
   /** 이야기에서 답한 것을 자세한 점검에 채워 두 번 묻지 않습니다. 비어 있는 것만 이어서 묻습니다. */
@@ -294,7 +295,7 @@ export default function App() {
     later(3200, () => { setFound(sample.extraction as Extraction); later(2400, () => { setBusy(false); addDoc({ name: sample.title, source: "예시", model: null, extraction: sample.extraction as Extraction, papers: sample.papers }); }); });
   }
 
-  const wipe = () => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); setFile(null); setAddr(""); setWhere(null); setFinding(""); setMove(null); setTold(""); setWordsOk(false); setPaperShot(""); fix.current = false; setDraft(null); setNote(null); resetKept(); pushed.current = 0; window.history.replaceState({ ...window.history.state, depth: 0 }, ""); setS(initial); };
+  const wipe = () => { if (!window.confirm("적은 내용을 모두 지울까요?")) return; if (preview) URL.revokeObjectURL(preview.url); clear(); setPreview(null); setConsent(false); setFile(null); setAddr(""); setWhere(null); setFinding(""); setMove(null); setTold({ text: "" }); setWordsOk(false); setPaperShot(""); fix.current = false; setDraft(null); setNote(null); resetKept(); pushed.current = 0; window.history.replaceState({ ...window.history.state, depth: 0 }, ""); setS(initial); };
 
   const o = outcome(s);
   const mv = move ?? startMove(i.industry || (now.sheet["업종"]?.v ?? ""));
@@ -303,7 +304,7 @@ export default function App() {
   let id = RESULT_SCREENS.includes(at) && !o.stop.length && firstGap(s) ? firstGap(s) : at;
   if (id === "method" && !file) id = "paper";
   // 글은 저장하지 않으므로, 새로 고친 뒤에는 그 앞의 이야기로 돌아갑니다.
-  if (id === "words" && !told) id = s.steps.length ? "care" : "start";
+  if (id === "words" && !told.text) id = s.steps.length ? "care" : "start";
   if (id === "zone" && !s.side) id = "addr";
   // 동네 조건은 저장하지 않으므로, 새로 고친 뒤에는 조건부터 다시 고릅니다.
   if (MOVE_SCREENS.includes(id) && !move) id = "find";
@@ -643,7 +644,7 @@ export default function App() {
         <Landing begun={s.steps.length > 0} demo={isDemo()} busy={asking} start={(text) => (text ? tell(text) : send([{ type: "시작" }]))} paper={() => go("photo")} move={() => open("동네")} resume={() => send([{ type: "시작" }])} check={() => go("addr")} />
       </div>
       : care ? <div className="tl" key={id + s.trail.length + (now.screen.kind === "동네" || now.screen.kind === "업종 질문" ? "" : s.steps.length)}>
-        {id === "words" ? <Words c={c} text={told} agree={() => { setWordsOk(true); send([{ type: "말", text: told }], { consent: { words: true, photo: false }, swap: true }); }} refuse={() => send([{ type: "시작" }], { swap: true })} />
+        {id === "words" ? <Words c={told.want ? { ...c, tell: (text) => tell(text, told.want) } : c} text={told.text} move={!!told.want} agree={() => { setWordsOk(true); send([heard(told)], { consent: { words: true, photo: false }, swap: true }); }} refuse={() => (told.want ? back() : send([{ type: "시작" }], { swap: true }))} />
           : id === "photo" ? <Photo c={c} swap setShot={setPaperShot} />
           : <CareView c={c} fix={id.startsWith("fix:") ? id.slice(4) : undefined} shot={paperShot} setShot={setPaperShot} />}
       </div>
