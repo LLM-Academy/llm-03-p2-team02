@@ -266,12 +266,14 @@ form[data-paper]{display:grid;gap:.8rem;color:var(--ink);padding-bottom:1rem;max
 .dday{display:flex;flex-wrap:wrap;gap:.1rem .8rem;align-items:baseline;margin:0 0 1rem;padding:.7rem 1rem;background:#fbe3e8}.dday b{font-size:1.15rem}.dday span{color:var(--soft)}.dday.near{background:#b82f5b;color:#fff}.dday.near span{color:#fff}
 .stick{position:sticky;bottom:var(--foot,0px);z-index:7;background:var(--bg);padding:.4rem 0}.stick .ask{margin:0}
 @media(max-width:999px){body:has(.stick) #case{display:none}.stick{bottom:calc(var(--foot,0px) + 5.6rem)}}
+.agree{display:flex;gap:.7rem;align-items:flex-start;margin:.8rem 0;cursor:pointer}.agree input{flex:none;width:1.7rem;height:1.7rem;accent-color:var(--ink)}.pickfile{position:relative;cursor:pointer;margin-bottom:.7rem}.pickfile input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.pickfile:focus-within{outline:3px solid #d8426e;outline-offset:3px}.sheet img{display:block;width:100%;max-height:22rem;object-fit:cover;object-position:top}
+@media(max-width:700px){.stick .ask:has(.btn+.btn){display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.stick .ask:has(.btn+.btn) .btn{padding-inline:.5rem}.pickfile{width:100%}}
 @media(min-width:1000px) and (max-height:760px){.pic{min-height:0;height:calc(100svh - 16.6rem)}.ob.bridge{--w:46svh!important}.under{margin-top:.5rem}.hero .txt{top:4%}.hero h1{font-size:2.8rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-v="landing">
-<div class="draft">화면 초안이에요. 종이는 가상이고, AI는 흉내예요.</div>
+<div class="draft" id="draft">화면 초안이에요. 종이는 가상이고, AI는 흉내예요.</div>
 <header>
   <button id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>이전</button>
   <button class="brand" id="home" aria-label="분홍튤립 첫 화면"><svg viewBox="-46 -102 92 104" aria-hidden="true"><path d="M0 0C-40 0-52-35-44-70C-42-84-36-94-30-100C-18-88-8-74 0-60C8-74 18-88 30-100C36-94 42-84 44-70C52-35 40 0 0 0Z" fill="#d8426e"/><path d="M0 0C-30-8-34-50 0-96C34-50 30-8 0 0Z" fill="#f7b6c5"/></svg>분홍튤립</button>
@@ -407,17 +409,22 @@ function hear(t){const r={},on=(c,v,re)=>{const m=!r[c]&&t.match(re);if(m)r[c]={
 function wishOf(t){const k=t.match(/(\d+(?:\.\d+)?)\s*(km|㎞|킬로)/i),m=t.match(/(\d+)\s*(m|미터)(?![a-z])/i),P=[['동종점포많음',/몰려|몰린|모여|모인|많은\s*(가게|업종)|(업종|가게|카페|집)[이가]?\s*많/],['동종점포적음',/경쟁|안\s*겹|(업종|가게|카페|집)[이가]?\s*(없|적)/],['초등학생',/초등|아이들?/],['고령인구',/어르신|노인|할머니/],['방문인구',/사람|유동|북적|손님/],['거리',/가까|가깝|근처/]];
  return {industry:hear(t).업종?.value||'',km:k?+k[1]:m?m[1]/1000:0,priority:P.map(([n,re])=>[n,t.search(re)]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).map(x=>x[0]),unsupported:[[/월세/,'월세'],[/보증금/,'보증금'],[/역세권|역\s*근처/,'역세권']].filter(x=>x[0].test(t)).map(x=>x[1])}}
 const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
-const run=G.create({listen:async t=>{await wait(700);return hear(t)},wish:async t=>{await wait(500);return wishOf(t)},
- readPaper:async()=>{await wait(1700);return {'보낸 사람':{value:'조합',sure:true},기한:{value:'2027-01-31',sure:true},'보낸 날':{value:'2026-12-28',sure:false,alt:'2026-12-23'}}}});
+/* graph/serve.mjs로 열고 키가 있으면 진짜 AI를 씁니다. 파일을 바로 열거나, 동의하지 않거나, AI가 답하지 않으면 아래 흉내로 찾습니다 */
+let AI=false,aiFail=false,shot='';
+const useAI=()=>AI&&S.ai==='yes';
+async function ask(body){const r=await fetch('/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(45000)});if(!r.ok)throw new Error('AI '+r.status);return r.json()}
+const orLocal=async(body,local)=>{if(useAI())try{return await ask(body)}catch(e){console.warn(e.message);aiFail=true}return local()};
+const run=G.create({listen:t=>orLocal({kind:'listen',text:t},async()=>{await wait(700);return hear(t)}),wish:t=>orLocal({kind:'wish',text:t},async()=>{await wait(500);return wishOf(t)}),
+ readPaper:async(data,mime)=>{if(data!=='AAAA')return ask({kind:'read',data,mime});await wait(1700);return {'보낸 사람':{value:'조합',sure:true},기한:{value:'2027-01-31',sure:true},'보낸 날':{value:'2026-12-28',sure:false,alt:'2026-12-23'}}}});
 
 /* ---------- 상태: 사건표(sheet), 물은 것(asked), 흐린 칸(blurry)은 랭그래프가 돌려준 그대로 둡니다 ---------- */
-const KEY='pinktulip-draft-3',blank=()=>({sheet:{},asked:[],blurry:[],zone:0,more:0,said:'',docs:[],bell:''});
+const KEY='pinktulip-draft-3',blank=()=>({sheet:{},asked:[],blurry:[],zone:0,more:0,said:'',docs:[],bell:'',ai:''});
 let S=blank();try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.sheet)S=Object.assign(blank(),o);for(const k of ['pinktulip-draft-1','pinktulip-draft-2'])localStorage.removeItem(k)}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let V={p:'landing',s:{kind:'landing'}},H=[],at=-1,session=Math.random(),busy=false,begun=false,heard={},want={km:2,by:'사람 많음'};
 const PC=matchMedia('(min-width:1000px)'),val=c=>S.sheet[c]?.v,cells=()=>Object.keys(S.sheet).filter(c=>S.sheet[c]);
 const pend=()=>G.pending(S),core=()=>pend().filter(c=>CORE.includes(c)),ready=()=>!!S.zone&&!core().length,later=()=>cells().filter(c=>S.sheet[c].s==='알아볼 것');
-const TALK=['hello','place','away','again','news','paper','fix','질문','긴급','말 확인','종이 확인'];
+const TALK=['hello','place','away','again','news','paper','fix','질문','긴급','말 확인','종이 확인','agree'];
 const pageOf=k=>k==='landing'?k:TALK.includes(k)?'talk':k==='한 장'?'today':k==='내 정리'?'note':/^(동네|업종|안내)/.test(k)?'move':'bundle';
 
 /* 이전 단추: 화면마다 그때의 답을 함께 적어 둡니다. 휴대폰의 뒤로 가기도 같은 길을 씁니다 */
@@ -429,13 +436,14 @@ function restore(i){at=i;const h=H[i];Object.assign(S,JSON.parse(h.S));V=h.V;if(
 const back=()=>{if(busy)return;at>0?history.back():go({kind:'landing'},{swap:1})};
 addEventListener('popstate',e=>{const s=e.state;if(s&&s.session===session&&H[s.at])restore(s.at);else{H=[];at=-1;open(location.hash.slice(1))}});
 history.scrollRestoration='manual';
-function wipe(){S=blank();want={km:2,by:'사람 많음'};H=[];at=-1;session=Math.random();try{localStorage.removeItem(KEY)}catch{}}
+function wipe(){shot='';S=blank();want={km:2,by:'사람 많음'};H=[];at=-1;session=Math.random();try{localStorage.removeItem(KEY)}catch{}}
 
 /* 누른 것 하나가 랭그래프 한 바퀴입니다. 여러 개면 차례로 돌리고, 전화가 급한 화면이 나오면 거기서 멈춥니다 */
 async function send(events,o={}){if(busy)return;busy=true;document.body.classList.add('busy');const mine=session;let r,notice=o.notice;
  try{for(const event of [].concat(events)){r=await run({event,consent:{words:true,photo:true},sheet:S.sheet,asked:S.asked,blurry:S.blurry});if(mine!==session)return;Object.assign(S,{sheet:r.sheet,asked:[...new Set(r.asked)],blurry:r.blurry});notice=notice&&/알아들/.test(r.notice||'')?notice:[notice,r.notice].filter(Boolean).join(' ');if(r.screen.kind==='긴급')break}}
  catch(e){console.error(e);render();return toast('지금은 답을 처리하지 못했어요. 다시 눌러 주세요.')}
  finally{busy=false;document.body.classList.remove('busy')}
+ if(aiFail){aiFail=false;notice=['AI가 지금 답하지 않아 낱말로만 찾았어요.',notice].filter(Boolean).join(' ')}
  const s=r.screen;
  /* 구역을 모르면 먼저 여쭤보고, 꼭 필요한 질문이 끝나면 나머지는 나중에 묻고 오늘의 한 장부터 드립니다 */
  if((s.kind==='질문'||s.kind==='한 장')&&!S.zone)return go({kind:'place'},{...o,notice});
@@ -453,10 +461,14 @@ const MONEY=/얼마|받을\s*수|소송/,MONEYS='금액이나 받을 수 있는�
 const WHAT=/뭐예요|뭐에요|뭔가요|뭐죠|뭐야|뭔지|무슨\s*(말|뜻)|무엇인/;
 const word=t=>WHAT.test(t)?/공탁/.test(t)?HELP.공탁:/재결|소장/.test(t)?HELP['재결서·소장']:HELP[V.s.id]||G.QUESTION_WHY[V.s.id]||'':'';
 const hint=t=>word(t)||(COURT.test(t)&&!hear(t)['재결서·소장']&&!hear(t).공탁?'법원에서 온 것은 소장이나 공탁 통지서일 수 있어요. 봉투나 첫 장에 적힌 이름을 봐 주세요. 모르겠으면 오늘 132에 전화해서 읽어 주세요.':NOTRADE.test(t)?`${eun(t.match(NOTRADE)[0])} 아직 동네 자료에 없는 업종이라 표에 담지 못했어요. 다른 안내는 그대로 받으실 수 있어요.`:MONEY.test(t)?MONEYS:/비우|비워|나가|빼/.test(t)&&/월|다음\s*달|이번\s*달/.test(t)&&/까지/.test(t)&&!hear(t).기한?'비우라는 날은 “2027년 1월 31일까지”처럼 연도와 날짜까지 적어 주셔야 담을 수 있어요. 나중에 채우셔도 돼요.':undefined);
-async function tell(t){S.said=t;render();$('log').innerHTML=`<p class="m said">${esc(t)}</p>${WORK('글을 사건표의 칸에 나눠 담고 있어요')}`;await send({type:'말',text:t},{notice:hint(t)})}
+const wishSay=t=>AI&&!S.ai?go({kind:'agree',text:t,move:1}):send({type:'동네 말',text:t,...want});
+async function tell(t){if(AI&&!S.ai)return go({kind:'agree',text:t});S.said=t;render();$('log').innerHTML=`<p class="m said">${esc(t)}</p>${WORK('글을 사건표의 칸에 나눠 담고 있어요')}`;await send({type:'말',text:t},{notice:hint(t)})}
+
+/* 동의 글은 팀 앱(Care.tsx)과 같은 내용입니다 */
+const AGREE='구글 AI(Gemini)로 보내요. 무료 등급이면 구글이 서비스 개선에 쓸 수 있어요.';
 
 /* ---------- 그리기: 이야기 ---------- */
-const WORK=t=>`<ul class="work"><li><span>${t} <span class="tag read">AI 흉내</span></span></li></ul>`;
+const WORK=(t,real)=>`<ul class="work"><li><span>${t} <span class="tag read">${useAI()||real?'AI':'AI 흉내'}</span></span></li></ul>`;
 const optionsOf=c=>{const o=[...(G.OPTIONS[c]||[])];if(c==='보낸 사람')o.splice(2,0,YET);return o};
 /* 칸 하나를 묻는 모양. 이야기, 판례, 점검이 함께 씁니다 */
 function form(c,t,list){const o=list?[]:optionsOf(c),x=S.sheet[c],b=(v,l=v)=>`<button class="btn" data-ans="${esc(v)}" ${x?.v===v&&x.s!=='들음'?'aria-pressed="true"':''}>${esc(l)}</button>`,own=(ph,type='text')=>`<form class="own" data-own><label class="sr" for="own">직접 적기</label><input id="own" type="${type}" ${type==='date'?`min="1950-01-01" max="2099-12-31" value="${/^\d{4}-/.test(x?.v||'')?x.v:''}"`:'maxlength="60" autocomplete="off"'} placeholder="${ph}" required><button class="btn sm go">${type==='date'?'이 날짜예요':'적기'}</button></form>`;
@@ -472,14 +484,15 @@ const TV={
  hello:()=>`<p>무슨 일이 있으셨어요?</p><p>아래 칸에 편하게 적어 주세요. 적으시는 동안 내 사건표가 채워져요. 저는 정리를 돕는 AI이고 변호사는 아니에요.</p>${btns([['적기 어려워요, 하나씩 물어봐 주세요','next',1],['받은 종이가 있어요','paper'],['예문으로 해 볼게요','example']])}`,
  again:s=>`<p>${s.text?'전에 적어 둔 이야기가 있어요':'다시 오셨네요'}</p><ul class="rows">${s.text?row('방금 적으신 말',esc(s.text)):''}${row('전에 확인한 것',`${cells().length-later().length}칸${val('업종')?`, ${esc(val('업종'))}`:''}`)}${later().length?row('알아볼 것',later().map(nm).join(', ')):''}</ul>${btns(s.text?[['새로 시작하기','fresh',1],['전에 하던 이야기 이어서 보기','next']]:[['이어서 하기','next',1],['달라진 일이 있어요','news'],['처음부터 다시','fresh']])}`,
  news:()=>`<p>어떤 일이 있으셨어요?</p><p>아래 칸에 적어 주시면 표를 고쳐 둘게요.</p>${btns([['새로 받은 종이가 있어요','paper'],['달라진 일이 없어요','next']])}`,
- place:()=>`<p>가게가 이 구역 안에 있어요?</p><p>구역을 알면 지금 단계와 기준 날짜를 저희가 채워 드려요.</p><ul class="rows">${ZONE.map(([k,v],i)=>row(k,v,'','',i===2?'주민에게 처음 알린 날(해운대구 공고 제2021-1162호)이에요. 영업보상은 이 날짜로 봐요.':'')).join('')}</ul>${btns([['네, 이 구역이에요','zone',1],['다른 곳이에요','away']])}`,
+ place:()=>`<p>가게가 이 구역 안에 있어요?</p><p>구역을 알면 지금 단계와 기준 날짜를 저희가 채워 드려요.</p><ul class="rows">${ZONE.map(([k,v],i)=>row(k,v,'','',i===2?'주민에게 처음 알린 날(해운대구 공고 제2021-1162호)이에요. 영업보상은 이 날짜로 봐요.':'')).join('')}</ul><div class="stick">${btns([['네, 이 구역이에요','zone',1],['다른 곳이에요','away']])}</div>`,
+ agree:s=>`<p>적으신 글을 AI로 보내도 될까요?</p><p class="m said">${esc(s.text)}</p><p>${AGREE} 이름과 전화번호가 들어 있으면 빼고 다시 적어 주세요.</p>${btns([['네, 보낼게요','ai:yes',1],['아니요, 보내지 않을래요','ai:no']])}`,
  away:()=>`<p>이 초안에는 중동5구역만 있어요</p><p>다른 구역은 구청 정비사업 담당 부서에 물어보세요. 여기서는 중동5구역으로 연습해 보실 수 있어요.</p>${btns([['중동5구역으로 연습하기','zone',1]])}`,
  질문:s=>s.id==='종이'?TV.paper():`<p>${TEXT[s.id]}</p>${s.why?`<p>${s.why}</p>`:''}${HELP[s.id]&&V.notice!==HELP[s.id]?`<p class="help">${HELP[s.id]}</p>`:''}${form(s.id)}${S.more?'<button class="link" data-act="stop">여기까지만 할게요</button>':''}`,
  fix:s=>`<p>${TEXT[s.cell]||nm(s.cell)+' 칸을 고쳐 주세요'}</p>${G.CHECK_HINTS[s.cell]?`<p>${G.CHECK_HINTS[s.cell]}</p>`:''}${form(s.cell)}`,
  긴급:s=>`<p>${s.title}</p><p>${s.body}</p><div class="ask">${TEL(s.tel,`${s.tel}에 전화하기`,'btn go')}<button class="btn" data-act="${s.back?'tab:'+s.back:'next'}">이어서 할게요</button></div>`,
- paper:()=>`<p>받으신 종이를 보여 주세요</p><p>누가 언제 보냈는지 같이 볼게요. 이름, 주소, 전화번호는 가려 주세요.</p><p class="note">초안이라 연습용 종이만 읽어요. 아무것도 밖으로 보내지 않아요.</p>${btns([['연습용 종이 보여 주기','scan',1],['나중에 할게요','skip']])}<details><summary>종이를 보고 직접 적기</summary><form data-paper><label>보낸 곳<select name="보낸 사람"><option value="">모르겠어요</option><option>조합</option><option>건물주</option></select></label><label>비우라는 날<input type="date" name="기한"></label><label>종이 보낸 날<input type="date" name="보낸 날"></label><button class="btn go sm">이대로 적기</button></form></details>`,
+ paper:()=>`<p>받으신 종이를 보여 주세요</p><p>누가 언제 보냈는지 같이 볼게요. 이름, 주소, 전화번호는 가려 주세요.</p>${AI?`<label class="agree"><input type="checkbox" id="okPhoto"><span>사진을 ${AGREE} 동의해요.</span></label><label class="btn go pickfile"><input type="file" id="photo" accept="image/*"><span>사진 고르기</span></label>`:'<p class="note">초안이라 연습용 종이만 읽어요. 아무것도 밖으로 보내지 않아요.</p>'}${btns([['연습용 종이 보여 주기','scan',!AI],['나중에 할게요','skip']])}<details><summary>종이를 보고 직접 적기</summary><form data-paper><label>보낸 곳<select name="보낸 사람"><option value="">모르겠어요</option><option>조합</option><option>건물주</option></select></label><label>비우라는 날<input type="date" name="기한"></label><label>종이 보낸 날<input type="date" name="보낸 날"></label><button class="btn go sm">이대로 적기</button></form></details>`,
  '말 확인':s=>`<p>이렇게 정리했어요. 맞나요?</p><p>틀린 줄은 ‘아니에요’를 눌러 빼 주세요.</p><ul class="rows">${s.rows.map(r=>`<li data-row="${r.cell}"><span class="k">${nm(r.cell)}</span><span class="v">${esc(kd(r.v))}</span><button class="link" data-off>아니에요</button><q>“${esc(r.quote)}”${r.before?`. 전에는 ${esc(kd(r.before))}(으)로 적으셨어요.`:''}</q></li>`).join('')}</ul><div class="stick">${btns([['네, 맞아요','keep',1]])}</div>`,
- '종이 확인':s=>{const hard=[...new Set([...s.clash.map(x=>x.cell),...s.blurry])];return `<p>${hard.length?'이 칸은 꼭 골라 주세요':'맞는지 봐 주세요'}</p><div class="sheet">${SHEET}</div><ul class="rows">${['보낸 사람','기한','보낸 날'].map(c=>row(nm(c),esc(kd(val(c))||'못 읽었어요'),`<button class="link" data-fix="${c}">고치기</button>`,hard.includes(c)?'dim':'',s.blurry.includes(c)?'글씨가 흐려요. 종이를 보고 골라 주세요':'')).join('')}</ul>${hard.map(c=>{const k=s.clash.find(x=>x.cell===c),l=k?[k.before,k.now]:s.choices?.[c];return `<div class="pickone"><p class="flag">${nm(c)}${k?': 전에 적은 값과 달라요':''}</p>${l?`<div class="ask" data-cell="${c}">${l.map(v=>`<button class="btn" data-ans="${esc(v)}">${esc(kd(v))}</button>`).join('')}</div><details><summary>둘 다 아니에요</summary>${form(c)}</details>`:form(c)}</div>`}).join('')}${s.project?`<p class="box">종이에 “${esc(s.project)}”(이)라고 적혀 있어요. 조합이나 구청에 물어보세요.</p>`:''}${btns([...(hard.length?[]:[['다 맞아요','paperok',1]]),['나중에 할게요','skip']])}`}};
+ '종이 확인':s=>{const hard=[...new Set([...s.clash.map(x=>x.cell),...s.blurry])];return `<p>${hard.length?'이 칸은 꼭 골라 주세요':'맞는지 봐 주세요'}</p>${S.real&&!shot?'':`<div class="sheet">${shot?`<img src="${shot}" alt="올리신 종이">`:SHEET}</div>`}<ul class="rows">${['보낸 사람','기한','보낸 날'].map(c=>row(nm(c),esc(kd(val(c))||'못 읽었어요'),`<button class="link" data-fix="${c}">고치기</button>`,hard.includes(c)?'dim':'',s.blurry.includes(c)?'글씨가 흐려요. 종이를 보고 골라 주세요':'')).join('')}</ul>${hard.map(c=>{const k=s.clash.find(x=>x.cell===c),l=k?[k.before,k.now]:s.choices?.[c];return `<div class="pickone"><p class="flag">${nm(c)}${k?': 전에 적은 값과 달라요':''}</p>${l?`<div class="ask" data-cell="${c}">${l.map(v=>`<button class="btn" data-ans="${esc(v)}">${esc(kd(v))}</button>`).join('')}</div><details><summary>둘 다 아니에요</summary>${form(c)}</details>`:form(c)}</div>`}).join('')}${s.project?`<p class="box">종이에 “${esc(s.project)}”(이)라고 적혀 있어요. 조합이나 구청에 물어보세요.</p>`:''}${btns([...(hard.length?[]:[['다 맞아요','paperok',1]]),['나중에 할게요','skip']])}`}};
 function cell(c,hint){const h=heard[c],x=S.sheet[c],cur=V.p==='talk'&&(V.s.id||V.s.cell)===c&&!h,t=h||x?.s==='들음'||x?.other?'new':cur?'ask':!x?'no':x.s==='알아볼 것'?'un':'ok',v=h?h.v:cur?'지금 여쭤보는 중':x?x.v:'아직 안 여쭤봤어요';
  const i=`<span class="k">${nm(c)}</span><span class="v">${esc(kd(v))}${hint&&t==='un'&&G.CHECK_HINTS[c]?`<small>${G.CHECK_HINTS[c]}</small>`:''}</span><span class="st ${t==='ok'||t==='no'?'fix':t}">${{new:'확인 전',ask:'지금',no:'채우기',un:'할 일',ok:'고치기'}[t]}</span>`;
  return `<li>${cur||h?`<div class="r ${cur?'now':'new'}">${i}</div>`:`<button class="${t==='no'?'none':t==='new'?'new':''}" data-fix="${c}">${i}</button>`}</li>`}
@@ -571,7 +584,7 @@ function move(){const s=V.s,el=$('move');pio?.disconnect();
   pio=new IntersectionObserver(l=>{const p=$('peek');if(p)p.hidden=l[0].isIntersecting||l[0].boundingClientRect.top<0});pio.observe($('res'));$('peek').onclick=()=>$('res').scrollIntoView({behavior:calm?'auto':'smooth'})}
  $('ind').onchange=e=>e.target.value&&keep(()=>answer('업종',e.target.value,'동네'),'#ind');
  $('then').onchange=e=>pick({then:e.target.value||undefined},'#then');
- $('mvSay').onsubmit=e=>{e.preventDefault();const t=$('mvTxt').value.trim();if(t)send({type:'동네 말',text:t,...want})}}
+ $('mvSay').onsubmit=e=>{e.preventDefault();const t=$('mvTxt').value.trim();if(t)wishSay(t)}}
 /* 조건을 바꿔도 보던 자리에 머뭅니다. 업종을 고르기 전에는 고른 것만 기억합니다 */
 async function keep(fn,sel){const y=scrollY;await fn();scrollTo({top:y,behavior:'instant'});document.querySelector(sel)?.focus({preventScroll:true})}
 function pick(o,sel){want={...want,...o};if(want.then&&!G.fitsThen(want.by,want.then))want.then=undefined;keep(()=>V.s.kind==='동네'?tab('동네',{swap:1,quiet:1}):render(1),sel)}
@@ -596,9 +609,10 @@ const EX='조합에서 2027년 1월 31일까지 가게를 비우래요. 제가 �
 function live(){if(busy||V.p!=='talk'||['긴급','말 확인','종이 확인','again'].includes(V.s.kind))return;const t=$('txt').value,r=G.fromSpeech(t,hear(t));if(JSON.stringify(r)!==JSON.stringify(heard)){heard=r;side()}}
 async function example(){const v=V;for(let i=2;i<=EX.length+1&&!calm;i+=2){$('txt').value=EX.slice(0,i);live();await wait(32);if(V!==v)return}await wait(450);if(V===v)tell(EX)}
 const ACT={next:()=>next(),more(){S.more=1;next()},stop(){S.more=0;tab('오늘')},paper:()=>go({kind:'paper'}),news:()=>go({kind:'news'}),away:()=>go({kind:'away'}),example,
+ 'ai:yes'(){agreed('yes')},'ai:no'(){agreed('no')},
  fresh(){const t=V.s.text;wipe();t?tell(t):go({kind:'hello'})},
  zone(){S.zone=1;S.said='중동5구역이에요';send({type:'답',cell:'공람 공고일',value:BASE})},
- async scan(){$('log').innerHTML=`<div class="sheet scan">${SHEET}<i></i></div>${WORK('보낸 곳과 날짜를 읽고 있어요')}`;S.said='';await send({type:'종이',data:'AAAA',mime:'image/png'})},
+ async scan(){shot='';S.real=0;$('log').innerHTML=`<div class="sheet scan">${SHEET}<i></i></div>${WORK('보낸 곳과 날짜를 읽고 있어요')}`;S.said='';await send({type:'종이',data:'AAAA',mime:'image/png'})},
  skip(){S.said='종이는 나중에 할게요';send({type:'나중에'})},paperok(){S.said='다 맞아요';send({type:'종이 확인'})},ruling:()=>send({type:'열기',tab:'판례',confirmed:true}),
  keep(){const r=[...document.querySelectorAll('[data-row]')],off=r.filter(x=>x.classList.contains('off')).map(x=>x.dataset.row);S.said=off.length?'나머지는 맞아요':'네, 맞아요';send({type:'말 확인',keep:r.map(x=>x.dataset.row).filter(c=>!off.includes(c)),drop:off})}};
 const spot=e=>{const b=e.closest('[data-cell]');return [b.dataset.cell,b.dataset.tab,V.s.kind==='fix'?V.s.back:undefined]};
@@ -621,6 +635,13 @@ $('say').onsubmit=e=>{e.preventDefault();const t=$('txt').value.trim();if(!t||bu
  if(o.includes(NO)&&/모르|몰라|기억/.test(t))return answer(c,NO,0,b);
  const hit=Object.keys(hear(t)).length<2&&o.find(x=>z(t).includes(z(x).replace(/(이에요|예요|어요|대요|요)$/,'')));hit?answer(c,hit,0,b):tell(t)};
 $('txt').oninput=live;
+function agreed(v){const {text,move}=V.s;S.ai=v;move?wishSay(text):tell(text)}
+/* 사진은 줄여서 보내고, 이 화면을 닫으면 남지 않습니다 */
+async function photo(f){if(!f||busy)return;if(!$('okPhoto').checked){$('photo').value='';return toast('사진을 보내려면 먼저 동의해 주세요.')}
+ let url;try{const b=await createImageBitmap(f),k=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);url=c.toDataURL('image/jpeg',.88)}catch{return toast('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.')}
+ shot=url;S.real=1;S.said='';$('log').innerHTML=`<div class="sheet scan"><img src="${url}" alt="올리신 종이"><i></i></div>${WORK('보낸 곳과 날짜를 읽고 있어요',1)}`;await send({type:'종이',data:url.split(',')[1],mime:'image/jpeg'})}
+document.addEventListener('change',e=>{if(e.target.id==='photo')photo(e.target.files[0])});
+if(/^http/.test(location.protocol))fetch('/ai').then(r=>r.ok?r.json():{}).then(r=>{AI=!!r.on;if(!AI)return;$('draft').textContent='화면 초안이에요. 글과 종이는 구글 AI(Gemini)가 읽어요.';if(V.p==='talk'&&!busy)render(1)}).catch(()=>{});
 $('kPhoto').onclick=()=>busy||go({kind:'paper'});$('back').onclick=back;$('home').onclick=()=>busy||go({kind:'landing'});
 const tog=(id,fn)=>$(id).onclick=()=>{const on=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',on);fn(on)};
 tog('big',on=>document.documentElement.classList.toggle('big',on));
