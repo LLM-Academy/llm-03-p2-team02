@@ -370,7 +370,7 @@ export default function App() {
             acts={<Btn disabled={asking} onClick={() => {
               if (s.trail.at(-3) !== "care" && !s.trail.at(-3)?.startsWith("fix:")) return answer();
               const tab = now.screen.kind === "점검 질문" ? { tab: "점검" as const } : now.screen.kind === "전화" ? { tab: "내 정리" as const } : {};
-              send(s.side === "in" ? [{ type: "답", cell: "공람 공고일", value: HOME_NOTICE.date, ...tab }, { type: "답", cell: "사업 종류", value: "재개발", ...tab }] : [tab.tab === "점검" ? { type: "열기", tab: "점검" } : { type: "시작" }]);
+              send(s.side === "in" ? [{ type: "답", cell: "공람 공고일", value: HOME_NOTICE.date, ...tab }] : [tab.tab === "점검" ? { type: "열기", tab: "점검" } : { type: "시작" }]);
             }}>{s.side === "in" ? "네, 이 구역이에요" : "다음"}</Btn>}
             links={<Go onClick={back}>주소 다시 찾기</Go>}>
             {error && <p className="error" role="alert">{error}</p>}

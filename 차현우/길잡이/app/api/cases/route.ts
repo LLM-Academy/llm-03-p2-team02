@@ -1,6 +1,6 @@
 import { hasCaseDb, loadCases } from "@/lib/case-db";
 
-/** 비우기 판결 목록. 사장님의 답은 받지 않습니다. */
+/** 판결 목록. 사장님의 답은 받지 않습니다. */
 export async function GET() {
   if (!hasCaseDb) return Response.json({ message: "판례 DB가 연결되지 않았습니다." }, { status: 503 });
   try {

@@ -146,7 +146,7 @@ export default function Results({ s, put, back, move }: { s: Saved; put: (p: Par
               <p className="source"><span className="sr">문서 원문: </span><mark>{notice.quote}</mark><small>중동5 정비구역 지정 고시문(2022-05-25), 8쪽</small></p>
               <Terms text={notice.quote} />
               {notice.rows.map((x) => <details key={x.who}><summary>{x.who}</summary><p>{x.text}</p><p>물어볼 말: &ldquo;{x.ask}&rdquo;</p><p className="small">근거: {x.law}</p></details>)}
-              <p className="small">팀이 미리 만든 설명이고, AI가 방금 읽은 결과가 아닙니다. 사람 확인 전입니다. 조례는 2025-10-01 시행본을 보았습니다. 쉬운 설명은 참고용이며, 원문이 기준입니다.</p>
+              <p className="small">팀이 미리 만든 설명이고, AI가 방금 읽은 결과가 아닙니다. 조례는 2025-10-01 시행본을 보았습니다. 쉬운 설명은 참고용이며, 원문이 기준입니다.</p>
             </section>
           )}
 

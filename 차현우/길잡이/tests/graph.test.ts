@@ -11,12 +11,12 @@ import peopleJson from "../data/dong_people.json" with { type: "json" };
 import table from "../data/dong_table.json" with { type: "json" };
 
 const no = async () => { throw new Error("부르면 안 됨"); };
-const row = (case_no: string, issue: string, favors: string, opposite: string): Case => ({ case_no, issue, favors, opposite, project: "재개발", right: "빌려서 장사", court: "대법원", decided_on: "2020-01-01", url: "", reviewed: true, result: "", status: "", quote: "", caution: "" });
-const rows = [row("2다2", "가. 보상 전 비우기", "세입자 쪽", "3다3"), row("3다3", "나. 재결·공탁 뒤 비우기", "상대방 쪽", "2다2")];
+const row = (case_no: string, issue: string, favors: string, opposite: string): Case => ({ row_no: case_no, grade: "핵심", opponent: issue.startsWith("다") ? "건물주" : "사업시행자(조합 등)", point: "", who: "", case_no, issue, favors, opposite, project: "재개발", right: "빌려서 장사", court: "대법원", decided_on: "2020-01-01", url: "", result: "", status: "", quote: "", caution: "" });
+const rows = [row("2다2", "가. 보상 전 비우기", "세입자 쪽", "3다3"), row("3다3", "나. 재결·공탁 뒤 비우기", "상대방 쪽", "2다2"), row("4다4", "다. 건물주의 갱신·권리금", "세입자 쪽", ""), row("5다5", "라. 영업보상 대상·범위", "세입자 쪽", ""), row("6다6", "마. 보상 금액과 휴업·폐업", "세입자 쪽", ""), row("7다7", "그 밖", "세입자 쪽", "")];
 const deps: Deps = { log: () => {}, today: () => "2026-12-31", listen: no, wish: no, readPaper: no, rulings: async () => rows, moves: no };
 const sheet = (o: Record<string, string>, s: "확인" | "들음" = "확인"): Sheet => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { v, s }]));
 const turn = (event: Event, x: Partial<Turn> = {}): Turn => ({ event, consent: { words: false, photo: false }, sheet: {}, asked: [], blurry: [], ...x });
-const ok = { 권리: "빌렸어요", 요구: "가게 비우기", "사업 종류": "재개발", "보낸 사람": "조합", "재결서·소장": "아니에요", 공탁: "아니에요", "받은 서류": "재결서" };
+const ok = { 권리: "빌렸어요", 요구: "가게 비우기", "보낸 사람": "조합", "재결서·소장": "아니에요", 공탁: "아니에요", "받은 서류": "재결서" };
 const blank = (o: Record<string, string>) => Object.fromEntries(Object.entries(o).filter(([, v]) => v));
 const cases = async (o: Record<string, string>, heard: Record<string, string> = {}): Promise<any> => (await createRunTurn(deps)(turn({ type: "열기", tab: "판례", confirmed: true }, { asked: ["긴급"], sheet: { ...sheet(blank(o)), ...sheet(heard, "들음") } }))).screen;
 
@@ -25,7 +25,7 @@ test("그래프: 단추만으로 AI 없이 오늘의 한 장까지 간다", asyn
   let s = await run(turn({ type: "시작" })), n = 0;
   const answers: Record<string, string> = { ...ok, "보상 이야기": "아직이요", "연 방법": "직접 차렸어요", "지금 영업": "영업 중이에요", "건물 용도": "상가예요" };
   while (s.screen.kind === "질문" && n++ < 20) { const id = s.screen.id; s = await run(turn(id === "종이" ? { type: "나중에" } : { type: "답", cell: id, value: answers[id] }, s)); }
-  assert.equal(n, 10);
+  assert.equal(n, 9);
   assert.equal(s.screen.kind === "한 장" && s.screen.card.id, "기본");
 });
 
@@ -37,8 +37,11 @@ test("그래프: 판례는 세입자가 확인한 답으로만 고르고, 공탁
   assert.deepEqual(nos(await cases({ ...ok, 공탁: "맡겼대요" })), [["3다3"], "2다2"]);
   assert.deepEqual(await cases({ ...ok, 공탁: "" }), { kind: "판례 질문", id: "공탁" });
   assert.deepEqual(await cases({ ...ok, 공탁: "" }, { 공탁: "맡겼대요" }), { kind: "판례 질문", id: "공탁" });
-  assert.deepEqual(await cases({}, ok), { kind: "판례 질문", id: "권리" });
-  for (const x of [{ 권리: "내 건물이에요" }, { 권리: "모르겠어요" }, { 요구: "보상 금액" }, { 요구: "재계약·권리금", "재결서·소장": "모르겠어요" }, { "사업 종류": "모르겠어요" }, { "보낸 사람": "건물주" }, { "재결서·소장": "모르겠어요" }, { 공탁: "모르겠어요" }]) assert.equal((await cases({ ...ok, ...x })).kind, "판례 보류", JSON.stringify(x));
+  assert.deepEqual(await cases({}, ok), { kind: "판례 질문", id: "요구" });
+  for (const x of [{ 권리: "모르겠어요" }, { 권리: "내 건물이에요", "보낸 사람": "건물주" }, { 권리: "내 건물이에요", 요구: "재계약·권리금" }, { "보낸 사람": "모르겠어요" }, { "보낸 사람": "해운대구청" }, { "재결서·소장": "모르겠어요" }, { 공탁: "모르겠어요" }]) assert.equal((await cases({ ...ok, ...x })).kind, "판례 보류", JSON.stringify(x));
+  // 조합이 비우라고 할 때가 아니면 재결서와 공탁을 몰라도 찾습니다.
+  const dark = { ...ok, "재결서·소장": "모르겠어요", 공탁: "", "받은 서류": "" };
+  for (const [x, no] of [[{ "보낸 사람": "건물주" }, "4다4"], [{ 요구: "재계약·권리금", "보낸 사람": "" }, "4다4"], [{ 요구: "보상 대상", 권리: "내 건물이에요" }, "5다5"], [{ 요구: "보상 금액" }, "6다6"], [{ 요구: "그 밖" }, "7다7"]] as const) assert.deepEqual(nos(await cases({ ...dark, ...x })), [[no], undefined], JSON.stringify(x));
   assert.equal((await createRunTurn({ ...deps, rulings: async () => [] })(turn({ type: "열기", tab: "판례", confirmed: true }, { sheet: sheet(ok) }))).screen.kind, "판례 없음");
   assert.equal((await createRunTurn({ ...deps, rulings: no })(turn({ type: "열기", tab: "판례", confirmed: true }, { sheet: sheet(ok) }))).screen.kind, "판례 보류");
 });
@@ -122,9 +125,11 @@ test("AI 횟수 제한: 한 사람은 1시간에 10번, 모두 합쳐 1분에 10
   assert.equal(ask("d", 302 * 60_000), "");
 });
 
-test("판례: 답할 수 없는 네 경우와 듣기만 한 값으로는 DB를 부르지 않는다", async () => {
-  const no = () => { throw new Error("부르면 안 됨"); };
+test("판례: 답할 수 없는 경우와 듣기만 한 값으로는 DB를 부르지 않는다", async () => {
+  let called = 0;
+  const no = async () => { called++; return rows; };
   const kind = async (s: Sheet) => (await createRunTurn({ ...deps, rulings: no })(turn({ type: "열기", tab: "판례", confirmed: true }, { sheet: s, asked: ["긴급"] }))).screen.kind;
-  for (const x of [{ 권리: "내 건물이에요" }, { 요구: "보상 금액" }, { "사업 종류": "재건축" }, { "보낸 사람": "건물주" }]) assert.equal(await kind(sheet(blank({ ...ok, ...x }))), "판례 보류", JSON.stringify(x));
-  for (const cell of ["권리", "요구", "사업 종류", "보낸 사람", "공탁"]) assert.equal(await kind({ ...sheet(blank(ok)), [cell]: { v: blank(ok)[cell], s: "들음" } }), "판례 질문", cell);
+  for (const x of [{ 권리: "모르겠어요" }, { "보낸 사람": "모르겠어요" }, { 권리: "내 건물이에요", "보낸 사람": "건물주" }]) assert.equal(await kind(sheet(blank({ ...ok, ...x }))), "판례 보류", JSON.stringify(x));
+  for (const cell of ["권리", "요구", "보낸 사람", "공탁"]) assert.equal(await kind({ ...sheet(blank(ok)), [cell]: { v: blank(ok)[cell], s: "들음" } }), "판례 질문", cell);
+  assert.equal(called, 0);
 });

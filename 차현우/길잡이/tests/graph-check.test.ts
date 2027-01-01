@@ -14,7 +14,7 @@ const turn = (sheet: Sheet = {}, event: Turn["event"] = { type: "열기", tab: "
 const open = async (sheet: Sheet) => (await run(turn(sheet))).screen as any;
 
 const ANSWERS: [string, string][] = [
-  ["재결서·소장", "아니에요"], ["사업 종류", "재개발"], ["권리", "빌렸어요"], ["공람 공고일", "2021-08-27"], ["업종", "카페"], ["연 방법", "직접 차렸어요"], ["영업 시작일", "2015-03-02"],
+  ["재결서·소장", "아니에요"], ["권리", "빌렸어요"], ["공람 공고일", "2021-08-27"], ["업종", "카페"], ["연 방법", "직접 차렸어요"], ["영업 시작일", "2015-03-02"],
   ["사업자등록", "했어요"], ["등록일", "2015-03-02"], ["지금 영업", "영업 중이에요"], ["신고증", "있어요"], ["신고일", "2015-03-02"], ["건물 용도", "상가예요"], ["무허가", "아니에요"],
 ];
 const full: Sheet = Object.fromEntries(ANSWERS.map(([c, v]) => [c, yes(v)]));
@@ -38,9 +38,9 @@ test("점검 탭은 빠진 답을 하나씩 묻고, 다 모이면 결과를 낸�
   assert.fail("끝나지 않음");
 });
 
-test("내 건물이거나 재건축이면 날짜를 묻기 전에 멈춘다", async () => {
-  for (const [cell, value] of [["권리", "내 건물이에요"], ["사업 종류", "재건축"]]) {
-    const s = await open({ "재결서·소장": yes("아니에요"), "사업 종류": yes("재개발"), "권리": yes("빌렸어요"), [cell]: yes(value) });
+test("내 건물이면 날짜를 묻기 전에 멈춘다", async () => {
+  for (const [cell, value] of [["권리", "내 건물이에요"]]) {
+    const s = await open({ "재결서·소장": yes("아니에요"), "권리": yes("빌렸어요"), [cell]: yes(value) });
     assert.equal(s.kind, "점검 멈춤");
     assert.equal(s.tel, "132");
   }
@@ -72,7 +72,7 @@ test("재결서를 받았으면 점검 탭에서도 전화 안내가 먼저다",
 });
 
 test("처음 질문은 화면 설계대로 가게 질문 셋까지 묻고, 건물 용도의 답은 셋이다", () => {
-  assert.deepEqual(pending({ sheet: {}, asked: [] }), ["재결서·소장", "사업 종류", "권리", "보낸 사람", "종이", "보상 이야기", "공탁", "연 방법", "지금 영업", "건물 용도"]);
+  assert.deepEqual(pending({ sheet: {}, asked: [] }), ["재결서·소장", "권리", "보낸 사람", "종이", "보상 이야기", "공탁", "연 방법", "지금 영업", "건물 용도"]);
   assert.deepEqual(OPTIONS["건물 용도"], ["상가예요", "주택이에요", "모르겠어요"]);
 });
 
@@ -86,14 +86,6 @@ test("업종이 목록에 없는 사장님은 모르겠어요로 넘어갈 수 �
   const { "업종": _, ...rest } = full;
   assert.equal((await open(rest)).options.at(-1), "모르겠어요");
   assert.equal((await open({ ...rest, "업종": { v: "모르겠어요", s: "알아볼 것" } })).kind, "점검");
-});
-
-test("다른 사업이면 조합이나 구청에 문의하라며 점검을 멈춘다", async () => {
-  for (const value of ["재건축", "모르겠어요"]) {
-    const s = await open({ ...full, "사업 종류": yes(value) });
-    assert.equal(s.kind, "점검 멈춤");
-    assert.match(s.guide, /조합이나 구청에 문의/);
-  }
 });
 
 test("재개발이라고 답해도 종이에 다른 사업이 적혀 있으면 멈추고, 마음 놓는 안내도 내지 않는다", async () => {

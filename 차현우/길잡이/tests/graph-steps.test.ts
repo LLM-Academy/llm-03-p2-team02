@@ -27,7 +27,7 @@ test("옮길 동네: 재개발이 있거나 모르는 동, 먼 동, 지금 동�
   assert.deepEqual(neighborhoods(list, { km: 2, by: "사람 많음", industry: "카페", origin: "0" }).map((d) => d.dong_code), ["b", "a"]);
 });
 
-const facts: Sheet = { "요구": yes("가게 비우기"), "보낸 사람": yes("조합"), "사업 종류": yes("재개발"), "권리": yes("빌렸어요"), "재결서·소장": yes("아니에요"), "보상 이야기": yes("아직이요") };
+const facts: Sheet = { "요구": yes("가게 비우기"), "보낸 사람": yes("조합"), "권리": yes("빌렸어요"), "재결서·소장": yes("아니에요"), "보상 이야기": yes("아직이요") };
 
 test("판례: 공탁을 모르면 먼저 묻고, 모르겠다고 하면 찾지 않는다", async () => {
   const ask = await ruling(turn({ event: { type: "열기", tab: "판례" }, sheet: facts }), deps());
@@ -44,9 +44,9 @@ test("판례: 재결서·소장을 받았으면 둘 중 무엇인지 묻는다",
 test("판례: 5칸을 보여 주고 확인받은 뒤에야 찾는다", async () => {
   const sheet = { ...facts, "공탁": yes("아니에요") };
   const first = await ruling(turn({ event: { type: "열기", tab: "판례" }, sheet }), deps());
-  assert.deepEqual(first, { kind: "판례 확인", facts: { 다툼: "비우기", 상대방: "사업시행자(조합 등)", "보상 단계": "협의 전", "사업 종류": "재개발", 권리: "빌려서 장사" } });
+  assert.deepEqual(first, { kind: "판례 확인", facts: { 다툼: "가게 비우기", 상대방: "조합", "보상 단계": "협의 전", "사업 종류": "재개발", 권리: "빌려서 장사" } });
   const none = await ruling(turn({ event: { type: "열기", tab: "판례", confirmed: true }, sheet }), deps({ rulings: async () => [] }));
-  assert.deepEqual(none, { kind: "판례 없음", message: "아직 확인을 마친 판례가 없어요.", tel: "132", handout: { facts: (first as { facts: object }).facts, links: [], tel: "132" } });
+  assert.deepEqual(none, { kind: "판례 없음", message: "지금은 보여 드릴 판례가 없어요.", tel: "132", handout: { facts: (first as { facts: object }).facts, links: [], tel: "132" } });
 });
 
 test("단추만 누른 차례에는 AI와 DB를 부르지 않는다", async () => {

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import table from "@/data/dong_table.json";
-import { sameAs, unlike, type Case } from "@/lib/cases";
+import type { Found } from "@/lib/cases";
 import { fromLetter } from "@/lib/extract";
 import { CHECK_HINTS, OPTIONS, QUESTION_TEXT } from "@/lib/graph/content";
 import { fitsThen, INDUSTRIES, isDate, PAPER_CELLS, pending, SORTS, type Event, type Sheet, type Sort, type Want } from "@/lib/graph/core";
@@ -9,7 +9,7 @@ import type { AnyScreen, Dong } from "@/lib/graph/steps";
 import { landUrl } from "@/lib/land";
 import type { Step } from "@/lib/state";
 import { pack, street, truck, tul3 } from "./art";
-import { copyText } from "./ui";
+import { copyText, Earlier } from "./ui";
 
 export type Consent = { words: boolean; photo: boolean };
 type Screen<K extends AnyScreen["kind"]> = Extract<AnyScreen, { kind: K }>;
@@ -54,10 +54,10 @@ const Status = ({ c }: { c: Care }) => <div role="status">{c.busy && <ul classNa
 /* ---------- 내 사건표 ---------- */
 const GROUPS: [string, string[]][] = [
   ["비우라는 말", ["재결서·소장", "보낸 사람", "요구", "기한", "보낸 날", "보상 이야기", "공탁"]],
-  ["내 가게", ["사업 종류", "권리", "업종", "연 방법", "영업 시작일"]],
+  ["내 가게", ["권리", "업종", "연 방법", "영업 시작일"]],
   ["신고와 건물", ["지금 영업", "사업자등록", "신고증", "건물 용도"]],
 ];
-const ASKED = ["재결서·소장", "보낸 사람", "보상 이야기", "공탁", "사업 종류", "권리", "연 방법", "지금 영업", "건물 용도"];
+const ASKED = ["재결서·소장", "보낸 사람", "보상 이야기", "공탁", "권리", "연 방법", "지금 영업", "건물 용도"];
 
 function Cell({ cell, sheet, cur, fix }: { cell: string; sheet: Sheet; cur?: string; fix: (cell: string) => void }) {
   const x = sheet[cell], t = cell === cur ? "ask" : !x ? "no" : x.s === "들음" || x.other ? "new" : x.s === "알아볼 것" ? "un" : "ok";
@@ -125,7 +125,7 @@ function Ask({ c, cell, why, tab, options, swap }: { c: Care; cell: string; why?
         ? <><div className="sel"><label className="sr" htmlFor="pick">{name(cell)}</label><select id="pick" value={list.includes(x?.v ?? "") ? x!.v : ""} disabled={c.busy} onChange={(e) => e.target.value && say(e.target.value)}><option value="">골라 주세요</option>{list.map((o) => <option key={o}>{o}</option>)}</select></div></>
         : <div className="ask">{[...list, ...(date ? [UNSURE] : [])].map((o) => <button key={o} className="btn" disabled={c.busy} aria-pressed={x?.v === o} onClick={() => say(o)}>{o}</button>)}</div>}
       {(cell === "보낸 사람" || (!list.length && !date)) && <form className="own" style={{ marginTop: ".8rem" }} onSubmit={(e) => { e.preventDefault(); if (own.trim()) say(own.trim()); }}><label className="sr" htmlFor="own">직접 적기</label><input id="own" autoComplete="off" maxLength={60} placeholder={cell === "보낸 사람" ? "다른 곳이면 적어 주세요 (예: 구청)" : "직접 적어 주세요"} value={own} onChange={(e) => setOwn(e.target.value)} /><button className="btn sm go" disabled={c.busy || !own.trim()}>적기</button></form>}
-      {(cell === "사업 종류" || cell === "공람 공고일") && <p><button className="link" disabled={c.busy} onClick={() => c.go("addr")}>가게 주소로 찾아보기</button></p>}
+      {cell === "공람 공고일" && <p><button className="link" disabled={c.busy} onClick={() => c.go("addr")}>가게 주소로 찾아보기</button></p>}
     </Talk>
   );
 }
@@ -287,17 +287,17 @@ function Phones({ c, x, toast }: { c: Care; x: Screen<"전화">; toast: (s: stri
   );
 }
 
-const Ruling = ({ r, opposite }: { r: Case; opposite?: boolean }) => (
-  <div className="place">{opposite && <p className="flag">결과가 다른 판례도 같이 보세요</p>}<b>{r.result}</b><p>법원의 말: “{r.quote}”</p><p><b>같은 점</b> {sameAs(r)}</p>{unlike(r) && <p><span className="flag">다른 점</span> {unlike(r)}</p>}{r.status && <p><b>그 뒤</b> {r.status}</p>}<Out href={r.url}>{r.court} {r.case_no} 판결문 보기</Out></div>
+const Ruling = ({ r, opposite }: { r: Found; opposite?: boolean }) => (
+  <div className="place">{opposite && <p className="flag">결과가 다른 판례도 같이 보세요</p>}{r.point && <p><b>다툰 점</b> {r.point}</p>}<b>{r.result}</b><p>법원의 말: “{r.quote}”</p>{r.same && <p><b>같은 점</b> {r.same}</p>}{r.diff && <p><span className="flag">다른 점</span> {r.diff}</p>}{r.status && <p><b>그 뒤</b> {r.status}</p>}<Out href={r.url}>{r.court} {r.case_no} 판결문 보기</Out><Earlier list={r.earlier} /></div>
 );
 
 function Law({ c, x }: { c: Care; x: Screen<"판례 확인" | "판례 보류" | "판례 없음" | "판례"> }) {
   return (
     <Bundle c={c} seg="판례">
       {x.kind === "판례 확인" ? <><h2>이 사정으로 찾을까요?</h2><ul className="rows">{Object.entries(x.facts).map(([k, v]) => <li key={k}><span className="k">{k}</span><span className="v">{v}</span></li>)}</ul><div className="cta"><button className="btn go" disabled={c.busy} onClick={() => c.send([{ type: "열기", tab: "판례", confirmed: true }])}>네, 찾아 주세요</button><button className="btn" disabled={c.busy} onClick={() => c.open("내 정리")}>달라요, 고칠게요</button></div></>
-        : x.kind === "판례" ? <div className="two">{x.similar.map((r) => <Ruling key={r.case_no} r={r} />)}{x.opposite ? <Ruling r={x.opposite} opposite /> : <p>결과가 다른 판례는 아직 못 찾았어요.</p>}</div>
+        : x.kind === "판례" ? <><div className="two">{x.similar.map((r) => <Ruling key={r.row_no ?? r.case_no} r={r} />)}{x.opposite ? <Ruling r={x.opposite} opposite /> : <p>첫 번째 판례와 같은 점을 다투고 결과가 다른 판례는 아직 못 찾았어요.</p>}</div>{!!x.more?.length && <details><summary>같은 다툼의 판례 {x.more.length}건 더 보기</summary><div className="two">{x.more.map((r) => <Ruling key={r.row_no} r={r} />)}</div></details>}</>
         : <div className="box" data-say>{x.message} 궁금한 점은 <Call tel={x.tel} />에 물어보세요.</div>}
-      <p className="note">내 가게의 결과를 알려 주는 것은 아니에요. 비우기 전에 법률구조공단 132에 물어보세요.</p>
+      <p className="note">내 가게의 결과를 알려 주는 것은 아니에요. 결정하기 전에 법률구조공단 132에 물어보세요.</p>
     </Bundle>
   );
 }

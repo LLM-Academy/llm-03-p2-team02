@@ -29,6 +29,8 @@ export function review(text: string, raw: Wish, known = ""): Heard {
   const station = /역세권|(?:지하철역|전철역|[가-힣]+역)\s*(?:앞|근처|주변|인근)/.test(text) && !ignoreStation;
   const cannot = new Set(raw.unsupported.filter((k) => WISH_CANNOT.includes(k) && (k !== "역세권" || !ignoreStation)));
   if (station) cannot.add("역세권");
+  // AI가 중고생을 빠뜨릴 때가 있어 글에서 직접 찾습니다. 순서를 비우더라도 안내는 남깁니다.
+  if (raw.priority.includes("초중고학생") || /(?:초중고|중고생|중고등학생|중학생|고등학생)(?!.{0,6}(?:상관\s*없|필요\s*없))/.test(text)) cannot.add("초중고학생");
   // "카페가 적은 곳"의 카페는 본인 업종이 아닐 수 있습니다.
   if (industry && text.trim().startsWith(industry) && /^[이가]\s*(?:적|많|모여|없는)/.test(text.trim().slice(industry.length)) && text.split(industry).length === 2) industry = "";
   const own = industry || known;
@@ -36,7 +38,6 @@ export function review(text: string, raw: Wish, known = ""): Heard {
   const others = INDUSTRIES.some((x) => x !== own && text.includes(x));
   let priority = raw.priority.filter((k) => WISH_KEYS.includes(k) && (k !== "거리" || /가까|가깝|가급적\s*근처|거리\s*순|최단거리|멀지/.test(text)) && (!k.startsWith("동종점포") || (own && !others)));
   if (priority.length > 1 && (/똑같이\s*중요|우선순위가?\s*없/.test(text) || !/우선|중요|먼저|첫째|다음|순위|제일|가장|차례로|순서대로/.test(text))) priority = [];
-  if (priority.includes("초중고학생")) cannot.add("초중고학생");
   const [by, then] = priority.flatMap((k) => SORT_OF[k] ?? []);
   return {
     industry: own,

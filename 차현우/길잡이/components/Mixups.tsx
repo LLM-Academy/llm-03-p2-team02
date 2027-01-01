@@ -24,9 +24,9 @@ export default function Mixups({ where, input }: { where: string; input: Input }
           {m.plain ? (
             <details><summary>법에는 이렇게 적혀 있어요</summary>
               {m.plain.map((x) => <div key={x.quote}><p className="source"><span className="sr">조문 원문: </span><mark>{x.quote}</mark></p><p>{x.easy} <a href={x.link} target="_blank" rel="noreferrer">전체 조문 보기 (새 창)</a></p></div>)}
-              <p className="small">근거: {m.law}. 쉬운 뜻은 사람 확인 전입니다.</p>
+              <p className="small">근거: {m.law}.</p>
             </details>
-          ) : <p className="small">근거: {m.law}. 사람 확인 전입니다.</p>}
+          ) : <p className="small">근거: {m.law}.</p>}
         </details>
       ))}
     </section>

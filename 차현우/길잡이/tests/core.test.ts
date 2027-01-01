@@ -1,4 +1,4 @@
-import { type Case, type Got, noFit, pickCases } from "../lib/cases.ts";
+import { type Case, type Got, noFit, pickCases, unsure } from "../lib/cases.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -381,22 +381,50 @@ test("발표용 답은 문서 화면까지 빠짐없이 채워져 있고 요건 
   assert.deepEqual(check({ ...demo.input, noticeDate: "2021-06-01" }, true).map((r) => r.verdict), Array(5).fill("맞을 수 있음"));
 });
 
-test("판례: 보상금을 맡기기 전과 뒤를 섞지 않고, 모르거나 맞지 않는 답이면 고르지 않는다", () => {
-  const row = (case_no: string, issue: string, project: string, right: string, favors: string, opposite = ""): Case => ({ case_no, issue, project, right, favors, opposite, court: "대법원", decided_on: "2020-01-01", url: "", reviewed: true, result: "", status: "", quote: "", caution: "" });
+const ruling = (case_no: string, issue: string, x: Partial<Case> = {}): Case => ({ row_no: case_no, case_no, issue, project: "재개발", right: "빌려서 장사", opponent: "사업시행자(조합 등)", favors: "세입자 쪽", opposite: "", grade: "보조", point: "", who: "", court: "대법원", decided_on: "2020-01-01", url: "", result: "", status: "", quote: "", caution: "", ...x });
+const nos = (p: ReturnType<typeof pickCases>) => [p.similar.map((x) => x.row_no), p.opposite?.row_no, p.more.map((x) => x.row_no)];
+
+test("판례: 보상금을 맡기기 전과 뒤를 섞지 않고, 재건축의 비우기 판결은 쓰지 않는다", () => {
   const rows = [
-    row("1다1", "가. 보상 전 비우기", "재건축", "빌려서 장사", "상대방 쪽", "2다2"),
-    row("2다2", "가. 보상 전 비우기", "도시환경정비", "빌려서 장사", "세입자 쪽", "1다1, 3다3"),
-    row("3다3", "나. 재결·공탁 뒤 비우기", "재개발", "판결문에 없음", "상대방 쪽", "2다2(보상 전)"),
+    ruling("1다1", "가. 보상 전 비우기", { project: "재건축", favors: "상대방 쪽", opposite: "2다2" }),
+    ruling("2다2", "가. 보상 전 비우기", { project: "도시환경정비", opposite: "1다1, 3다3" }),
+    ruling("3다3", "나. 재결·공탁 뒤 비우기", { favors: "상대방 쪽", opposite: "2다2(보상 전)" }),
+    ruling("1다1-2", "그 밖", { case_no: "1다1", project: "재건축", favors: "다시 재판" }), // 같은 판결의 다른 쟁점은 반대 결론이 아닙니다.
   ];
-  const see = (r: Got, d: Got) => { const p = pickCases(r, d, rows); return typeof p === "string" ? "안내" : [p.similar.map((x) => x.case_no), p.opposite?.case_no]; };
-  assert.deepEqual(see("아니에요", ""), [["2다2"], "3다3"]);
-  assert.deepEqual(see("받았어요", "아니에요"), [["2다2"], "3다3"]);
-  assert.deepEqual(see("받았어요", "받았어요"), [["3다3"], "2다2"]);
-  for (const [r, d] of [["", ""], ["모르겠어요", ""], ["받았어요", ""], ["받았어요", "모르겠어요"]] as [Got, Got][]) assert.equal(see(r, d), "안내");
-  assert.deepEqual(pickCases("아니에요", "", []), { similar: [], opposite: null });
-  assert.equal(noFit({ projectType: "", tenure: "" }), "");
-  assert.equal(noFit({ projectType: "재개발", tenure: "임차" }), "");
-  for (const x of [{ projectType: "모름", tenure: "임차" }, { projectType: "기타", tenure: "" }, { projectType: "재개발", tenure: "소유" }, { projectType: "", tenure: "모름" }] as const) assert.ok(noFit(x));
+  assert.deepEqual(nos(pickCases({ issue: "가" }, rows)), [["2다2"], "3다3", []]);
+  assert.deepEqual(nos(pickCases({ issue: "나" }, rows)), [["3다3"], "2다2", []]);
+  assert.deepEqual(nos(pickCases({ issue: "그" }, rows)), [["1다1-2"], undefined, []]);
+  assert.match(pickCases({ issue: "그" }, rows).similar[0].diff, /재건축/);
+  assert.deepEqual(pickCases({ issue: "가" }, []), { similar: [], opposite: null, more: [] });
+  for (const [r, d] of [["", ""], ["모르겠어요", ""], ["받았어요", ""], ["받았어요", "모르겠어요"]] as [Got, Got][]) assert.ok(unsure(r, d));
+  for (const [r, d] of [["아니에요", ""], ["받았어요", "아니에요"], ["받았어요", "받았어요"]] as [Got, Got][]) assert.equal(unsure(r, d), "");
+  for (const x of [{ projectType: "", tenure: "" }, { projectType: "재개발", tenure: "임차" }, { projectType: "재개발", tenure: "소유" }] as const) assert.equal(noFit(x), "");
+  for (const x of [{ projectType: "모름", tenure: "임차" }, { projectType: "기타", tenure: "" }, { projectType: "", tenure: "모름" }] as const) assert.ok(noFit(x));
+});
+
+test("판례: 세 건이 넘으면 나머지도 빠짐없이 돌려주고, 건물 주인과 세입자의 판결을 가려 준다", () => {
+  const lord = { opponent: "건물주", project: "정비사업 아님" };
+  const many = [1, 2, 3, 4, 5].map((n) => ruling(`${n}다${n}`, "다. 건물주의 갱신·권리금", { ...lord, ...(n === 5 && { favors: "상대방 쪽", who: "건물주가 가게를 비우라고 요구" }), ...(n === 1 && { opposite: "5다5" }) }));
+  assert.deepEqual(nos(pickCases({ issue: "다", owner: false }, many)), [["1다1", "2다2", "3다3"], "5다5", ["4다4"]]);
+  const vacate = pickCases({ issue: "다", owner: false, vacate: true, foe: "건물주" }, many);
+  assert.deepEqual(nos(vacate), [["5다5", "1다1", "2다2"], undefined, ["3다3", "4다4"]]);
+  assert.deepEqual([vacate.similar[0].same, vacate.similar[0].diff], ["빌려서 장사함, 건물주와 다툼", "재개발이 아닌 일반 상가 사건"]);
+  // 결과가 다른 판결이 가까운 3건에 들 만해도 따로 보여 줍니다.
+  assert.deepEqual(nos(pickCases({ issue: "다", owner: false }, [many[0], many[4]])), [["1다1"], "5다5", []]);
+  assert.equal(pickCases({ issue: "다" }, [ruling("1다1", "다. 건물주의 갱신·권리금", { caution: "지은 사람의 사건(1차선별의 등급은 다시 볼 필요). 옛 법. 통합표의 가 쟁점을 볼 것" })]).similar[0].diff, "지은 사람의 사건. 옛 법");
+  // 상대방은 답한 것만 견줍니다.
+  const foe = (x?: "조합" | "건물주") => { const r = pickCases({ issue: "다", foe: x }, [many[1]]).similar[0]; return [r.same, r.diff]; };
+  assert.deepEqual([foe(), foe("건물주"), foe("조합")], [["", "재개발이 아닌 일반 상가 사건"], ["건물주와 다툼", "재개발이 아닌 일반 상가 사건"], ["", "재개발이 아닌 일반 상가 사건. 이 판결은 건물주와 다툼"]]);
+  const see = [ruling("6다6", "그 밖", { ...lord, opposite: "함께 볼 판결: 8다8" }), ruling("7다7", "그 밖", { grade: "참고", right: "빌려서 거주" }), ruling("8다8", "그 밖", { grade: "참고", right: "소유(현금청산)", favors: "상대방 쪽" })];
+  assert.deepEqual(nos(pickCases({ issue: "그", owner: false }, see)), [["6다6"], undefined, ["7다7", "8다8"]]);
+  assert.deepEqual(nos(pickCases({ issue: "그", owner: true }, see)), [["8다8"], undefined, ["7다7"]]);
+  // 집에 사는 사람의 사건은 가게 판례가 없어도 앞자리에 오지 않고, 결과가 다른 판례로도 쓰지 않습니다.
+  const homes = [ruling("1다1", "나. 재결·공탁 뒤 비우기", { opposite: "2다2", favors: "상대방 쪽" }), ruling("2다2", "나. 재결·공탁 뒤 비우기", { grade: "참고", right: "소유(거주)" })];
+  for (const owner of [true, false]) assert.deepEqual(nos(pickCases({ issue: "나", owner }, homes)), [["1다1"], undefined, ["2다2"]]);
+  assert.deepEqual(nos(pickCases({ issue: "나" }, homes.slice(1))), [[], undefined, ["2다2"]]);
+  assert.match(pickCases({ issue: "나", owner: false }, homes).more[0].diff, /^가게가 아니라 집에 사는 사람의 사건/);
+  // "함께 볼 판결"은 결론이 다른 판례로 쓰지 않습니다.
+  assert.equal(pickCases({ issue: "가" }, [ruling("6다6", "가. 보상 전 비우기", { opposite: "함께 볼 판결: 8다8" }), ruling("8다8", "나. 재결·공탁 뒤 비우기", { favors: "상대방 쪽" })]).opposite, null);
 });
 
 test("저장된 이야기는 길과 짝이 맞을 때만 이어 가고, 예전 글로 시작하기 화면은 건너뛴다", () => {

@@ -146,7 +146,7 @@ export default function Found({ id, nav, wipe }: { id: string; nav: Nav; wipe: (
     <Screen tag="왜 필요해요?" title="공람 공고일 전부터 장사했는지 봐요" acts={<Btn onClick={back}>알겠어요</Btn>}>
       <p className="notice">우리 구역의 공람 공고일: <strong>{i.noticeDate || "아직 몰라요"}</strong></p>
       <p>그 전부터 적법한 장소에서 계속 장사했다는 것을 서류로 보여 줘야 해요.</p>
-      <p className="small">근거: 토지보상법 시행규칙 제45조. 사람 확인 전입니다.</p>
+      <p className="small">근거: 토지보상법 시행규칙 제45조.</p>
     </Screen>
   );
 

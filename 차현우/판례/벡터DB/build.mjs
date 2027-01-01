@@ -8,7 +8,8 @@ const seqOf = (url) => /precSeq=(\d+)/.exec(url)?.[1] ?? /scourt\.go\.kr.*seqnum
 const orNull = (s) => s || null;
 
 const graded = Object.fromEntries(readCsv(here("../판례_1차선별.csv")).map((r) => [seqOf(r["원문주소"]), r]));
-const texts = [...jsonl("../판례_1차선별_원문.jsonl"), ...jsonl("추가_원문.jsonl")];
+// 뒤집힌 판결은 걸러 낸 기록으로 파일에만 두고 DB에는 넣지 않습니다.
+const texts = [...jsonl("../판례_1차선별_원문.jsonl"), ...jsonl("추가_원문.jsonl")].filter((t) => (graded[t.prec_id] ?? t)["등급"] !== "뒤집힘");
 const dispute = JSON.parse(fs.readFileSync(here("같은분쟁.json"), "utf8"));
 
 const rulings = texts.map((t) => {
@@ -31,15 +32,14 @@ for (const f of facts) if (!known.has(f.prec_id)) throw new Error(`사건표에 
 
 // 집 세입자의 판결은 가게 판결과 글이 비슷해 섞이기 쉬워, 등급을 잘못 적어도 "참고"로 넣습니다.
 for (const r of rulings) {
-  if (["뒤집힘", "참고"].includes(r.grade) || !isHousing(facts.filter((f) => f.prec_id === r.prec_id).map((f) => f.right_type), r.body)) continue;
+  if (r.grade === "참고" || !isHousing(facts.filter((f) => f.prec_id === r.prec_id).map((f) => f.right_type), r.body)) continue;
   console.log(`집 세입자 판결이라 참고로 바꿈: ${r.case_no} (적힌 등급 ${r.grade})`);
   r.grade = "참고";
 }
 
-// 700자씩, 100자를 겹쳐 자릅니다. 뒤집힌 판결은 검색되지 않게 조각을 만들지 않습니다.
+// 700자씩, 100자를 겹쳐 자릅니다.
 const flat = (s) => (s ?? "").replace(/\s+/g, " ");
 const chunks = rulings.flatMap((r, i) => {
-  if (r.grade === "뒤집힘") return [];
   const body = flat(r.body), out = [];
   for (let p = 0; p < Math.max(1, body.length - 100); p += 600) out.push(body.slice(p, p + 700));
   const head = flat(texts[i]["판시사항"]).slice(0, 700);

@@ -36,6 +36,9 @@ test("한 줄 동네: 글에 없는 거리와 모르는 값은 버리고, 못 �
   assert.deepEqual(review("지하철역 근처만요", raw({ priority: [] })).cannot, ["역 근처"]);
   assert.deepEqual(review("역세권은 상관 없어요", raw({ priority: [], unsupported: ["역세권"] })).cannot, []);
   assert.deepEqual([review("초중고 학생 많은 곳", raw({ priority: ["초중고학생"] }))].map((x) => [x.by, x.cannot]), [[undefined, ["중고생 수"]]]);
+  // 2027-01-01 실제 Gemini 평가에서 안내가 빠졌던 두 가지 답
+  for (const priority of [[], ["초중고학생", "동종점포적음"]]) assert.deepEqual([review("분식집이에요. 1km 안에 초중고 학생이 많은 동네요.", raw({ industry: "김밥/만두/분식", priority }))].map((x) => [x.by, x.cannot]), [[undefined, ["중고생 수"]]]);
+  assert.deepEqual(review("초등학생 많은 곳. 고등학생은 상관없어요", raw({ priority: ["초등학생"] })).cannot, []);
   assert.match(review("손님이 많이 찾아오는 곳", raw({ priority: [] })).tip!, /사람 많은 곳/);
 });
 test("한 줄 동네: 읽은 조건은 확인 화면에만 나오고 사건표는 그대로다", async () => {

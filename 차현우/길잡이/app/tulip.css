@@ -78,7 +78,6 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:.6rem;height:.6rem;border:solid var(--ink);border-width:0 1.8px 1.8px 0;transform:rotate(45deg) translate(-3px,-3px);flex:none;margin-right:.4rem;transition:transform .2s}
 details[open]>summary::after{transform:rotate(225deg) translate(-3px,-3px)}details>div{padding:0 0 1.2rem;max-width:40rem;color:var(--soft)}
 .end{margin:0 clamp(12px,3.2vw,46px) 2rem;background:var(--pink);text-align:center;padding:clamp(40px,7vw,90px) 18px}.end .btn{margin-top:1.4rem}
-footer{padding:.4rem clamp(16px,3.2vw,46px) 2rem;font-size:.9rem;color:var(--soft)}
 
 /* 표 */
 .tb{list-style:none;margin:0;padding:0}.tb li{border-top:1px solid var(--line)}

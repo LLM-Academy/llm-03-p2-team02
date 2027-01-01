@@ -94,7 +94,15 @@ const isStep = (x: any) => !!x?.screen?.kind && !!x.sheet && typeof x.sheet === 
 function story(s: any): Pick<Saved, "trail" | "steps"> {
   const trail: string[] = Array.isArray(s.trail) ? s.trail.filter((x: unknown) => typeof x === "string" && x !== "say") : [];
   const steps: Step[] = Array.isArray(s.steps) ? s.steps : [];
-  if (steps.length === trail.filter((x) => x === "care").length && steps.every(isStep)) return { trail, steps };
+  if (steps.length === trail.filter((x) => x === "care").length && steps.every(isStep)) {
+    // 이제 묻지 않는 "사업 종류"의 화면과 답을 예전 기록에서 뺍니다.
+    const gone = steps.map((x) => /"(?:id|cell)":"사업 종류"/.test(JSON.stringify(x.screen)));
+    let k = -1;
+    return {
+      trail: trail.filter((x) => (x === "care" ? !gone[++k] : x !== "fix:사업 종류")),
+      steps: steps.filter((_, n) => !gone[n]).map(({ sheet: { "사업 종류": _, ...sheet }, ...x }) => ({ ...x, sheet })),
+    };
+  }
   return { trail: trail.filter((x) => !/^(care|words|photo|fix:)/.test(x)), steps: [] };
 }
 

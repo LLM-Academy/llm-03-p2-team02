@@ -42,7 +42,7 @@ export type Event =
   | { type: "열기"; tab: "판례"; confirmed?: boolean };
 export type Turn = { event: Event; consent: { words: boolean; photo: boolean }; sheet: Sheet; asked: string[]; blurry: string[] };
 
-const ORDER = ["재결서·소장", "사업 종류", "권리", "보낸 사람", "종이", "보상 이야기", "공탁", "연 방법", "지금 영업", "건물 용도"];
+const ORDER = ["재결서·소장", "권리", "보낸 사람", "종이", "보상 이야기", "공탁", "연 방법", "지금 영업", "건물 용도"];
 const DATES = ["보낸 날", "기한", "공람 공고일", "영업 시작일", "등록일", "신고일"];
 /** 사건표 값의 최대 길이. 입력 검사(input.ts)도 같은 값을 씁니다. */
 export const MAX_VALUE = 60;
@@ -73,7 +73,7 @@ export function merge(sheet: Sheet, next: Sheet): Sheet {
 }
 
 /** 글에서 듣는 칸. 종이의 사업 이름과 공람 공고일은 글로 받지 않습니다. */
-export const SPOKEN = ["재결서·소장", "요구", "보낸 사람", "기한", "보낸 날", "보상 이야기", "공탁", "사업 종류", "권리", "업종", "영업 시작일", "연 방법", "지금 영업", "사업자등록", "신고증", "건물 용도"];
+export const SPOKEN = ["재결서·소장", "요구", "보낸 사람", "기한", "보낸 날", "보상 이야기", "공탁", "권리", "업종", "영업 시작일", "연 방법", "지금 영업", "사업자등록", "신고증", "건물 용도"];
 export const INDUSTRIES: string[] = industries.items.map((x) => x.small);
 
 /** 글에 그대로 있는 인용이 붙고 보기에 맞는 값만 "들음"으로 남깁니다. 날짜는 연·월·일을 모두 적었을 때만 받습니다. */
@@ -189,7 +189,7 @@ export function card(sheet: Sheet, asked: string[], today: string): Card {
   const sure = (cell: string) => (sheet[cell]?.s === "확인" && !sheet[cell]!.other ? v(cell) : undefined);
   const deadline = [sheet["기한"]?.v, sheet["기한"]?.other].filter((d) => d !== undefined);
   // "서둘러 비우지 마세요"는 아래가 모두 맞을 때만 냅니다. 하나라도 모르면 132에 묻게 합니다.
-  const calm = !otherProject(sheet) && sure("사업 종류") === "재개발" && sure("권리") === "빌렸어요" && sure("보낸 사람") === "조합" && sure("공탁") === "아니에요" && (!sheet["기한"] || (sure("기한") !== undefined && !deadline.some((d) => near(d, today))));
+  const calm = !otherProject(sheet) && sure("권리") === "빌렸어요" && sure("보낸 사람") === "조합" && sure("공탁") === "아니에요" && (!sheet["기한"] || (sure("기한") !== undefined && !deadline.some((d) => near(d, today))));
   const id: Card["id"] =
     v("재결서·소장") === "받았어요" ? "받음"
     : sure("재결서·소장") !== "아니에요" ? "모름"

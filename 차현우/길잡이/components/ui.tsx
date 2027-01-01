@@ -33,6 +33,7 @@ export function DateField({ label, hint, value, onChange, error, unknown }: { la
   );
 }
 
+export const Earlier = ({ list }: { list?: { name: string; url: string }[] }) => (list?.length ? <p>이 사건의 앞선 판결:<Links list={list} />. 뒤 판결에서 바뀐 부분이 있을 수 있어요.</p> : null);
 export const Links = ({ list }: { list?: { name: string; url: string }[] }) => <>{list?.map((x) => <span key={x.url}> <a href={x.url} target="_blank" rel="noreferrer">{x.name} (새 창)</a></span>)}</>;
 
 /** 팀 결정사항 8번의 문구. 첫 질문 화면과 결과 화면에 같이 씁니다. */

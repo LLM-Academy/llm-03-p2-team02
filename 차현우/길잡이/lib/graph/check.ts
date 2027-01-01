@@ -22,7 +22,7 @@ export function toInput(all: Sheet, today: string): Input {
   const yn = { "네": "예", "아니에요": "아니오", "모르겠어요": "모름" } as const;
   const permit = industries.items.find((x) => x.small === v("업종"))?.permit;
   return {
-    projectType: pick("사업 종류", { "재개발": "재개발", "재건축": "기타", "모르겠어요": "모름" }),
+    projectType: "재개발",
     tenure: pick("권리", { "빌렸어요": "임차", "내 건물이에요": "소유", "모르겠어요": "모름" }),
     industry: v("업종"),
     permitNeed: permit === "필요" || permit === "불필요" ? permit : "모름",
@@ -48,16 +48,14 @@ export function checkup(all: Sheet, today: string): CheckScreen {
   // 재결서·소장을 묻기 전에는 멈추지 않습니다.
   const doc = otherProject(all);
   const stop = v("재결서·소장") ? stopReasons(input, doc) : [];
-  // 앱의 규칙이 모르는 사업 이름이나 사업 종류를 답하기 전에도 이유를 냅니다.
+  // 앱의 규칙이 모르는 사업 이름에도 이유를 냅니다.
   if (v("재결서·소장") && doc && !stop.some((r) => r.includes(doc))) stop.unshift(`종이에는 "${doc}"(으)로 적혀 있습니다. 어느 쪽인지 먼저 확인해야 합니다.`);
-  // 사업 종류 때문에 멈추면 어디에 물어야 하는지 덧붙입니다.
-  const wrongProject = !!doc || (!!input.projectType && input.projectType !== "재개발");
-  if (stop.length) return { kind: "점검 멈춤", reasons: stop, ...(wrongProject && { guide: ASK_OFFICE }), ...(doc && { project: doc }), tel: "132" };
+  if (stop.length) return { kind: "점검 멈춤", reasons: stop, ...(doc && { guide: ASK_OFFICE, project: doc }), tel: "132" };
 
   // 묻는 순서. false인 줄은 앞의 답 때문에 필요 없는 질문입니다.
   // 재결서·소장을 먼저 물어야, 받은 사장님에게 점검보다 전화 안내가 앞섭니다.
   const need: [string, boolean][] = [
-    ["재결서·소장", true], ["사업 종류", true], ["권리", true], ["공람 공고일", true], ["업종", true], ["연 방법", true], ["영업 시작일", true],
+    ["재결서·소장", true], ["권리", true], ["공람 공고일", true], ["업종", true], ["연 방법", true], ["영업 시작일", true],
     ["사업자등록", true], ["등록일", input.registered === "예"], ["지금 영업", true],
     ["신고증", input.permitNeed !== "불필요"], ["신고일", input.permitNeed !== "불필요" && input.permit === "있음"],
     ["건물 용도", true], ["무허가", true], ["1989년 무허가", input.unlicensed === "예"],

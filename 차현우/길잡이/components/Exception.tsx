@@ -42,7 +42,7 @@ export default function Exception() {
       <button type="button" className="plain no-print" onClick={copy}>조합에 보낼 글 복사하기</button>
       <p className="small" aria-live="polite">{copied}</p>
       <p>조합은 총회 회의록과 관리처분계획서 등을 만들거나 바꾼 뒤 15일 안에, 세입자도 알 수 있게 인터넷과 다른 방법으로 함께 공개해야 합니다. 찾기 어려우면 조합에 인터넷 주소를 물어보세요.</p>
-      <p className="small">근거: <a href="https://www.law.go.kr/법령/도시및주거환경정비법/제124조" target="_blank" rel="noreferrer">도시정비법 제124조 제1항 (새 창)</a>. 사람 확인 전입니다.</p>
+      <p className="small">근거: <a href="https://www.law.go.kr/법령/도시및주거환경정비법/제124조" target="_blank" rel="noreferrer">도시정비법 제124조 제1항 (새 창)</a>.</p>
     </section>
   );
 }

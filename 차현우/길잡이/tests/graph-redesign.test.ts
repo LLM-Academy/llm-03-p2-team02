@@ -11,7 +11,7 @@ const deps = (d: Partial<Deps> = {}): Deps => ({ listen: never, wish: never, rea
 const yes = (v: string) => ({ v, s: "확인" as const });
 const turn = (t: Partial<Turn>): Turn => ({ event: { type: "시작" }, consent: { words: true, photo: true }, sheet: {}, asked: [], blurry: [], ...t });
 const paper = { type: "종이" as const, data: "AAAA", mime: "image/png" };
-const calm: Sheet = { "재결서·소장": yes("아니에요"), "사업 종류": yes("재개발"), "권리": yes("빌렸어요"), "보낸 사람": yes("조합"), "공탁": yes("아니에요") };
+const calm: Sheet = { "재결서·소장": yes("아니에요"), "권리": yes("빌렸어요"), "보낸 사람": yes("조합"), "공탁": yes("아니에요") };
 const reads = (values: Record<string, string>, sure = true) => deps({ readPaper: async () => Object.fromEntries(Object.entries(values).map(([k, value]) => [k, { value, sure }])) });
 /** 브라우저처럼 돌려받은 값을 다시 보냅니다. */
 async function press(d: Deps, from: Turn, ...events: Turn["event"][]) {

@@ -25,7 +25,8 @@ const event = z.union([
 export const TurnInput = z.object({
   event,
   consent: z.object({ words: z.boolean(), photo: z.boolean() }),
-  sheet: z.partialRecord(cell, z.object({ v: value, s: z.enum(["들음", "확인", "알아볼 것"]), other: value.optional(), alt: value.optional() })),
+  // "사업 종류"는 이제 묻지 않습니다. 예전에 저장된 사건표에 남아 있으면 오류를 내지 않고 뺍니다.
+  sheet: z.partialRecord(z.enum([...cell.options, "사업 종류"]), z.object({ v: value, s: z.enum(["들음", "확인", "알아볼 것"]), other: value.optional(), alt: value.optional() })).transform(({ "사업 종류": _, ...sheet }) => sheet),
   asked: z.array(z.string().max(20)).max(20),
   blurry: z.array(cell).max(5),
 });

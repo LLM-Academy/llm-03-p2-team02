@@ -1,6 +1,6 @@
 // 이하은 님의 `이하은/분홍튤립/랭그래프/src`(2027-01-01 판)를 사이트용으로 복사해 고친 것입니다. 원본은 그대로 둡니다.
 // 한 차례에 하는 일. AI와 DB는 밖에서 넣어 줍니다(Deps).
-import { noFit, pickCases, type Case } from "../cases.ts";
+import { noFit, pickCases, type Case, type Found, type Issue } from "../cases.ts";
 import { MOVE_WARNING, NO_RULING, type Card, type DOCUMENTS, type PHONES } from "./content.ts";
 import type { CheckScreen } from "./check.ts";
 import { fitsThen, fromPaper, fromSpeech, merge, otherProject, PAPER_READ, sureOnly, type Sheet, type Sort, type Turn, type Want } from "./core.ts";
@@ -9,14 +9,14 @@ import { review, type Heard, type Wish } from "./wish.ts";
 export type Dong = { dong_code: string; dong_name: string; dist_km: number; visit_pop: number | null; sub_counts: Record<string, number>; redev_overlap: boolean | null; lat?: number | null; lng?: number | null; gu?: string; kids?: number | null; old?: number | null }; // kids: 1km 안 초등학생, old: 65세 이상
 /** 상담 때 보여 줄 한 장 */
 export type Handout = { facts: Facts; links: { case_no: string; court: string; url: string }[]; tel: string };
-export type Facts = { 다툼: string; 상대방: string; "보상 단계": string; "사업 종류": string; 권리: string };
+export type Facts = { 다툼: string; 상대방: string; "사업 종류": string; 권리: string; "보상 단계"?: string };
 /** 글에서 이번에 들은 값 */
 export type Said = { cell: string; v: string; quote: string; before?: string };
 export type Deps = {
   listen: (text: string) => Promise<Record<string, { value: string; quote: string }>>;
   wish: (text: string) => Promise<Wish>; // 원하는 동네 한 줄
   readPaper: (data: string, mime: string) => Promise<Record<string, { value: string; sure: boolean; alt?: string }>>;
-  rulings: () => Promise<Case[]>; // 사람이 확인한 비우기 판결 목록
+  rulings: () => Promise<Case[]>; // 판결 목록. 확인 전인 것도 있습니다
   moves: (industry: string) => Promise<Moves>;
   today?: () => string; // YYYY-MM-DD. 빠지면 한국 날짜
   log?: (step: string, reason: string) => void; // 빠지면 console.error
@@ -40,7 +40,7 @@ export type AnyScreen =
   | { kind: "판례 보류"; message: string; tel: string }
   | { kind: "판례 확인"; facts: Facts }
   | { kind: "판례 없음"; message: string; tel: string; handout: Handout }
-  | { kind: "판례"; similar: Case[]; opposite: Case | null; handout: Handout };
+  | { kind: "판례"; similar: Found[]; opposite: Found | null; more?: Found[]; handout: Handout };
 
 /** 어느 단계에서 왜 실패했는지만 남깁니다. 오류 문구에는 읽은 내용이 섞일 수 있어 적지 않습니다. */
 function failed(d: Deps, step: string, e: unknown) {
@@ -57,7 +57,7 @@ export async function hear(t: Turn, d: Deps): Promise<{ turn?: Turn; notice?: st
     const sheet = merge(t.sheet, next);
     // 이미 확인한 값과 같은 말은 다시 묻지 않습니다.
     const said = Object.keys(next).flatMap((cell) => (sheet[cell]!.s === "들음" ? [{ cell, v: next[cell]!.v, quote: heard[cell].quote }] : sheet[cell]!.other ? [{ cell, v: next[cell]!.v, quote: heard[cell].quote, before: sheet[cell]!.v }] : []));
-    return { turn: { ...t, sheet }, said, ...(!Object.keys(next).length && { notice: "잘 못 알아들었어요. 하나씩 여쭤볼게요." }) };
+    return { turn: { ...t, sheet }, said, ...(/재건축/.test(t.event.text) && !/재개발/.test(t.event.text) ? { notice: "이 앱은 재개발만 도와드려요. 다른 사업이면 조합이나 구청에 물어보세요." } : !Object.keys(next).length && { notice: "잘 못 알아들었어요. 하나씩 여쭤볼게요." }) };
   } catch (e) {
     failed(d, "글 듣기", e);
     return { notice: "글을 이해하지 못했어요. 하나씩 여쭤볼게요." };
@@ -107,39 +107,44 @@ export function neighborhoods(dongs: Dong[], o: Want & { industry: string; origi
 
 const hold = (what: string): AnyScreen => ({ kind: "판례 보류", message: `${what}에 따라 판결이 정반대가 될 수 있어요. 먼저 확인해 주세요.`, tel: "132" });
 
-// 지금 판례 목록으로는 답할 수 없는 경우. 앱이 전부터 막던 것을 그대로 둡니다.
-const NOT_YET: Record<string, [string, string]> = {
-  권리: ["빌렸어요", noFit({ projectType: "", tenure: "소유" })],
-  요구: ["가게 비우기", "지금은 가게를 비우라고 할 때의 판례만 있어요."],
-  "사업 종류": ["재개발", noFit({ projectType: "모름", tenure: "" })],
-  "보낸 사람": ["조합", "지금은 조합이 비우라고 할 때의 판례만 찾아 드려요."],
-};
+// 사장님이 고른 다툼 → 사건표의 쟁점. "가게 비우기"는 누가 요구했는지에 따라 갈립니다.
+const ISSUE: Record<string, Issue> = { "재계약·권리금": "다", "보상 대상": "라", "보상 금액": "마", "그 밖": "그" };
+const issueOf = (sheet: Sheet): Issue => ISSUE[sheet["요구"]!.v] ?? (sheet["보낸 사람"]!.v === "건물주" ? "다" : sheet["공탁"]!.v === "맡겼대요" ? "나" : "가");
 
 /** 판례 1단계: 빠진 칸을 묻고 확인받습니다. 글이나 종이에서 듣기만 한 값은 다시 묻습니다. 확인받았으면 화면 없이 facts만 넘깁니다. */
 export function prepare(t: Turn): { screen?: AnyScreen; facts?: Facts } {
   const sheet = sureOnly(t.sheet);
   const v = (cell: string) => sheet[cell]?.v;
   const ask = (id: string) => ({ screen: { kind: "판례 질문" as const, id } });
-  for (const id of ["권리", "요구", "사업 종류", "보낸 사람"]) {
-    // 새로 들은 값과 다르면 어느 쪽인지 먼저 고릅니다.
-    if (!v(id) || sheet[id]!.other) return ask(id);
-    if (v(id) !== NOT_YET[id][0]) return { screen: { kind: "판례 보류", message: NOT_YET[id][1], tel: "132" } };
+  const stop = (message: string) => ({ screen: { kind: "판례 보류" as const, message, tel: "132" } });
+  // 새로 들은 값과 다르면 어느 쪽인지 먼저 고릅니다.
+  const open = (id: string) => !v(id) || !!sheet[id]!.other;
+  if (open("요구")) return ask("요구");
+  if (open("권리")) return ask("권리");
+  if (v("권리") === "모르겠어요") return stop(noFit({ projectType: "", tenure: "모름" }));
+  const vacate = v("요구") === "가게 비우기", owner = v("권리") === "내 건물이에요";
+  if (vacate) {
+    if (open("보낸 사람")) return ask("보낸 사람");
+    if (v("보낸 사람") !== "조합" && v("보낸 사람") !== "건물주") return { screen: hold("조합과 건물주 가운데 누가 비우라고 하는지") };
   }
+  if (owner && (v("요구") === "재계약·권리금" || (vacate && v("보낸 사람") === "건물주"))) return stop("내 건물이라고 하셨는데, 건물주와의 다툼은 빌린 가게의 판례예요. 내 정리에서 답을 한 번 더 봐 주세요.");
   const doc = otherProject(t.sheet);
-  if (doc) return { screen: { kind: "판례 보류", message: `종이에는 "${doc}"(으)로 적혀 있어요. ${NOT_YET["사업 종류"][1]}`, tel: "132" } };
-  if (!v("재결서·소장") || sheet["재결서·소장"]!.other) return ask("재결서·소장");
-  if (v("재결서·소장") === "모르겠어요") return { screen: hold("재결서나 소장을 받았는지") };
-  if (v("재결서·소장") === "받았어요") {
-    if (!v("받은 서류")) return ask("받은 서류");
-    if (v("받은 서류") === "모르겠어요") return { screen: hold("받은 것이 재결서인지 소장인지") };
-  }
-  if (!v("공탁") || sheet["공탁"]!.other) return ask("공탁");
-  if (v("공탁") === "모르겠어요") return { screen: hold("보상금이 공탁됐는지") };
-
+  if (doc) return stop(`종이에는 "${doc}"(으)로 적혀 있어요. ${noFit({ projectType: "모름", tenure: "" })}`);
   const facts: Facts = {
-    다툼: "비우기", 상대방: "사업시행자(조합 등)", "사업 종류": "재개발", 권리: "빌려서 장사",
-    "보상 단계": v("공탁") === "맡겼대요" ? "공탁됨" : v("재결서·소장") === "받았어요" && v("받은 서류") === "재결서" ? "재결 뒤 지급 전" : v("보상 이야기") === "아직이요" ? "협의 전" : v("보상 이야기") === "이야기가 있어요" ? "협의 중" : "모름",
+    다툼: v("요구")!, 상대방: sheet["보낸 사람"]?.other ? "모름" : v("보낸 사람") ?? "모름", "사업 종류": "재개발", 권리: owner ? "내 건물" : "빌려서 장사",
   };
+  // 보상금을 맡기기 전과 뒤의 결론이 다른 것은 조합이 비우라고 할 때뿐입니다.
+  if (vacate && v("보낸 사람") === "조합") {
+    if (open("재결서·소장")) return ask("재결서·소장");
+    if (v("재결서·소장") === "모르겠어요") return { screen: hold("재결서나 소장을 받았는지") };
+    if (v("재결서·소장") === "받았어요") {
+      if (!v("받은 서류")) return ask("받은 서류");
+      if (v("받은 서류") === "모르겠어요") return { screen: hold("받은 것이 재결서인지 소장인지") };
+    }
+    if (open("공탁")) return ask("공탁");
+    if (v("공탁") === "모르겠어요") return { screen: hold("보상금이 공탁됐는지") };
+    facts["보상 단계"] = v("공탁") === "맡겼대요" ? "공탁됨" : v("재결서·소장") === "받았어요" && v("받은 서류") === "재결서" ? "재결 뒤 지급 전" : v("보상 이야기") === "아직이요" ? "협의 전" : v("보상 이야기") === "이야기가 있어요" ? "협의 중" : "모름";
+  }
   if (t.event.type !== "열기" || t.event.tab !== "판례" || !t.event.confirmed) return { screen: { kind: "판례 확인", facts } };
   return { facts };
 }
@@ -148,10 +153,9 @@ export function prepare(t: Turn): { screen?: AnyScreen; facts?: Facts } {
 export async function findRulings(t: Turn, facts: Facts, d: Deps): Promise<AnyScreen> {
   try {
     const rows = await d.rulings();
-    // 공탁 앞뒤의 결론이 반대이므로, 재결서가 없다고 해도 공탁했으면 공탁 뒤의 판결을 고릅니다.
-    const found = pickCases("받았어요", t.sheet["공탁"]!.v === "맡겼대요" ? "받았어요" : "아니에요", rows);
-    if (typeof found === "string") return { kind: "판례 보류", message: found, tel: "132" };
-    const shown = found.similar.length ? [...found.similar, ...(found.opposite ? [found.opposite] : [])] : [];
+    const who = sureOnly(t.sheet)["보낸 사람"], foe = !who?.other && (who?.v === "조합" || who?.v === "건물주") ? who.v : undefined;
+    const found = pickCases({ issue: issueOf(t.sheet), foe, owner: t.sheet["권리"]!.v === "내 건물이에요", vacate: t.sheet["요구"]!.v === "가게 비우기" }, rows);
+    const shown = [...found.similar, ...(found.opposite ? [found.opposite] : [])];
     const handout: Handout = { facts, links: shown.map(({ case_no, court, url }) => ({ case_no, court, url })), tel: "132" };
     if (!found.similar.length) return { kind: "판례 없음", message: rows.length ? "비슷한 판례를 찾지 못했어요." : NO_RULING, tel: "132", handout };
     return { kind: "판례", ...found, handout };
