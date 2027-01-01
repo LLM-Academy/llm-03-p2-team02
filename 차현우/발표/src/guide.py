@@ -30,7 +30,7 @@ cover = f"""
   <ol class="toc">
     <li>재개발이란 (그림)</li><li>꼭 알아야 할 용어</li><li>문제와 해결 한눈에</li><li>앱 화면 설명</li><li>중간발표 자료 설명</li>
   </ol>
-  <p class="note">법에 관한 설명은 팀이 쉬운 말로 옮긴 것이고 <b>사람 확인 전</b>입니다. 법률 상담이 아닙니다.</p>
+  <p class="note">법에 관한 설명은 팀이 쉬운 말로 옮긴 것입니다. 법률 상담이 아닙니다.</p>
 </section>
 """
 
@@ -117,7 +117,7 @@ def term_table(g, rows):
 
 
 terms_html = "".join(term_table(g, rows) for g, rows in terms)
-glossary = f'<section class="page"><h2>2. 꼭 알아야 할 용어</h2>{terms_html}<p class="note">서류 목록은 초안이고, "왜 필요한가"는 일반적인 이유를 쉽게 적은 것이라 <b>사람 확인 전</b>입니다. 조합 안내문과 맞춰 보세요.</p></section>'
+glossary = f'<section class="page"><h2>2. 꼭 알아야 할 용어</h2>{terms_html}<p class="note">서류 목록은 초안이고, "왜 필요한가"는 일반적인 이유를 쉽게 적은 것입니다. 조합 안내문과 맞춰 보세요.</p></section>'
 
 # ---------- 4. 문제와 해결 ----------
 pairs = [

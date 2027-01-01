@@ -138,7 +138,7 @@ export function Words({ c, text, move, agree, refuse }: { c: Care; text: string;
       <Q>적으신 글을 AI로 보내도 될까요?</Q>
       <p data-say>구글 AI(Gemini)가 읽고 {move ? "동네를 찾는 조건으로 나눠 담아요" : "알맞은 칸에 나눠 담아요"}. 무료 등급이라 구글이 서비스 개선에 쓸 수 있어요.</p>
       <p className="box"><b>이름, 가게 이름, 주소, 전화번호가 들어 있으면 지우고 다시 적어 주세요.</b></p>
-      <div className="ask"><button className="btn go" disabled={c.busy} onClick={agree}>네, 보내 주세요</button><button className="btn" disabled={c.busy} onClick={refuse}>아니요, 단추로 할게요</button></div>
+      <div className="ask"><button className="btn go" disabled={c.busy} onClick={agree}>네, 보내 주세요</button><button className="btn" disabled={c.busy} onClick={refuse}>아니요, 눌러서 답할게요</button></div>
     </Talk>
   );
 }
