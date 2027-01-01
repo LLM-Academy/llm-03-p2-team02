@@ -263,6 +263,9 @@ form[data-paper]{display:grid;gap:.8rem;color:var(--ink);padding-bottom:1rem;max
 @media(min-width:1180px){#res{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}#res>.empty{grid-column:1/-1}}
 .help{color:var(--soft);font-size:.98rem;border-left:3px solid var(--butter);padding-left:.8rem}
 @media(max-width:700px){.rows li{padding:.35rem .2rem;gap:0 .7rem}.rows .link{min-height:2.4rem}.rows .link+q{margin-top:-.45rem}.rows q{padding-bottom:.15rem}.bot .ask{margin-top:.8rem}}
+.dday{display:flex;flex-wrap:wrap;gap:.1rem .8rem;align-items:baseline;margin:0 0 1rem;padding:.7rem 1rem;background:#fbe3e8}.dday b{font-size:1.15rem}.dday span{color:var(--soft)}.dday.near{background:#b82f5b;color:#fff}.dday.near span{color:#fff}
+.stick{position:sticky;bottom:var(--foot,0px);z-index:7;background:var(--bg);padding:.4rem 0}.stick .ask{margin:0}
+@media(max-width:999px){body:has(.stick) #case{display:none}.stick{bottom:calc(var(--foot,0px) + 5.6rem)}}
 @media(min-width:1000px) and (max-height:760px){.pic{min-height:0;height:calc(100svh - 16.6rem)}.ob.bridge{--w:46svh!important}.under{margin-top:.5rem}.hero .txt{top:4%}.hero h1{font-size:2.8rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -376,14 +379,16 @@ const TEXT={...G.QUESTION_TEXT,'보낸 사람':'가게를 비우라는 말을 �
 const GROUPS=[['비우라는 말',['재결서·소장','보낸 사람','요구','기한','보낸 날','보상 이야기','공탁']],['내 가게',['권리','업종','연 방법','영업 시작일']],['신고와 건물',['지금 영업','사업자등록','신고증','건물 용도']]];
 const CORE=['재결서·소장','권리','보낸 사람','종이','보상 이야기','공탁'],DATES=['보낸 날','기한','공람 공고일','영업 시작일','등록일','신고일'];
 const FAV=['카페','백반/한정식','김밥/만두/분식','치킨','빵/도넛','꽃집','슈퍼마켓','중국집'];
-const HELP={'재결서·소장':'재결서는 보상금을 정해서 토지수용위원회가 보내는 서류예요. 소장은 누가 소송을 걸었을 때 법원이 보내는 서류예요.',공탁:'공탁은 보상금을 법원에 맡겨 두는 거예요. 맡기면 법원에서 알림이 와요.'};
+const HELP={'재결서·소장':'재결서는 토지수용위원회가 보상금과 수용하는 날을 정해서 보내는 서류예요. 소장은 누가 소송을 걸었을 때 법원이 보내는 서류예요.',공탁:'공탁은 보상금을 법원에 맡겨 두는 거예요. 보통 법원에서 공탁 통지서가 와요.'};
 const YET='아직 없어요',SKIP=['종이','보상 이야기','공탁'];
 const kd=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?v.replace(/(\d+)-0?(\d+)-0?(\d+)/,'$1년 $2월 $3일'):v,num=n=>n.toLocaleString('ko-KR');
 const TEL=(n,t,c)=>`<a class="${c} onph" href="tel:${n}">${t}</a><span class="num onpc">${t.replace(/^132에 /,'').replace(/(에 전화)?하기$/,'')} <b>${n}</b></span>`;
 const A=(u,t,c='btn sm')=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noreferrer">${t}</a>`,T132='<a href="tel:132"><b>132</b></a>';
 
 /* ---------- AI 흉내: 듣기, 동네듣기, 읽기. 실제 앱은 이 자리에 Gemini가 들어갑니다 ---------- */
-const TRADES=[[/카페|커피/,'카페'],[/백반|한정식/,'백반/한정식'],[/분식|김밥|만두/,'김밥/만두/분식'],[/치킨|통닭/,'치킨'],[/빵집|빵|제과|도넛/,'빵/도넛'],[/꽃집|꽃가게/,'꽃집'],[/슈퍼|마트/,'슈퍼마켓'],[/중국집|중식|짜장/,'중국집'],[/술집|호프|주점|포차|이자카야/,'요리 주점'],[/피자/,'피자'],[/횟집/,'횟집']];
+const TRADES=[[/카페|커피/,'카페'],[/백반|한정식/,'백반/한정식'],[/분식|김밥|만두/,'김밥/만두/분식'],[/치킨|통닭/,'치킨'],[/빵집|빵|제과|도넛/,'빵/도넛'],[/꽃집|꽃가게/,'꽃집'],[/슈퍼|(?<!스)마트/,'슈퍼마켓'],[/중국집|중식|짜장/,'중국집'],[/술집|호프|주점|포차|이자카야/,'요리 주점'],[/피자/,'피자'],[/횟집/,'횟집'],[/초밥|스시|일식/,'일식 회/초밥'],[/국밥|해장국|설렁탕|곰탕|감자탕|순댓?국|찌개/,'국/탕/찌개류'],[/삼겹살|돼지\s*갈비|족발/,'돼지고기 구이/찜'],[/닭갈비|오리\s*고기/,'닭/오리고기 구이/찜'],[/조개\s*구이/,'해산물 구이/찜'],[/쌀국수/,'베트남식 전문'],[/돈가스|돈까스|파스타|경양식/,'경양식'],[/화장품/,'화장품 소매업']];
+/* 동네 자료에 없는 업종. 비슷한 업종으로 바꿔 담지 않고 없다고 말합니다 */
+const NOTRADE=/미용실|헤어\s*샵|네일\s*샵|이발소|세탁소|학원|약국|편의점|옷\s*가게|부동산|노래방|피시방|PC방|카센터|철물점|사진관|문구점|당구장/i,eun=w=>w+(/[가-힣]$/.test(w)&&(w.charCodeAt(w.length-1)-44032)%28?'은':'는'),COURT=/법원에서[^.,]{0,12}(왔|받|날아|보냈)/;
 function hear(t){const r={},on=(c,v,re)=>{const m=!r[c]&&t.match(re);if(m)r[c]={value:v,quote:m[0].trim()}};
  for(const [re,v] of TRADES)on('업종',v,re);
  const iso=(c,re)=>{const m=t.match(re);if(m)r[c]={value:`${m[1]}-${m[2].padStart(2,0)}-${m[3].padStart(2,0)}`,quote:m[0].trim()}},D='(20\\d\\d|19\\d\\d)\\s*[년.\\-]\\s*(\\d{1,2})\\s*[월.\\-]\\s*(\\d{1,2})\\s*일?';
@@ -447,7 +452,7 @@ const MONEY=/얼마|받을\s*수|소송/,MONEYS='금액이나 받을 수 있는�
 /* 앞에서 먼저 답해 드릴 말: 뜻을 물으면 풀이, 금액을 물으면 정하는 곳, 연도 없는 날짜면 적는 방법 */
 const WHAT=/뭐예요|뭐에요|뭔가요|뭐죠|뭐야|뭔지|무슨\s*(말|뜻)|무엇인/;
 const word=t=>WHAT.test(t)?/공탁/.test(t)?HELP.공탁:/재결|소장/.test(t)?HELP['재결서·소장']:HELP[V.s.id]||G.QUESTION_WHY[V.s.id]||'':'';
-const hint=t=>word(t)||(MONEY.test(t)?MONEYS:/비우|비워|나가|빼/.test(t)&&/월|다음\s*달|이번\s*달/.test(t)&&/까지/.test(t)&&!hear(t).기한?'비우라는 날은 “2027년 1월 31일까지”처럼 연도와 날짜까지 적어 주셔야 담을 수 있어요. 나중에 채우셔도 돼요.':undefined);
+const hint=t=>word(t)||(COURT.test(t)&&!hear(t)['재결서·소장']&&!hear(t).공탁?'법원에서 온 것은 소장이나 공탁 통지서일 수 있어요. 봉투나 첫 장에 적힌 이름을 봐 주세요. 모르겠으면 오늘 132에 전화해서 읽어 주세요.':NOTRADE.test(t)?`${eun(t.match(NOTRADE)[0])} 아직 동네 자료에 없는 업종이라 표에 담지 못했어요. 다른 안내는 그대로 받으실 수 있어요.`:MONEY.test(t)?MONEYS:/비우|비워|나가|빼/.test(t)&&/월|다음\s*달|이번\s*달/.test(t)&&/까지/.test(t)&&!hear(t).기한?'비우라는 날은 “2027년 1월 31일까지”처럼 연도와 날짜까지 적어 주셔야 담을 수 있어요. 나중에 채우셔도 돼요.':undefined);
 async function tell(t){S.said=t;render();$('log').innerHTML=`<p class="m said">${esc(t)}</p>${WORK('글을 사건표의 칸에 나눠 담고 있어요')}`;await send({type:'말',text:t},{notice:hint(t)})}
 
 /* ---------- 그리기: 이야기 ---------- */
@@ -473,7 +478,7 @@ const TV={
  fix:s=>`<p>${TEXT[s.cell]||nm(s.cell)+' 칸을 고쳐 주세요'}</p>${G.CHECK_HINTS[s.cell]?`<p>${G.CHECK_HINTS[s.cell]}</p>`:''}${form(s.cell)}`,
  긴급:s=>`<p>${s.title}</p><p>${s.body}</p><div class="ask">${TEL(s.tel,`${s.tel}에 전화하기`,'btn go')}<button class="btn" data-act="${s.back?'tab:'+s.back:'next'}">이어서 할게요</button></div>`,
  paper:()=>`<p>받으신 종이를 보여 주세요</p><p>누가 언제 보냈는지 같이 볼게요. 이름, 주소, 전화번호는 가려 주세요.</p><p class="note">초안이라 연습용 종이만 읽어요. 아무것도 밖으로 보내지 않아요.</p>${btns([['연습용 종이 보여 주기','scan',1],['나중에 할게요','skip']])}<details><summary>종이를 보고 직접 적기</summary><form data-paper><label>보낸 곳<select name="보낸 사람"><option value="">모르겠어요</option><option>조합</option><option>건물주</option></select></label><label>비우라는 날<input type="date" name="기한"></label><label>종이 보낸 날<input type="date" name="보낸 날"></label><button class="btn go sm">이대로 적기</button></form></details>`,
- '말 확인':s=>`<p>이렇게 정리했어요. 맞나요?</p><p>틀린 줄은 ‘아니에요’를 눌러 빼 주세요.</p><ul class="rows">${s.rows.map(r=>`<li data-row="${r.cell}"><span class="k">${nm(r.cell)}</span><span class="v">${esc(kd(r.v))}</span><button class="link" data-off>아니에요</button><q>“${esc(r.quote)}”${r.before?`. 전에는 ${esc(kd(r.before))}(으)로 적으셨어요.`:''}</q></li>`).join('')}</ul>${btns([['네, 맞아요','keep',1]])}`,
+ '말 확인':s=>`<p>이렇게 정리했어요. 맞나요?</p><p>틀린 줄은 ‘아니에요’를 눌러 빼 주세요.</p><ul class="rows">${s.rows.map(r=>`<li data-row="${r.cell}"><span class="k">${nm(r.cell)}</span><span class="v">${esc(kd(r.v))}</span><button class="link" data-off>아니에요</button><q>“${esc(r.quote)}”${r.before?`. 전에는 ${esc(kd(r.before))}(으)로 적으셨어요.`:''}</q></li>`).join('')}</ul><div class="stick">${btns([['네, 맞아요','keep',1]])}</div>`,
  '종이 확인':s=>{const hard=[...new Set([...s.clash.map(x=>x.cell),...s.blurry])];return `<p>${hard.length?'이 칸은 꼭 골라 주세요':'맞는지 봐 주세요'}</p><div class="sheet">${SHEET}</div><ul class="rows">${['보낸 사람','기한','보낸 날'].map(c=>row(nm(c),esc(kd(val(c))||'못 읽었어요'),`<button class="link" data-fix="${c}">고치기</button>`,hard.includes(c)?'dim':'',s.blurry.includes(c)?'글씨가 흐려요. 종이를 보고 골라 주세요':'')).join('')}</ul>${hard.map(c=>{const k=s.clash.find(x=>x.cell===c),l=k?[k.before,k.now]:s.choices?.[c];return `<div class="pickone"><p class="flag">${nm(c)}${k?': 전에 적은 값과 달라요':''}</p>${l?`<div class="ask" data-cell="${c}">${l.map(v=>`<button class="btn" data-ans="${esc(v)}">${esc(kd(v))}</button>`).join('')}</div><details><summary>둘 다 아니에요</summary>${form(c)}</details>`:form(c)}</div>`}).join('')}${s.project?`<p class="box">종이에 “${esc(s.project)}”(이)라고 적혀 있어요. 조합이나 구청에 물어보세요.</p>`:''}${btns([...(hard.length?[]:[['다 맞아요','paperok',1]]),['나중에 할게요','skip']])}`}};
 function cell(c,hint){const h=heard[c],x=S.sheet[c],cur=V.p==='talk'&&(V.s.id||V.s.cell)===c&&!h,t=h||x?.s==='들음'||x?.other?'new':cur?'ask':!x?'no':x.s==='알아볼 것'?'un':'ok',v=h?h.v:cur?'지금 여쭤보는 중':x?x.v:'아직 안 여쭤봤어요';
  const i=`<span class="k">${nm(c)}</span><span class="v">${esc(kd(v))}${hint&&t==='un'&&G.CHECK_HINTS[c]?`<small>${G.CHECK_HINTS[c]}</small>`:''}</span><span class="st ${t==='ok'||t==='no'?'fix':t}">${{new:'확인 전',ask:'지금',no:'채우기',un:'할 일',ok:'고치기'}[t]}</span>`;
@@ -491,8 +496,12 @@ function drawTalk(){const s=V.s,u=s.kind==='긴급';$('log').innerHTML=`${S.said
 
 /* ---------- 오늘의 한 장 ---------- */
 const BELL=['아침 9시','낮 2시','저녁 8시'],MARK='<svg viewBox="-46 -102 92 104" aria-hidden="true"><path d="M0 0C-40 0-52-35-44-70C-42-84-36-94-30-100C-18-88-8-74 0-60C8-74 18-88 30-100C36-94 42-84 44-70C52-35 40 0 0 0Z" fill="#d8426e"/><path d="M0 0C-30-8-34-50 0-96C34-50 30-8 0 0Z" fill="#f7b6c5"/></svg>',NOTICE=()=>V.notice?`<div class="box" role="status">${esc(V.notice)}</div>`:'';
+/* 비우라는 날까지 며칠. 확인한 날짜일 때만 셉니다 */
+function left(){const x=S.sheet.기한,m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x?.v||'');if(!m||x.s!=='확인'||x.other||val('보낸 사람')===YET)return '';
+ const d=new Date(),n=Math.round((Date.UTC(m[1],m[2]-1,m[3])-Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+ return `<p class="dday ${n<=7?'near':''}" data-say><b>${n>0?`비우라는 날까지 ${n}일 남았어요`:n?`비우라는 날이 ${-n}일 지났어요`:'비우라는 날이 오늘이에요'}</b> <span>${kd(x.v)}</span></p>`}
 function today(){const c=V.s.card,u=c.how==='전화',l=pend().length,k=later().filter(x=>G.CHECK_HINTS[x])[0],yet=val('보낸 사람')===YET,paper=c.bring==='조합에서 온 종이'&&!yet,bring=paper?[c.bring,c.why]:['사업자등록증','언제부터 장사했는지 볼 수 있어요'],say=yet&&c.id==='물어보기'?'재개발 구역에서 가게를 하고 있어요. 무엇부터 챙겨야 하나요?':c.say;
- $('today').innerHTML=`<h1 tabindex="-1">오늘의 한 장</h1>${NOTICE()}<div class="tod"><div>
+ $('today').innerHTML=`<h1 tabindex="-1">오늘의 한 장</h1>${NOTICE()}${left()}<div class="tod"><div>
  <section class="slab dont"><p class="cap">하면 안 되는 일</p><h2 data-say>${c.dont}</h2><div class="art" aria-hidden="true">${tul3}</div></section>
  <section class="slab do"><p class="cap">오늘 할 일 하나</p><h2 data-say>${c.todo}</h2><div class="msg"><small>${u?'전화해서 이렇게 말하세요':'이렇게 보내세요'}</small><p class="copy" data-say>${say}</p>${u?TEL('132','법률구조공단에 전화하기','btn sm go'):''}<button class="btn sm ${u?'':'go'}" data-copy>글 복사하기</button>${u?'':TEL(UNION.tel,'조합에 전화하기','btn sm')}</div></section>
  <p class="note" style="margin:0">법률 자문이 아니에요. 어려우면 대한법률구조공단 ${T132}에 물어보세요.</p></div><div>
@@ -545,7 +554,7 @@ const opt=(l,v,f=x=>x)=>l.map(x=>`<option value="${esc(x)}" ${x===v?'selected':'
 let pio;
 function move(){const s=V.s,el=$('move');pio?.disconnect();
  if(s.kind==='안내')return el.innerHTML=`<h1 tabindex="-1">잠깐만요</h1><p class="box">${esc(s.message)}</p>`;
- if(s.kind==='동네 확인'){el.innerHTML=`<h1 tabindex="-1">이렇게 찾을까요?</h1><p class="said">${esc(s.text)}</p>${s.cannot.length?`<p class="box" data-say>이 조건은 자료가 없어 빼고 찾아요: <b>${s.cannot.join(', ')}</b></p>`:''}${s.tip?`<p class="box">${s.tip}</p>`:''}<form id="wish" class="inq"><h2><label for="wi">어떤 장사를 하세요?</label></h2><div class="sel"><select id="wi" required><option value="">골라 주세요</option>${opt(G.INDUSTRIES,s.industry)}</select></div><h2><label for="wk">몇 km까지 볼까요?</label></h2><div class="sel"><select id="wk" required><option value="">골라 주세요</option>${opt(kms(s.km),s.km,x=>x+'km')}</select></div><h2><label for="wb">어떤 곳을 먼저 볼까요?</label></h2><div class="sel"><select id="wb" required><option value="">골라 주세요</option>${opt(G.SORTS,s.by,x=>BYS[x][0])}</select></div><div class="cta"><button class="btn go">이대로 찾기</button></div></form>`;
+ if(s.kind==='동네 확인'){el.innerHTML=`<h1 tabindex="-1">이렇게 찾을까요?</h1><p class="said">${esc(s.text)}</p>${s.cannot.length?`<p class="box" data-say>이 조건은 자료가 없어 빼고 찾아요: <b>${s.cannot.join(', ')}</b></p>`:''}${NOTRADE.test(s.text)?`<p class="box" data-say>${eun(s.text.match(NOTRADE)[0])} 아직 동네 자료에 없는 업종이에요. 아래에 비슷한 업종이 있을 때만 골라 주세요.</p>`:''}${s.tip?`<p class="box">${s.tip}</p>`:''}<form id="wish" class="inq"><h2><label for="wi">어떤 장사를 하세요?</label></h2><div class="sel"><select id="wi" required><option value="">골라 주세요</option>${opt(G.INDUSTRIES,s.industry)}</select></div><h2><label for="wk">몇 km까지 볼까요?</label></h2><div class="sel"><select id="wk" required><option value="">골라 주세요</option>${opt(kms(s.km),s.km,x=>x+'km')}</select></div><h2><label for="wb">어떤 곳을 먼저 볼까요?</label></h2><div class="sel"><select id="wb" required><option value="">골라 주세요</option>${opt(G.SORTS,s.by,x=>BYS[x][0])}</select></div><div class="cta"><button class="btn go">이대로 찾기</button></div></form>`;
   $('wish').onsubmit=e=>{e.preventDefault();const by=$('wb').value;want={km:+$('wk').value,by,then:s.then&&G.fitsThen(by,s.then)?s.then:undefined};answer('업종',$('wi').value,'동네')};return}
  const on=s.kind==='동네',top=on?s.list:[],M=metric(s.industry),facts=d=>[d.gu,...[...new Set([...(s.then?[s.then]:[]),'사람 많음','가까움',...(shops(s.by)||shops(s.then)?[]:['같은 가게 모임'])])].filter(k=>k!==s.by).map(k=>M.big(k,d))].filter(Boolean).join(', '),land=(d,c)=>d.lat&&d.lng?A(G.landUrl(d.lat,d.lng),'이 동네 상가 보기',c):'';
  el.innerHTML=`<h1 tabindex="-1">옮길 동네 찾기</h1>${NOTICE()}${on?`<div class="box warnline" data-say>${s.warning}</div>`:''}<div class="mv"><div>
